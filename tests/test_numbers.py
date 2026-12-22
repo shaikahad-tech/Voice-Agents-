@@ -1,0 +1,151 @@
+import random
+
+import pytest
+
+from voice_agent.numbers import Capture, Format, Kind, Say, Step, answer, find, groups, spoken, wanted
+
+
+@pytest.mark.parametrize("text,digits", [
+    ("four five double seven one", "45771"), ("triple nine", "999"), ("4 5 double 7 1", "45771"), ("45-771", "45771"),
+    ("nine eight four five zero, one two three four five", "9845012345"), ("eight to three", "823"), ("four for ate two", "4482"),
+    ("double to eight", "228"), ("forty five seventy one", "4571"), ("four uh five um seven", "457"), ("fifteen oh six", "1506"),
+])
+def test_numbers_are_read_the_way_callers_say_them(text, digits):
+    (h,) = find(text)
+    assert h.digits == digits and not h.damaged
+
+
+@pytest.mark.parametrize("text", ["I need it for my mother", "I want to go too", "I ate the tree", "I won", "to for ate"])
+def test_ordinary_words_are_never_digits(text):
+    assert find(text) == []
+
+
+def test_an_edge_word_is_left_out_not_guessed():
+    assert [h.digits for h in find("change it to four four seven one")] == ["4471"]
+    assert [h.digits for h in find("four four seven one for my flat")] == ["4471"]
+
+
+def test_a_double_with_nothing_after_it_is_damaged():
+    (h,) = find("four five double")
+    assert h.damaged
+    assert find("eight double. three five")[0].digits == "8335"
+
+
+@pytest.mark.parametrize("text,kind,digits", [
+    ("My order number is four five double seven one", Kind.ORDER, "45771"),
+    ("you can call me on 98450 12345", Kind.PHONE, "9845012345"),
+    ("it is 98450 12345", Kind.PHONE, "9845012345"),
+    ("the order is 9845012345", Kind.ORDER, "9845012345"),
+    ("my phone is dead and the complaint number is 45771", Kind.ORDER, "45771"),
+])
+def test_a_caller_giving_a_number_starts_capture(text, kind, digits):
+    k, h = wanted(text)
+    assert (k, h.digits) == (kind, digits)
+
+
+@pytest.mark.parametrize("text", [
+    "I need two for my flat", "I paid 2400 rupees", "it cost rs 5000", "my pin code is 560034", "it stopped on the 12", "I have waited 1500 days",
+    "the card ending 4521", "my internet is not working", "two or three times",
+])
+def test_other_numbers_do_not(text):
+    assert wanted(text) is None
+
+
+@pytest.mark.parametrize("text,yes", [
+    ("yes", True), ("Yes, that's right.", True), ("haan correct", True), ("ok", True), ("no", False), ("no that's wrong", False),
+    ("that's not right", False), ("that is not correct", False), ("", None), ("hmm", None), ("what", None),
+])
+def test_yes_and_no(text, yes):
+    assert answer(text) is yes
+
+
+def test_formats():
+    f = Format(5, 6)
+    assert f.clean(Kind.PHONE, "919845012345") == f.clean(Kind.PHONE, "09845012345") == f.clean(Kind.PHONE, "9845012345") == "9845012345"
+    assert f.clean(Kind.PHONE, "984501234") is None and f.clean(Kind.PHONE, "1845012345") is None
+    assert f.clean(Kind.ORDER, "45771") == "45771" and f.clean(Kind.ORDER, "4577") is None
+
+
+def test_grouping():
+    assert groups(Kind.PHONE, "9845012345") == ["98450", "12345"]
+    assert [groups(Kind.ORDER, "1234567890"[:n]) for n in (4, 5, 6, 7, 8, 10)] == [
+        ["12", "34"], ["123", "45"], ["123", "456"], ["123", "45", "67"], ["123", "456", "78"], ["123", "456", "78", "90"]]
+    assert spoken(Kind.ORDER, "45771") == "four five seven, seven one"
+
+
+def start(text="my order number is 45771", keypad=True, fmt=None):
+    kind, h = wanted(text)
+    c = Capture(kind, fmt or Format(), keypad)
+    return c, c.start(h)
+
+
+def test_yes_confirms():
+    c, say = start()
+    assert say is Say.READ_BACK and c.number == "45771"
+    assert c.turn("yes that's right") is None
+    assert c.step is Step.DONE and c.number == "45771" and c.by == "voice"
+
+
+def test_no_leads_to_one_spoken_retry_then_the_keypad():
+    c, _ = start()
+    assert c.turn("no") is Say.RETRY and c.number == ""
+    assert c.turn("four five seven one two") is Say.READ_BACK
+    assert c.turn("that's not right") is Say.KEYPAD and c.step is Step.KEYPAD
+    for bad in ("", "12", "4577a", "123456789012", "45 771"):
+        assert c.keys(bad) is False and c.step is Step.KEYPAD
+    assert c.keys("45771") is True and c.number == "45771" and c.by == "keypad"
+
+
+def test_without_a_keypad_it_gives_up_honestly():
+    c, _ = start(keypad=False)
+    c.turn("no")
+    assert c.turn("I don't remember") is Say.GAVE_UP and c.step is Step.GAVE_UP and c.number == ""
+
+
+def test_a_correction_is_read_back_never_just_accepted():
+    c, _ = start()
+    assert c.turn("no it's four five double seven two") is Say.READ_BACK and c.number == "45772" and c.step is Step.CONFIRM
+    assert c.turn("no it's 45773") is Say.KEYPAD
+
+
+def test_repeating_the_same_number_is_a_yes():
+    c, _ = start()
+    c.turn("four five seven seven one")
+    assert c.step is Step.DONE
+
+
+@pytest.mark.parametrize("reply", ["", "hmm", "what did you say"])
+def test_silence_is_never_a_yes(reply):
+    c, _ = start()
+    assert c.turn(reply) is Say.UNCLEAR and c.step is Step.CONFIRM
+    assert c.turn(reply) is Say.RETRY and c.number == ""
+
+
+def test_wrong_length_skips_the_read_back():
+    c, say = start("my order number is 4577", fmt=Format(5, 5))
+    assert say is Say.WRONG_LENGTH and c.step is Step.RETRY
+
+
+def test_damage_skips_the_read_back():
+    c, say = start("my order number is 4577 double")
+    assert say is Say.RETRY
+    assert c.turn("4 5 7 7 1", damaged=True) is Say.KEYPAD
+
+
+def test_keys_are_ignored_unless_the_keypad_is_open():
+    c, _ = start()
+    assert c.keys("99999") is False and c.number == "45771"
+
+
+def test_no_sequence_of_replies_accepts_a_number_nobody_confirmed():
+    rng = random.Random(4)
+    replies = ["", "no", "hmm", "no it's 1234", "4321", "double", "that's not right", "seven"]
+    for _ in range(3000):
+        c, _ = start(keypad=rng.random() < 0.5)
+        for _ in range(6):
+            before = c.number
+            r = rng.choice(replies)
+            c.turn(r, damaged=rng.random() < 0.2)
+            if c.step is Step.DONE:
+                assert r == "4321" and before == "4321"  # only by repeating what had just been read back
+                break
