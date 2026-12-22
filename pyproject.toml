@@ -15,8 +15,24 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "pocket-tts>=4.0.1",
+    "pocket-tts[quantize]>=4.0.1",
     "pyarrow>=27.0.0",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
+    "tokenizers<1",
 ]
+
+[tool.ruff]
+line-length = 150
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B023"]
+
+[tool.ruff.lint.per-file-ignores]
+"bench/pins.py" = ["E501"]
+"bench/report.py" = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
