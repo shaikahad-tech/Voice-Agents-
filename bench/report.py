@@ -60,6 +60,18 @@ def within_noise(out, a, b, n=10000):
     return bool(lo <= 0 <= hi), float(d.mean()), float(lo), float(hi)
 
 
+def real_speaker_gap(out, a, b, n=4000):
+    """Word error rate of a minus b on real speakers in phone plus noise, with a 95% paired bootstrap interval (decision 26)."""
+    side = {m: {r["clip"]: (r["wrong"], r["words"]) for r in rows(out, "accuracy")
+                if r["model"] == m and r["condition"] == "phone_noise" and r["source"] == "common_voice"} for m in (a, b)}
+    clips = sorted(side[a])
+    x, y = (np.array([side[m][c] for c in clips]) for m in (a, b))
+    rate = lambda v: v[..., 0].sum(-1) / v[..., 1].sum(-1)  # noqa: E731
+    i = np.random.default_rng(9).integers(0, len(clips), (n, len(clips)))
+    lo, hi = np.percentile(rate(x[i]) - rate(y[i]), [2.5, 97.5])
+    return float(rate(x) - rate(y)), float(lo), float(hi), float(rate(x))
+
+
 def eligible_stt(out):
     return [n for n in STT if n in COMMERCIAL and n not in failed(out) and np.median(latency(out, n)[1]) <= LIMIT]
 
@@ -81,11 +93,15 @@ def choose_stt(out, safe):
     """Best exact match on order numbers, phones and names under phone plus noise; if within noise, most safe streams."""
     names = eligible_stt(out)
     if not names:
-        return {"best": None, "chosen": None, "ranked": [], "tied": []}
+        return {"best": None, "chosen": None, "ranked": [], "tied": [], "clearest": None, "good": [], "decision_12_alone": None}
     ranked = sorted(names, key=lambda n: -sum(entity_hits(out, n).values()))
     tied = [n for n in ranked if n == ranked[0] or within_noise(out, ranked[0], n)[0]]
-    chosen = max(tied, key=lambda n: safe[n]["safe"] if n in safe else 0) if safe else ranked[0]
-    return {"best": ranked[0], "chosen": chosen, "ranked": ranked, "tied": tied}
+    streams = lambda n: safe[n]["safe"] if n in safe else 0  # noqa: E731
+    clearest = min(names, key=lambda n: real_speaker_gap(out, n, names[0])[0])
+    good = [n for n in tied if real_speaker_gap(out, n, clearest)[1] <= 0]  # decision 26
+    pool = good or [ranked[0]]
+    return {"best": ranked[0], "chosen": max(pool, key=streams) if safe else pool[0], "ranked": ranked, "tied": tied, "clearest": clearest, "good": good,
+            "decision_12_alone": max(tied, key=streams) if safe else None}
 
 
 def choose_tts(out, safe):
@@ -141,7 +157,8 @@ def write(out):
         pick = choose_stt(out, {k[4:]: v for k, v in safes.items() if k.startswith("stt:")})
         tpick = choose_tts(out, {k[4:]: v for k, v in safes.items() if k.startswith("tts:")})
         cap = capacity_json(out, out.parent / "linux")
-        L += ["## Result", "", f"- Speech to text: **{pick['chosen']}**. Most accurate: {pick['best']}. Statistically tied with it: {', '.join(pick['tied']) or '-'}.",
+        L += ["## Result", "", f"- Speech to text: **{pick['chosen']}**. Most accurate: {pick['best']}. Statistically tied with it: {', '.join(pick['tied']) or '-'}. Of those, not significantly worse than {pick['clearest']} on real speakers: {', '.join(pick['good']) or '-'}.",
+              f"- Decision 12 alone, the rule before decision 26 changed it, would have chosen {pick['decision_12_alone']}.",
               f"- Text to speech: **{tpick['chosen']}** (provisional). Runner-up: {tpick['ranked'][1] if len(tpick['ranked']) > 1 else 'none eligible'}.",
               f"- Safe simultaneous calls for the pair: **{cap['safe_calls']}** (macOS {cap['macos'] and cap['macos']['safe_calls']}, "
               f"Linux container {cap['linux'] if isinstance(cap['linux'], str) else cap['linux']['safe_calls']}).", ""]
