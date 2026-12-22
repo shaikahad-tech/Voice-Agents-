@@ -1,18 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    {
-      "name": "voice-agent",
-      "runtimeExecutable": "make",
-      "runtimeArgs": ["serve"],
-      "port": 8700
-    },
-    {
-      "name": "voice-agent-fake",
-      "runtimeExecutable": "/private/tmp/claude-501/s/643073135757/scratchpad/venv2/bin/python",
-      "runtimeArgs": ["-m", "voice_agent"],
-      "port": 8701,
-      "env": { "VOICE_SPEECH": "fake", "VOICE_PORT": "8701" }
-    }
+    { "name": "voice-agent", "runtimeExecutable": "make", "runtimeArgs": ["serve"], "port": 8700 }
   ]
 }

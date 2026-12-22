@@ -11,3 +11,4 @@ bench/out/
 .ruff_cache/
 .DS_Store
 data/
+.cursor/
