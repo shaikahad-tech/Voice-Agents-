@@ -29,11 +29,11 @@ class Voice(MediaStreamTrack):
 
     kind = "audio"
 
-    def __init__(self, silent_gaps=False):
+    def __init__(self, silent_gaps=False, background=None):
         super().__init__()
         self._silent_gaps = silent_gaps  # like a phone: send nothing at all while quiet
         self._pcm, self._n, self._start = np.zeros(0, "float32"), 0, None
-        self._noise = np.random.default_rng(1).normal(0, 2e-4, RATE).astype("float32")
+        self._noise = np.random.default_rng(1).normal(0, 2e-4, RATE).astype("float32") if background is None else background
         self.spoke_until = 0.0  # when the last speech sample went out
 
     def say(self, pcm):
@@ -49,10 +49,10 @@ class Voice(MediaStreamTrack):
         while self._silent_gaps and not self.talking and self._n > 10:
             await asyncio.sleep(FRAME / RATE)
             self._n += 1
-        k = (self._n * FRAME) % (RATE - FRAME)
+        k = (self._n * FRAME) % (len(self._noise) - FRAME)
         x = self._noise[k : k + FRAME].copy()
         if n := min(len(self._pcm), FRAME):
-            x[:n] = self._pcm[:n]
+            x[:n] += self._pcm[:n]
             self._pcm = self._pcm[n:]
             self.spoke_until = now() + n / RATE
         f = av.AudioFrame.from_ndarray((np.clip(x, -1, 1) * 32767).astype("int16")[None], format="s16", layout="mono")
@@ -62,10 +62,10 @@ class Voice(MediaStreamTrack):
 
 
 class Caller:
-    def __init__(self, base, business, silent_gaps=False, screen=True):
+    def __init__(self, base, business, silent_gaps=False, screen=True, background=None):
         self.base, self.business, self._screen = base, business, screen
         self.messages = []  # what the server sent to the screen
-        self.voice, self.sounds = Voice(silent_gaps), []  # (time, seconds) of every audible stretch received
+        self.voice, self.sounds = Voice(silent_gaps, background), []  # (time, seconds) of every audible stretch received
         self.closed = asyncio.Event()
 
     async def __aenter__(self):
@@ -175,14 +175,14 @@ async def measure(base, clips, turns, callers, businesses):
         nonlocal left
         async with Caller(base, businesses[i % len(businesses)]) as c:
             await c.hear(0)
-            await c.quiet()
+            await c.quiet(1.2)  # longer than the pause between two sentences of one reply
             n = 0
             while left > 0 and not c.closed.is_set():
                 left -= 1
                 n += 1
                 wait = await c.ask(clips[(left * 7) % len(clips)])
                 rows.append({"call": c.call_id, "turn": n, "wait": None if wait is None else float(wait)})
-                await c.quiet()
+                await c.quiet(1.2)
 
     await asyncio.gather(*(one(i) for i in range(callers)))
     return rows
