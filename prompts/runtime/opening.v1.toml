@@ -1,0 +1,23 @@
+# Fixed speech, played by code and never written by the LLM.
+# The only field is {business_name}. Code picks one key from [opening] and the same key from [call_notice].
+
+[opening]
+# Transcripts stored, audio not recorded. This is the default.
+transcribed = "Hello, I'm the AI assistant for {business_name}, this call is transcribed, and I'm ready to help."
+# Audio recorded. Transcripts are always stored too, so both are stated.
+recorded = "Hello, I'm the AI assistant for {business_name}, this call is recorded and transcribed, and I'm ready to help."
+# Only if neither audio nor transcripts are stored. No current configuration does this.
+neither = "Hello, I'm the AI assistant for {business_name}, and I'm ready to help."
+
+# Fills {call_notice} in the system prompt, so the agent answers "am I being recorded?" truthfully.
+[call_notice]
+transcribed = "It is transcribed. The audio is not recorded."
+recorded = "The audio is recorded, and the call is transcribed."
+neither = "It is neither recorded nor transcribed."
+
+# Said when code, not the LLM, has to speak.
+[lines]
+say_again = "Sorry, I missed that, could you please say it again?"
+llm_failed = "Sorry, I had trouble answering that, could you please ask me again?"
+time_warning = "This call has to end soon, and a person at {business_name} can help with anything we don't finish."
+time_up = "We've reached the time limit, so I have to end the call here, thank you for calling {business_name}."
