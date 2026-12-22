@@ -106,7 +106,7 @@ class Format:
 
 
 NAMES_NUMBER = re.compile(
-    r"\b(?:order|booking|ticket|invoice|complaint|customer|account|reference|phone|mobile|contact)(?: id| no| number| num)\b", re.I)
+    r"\b(?:order|oder|odor|booking|ticket|invoice|complaint|customer|account|reference|phone|mobile|contact)(?: id| no| number| num)\b", re.I)
 
 
 def may_hold_number(text: str) -> bool:

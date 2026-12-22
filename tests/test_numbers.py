@@ -70,6 +70,7 @@ def test_yes_and_no(text, yes):
 
 def test_a_named_number_that_was_not_heard_properly_still_starts_capture():
     assert wanted("my order number is 45")[0][1].digits == "45"
+    assert wanted("The Oder ID is one the second architecture")[0][1].digits == "1"
     assert wanted("my order number is", damaged=True) == [(Kind.ORDER, None)]
     assert wanted("my phone number is 98450", damaged=True) == [(Kind.PHONE, None)]
     assert wanted("where is my order", damaged=True) == []
