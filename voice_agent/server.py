@@ -15,6 +15,7 @@ from contextlib import asynccontextmanager
 from dataclasses import replace
 
 import uvicorn
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from loguru import logger as pipecat_log
@@ -214,6 +215,7 @@ def quiet_logs():
 def main():
     logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     quiet_logs()
+    load_dotenv(ROOT / ".env")
     try:
         settings = Settings.from_env()
         app = create_app(settings)

@@ -1,10 +1,18 @@
-.PHONY: test lint bench-speech bench-speech-quick bench-speech-linux cost-model
+.PHONY: serve test-call test lint bench-speech bench-speech-quick bench-speech-linux cost-model
 
+serve:
+	uv run python -m voice_agent
+
+# Needs `make serve` running in another terminal. Speaks to all three businesses and times the replies.
+test-call:
+	uv run python -m tools.caller --turns 10
+
+# No keys, network or models needed.
 test:
-	uv run pytest -q
+	uv run pytest -q -n 4
 
 lint:
-	uv run ruff check bench cost tests
+	uv run ruff check bench cost tests tools voice_agent
 
 bench-speech:
 	uv run python -m bench.run full
