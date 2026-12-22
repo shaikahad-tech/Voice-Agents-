@@ -38,6 +38,7 @@ ignore = ["B023"]
 "bench/pins.py" = ["E501"]
 "bench/report.py" = ["E501"]
 "cost/model.py" = ["E501"]
+"tools/numbers_gate.py" = ["E501"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

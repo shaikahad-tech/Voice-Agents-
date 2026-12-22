@@ -122,6 +122,8 @@ def wanted(text: str, damaged=False) -> list[tuple[Kind, Heard | None]]:
         else:
             kind = Kind.PHONE if not order and Format().clean(Kind.PHONE, h.digits) else Kind.ORDER
         out.append((kind, None if damaged else h))
+    if len(out) > 1 and len(ORDER.findall(text)) + len(PHONE.findall(text)) < len(out):
+        out = [(out[0][0], None)]  # one number heard in pieces, so none of the pieces can be it
     if not out and damaged and (m := NAMES_NUMBER.search(text)):
         out.append((Kind.PHONE if PHONE.search(m.group()) else Kind.ORDER, None))
     return out

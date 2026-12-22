@@ -1,7 +1,15 @@
-.PHONY: serve test-call test lint bench-speech bench-speech-quick bench-speech-linux cost-model
+.PHONY: serve models bench-numbers test-call test lint bench-speech bench-speech-quick bench-speech-linux cost-model
 
-serve:
+# Fetches the speech models the first time (about 700 MB), then serves http://127.0.0.1:8700.
+serve: models
 	uv run python -m voice_agent
+
+models:
+	uv run python -m voice_agent.models
+
+# The spoken-number gate: 800 simulated dialogues. Use a new SEED after any change to the capture code.
+bench-numbers:
+	uv run python -m tools.numbers_gate run --seed $(SEED)
 
 # Needs `make serve` running in another terminal. Speaks to all three businesses and times the replies.
 test-call:

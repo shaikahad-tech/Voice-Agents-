@@ -28,15 +28,14 @@ HEARD = "\ue000"  # private use: no speech engine can produce it
 
 
 class PoolSTT(STTService):
-    """on_text(text, added) gets the whole turn so far, or None if any of it was lost. added: whether this stretch gave new words."""
+    """on_text(text) gets the whole turn so far, or None if any of it was lost."""
 
     def __init__(self, stream: SttStream, on_text):
         super().__init__(ttfs_p99_latency=FINISH_S, settings=STTSettings(model="pool", language=None))
-        self._stream, self._on_text, self._deaf, self._before = stream, on_text, False, ""
+        self._stream, self._on_text, self._deaf = stream, on_text, False
 
     def next_turn(self):
         self._stream.next_turn()
-        self._before = ""
 
     async def process_frame(self, frame: Frame, direction: FrameDirection):
         if isinstance(frame, UserMuteStartedFrame):
@@ -61,11 +60,9 @@ class PoolSTT(STTService):
 
     async def _read(self):
         try:
-            text = await self._stream.so_far()
-            self._on_text(text, text != self._before)
-            self._before = text
+            self._on_text(await self._stream.so_far())
         except SpeechLost:
-            self._on_text(None, False)
+            self._on_text(None)
         if not self._user_speaking:  # if they went on, this is only part of it and must not end the turn
             self.request_finalize()
             self.confirm_finalize()

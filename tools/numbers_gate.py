@@ -1,0 +1,300 @@
+"""The spoken-number gate: simulated callers against the product's own voice detection, speech stream and capture logic.
+
+`python -m tools.numbers_gate run --seed 1` holds the dialogues and saves them raw; `report` turns saved dialogues into the evidence file.
+Everything is SIMULATED: the callers are macOS `say` voices, and they always notice a wrong read-back unless told otherwise.
+"""
+
+import argparse
+import asyncio
+import hashlib
+import json
+import random
+import subprocess
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+import soundfile as sf
+from pipecat.audio.vad.silero import SileroVADAnalyzer
+from pipecat.audio.vad.vad_analyzer import VADParams, VADState
+from scipy.stats import beta
+
+from bench.audio import SAY, SNR_DB, SR, add_noise, build, g711
+from bench.audio import load as clip
+from bench.pins import SRC
+from bench.texts import DIGITS, speak_digits
+from voice_agent.config import ROOT
+from voice_agent.numbers import Capture, Format, Kind, Say, Step, find, wanted
+from voice_agent.redact import redact
+from voice_agent.speech.pool import SpeechConfig, SpeechLost, SpeechPool, TurnText
+
+AUDIO, OUT = ROOT / "bench/audio/numbers", ROOT / "bench/out/numbers"
+REPORT = ROOT / "docs/evidence/p1.3-spoken-numbers.md"
+CONDITIONS = ("phone", "phone_noise")
+YES, NO = "Yes, that's right.", "No, that's wrong."
+FRAME = 640  # 20 ms of 16-bit audio at 16 kHz
+
+
+# --- what the callers say
+
+
+def truths(seed, per_kind=200):
+    rng = random.Random(seed)
+    order = [(Kind.ORDER, 4 + i % 8) for i in range(per_kind)]  # equal shares of every length from 4 to 11, none declared to the product
+    out = []
+    for kind, n in [*order, *[(Kind.PHONE, 10)] * per_kind]:
+        first = rng.choice("6789" if kind is Kind.PHONE else "123456789")
+        out.append((kind, first + "".join(rng.choice("0123456789") for _ in range(n - 1))))
+    return out
+
+
+class Always(random.Random):
+    """speak_digits() says a repeat as 'double' four times in five; the gate wants it every time."""
+
+    def random(self):
+        return 0.0
+
+
+def first_words(kind, digits, i):
+    lead = (["My order number is", "The order ID is", "It is order number"] if kind is Kind.ORDER else
+            ["My phone number is", "You can call me on", "My mobile number is"])[i % 3]
+    return f"{lead} {speak_digits(digits, Always())}"
+
+
+def say_all(texts):
+    """{(voice, text): 16 kHz samples}, trimmed to the words. Cached on disk."""
+    AUDIO.mkdir(parents=True, exist_ok=True)
+
+    def one(job):
+        voice, text = job
+        path = AUDIO / f"{hashlib.sha256(f'{voice}|{text}'.encode()).hexdigest()[:20]}.wav"
+        if not path.exists():
+            part = path.with_suffix(".part.wav")
+            subprocess.run(["say", "-v", voice, "-o", part, "--file-format=WAVE", "--data-format=LEI16@16000", text], check=True)
+            part.rename(path)
+        x = sf.read(path, dtype="float32")[0]
+        loud = np.flatnonzero(np.abs(x) > np.abs(x).max() * 0.02)
+        x = x[loud[0] : loud[-1] + 1]
+        return job, x / np.abs(x).max() * 0.5
+
+    with ThreadPoolExecutor(4) as pool:
+        return dict(pool.map(one, dict.fromkeys(texts)))
+
+
+def slowly(sounds, voice, digits, rng):
+    """Each digit on its own, with 0.3 to 1 s between them."""
+    out = []
+    for d in digits:
+        out += [sounds[voice, DIGITS[int(d)]], np.zeros(int(rng.uniform(0.3, 1.0) * SR), "float32")]
+    return np.concatenate(out[:-1])
+
+
+def on_the_line(x, cond, noise, rng):
+    """Room audio before and after, then the phone line."""
+    x = np.concatenate([np.zeros(SR // 2, "float32"), x, np.zeros(int(1.2 * SR), "float32")]) + rng.normal(0, 1e-4, len(x) + int(1.7 * SR)).astype("float32")
+    return g711(add_noise(x, noise, SNR_DB, rng) if cond == "phone_noise" else x)
+
+
+# --- the product's side
+
+
+class Ear:
+    """The product's voice detection and speech stream, run faster than real time. Smart Turn is left out: each clip is one turn."""
+
+    def __init__(self, pool, name, restart=False):
+        self._stream, self._restart = pool.listen(name), restart
+        self._vad = SileroVADAnalyzer(sample_rate=SR, params=VADParams())
+        self._vad.set_sample_rate(SR)
+
+    async def hear(self, x):
+        """(whole turn or None, whether part of it gave no words)."""
+        pcm, turn, before, joined = (np.clip(x, -1, 1) * 32767).astype("int16").tobytes(), TurnText(), VADState.QUIET, []
+        for k in range(0, len(pcm), FRAME):
+            piece = pcm[k : k + FRAME]
+            self._stream.feed(piece)
+            while self._stream.pending > SR:  # faster than real time, but never faster than the product's own limit
+                await asyncio.sleep(0.002)
+            state = await self._vad.analyze_audio(piece)
+            if state in (VADState.QUIET, VADState.SPEAKING) and state is not before:
+                if state is VADState.QUIET:
+                    try:
+                        text = await self._stream.so_far()
+                    except SpeechLost:
+                        text = None
+                    if self._restart:  # how it worked before decision 31
+                        joined.append(text or "")
+                        self._stream.next_turn()
+                    else:
+                        turn.add(text)
+                before = state
+        self._stream.next_turn()
+        return (" ".join(filter(None, joined)), "" in joined) if self._restart else (turn.text, turn.gap)
+
+    async def close(self):
+        await self._stream.close()
+        await self._vad.cleanup()
+
+
+async def dialogue(ear, kind, truth, voice, cond, sounds, noise, seed, first, misses=0.0):
+    rng, nrng = random.Random(seed), np.random.default_rng(seed)
+    line = lambda x: on_the_line(x, cond, noise, nrng)  # noqa: E731
+    row = {"kind": kind.value, "truth": truth, "voice": voice.split()[0], "condition": cond, "first": first, "steps": [], "accepted": None, "by": "", "after": ""}
+
+    async def turn(x, what):
+        text, gap = await ear.hear(line(x))
+        heard = redact(text or "")
+        row["steps"].append({"said": what, "heard": heard, "damaged": text is None or gap})
+        return heard, text is None or gap
+
+    heard, damaged = await turn(sounds[voice, first], "first")
+    found = wanted(heard, damaged)
+    if not found:
+        return row | {"after": "not captured"}
+    c = Capture(found[0][0], Format(), keypad=True)
+    say = c.start(found[0][1])
+    while c.step in (Step.CONFIRM, Step.RETRY):
+        row["steps"][-1]["then"] = say.value + (f" {c.number}" if say is Say.CHECK else "")
+        if c.step is Step.RETRY:
+            heard, damaged = await turn(slowly(sounds, voice, truth, rng), "retry")
+        else:
+            fine = c.number == truth or rng.random() < misses
+            heard, damaged = await turn(sounds[voice, YES if fine else NO], "yes" if fine else "no")
+        say = c.turn(heard, damaged)
+    row["steps"][-1]["then"] = c.step.name.lower()
+    if c.step is Step.DONE:
+        row.update(accepted=c.number, by="voice", after="retry" if c.misses else "first")
+    elif c.step is Step.KEYPAD and c.keys(truth):  # a scripted entry is always right, so it never counts towards the gate
+        row.update(accepted=c.number, by="keypad", after="keypad")
+    return row | {"misses": c.misses, "exchanges": c.exchanges}
+
+
+def git():
+    head = subprocess.run(["git", "log", "-1", "--format=%h", "--", "voice_agent"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+    dirty = subprocess.run(["git", "status", "--porcelain", "voice_agent"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+    return head + ("+changes" if dirty else "")
+
+
+async def run(seed, per_kind, stt, workers, misses, name):
+    pool = await SpeechPool.start(SpeechConfig(stt=stt, stt_workers=workers, stt_threads=2))
+    noise = sf.read(SRC / "noise/STRAFFIC/ch01.wav", dtype="float32")[0]
+    numbers = truths(seed, per_kind)
+    jobs = [(kind, n, SAY[i % 3], cond, first_words(kind, n, i), seed * 100000 + i) for i, (kind, n) in enumerate(numbers) for cond in CONDITIONS]
+    sounds = say_all([(j[2], j[4]) for j in jobs] + [(v, t) for v in SAY for t in [*DIGITS, YES, NO]])
+    OUT.mkdir(parents=True, exist_ok=True)
+    path, queue = OUT / f"{name}.jsonl", list(enumerate(jobs))
+    with open(path, "w") as f:
+        f.write(json.dumps({"meta": True, "seed": seed, "commit": git(), "stt": stt, "misses": misses, "per_kind": per_kind}) + "\n")
+
+        async def caller(k):
+            ear = Ear(pool, f"gate-{k}")
+            while queue:
+                i, (kind, n, voice, cond, first, s) = queue.pop(0)
+                row = await dialogue(ear, kind, n, voice, cond, sounds, noise, s, first, misses)
+                f.write(json.dumps({"i": i, **row}, ensure_ascii=False) + "\n")
+            await ear.close()
+
+        await asyncio.gather(*(caller(k) for k in range(workers * 2)))
+    await pool.close()
+    print("wrote", path.relative_to(ROOT))
+
+
+async def pauses(seed, stt, workers, count=60):
+    """Before and after decision 31, on the same audio: whole numbers said one digit at a time, and real single digits."""
+    pool = await SpeechPool.start(SpeechConfig(stt=stt, stt_workers=workers, stt_threads=2))
+    noise = sf.read(SRC / "noise/STRAFFIC/ch01.wav", dtype="float32")[0]
+    sounds, rng = say_all([(v, d) for v in SAY for d in DIGITS]), random.Random(seed)
+    real = [i for i in build() if i["kind"] == "digit"]
+    by_digit = defaultdict(list)
+    for i in real:
+        x = clip(i, "clean")
+        loud = np.flatnonzero(np.abs(x) > np.abs(x).max() * 0.05)
+        if len(i["expect"]) == 1:
+            by_digit[i["expect"]].append(x[loud[0] : loud[-1] + 1])
+    jobs = []
+    for i in range(count):
+        n = "".join(rng.choice("0123456789") for _ in range(rng.choice([6, 8, 10])))
+        jobs.append(("say", n, slowly(sounds, SAY[i % 3], n, rng)))
+        n = "".join(rng.choice([d for d in "123456789" if by_digit[d]]) for _ in range(rng.choice([6, 8, 10])))
+        parts = [p for d in n for p in (rng.choice(by_digit[d]), np.zeros(int(rng.uniform(0.3, 1.0) * SR), "float32"))]
+        jobs.append(("real voices, one per digit", n, np.concatenate(parts[:-1])))
+    rows, todo = [], [(k, j, c, r) for k, j in enumerate(jobs) for c in CONDITIONS for r in (True, False)]
+
+    async def worker(w):
+        while todo:
+            k, (source, n, x), cond, restart = todo.pop(0)
+            ear = Ear(pool, f"pause-{w}", restart)
+            text, damaged = await ear.hear(on_the_line(x, cond, noise, np.random.default_rng(seed * 1000 + k)))
+            await ear.close()
+            found = max(find(text or ""), key=lambda h: len(h.digits), default=None)
+            rows.append({"source": source, "condition": cond, "before": restart, "truth": n, "heard": text, "damaged": damaged,
+                         "exact": bool(found and found.digits == n)})
+
+    await asyncio.gather(*(worker(w) for w in range(workers * 2)))
+    await pool.close()
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "pauses.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    for source in dict.fromkeys(r["source"] for r in rows):
+        for cond in CONDITIONS:
+            for before in (True, False):
+                v = [r for r in rows if (r["source"], r["condition"], r["before"]) == (source, cond, before)]
+                wrong_and_sure = sum(not r["exact"] and not r["damaged"] for r in v)
+                print(f"{source:28}{cond:12}{'restart at pause' if before else 'one stream':18} exact {100 * np.mean([r['exact'] for r in v]):3.0f}%  "
+                      f"wrong but not flagged {wrong_and_sure}/{len(v)}")
+
+
+# --- the report
+
+
+def lower(k, n):
+    """One-sided 95% lower bound (Clopper-Pearson)."""
+    return float(beta.ppf(0.05, k, n - k + 1)) if k else 0.0
+
+
+def load_rows(name):
+    lines = [json.loads(line) for line in (OUT / f"{name}.jsonl").read_text().splitlines()]
+    return lines[0], sorted(lines[1:], key=lambda r: r["i"])
+
+
+def passed(r):
+    return r["by"] == "voice" and r["accepted"] == r["truth"]
+
+
+def gate_table(rows):
+    body = []
+    for kind in ("order", "phone"):
+        for cond in CONDITIONS:
+            v = [r for r in rows if r["kind"] == kind and r["condition"] == cond]
+            k, n = sum(map(passed, v)), len(v)
+            first = sum(passed(r) and r["after"] == "first" for r in v)
+            wrong = sum(r["by"] == "voice" and not passed(r) for r in v)
+            end = sum(r["accepted"] == r["truth"] for r in v)
+            body.append([kind, cond.replace("_", " + "), f"{k}/{n}", f"{100 * k / n:.1f}%", f"{100 * lower(k, n):.1f}%", "**PASS**" if k / n >= 0.95 else "**FAIL**",
+                         f"{100 * first / n:.1f}%", wrong, sum(r["after"] == "not captured" for r in v), f"{np.mean([r.get('exchanges', 0) for r in v]):.1f}",
+                         f"{100 * end / n:.1f}%"])
+    head = ["Number", "Line", "Right by voice", "Share", "95% lower bound", "Gate (95%)", "Right on first try", "Wrong but confirmed", "Never captured", "Exchanges",
+            "Right in the end, with keypad"]
+    return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head), *("| " + " | ".join(map(str, b)) + " |" for b in body)])
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("what", choices=["run", "pauses"])
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--count", type=int, default=200, help="numbers of each kind")
+    p.add_argument("--stt", default="nemotron-560ms")
+    p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--misses", type=float, default=0.0, help="share of wrong read-backs the caller fails to notice")
+    p.add_argument("--name", help="file name under bench/out/numbers")
+    a = p.parse_args()
+    if a.what == "pauses":
+        asyncio.run(pauses(a.seed, a.stt, a.workers))
+        return
+    name = a.name or f"gate-{a.seed}{'-misses' if a.misses else ''}"
+    asyncio.run(run(a.seed, a.count, a.stt, a.workers, a.misses, name))
+    meta, rows = load_rows(name)
+    print(meta)
+    print(gate_table(rows))
+
+
+if __name__ == "__main__":
+    main()

@@ -71,6 +71,10 @@ def test_two_numbers_in_one_turn():
     assert [(k, h.digits) for k, h in got] == [(Kind.ORDER, "45771"), (Kind.PHONE, "9845012345")]
 
 
+def test_one_number_heard_in_pieces_is_not_taken_as_two():
+    assert wanted("my order number is four five seven one, what, eight nine two three") == [(Kind.ORDER, None)]
+
+
 @pytest.mark.parametrize("text", ["let me talk to a person", "skip it", "I don't remember", "never mind"])
 def test_the_caller_can_always_stop(text):
     for steps in ([], ["no"], ["no", "no"]):

@@ -47,7 +47,7 @@ from voice_agent.llm import make_llm
 from voice_agent.numbers import SAY, Capture, Format, Say, Step, groups, wanted
 from voice_agent.record import Costs, Recorder, Turn
 from voice_agent.redact import redact
-from voice_agent.speech.pool import OUT_RATE, SpeechPool
+from voice_agent.speech.pool import OUT_RATE, SpeechPool, TurnText
 from voice_agent.speech.services import Clauses, PoolSTT, PoolTTS
 
 logger = logging.getLogger(__name__)
@@ -220,7 +220,7 @@ class Call:
         self._tasks: list[asyncio.Task] = []
         self._show, self._capture, self.keypad = show, None, None
         self._then = None  # what to do once the current line has been heard
-        self._text, self._gap = "", False  # the caller's turn so far, and whether some of their speech gave no words
+        self._turn_text = TurnText()
         self._stt = PoolSTT(self._stream, self._on_text)
         self._begin()
 
@@ -238,10 +238,9 @@ class Call:
         self.mark("audio")
         self.play_until = max(self.play_until, now()) + seconds
 
-    def _on_text(self, text, added):
+    def _on_text(self, so_far):
         self.text_at = now()
-        self._gap |= not added
-        self._text = None if text is None or self._text is None else text
+        self._turn_text.add(so_far)
 
     def _on_wait(self, seconds):
         self.marks["tts_wait"] = self.marks.get("tts_wait", 0.0) + seconds
@@ -249,8 +248,8 @@ class Call:
     def take_turn(self, context: LLMContext) -> bool:
         """The caller's turn is over. True sends it to the LLM."""
         context.set_messages(context.get_messages()[:-1])  # Pipecat's own copy of the turn holds only markers
-        text, gap = self._text, self._gap
-        self._text, self._gap = "", False
+        text, gap = self._turn_text.text, self._turn_text.gap
+        self._turn_text.reset()
         self._stt.next_turn()
         if self.phase is not Phase.LISTENING:
             return False

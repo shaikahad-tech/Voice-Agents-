@@ -263,3 +263,15 @@ def test_capacity_file_sets_the_layout(tmp_path):
     f.write_text('{"stt": null, "tts": null}')
     with pytest.raises(ValueError, match="no chosen models"):
         SpeechConfig.from_capacity(f)
+
+
+@pytest.mark.parametrize("pauses,text,gap", [
+    (["four"], "four", False), (["four", "four five"], "four five", False), (["four", "four"], "four", True), ([""], "", True),
+    (["four", "for five"], "for five", True), (["re", "red"], "red", True), (["four", None, "six"], None, False),
+    (["four", "four, five"], "four, five", False),
+])
+def test_what_a_turn_adds_up_to(pauses, text, gap):
+    t = P.TurnText()
+    for p in pauses:
+        t.add(p)
+    assert (t.text, t.gap) == (text, gap)

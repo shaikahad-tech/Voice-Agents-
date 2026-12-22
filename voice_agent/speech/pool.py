@@ -8,6 +8,7 @@ import asyncio
 import json
 import logging
 import multiprocessing as mp
+import os
 import queue
 import threading
 import time
@@ -152,6 +153,7 @@ def _tts_main(pipe, cfg):
 
 
 def _run(main, pipe, parent_end, cfg):
+    os.environ["HF_HUB_OFFLINE"] = "1"  # models are fetched beforehand (voice_agent.models); nothing is looked up online while serving
     parent_end.close()  # or this process would keep its own pipe open and never see the parent die
     try:
         main(pipe, cfg)
@@ -259,6 +261,26 @@ class _Worker:
         self._proc.kill()
         await asyncio.to_thread(self._proc.join)
         self._pipe.close()
+
+
+class TurnText:
+    """What the caller has said in this turn, pause by pause."""
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.text: str | None = ""  # None once any of the turn's audio was lost
+        self.gap = False  # some of their speech gave no words, or changed earlier ones: a number in this turn cannot be trusted
+
+    def add(self, so_far: str | None):
+        """so_far is the whole turn up to this pause, or None if audio was lost."""
+        if so_far is None or self.text is None:
+            self.text = None
+            return
+        more = so_far[len(self.text) :]
+        self.gap |= not so_far.startswith(self.text) or not more.strip() or (bool(self.text) and more[0].isalnum())
+        self.text = so_far
 
 
 class SttStream:
