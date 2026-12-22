@@ -1,0 +1,47 @@
+# Everything that is not a price. "why" is a reason or a DECISIONS.md row.
+[stack]
+llm = "groq_gpt_oss_20b"
+phone = "plivo_india_inbound"
+server = "ovh_vps4_mumbai"
+backup = "oracle_object"
+why = "SPEC 7 default stack; server is decision 6"
+
+[calls]
+mean_minutes = 3.0
+median_minutes = 2.0
+busy_days = 26
+busy_hour_share = 0.15
+blocking = 0.01
+admission = 0.70
+why = "Decisions 5 and 13; admission share is SPEC 8"
+
+[llm]
+replies_per_minute = 3.5
+llm_share = 0.75
+input_tokens = 1000
+cached_share = 0.60
+output_tokens = 110
+why = "Decision 5. Output is 50 spoken plus 60 reasoning tokens"
+
+[fixed]
+numbers = 3
+backup_gb = 20
+why = "Decision 13. WhatsApp numbers are priced at the phone rental rate"
+
+[targets]
+variable = { web = 0.10, whatsapp = 0.10, phone = 0.50 }
+all_in = { web = 0.50, whatsapp = 0.50, phone = 0.90 }
+all_in_minutes = 10000
+volumes = [1000, 10000, 50000]
+why = "SPEC 6"
+
+# Low, base and high for each input (decision 14). safe_calls is a multiple of the measured value.
+[sensitivity]
+"calls per server" = [{ safe_calls_scale = 0.5 }, { safe_calls_scale = 2.0 }]
+"call length" = [{ mean_minutes = 1.5 }, { mean_minutes = 5.0 }]
+"tokens per reply" = [{ input_tokens = 700, output_tokens = 70 }, { input_tokens = 1500, output_tokens = 200 }]
+"replies per minute" = [{ replies_per_minute = 2.5 }, { replies_per_minute = 5.0 }]
+"exchange rate" = [{ usd_inr = 88.0 }, { usd_inr = 100.0 }]
+"busy-hour share" = [{ busy_hour_share = 0.10 }, { busy_hour_share = 0.20 }]
+"number count" = [{ numbers = 1 }, { numbers = 10 }]
+"prompt caching" = [{ cached_share = 0.60 }, { cached_share = 0.0 }]

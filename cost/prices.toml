@@ -1,4 +1,5 @@
 # Verified prices. Read from the provider's own page on the date shown. A missing price must be left out, never set to 0.
+# tax: "excluded", "assumed excluded" (the page does not say), or "included" with a tax_rate. "expires" marks an introductory price.
 [fx.usd_inr]
 value = 92.496665
 url = "https://open.er-api.com/v6/latest/USD"
@@ -30,11 +31,13 @@ unit = "per 1M tokens"
 tax = "excluded"
 url = "https://docs.sarvam.ai/api-reference-docs/getting-started/pricing.md"
 read = 2026-12-23
+expires = 2026-12-31
 note = "Introductory price, only through the end of 2026. Not usable for a 2027 budget."
 
 [llm.gemini_3_5_flash_lite]
 input = 0.30
 output = 2.50
+no_cache_price = true
 currency = "USD"
 unit = "per 1M tokens"
 tax = "excluded"
@@ -64,7 +67,7 @@ unit = "per minute"
 pulse_seconds = 30
 streaming = "included"
 number_rental_month = 200
-tax = "unstated on page, assumed excluded"
+tax = "assumed excluded"
 url = "https://www.plivo.com/voice/pricing/in/"
 read = 2026-12-23
 note = "The page says 'Pulse is 30 seconds'. Plivo's generic billing-concepts page says 60/60. Confirm the pulse on the account before launch."
@@ -97,7 +100,7 @@ unit = "per month"
 vcpu = 8
 ram_gb = 16
 disk_gb = 150
-tax = "unstated on page, assumed excluded"
+tax = "assumed excluded"
 url = "https://www.e2enetworks.com/pricing"
 read = 2026-12-23
 

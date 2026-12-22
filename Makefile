@@ -16,3 +16,6 @@ bench-speech-quick:
 bench-speech-linux:
 	docker run --rm -v "$(CURDIR)":/work -v voice-era-venv:/venv -v voice-era-cache:/root/.cache -w /work -e UV_PROJECT_ENVIRONMENT=/venv \
 		python:3.12-slim sh -c "pip install -q uv && uv run --frozen python -m bench.run linux"
+
+cost-model:
+	@uv run --offline python -m cost.model
