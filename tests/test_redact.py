@@ -1,0 +1,73 @@
+import pytest
+
+from voice_agent.redact import redact
+
+GONE = [
+    "My card number is 4532 0151 1283 0366",
+    "4532015112830366",
+    "it's four five three two, zero one five one, one two eight three, zero three double six",
+    "card is 4532-0151-1283-036",  # one digit lost by speech recognition
+    "my aadhaar is 2345 6789 0123",
+    "Aadhar number two three four five six seven eight nine zero one two three",
+    "two three four five. six seven eight nine, uh, zero one two three",  # split by a pause
+    "two three for five six seven ate nine zero one to three",  # misheard digits
+    "adhar number is 2345 6789 01",
+    "my aadhaar number is triple four double five six seven eight nine one two",
+    "The OTP is 482913",
+    "OTP four eight two nine one three",
+    "o t p is 48 29 13",
+    "482913 is the OTP",
+    "my one time password is double four nine one",
+    "my PIN is 4521",
+    "UPI pin four five two one",
+    "ATM pin code is 4521",
+    "CVV 123",
+    "my card number is 4532015112830366 and the CVV is 123",
+    "my password is blue tiger 22",
+    "Password: hunter2",
+    "it is 919845012345",  # phone or Aadhaar: unclear, so removed
+]
+KEPT = [
+    "My phone number is 98450 12345",
+    "call me on nine eight four five zero, one two three four five",
+    "+91 98450 12345",
+    "plus nine one nine eight four five zero one two three four five",
+    "my mobile is 91 98450 12345",
+    "09845012345",
+    "98450 12345, nine eight four five zero one two three four five",
+    "My order number is 45771",
+    "order BK four five double seven one",
+    "order number 12345678",
+    "my pin code is 560034",
+    "pin code five six zero zero three four",
+    "the OTP did not come for order number 45771",
+    "I forgot my password",
+    "my password is not working",
+    "my password is wrong",
+    "it costs 1,20,000 rupees",
+    "the refund was two thousand four hundred rupees on the 12th of March 2026",
+    "the card ending 4521 was charged",
+    "I need one more for my mother and two for me",
+    "I paid by card for order number 12345678",
+]
+
+
+@pytest.mark.parametrize("text", GONE)
+def test_secrets_are_removed(text):
+    out = redact(text)
+    assert "[removed]" in out
+    left = out.replace("[removed]", "").lower()
+    assert not any(c.isdigit() for c in left), out
+    for word in ("tiger", "hunter", "four", "five", "eight"):
+        assert word not in left, out
+
+
+@pytest.mark.parametrize("text", KEPT)
+def test_ordinary_numbers_survive(text):
+    assert redact(text) == text
+
+
+def test_only_the_secret_goes():
+    assert redact("My order is 45771 and my OTP is 482913, please check") == "My order is 45771 and my OTP is [removed], please check"
+    assert redact("Aadhaar 2345 6789 0123, phone 98450 12345") == "Aadhaar [removed], phone 98450 12345"
+    assert redact(redact("my PIN is 4521")) == "my PIN is [removed]"

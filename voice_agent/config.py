@@ -1,0 +1,123 @@
+"""Settings, businesses and runtime text. Everything is checked once, at startup."""
+
+import os
+import re
+import secrets
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FIELD = re.compile(r"\{([a-z_]+)\}")
+
+
+class ConfigError(Exception):
+    pass
+
+
+def fill(template: str, **values) -> str:
+    """Fill {fields} in one pass, so braces inside a value are left alone."""
+
+    def one(m):
+        if m[1] not in values:
+            raise ConfigError(f"no value for {{{m[1]}}}")
+        return values[m[1]]
+
+    return FIELD.sub(one, template)
+
+
+@dataclass(frozen=True)
+class Business:
+    id: str
+    name: str
+    facts: str
+
+
+@dataclass(frozen=True)
+class Settings:
+    host: str = "127.0.0.1"
+    port: int = 8700
+    session_secret: bytes = field(default_factory=lambda: secrets.token_bytes(32), repr=False)
+    token_seconds: int = 60  # long enough to grant the microphone, short enough to be useless later
+    tokens_per_minute: int = 20
+    llm: str = "fake"  # or groq
+    llm_model: str = "openai/gpt-oss-20b"
+    llm_reasoning: str = "low"
+    llm_url: str = ""  # filled in for the local fake
+    llm_key: str = field(default="", repr=False)
+    speech: str = "measured"  # the models chosen in P0.2, or "fake"
+    prompt_version: str = "v1"
+    opening_version: str = "v1"
+    record_audio: bool = False
+    max_call_s: int = 600
+    warn_before_s: int = 60
+    drain_s: int = 60  # how long SIGTERM waits for active calls
+    records: Path = ROOT / "data/turns.jsonl"
+
+    @classmethod
+    def from_env(cls, env=None):
+        env = os.environ if env is None else env
+        kw = {}
+        for name, cast in (("HOST", str), ("PORT", int), ("LLM", str), ("LLM_MODEL", str), ("LLM_REASONING", str), ("SPEECH", str),
+                           ("PROMPT_VERSION", str), ("OPENING_VERSION", str), ("MAX_CALL_S", int), ("WARN_BEFORE_S", int), ("DRAIN_S", int),
+                           ("TOKENS_PER_MINUTE", int), ("RECORDS", Path)):
+            if raw := env.get(f"VOICE_{name}"):
+                try:
+                    kw[name.lower()] = cast(raw)
+                except ValueError:
+                    raise ConfigError(f"VOICE_{name} is not valid: {raw!r}") from None
+        if secret := env.get("VOICE_SESSION_SECRET"):
+            if len(secret) < 32:
+                raise ConfigError("VOICE_SESSION_SECRET must be at least 32 characters")
+            kw["session_secret"] = secret.encode()
+        s = cls(**kw, llm_key=env.get("GROQ_API_KEY", ""))
+        if s.llm not in ("fake", "groq"):
+            raise ConfigError(f"VOICE_LLM must be fake or groq, not {s.llm!r}")
+        if s.llm == "groq" and not s.llm_key:
+            raise ConfigError("VOICE_LLM is groq but GROQ_API_KEY is empty")
+        if s.speech not in ("measured", "fake"):
+            raise ConfigError(f"VOICE_SPEECH must be measured or fake, not {s.speech!r}")
+        if not 0 < s.warn_before_s < s.max_call_s:
+            raise ConfigError("VOICE_WARN_BEFORE_S must be between 0 and VOICE_MAX_CALL_S")
+        return s
+
+    @property
+    def loopback(self) -> bool:
+        return self.host in ("127.0.0.1", "::1", "localhost")
+
+
+def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
+    found = {}
+    for path in sorted(folder.glob("*.toml")):
+        data = tomllib.loads(path.read_text())
+        if set(data) != {"id", "name", "facts"} or not all(isinstance(v, str) and v.strip() for v in data.values()):
+            raise ConfigError(f"{path.name} must have exactly id, name and facts, all non-empty text")
+        if not re.fullmatch(r"[a-z0-9_-]{1,40}", data["id"]) or data["id"] in found:
+            raise ConfigError(f"{path.name}: id must be unique and use only a-z, 0-9, - and _")
+        found[data["id"]] = Business(data["id"], data["name"].strip(), data["facts"].strip())
+    if not found:
+        raise ConfigError(f"no business files in {folder}")
+    return found
+
+
+@dataclass(frozen=True)
+class Script:
+    """The words one business's calls use: the system prompt and every fixed line."""
+
+    system: str
+    disclosure: str  # which opening variant: transcribed, recorded or neither
+    opening: str
+    lines: dict[str, str]
+
+
+def load_script(business: Business, settings: Settings, folder: Path = ROOT / "prompts/runtime") -> Script:
+    fixed = tomllib.loads((folder / f"opening.{settings.opening_version}.toml").read_text())
+    # Transcripts are always stored, so "neither" is never true here and must never be said.
+    disclosure = "recorded" if settings.record_audio else "transcribed"
+    say = lambda text: fill(text, business_name=business.name)  # noqa: E731
+    missing = {"say_again", "llm_failed", "time_warning", "time_up"} - set(fixed["lines"])
+    if missing:
+        raise ConfigError(f"opening.{settings.opening_version}.toml has no {', '.join(sorted(missing))}")
+    system = fill((folder / f"system.{settings.prompt_version}.md").read_text().strip(), business_name=business.name,
+                  business_facts=business.facts, call_notice=fixed["call_notice"][disclosure])
+    return Script(system, disclosure, say(fixed["opening"][disclosure]), {k: say(v) for k, v in fixed["lines"].items()})

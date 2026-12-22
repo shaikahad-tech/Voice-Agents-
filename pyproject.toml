@@ -3,21 +3,26 @@ name = "voice-era"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "fastapi>=0.168.4",
     "jiwer>=4.0.0",
     "moonshine-voice>=0.1.6",
     "numpy>=2.5.5",
+    "pipecat-ai[webrtc]==1.19.0",
     "psutil>=7.2.2",
     "scipy>=1.18.1",
     "sherpa-onnx>=2.0.4",
-    "soundfile>=0.14.0",
+    "soundfile>=0.13.1",
     "soxr>=1.2.0",
+    "uvicorn>=0.58.0",
 ]
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "pocket-tts[quantize]>=4.0.1",
     "pyarrow>=27.0.0",
     "pytest>=9.2.0",
+    "pytest-xdist>=3.9.0",
     "ruff>=0.17.8",
     "tokenizers<1",
 ]

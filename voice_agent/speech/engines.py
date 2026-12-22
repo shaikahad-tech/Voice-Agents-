@@ -15,7 +15,8 @@ class Cancelled(Exception):
 class FakeStt:
     """Text is the distinct sample values heard, in order: a call that sends samples of 7 hears '7'.
 
-    options: slow (seconds per finish), slow_on (only for turns with this value), stall_on / crash_on (a sample value that hangs or kills the worker).
+    options: texts (answers to give in turn instead), slow (seconds per finish), slow_on (only for turns with this value),
+    stall_on / crash_on (a sample value that hangs or kills the worker).
     """
 
     batched = False
@@ -36,6 +37,10 @@ class FakeStt:
                 s.append(v)
 
     def finish(self, s):
+        if texts := self.o.get("texts"):
+            self.n = getattr(self, "n", -2) + 1  # the first call is the warm-up
+            time.sleep(self.o.get("slow", 0))
+            return texts[max(self.n, 0) % len(texts)]
         if self.o.get("slow_on") in (None, *s):
             time.sleep(self.o.get("slow", 0))
         return " ".join(map(str, s))
@@ -56,7 +61,7 @@ class FakeTts:
             if word == "CRASH":
                 os._exit(9)
             time.sleep(self.o.get("slow", 0))
-            emit(np.full(2400, 0.5, "float32"))
+            emit((0.3 * np.sin(np.arange(2400) * 0.1)).astype("float32"))
 
 
 def make_stt(name, threads, options):

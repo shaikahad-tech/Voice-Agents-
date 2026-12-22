@@ -1,0 +1,87 @@
+"""What happened in each turn, and what it cost. Written by one background task, never on the audio path."""
+
+import asyncio
+import json
+import logging
+import time
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+from cost.model import inr, load_prices
+
+logger = logging.getLogger(__name__)
+PRICE = {"openai/gpt-oss-20b": "groq_gpt_oss_20b"}
+MAX_WAITING = 2000
+
+
+@dataclass
+class Turn:
+    call_id: str
+    business: str
+    channel: str
+    turn: int
+    kind: str  # opening, reply, fixed_line, call_end
+    caller: str = ""
+    agent: str = ""  # only what the caller heard
+    ms: dict[str, float] = field(default_factory=dict)
+    model: str = ""
+    prompt: str = ""
+    input_tokens: int = 0
+    cached_tokens: int = 0
+    output_tokens: int = 0  # includes reasoning
+    reasoning_tokens: int = 0
+    rupees: float | None = 0.0  # None when it cannot be known
+    simulated: bool = False
+    errors: list[str] = field(default_factory=list)
+    at: float = field(default_factory=time.time)
+
+
+class Costs:
+    def __init__(self, path: Path, model: str):
+        prices = load_prices(path)
+        self.rate = {f: inr(prices, "llm", PRICE.get(model, ""), f) for f in ("input", "cached_input", "output")}
+
+    def rupees(self, input_tokens: int, cached: int, output: int) -> float | None:
+        """input_tokens includes the cached ones and output includes reasoning, as OpenAI-compatible APIs report them."""
+        r = self.rate
+        if None in r.values():
+            return None
+        return ((input_tokens - cached) * r["input"] + cached * r["cached_input"] + output * r["output"]) / 1e6
+
+
+class Recorder:
+    def __init__(self, path: Path):
+        self.path, self.dropped = path, 0
+        self._queue: asyncio.Queue = asyncio.Queue(MAX_WAITING)
+        self._task = asyncio.create_task(self._write(), name="recorder")
+
+    def add(self, turn: Turn):
+        try:
+            self._queue.put_nowait(turn)
+        except asyncio.QueueFull:
+            self.dropped += 1
+            logger.error("turn record dropped, %d so far: the disk is not keeping up", self.dropped)
+
+    async def _write(self):
+        while True:
+            batch = [await self._queue.get()]
+            while not self._queue.empty():
+                batch.append(self._queue.get_nowait())
+            try:
+                await asyncio.to_thread(self._append, "".join(json.dumps(asdict(t), ensure_ascii=False) + "\n" for t in batch))
+            except OSError as e:
+                self.dropped += len(batch)
+                logger.error("%d turn records lost: %s", len(batch), e)
+            finally:
+                for _ in batch:
+                    self._queue.task_done()
+
+    def _append(self, text):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.path, "a") as f:
+            f.write(text)
+
+    async def close(self):
+        await self._queue.join()
+        self._task.cancel()
+        await asyncio.gather(self._task, return_exceptions=True)

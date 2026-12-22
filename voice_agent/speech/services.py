@@ -1,0 +1,131 @@
+"""Pipecat speech services over the shared worker pool. They hold no model and know no engine."""
+
+import re
+from collections.abc import AsyncGenerator, AsyncIterator
+
+from pipecat.frames.frames import (
+    ErrorFrame,
+    Frame,
+    InputAudioRawFrame,
+    TranscriptionFrame,
+    TTSAudioRawFrame,
+    UserMuteStartedFrame,
+    UserMuteStoppedFrame,
+    VADUserStoppedSpeakingFrame,
+)
+from pipecat.processors.frame_processor import FrameDirection
+from pipecat.services.settings import STTSettings, TTSSettings
+from pipecat.services.stt_service import STTService
+from pipecat.services.tts_service import TTSService
+from pipecat.utils.text.base_text_aggregator import Aggregation, BaseTextAggregator, TextType
+from pipecat.utils.time import time_now_iso8601
+
+from voice_agent.speech.pool import FINISH_S, OUT_RATE, SpeechLost, SpeechPool, SttStream
+
+# Stand in for a piece of speech with no usable text. Pipecat ends a turn only once it has text, so these keep a damaged or
+# empty turn from hanging for seconds. Private-use characters: no speech engine can produce them.
+LOST, EMPTY = "\ue000", "\ue001"
+
+
+class PoolSTT(STTService):
+    def __init__(self, stream: SttStream, on_text):
+        super().__init__(ttfs_p99_latency=FINISH_S, settings=STTSettings(model="pool", language=None))
+        self._stream, self._on_text, self._deaf = stream, on_text, False
+
+    async def process_frame(self, frame: Frame, direction: FrameDirection):
+        if isinstance(frame, UserMuteStartedFrame):
+            self._deaf = True
+            self._stream.discard()
+        elif isinstance(frame, UserMuteStoppedFrame):
+            self._deaf = False
+        await super().process_frame(frame, direction)
+
+    async def process_audio_frame(self, frame: InputAudioRawFrame, direction: FrameDirection):
+        if not self._deaf:  # what the caller says over the agent is not part of their next turn
+            await super().process_audio_frame(frame, direction)
+
+    async def run_stt(self, audio: bytes) -> AsyncGenerator[Frame | None, None]:
+        self._stream.feed(audio)
+        yield None
+
+    async def _handle_vad_user_stopped_speaking(self, frame: VADUserStoppedSpeakingFrame):
+        await super()._handle_vad_user_stopped_speaking(frame)
+        if not self._deaf:
+            self.create_task(self._finish(), "stt-finish")  # audio keeps flowing while the last chunk is flushed
+
+    async def _finish(self):
+        try:
+            text = await self._stream.finish() or EMPTY
+        except SpeechLost:
+            text = LOST
+        self._on_text()
+        if not self._user_speaking:  # if they went on, this is only the first piece and must not end the turn
+            self.request_finalize()
+            self.confirm_finalize()
+        await self.push_frame(TranscriptionFrame(text, self._user_id, time_now_iso8601()))
+
+
+class PoolTTS(TTSService):
+    def __init__(self, pool: SpeechPool, on_wait):
+        super().__init__(push_start_frame=True, push_stop_frames=True, sample_rate=OUT_RATE,
+                         settings=TTSSettings(model="pool", voice="pool", language=None))
+        self._pool, self._on_wait = pool, on_wait
+
+    async def run_tts(self, text: str, context_id: str) -> AsyncGenerator[Frame | None, None]:
+        timing = {}
+        try:
+            async for pcm in self._pool.speak(text, timing):
+                yield TTSAudioRawFrame(pcm, OUT_RATE, 1, context_id=context_id)
+        except SpeechLost as e:
+            yield ErrorFrame(error=f"speech lost: {e}")
+        finally:
+            self._on_wait(timing.get("wait_s", 0.0))
+
+
+NUMBER = r"(?:\d[\d ]*|zero|one|two|three|four|five|six|seven|eight|nine|double|triple)"
+BREAK = re.compile(r"[,;:.!?]+(?=\s)")
+IN_NUMBER = re.compile(rf"\b{NUMBER}$", re.I), re.compile(rf"^\s*{NUMBER}\b", re.I)
+
+
+class Clauses(BaseTextAggregator):
+    """Releases text at punctuation once there are 20 characters, so speech starts before the reply is finished.
+
+    It never splits inside a number: redaction must see all of it, and a split would change how it is read out.
+    """
+
+    LEAST = 20
+
+    def __init__(self):
+        super().__init__()
+        self._text = ""
+
+    @property
+    def text(self) -> Aggregation:
+        return Aggregation(self._text.strip(), TextType.SENTENCE)
+
+    async def aggregate(self, text: str) -> AsyncIterator[Aggregation]:
+        self._text += text
+        start = 0
+        while m := BREAK.search(self._text, start):
+            head, tail = self._text[: m.end()], self._text[m.end():]
+            if len(head.strip()) < self.LEAST:
+                start = m.end()
+                continue
+            if IN_NUMBER[0].search(self._text[: m.start()]):
+                if not re.match(r"\s+\S+\s", tail):
+                    return  # wait for the next word to see whether the number goes on
+                if IN_NUMBER[1].match(tail):
+                    start = m.end()
+                    continue
+            self._text, start = tail.lstrip(), 0
+            yield Aggregation(head.strip(), TextType.SENTENCE)
+
+    async def flush(self) -> Aggregation | None:
+        text, self._text = self._text.strip(), ""
+        return Aggregation(text, TextType.SENTENCE) if text else None
+
+    async def handle_interruption(self):
+        self._text = ""
+
+    async def reset(self):
+        self._text = ""

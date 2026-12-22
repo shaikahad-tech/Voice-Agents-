@@ -1,0 +1,11 @@
+# Fictional. Used for development and isolation tests.
+id = "mithila"
+name = "Mithila Home Store"
+facts = """
+Online shop for furniture, bedding and kitchenware. Delivers across India.
+Customer support from 10 am to 7 pm, Monday to Saturday. Closed on Sunday.
+Delivery takes 4 to 7 working days. Furniture takes 10 to 14 working days.
+Delivery is free above 999 rupees. Below that it costs 79 rupees.
+Returns are accepted within 10 days if the item is unused and in its original packing. Mattresses cannot be returned.
+Cash on delivery is available up to 5,000 rupees.
+Furniture assembly is free in Delhi, Mumbai, Bengaluru, Hyderabad and Chennai."""

@@ -316,6 +316,11 @@ class SttStream:
         finally:
             del self._results[turn]
 
+    def discard(self) -> None:
+        """Forget what this turn has heard so far. The worker drops the old audio when the next turn's arrives."""
+        self._buffer.clear()
+        self._turn, self._sent, self._lost = self._turn + 1, False, None
+
     def _text(self, turn, text):
         result = self._results.get(turn)
         if result and not result.done():

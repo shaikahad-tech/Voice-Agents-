@@ -1,0 +1,11 @@
+# Fictional. Used for development and isolation tests.
+id = "tarangini"
+name = "Tarangini Broadband"
+facts = """
+Home internet provider in Pune and Nashik. Not available in other cities.
+Support by phone from 8 am to 10 pm, every day.
+Plans: 100 Mbps for 599 rupees a month, 300 Mbps for 899 rupees a month. Prices include tax.
+New connections take 3 working days. Installation is free.
+Bills are due on the 10th of each month. Payment is by UPI or card in the Tarangini app.
+Moving to a new address inside Pune or Nashik costs 300 rupees and takes 2 working days.
+If the internet is not working: step 1, check that the router power light is green. Step 2, switch the router off, wait ten seconds, switch it on, and wait two minutes. Step 3, check that the thin yellow cable is pushed in fully. If it still does not work, a technician must visit."""
