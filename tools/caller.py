@@ -6,6 +6,7 @@ audible sample received. A browser adds its own playback buffer on top, which th
 
 import argparse
 import asyncio
+import base64
 import fractions
 import json
 import time
@@ -87,6 +88,8 @@ class Caller:
             r = await http.post("/api/session", json={"business": self.business})
             r.raise_for_status()
             self.token = r.json()["token"]
+            body = self.token.split(".")[0]
+            self.call_id = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))["c"]
             r = await http.post("/api/offer", json={"token": self.token, "sdp": self.pc.localDescription.sdp})
             r.raise_for_status()
         await self.pc.setRemoteDescription(RTCSessionDescription(**r.json()))
@@ -165,40 +168,64 @@ def clip(path):
 
 
 async def measure(base, clips, turns, callers, businesses):
-    waits, missed, left = [], 0, turns
+    """[{call, turn, wait}]: every sentence said, in order, with the seconds until something was heard."""
+    rows, left = [], turns
 
     async def one(i):
-        nonlocal missed, left
+        nonlocal left
         async with Caller(base, businesses[i % len(businesses)]) as c:
             await c.hear(0)
             await c.quiet()
+            n = 0
             while left > 0 and not c.closed.is_set():
                 left -= 1
+                n += 1
                 wait = await c.ask(clips[(left * 7) % len(clips)])
-                waits.append(wait)
+                rows.append({"call": c.call_id, "turn": n, "wait": None if wait is None else float(wait)})
                 await c.quiet()
 
     await asyncio.gather(*(one(i) for i in range(callers)))
-    return waits
+    return rows
+
+
+def summary(rows, records):
+    """Only turns the LLM answered count towards latency. Fixed lines are reported apart."""
+    said = {}
+    for r in records:
+        if r["kind"] in ("reply", "fixed_line"):
+            said.setdefault(r["call_id"], []).append(r)
+    ms = lambda v, q: f"{np.percentile(v, q) * 1000:.0f}"  # noqa: E731
+    pairs = [(r, said[r["call"]][r["turn"] - 1]) for r in rows if r["wait"] is not None and len(said.get(r["call"], [])) >= r["turn"]]
+    llm = [(r["wait"], x["ms"]) for r, x in pairs if x["kind"] == "reply" and not x["errors"]]
+    if not llm:
+        return "no turn was answered by the LLM"
+    waits = [w for w, _ in llm]
+    stages = {k: float(np.median([m[k] for _, m in llm])) for k in ("end_of_turn", "llm", "speech", "playout", "total")}
+    slow, fixed, failed = sum(w > 2 for w in waits), sum(x["kind"] == "fixed_line" for _, x in pairs), sum(bool(x["errors"]) for _, x in pairs)
+    return "\n".join([
+        f"- Answered by the LLM: {len(llm)} turns. Heard after p50 {ms(waits, 50)} ms, p95 {ms(waits, 95)} ms, longest {ms(waits, 100)} ms. "
+        f"Over 2 s: {slow}.",
+        f"- Answered by a fixed line: {fixed}. Failed replies: {failed}. Nothing heard: {sum(r['wait'] is None for r in rows)}.",
+        "- Median stages seen by the server, ms: " + ", ".join(f"{k.replace('_', ' ')} {v:.0f}" for k, v in stages.items())
+        + f". Outside minus server total: {np.median([w * 1000 - m['total'] for w, m in llm]):.0f}."])
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--base", default="http://127.0.0.1:8700")
-    p.add_argument("--clips", default="bench/audio/clips/say", help="folder of recordings to speak")
+    p.add_argument("--clips", default="tests/data", help="folder of recordings to speak")
     p.add_argument("--turns", type=int, default=10)
     p.add_argument("--callers", type=int, default=1)
     p.add_argument("--businesses", nargs="+", default=["tarangini", "mithila", "kaveriya"])
-    p.add_argument("--out", help="write every wait as JSON")
+    p.add_argument("--records", default="data/turns.jsonl", help="the server's records, to match each wait with what was said")
+    p.add_argument("--out", help="write every wait as JSON lines")
     a = p.parse_args()
     clips = [clip(f) for f in sorted(Path(a.clips).glob("*.wav"))]
-    waits = asyncio.run(measure(a.base, clips, a.turns, a.callers, a.businesses))
-    heard = [w for w in waits if w is not None]
+    rows = asyncio.run(measure(a.base, clips, a.turns, a.callers, a.businesses))
+    time.sleep(1)
     if a.out:
-        Path(a.out).write_text(json.dumps(waits))
-    if heard:
-        print(f"{len(heard)} replies heard, {len(waits) - len(heard)} missed; wait p50 {np.percentile(heard, 50) * 1000:.0f} ms, "
-              f"p95 {np.percentile(heard, 95) * 1000:.0f} ms, longest {max(heard) * 1000:.0f} ms")
+        Path(a.out).write_text("".join(json.dumps(r) + "\n" for r in rows))
+    print(summary(rows, [json.loads(line) for line in Path(a.records).read_text().splitlines()]))
 
 
 if __name__ == "__main__":

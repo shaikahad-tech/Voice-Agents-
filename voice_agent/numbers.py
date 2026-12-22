@@ -109,6 +109,9 @@ NAMES_NUMBER = re.compile(
     r"\b(?:order|oder|odor|booking|ticket|invoice|complaint|customer|account|reference|phone|mobile|contact)(?: id| no| number| num)\b", re.I)
 
 
+GIVES_NUMBER = re.compile(rf"(?:{NAMES_NUMBER.pattern}|\b(?:call|reach) me)(?: is| on| at|:)?\W*\[removed\]", re.I)
+
+
 def may_hold_number(text: str) -> bool:
     """Worth a moment's wait for more digits."""
     return NAMES_NUMBER.search(text) is not None or any(len(h.digits) > 1 or h.damaged for h in find(text))
@@ -132,8 +135,11 @@ def wanted(text: str, damaged=False) -> list[tuple[Kind, Heard | None]]:
         out.append((kind, None if damaged else h))
     if len(out) > 1 and len(ORDER.findall(text)) + len(PHONE.findall(text)) < len(out):
         out = [(out[0][0], None)]  # one number heard in pieces, so none of the pieces can be it
-    if not out and damaged and (m := NAMES_NUMBER.search(text)):
-        out.append((Kind.PHONE if PHONE.search(m.group()) else Kind.ORDER, None))
+    # Misheard with too many digits, a number looks like a card or Aadhaar number and is removed. Ask again; never ask for what was removed.
+    hidden = GIVES_NUMBER.search(text)
+    if not out and (hidden or damaged and NAMES_NUMBER.search(text)):
+        named = (hidden or NAMES_NUMBER.search(text)).group()
+        out.append((Kind.PHONE if PHONE.search(named) else Kind.ORDER, None))
     return out
 
 

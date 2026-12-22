@@ -278,16 +278,75 @@ def gate_table(rows):
     return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head), *("| " + " | ".join(map(str, b)) + " |" for b in body)])
 
 
+def styles(rows):
+    """Right by voice, with and without a repeated digit (said as double or triple on the first try)."""
+    out = []
+    for label, want in (("has double or triple", True), ("no repeated digit", False)):
+        v = [r for r in rows if bool("double" in r["first"] or "triple" in r["first"]) is want]
+        out.append(f"{label}: first try {100 * np.mean([passed(r) and r['after'] == 'first' for r in v]):.0f}%, after the retry {100 * np.mean([passed(r) for r in v]):.1f}% of {len(v)}")
+    return "; ".join(out)
+
+
+def causes(rows):
+    """What happened to the numbers that failed."""
+    count = defaultdict(int)
+    for r in rows:
+        if not passed(r):
+            count["a wrong number was confirmed" if r["by"] == "voice" else "went to the keypad after two misses" if r["after"] == "keypad" else
+                  "capture never started" if r["after"] == "not captured" else "gave up"] += 1
+    return ", ".join(f"{k}: {n}" for k, n in sorted(count.items(), key=lambda x: -x[1])) or "none"
+
+
+def report(gate, misses, extra=()):
+    meta, rows = load_rows(gate)
+    L = ["# Spoken numbers", "",
+         f"SIMULATED. Seed {meta['seed']}, capture code at commit {meta['commit']}, speech to text {meta['stt']}. 200 order and 200 phone numbers, each on a clean 8 kHz phone "
+         f"line and with traffic noise at {SNR_DB} dB. The callers are macOS `say` voices (Aman, Tara, Rishi).", "",
+         "**A pass here does not close the SPEC 12 gate.** NOT RUN: real callers' voices, people noticing a wrong read-back, people using the keypad, and phone keys.", "",
+         "## The gate", "", "Right by voice: the number accepted after the read-back and at most one spoken retry is exactly the true one. Keypad entries never count.", "", gate_table(rows), "",
+         f"- {styles(rows)}.", f"- Failures: {causes(rows)}.", ""]
+    if misses and (OUT / f"{misses}.jsonl").exists():
+        m, r2 = load_rows(misses)
+        L += [f"## If the caller misses {100 * m['misses']:.0f}% of wrong read-backs", "", f"Seed {m['seed']}, commit {m['commit']}.", "", gate_table(r2), ""]
+    if (OUT / "pauses.jsonl").exists():
+        L += ["## One recogniser stream per turn, before and after (decision 31)", "",
+              "60 numbers a row, every digit said alone with 0.3 to 1 s between. 'Real voices' joins single digits from different real Indian speakers, so no real caller sounds like it; it is a stress test.",
+              "'After' is the first version of the change. The final read and wait added since (decisions 33 and 34) are in the gate above.", "",
+              "| Voices | Line | Before: exact | After: exact |", "|---|---|---|---|"]
+        p = [json.loads(line) for line in (OUT / "pauses.jsonl").read_text().splitlines()]
+        for source in dict.fromkeys(r["source"] for r in p):
+            for cond in CONDITIONS:
+                pick = [[r["exact"] for r in p if (r["source"], r["condition"], r["before"]) == (source, cond, b)] for b in (True, False)]
+                L.append(f"| {source} | {cond.replace('_', ' + ')} | {100 * np.mean(pick[0]):.0f}% | {100 * np.mean(pick[1]):.0f}% |")
+        L.append("")
+    single = [json.loads(line) for c in CONDITIONS for line in (ROOT / f"bench/out/full/accuracy-{meta['stt']}-{c}.jsonl").read_text().splitlines()]
+    L += ["## Real single digits, one word per clip", "", "80 clips from real Indian speakers (CC0), from the P0.2 benchmark.", "", "| Line | Right | Nothing heard | Wrong |", "|---|---|---|---|"]
+    for c in CONDITIONS:
+        v = [r for r in single if r["condition"] == c and r["kind"] == "digit"]
+        empty = sum(not r["heard"].strip() for r in v)
+        right = sum(r["exact"] for r in v)
+        L.append(f"| {c.replace('_', ' + ')} | {right} | {empty} | {len(v) - right - empty} |")
+    L += ["", *extra, "## Raw files", "", *(f"- `{f.relative_to(ROOT)}` {hashlib.sha256(f.read_bytes()).hexdigest()}" for f in sorted(OUT.glob("*.jsonl"))
+                                            if f.stem in (gate, misses, "pauses", "live")), ""]
+    REPORT.write_text("\n".join(L))
+    print("wrote", REPORT.relative_to(ROOT))
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("what", choices=["run", "pauses"])
-    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("what", choices=["run", "pauses", "report"])
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--gate", help="report: name of the gate run")
+    p.add_argument("--gate-misses", help="report: name of the run with an inattentive caller")
     p.add_argument("--count", type=int, default=200, help="numbers of each kind")
     p.add_argument("--stt", default="nemotron-560ms")
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--misses", type=float, default=0.0, help="share of wrong read-backs the caller fails to notice")
     p.add_argument("--name", help="file name under bench/out/numbers")
     a = p.parse_args()
+    if a.what == "report":
+        report(a.gate, a.gate_misses)
+        return
     if a.what == "pauses":
         asyncio.run(pauses(a.seed, a.stt, a.workers))
         return

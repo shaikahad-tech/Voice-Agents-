@@ -1,0 +1,11 @@
+{
+  "stt": "nemotron-560ms",
+  "tts": "pocket-native",
+  "voice": "marius (CC0)",
+  "stt_processes_threads": [4, 1],
+  "tts_processes_threads": [2, 2],
+  "safe_calls": null,
+  "note": "Provisional: models chosen from accuracy and latency (decisions 12, 16 and 26). Text-to-speech layout and safe_calls are not measured yet. Overwritten by python -m bench.pair.",
+  "label": "SIMULATED",
+  "excluded": ["vad", "smart_turn"]
+}

@@ -1,17 +1,18 @@
 """A local stand-in for the LLM with the same streaming API as Groq. It proves the plumbing, never answer quality.
 
-Control it by POSTing to /control: delay_s, token_s, fail_after (tokens), status, reply.
+VOICE_FAKE_DELAY_S sets how long it thinks. Tests control it by POSTing to /control: delay_s, token_s, fail_after (tokens), status, reply.
 """
 
 import asyncio
 import json
+import os
 import time
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
 app = FastAPI()
-control = {"delay_s": 0.0, "token_s": 0.002, "fail_after": None, "status": 200, "reply": None}
+control = {"delay_s": float(os.environ.get("VOICE_FAKE_DELAY_S", 0)), "token_s": 0.002, "fail_after": None, "status": 200, "reply": None}
 seen: list[dict] = []  # requests, for tests; bounded
 cached: set[str] = set()
 

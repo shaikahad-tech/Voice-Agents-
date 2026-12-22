@@ -76,6 +76,18 @@ def test_a_named_number_that_was_not_heard_properly_still_starts_capture():
     assert wanted("where is my order", damaged=True) == []
 
 
+@pytest.mark.parametrize("text,kind", [
+    ("It is order number [removed]", Kind.ORDER), ("You can call me on [removed]", Kind.PHONE), ("My mobile number is [removed]", Kind.PHONE)])
+def test_a_number_misheard_so_long_that_it_was_redacted_is_asked_for_again(text, kind):
+    assert wanted(text) == [(kind, None)]
+
+
+@pytest.mark.parametrize("text", ["my card number is [removed]", "aadhaar [removed]", "the otp is [removed]", "[removed]",
+                                  "my order number is wrong and my card is [removed]"])
+def test_a_real_secret_is_never_asked_for_again(text):
+    assert wanted(text) == []
+
+
 def test_two_numbers_in_one_turn():
     got = wanted("order number 45771 and my phone number is 98450 12345")
     assert [(k, h.digits) for k, h in got] == [(Kind.ORDER, "45771"), (Kind.PHONE, "9845012345")]
