@@ -118,7 +118,7 @@ def _stt_main(pipe, cfg):
 
 
 def _tts_main(pipe, cfg):
-    from voice_agent.speech.engines import Cancelled, make_tts
+    from voice_agent.speech.engines import Cancelled, clauses, make_tts, trim_lead
 
     e = make_tts(cfg.tts, cfg.tts_threads, cfg.voice, cfg.tts_options)
     e.synth("Hello there.", lambda c: None)
@@ -143,7 +143,8 @@ def _tts_main(pipe, cfg):
             send(resample.resample_chunk(c) if resample else c)
 
         try:
-            e.synth(data[0], emit)
+            for part in clauses(data[0]) if e.splits else [data[0]]:
+                e.synth(part, trim_lead(emit, e.rate))
             if resample:
                 send(resample.resample_chunk(np.zeros(0, "float32"), last=True))
         except Cancelled:
