@@ -1,0 +1,13 @@
+   nemotron3.5-560ms | mber three nine double two eight double nine eight | s order number three nine double two eight double nine eight
+   nemotron3.5-560ms | umber is A R double six triple three five four one | माय ऑर्डर नंबर इज ए आर डबल सिक्स ट्रिपल थ्री फाइव फोर वन
+   nemotron3.5-560ms | The order ID is eight one nine double five nine | The other ID is eight one nine five nine
+   nemotron3.5-560ms | It is order number two seven triple one | It is order number two seven triple one
+   nemotron3.5-560ms | er number is B S triple five five triple nine nine | माई ऑर्डर नंबर इस बीस ट्रिपल फाइव फाइव ट्रिपल नाइन नाइन
+   nemotron3.5-560ms | The order ID is two two two two triple eight six | The order ID is two two triple eight six
+nemotron3.5-560ms             clean       order    exact 27%  wer 46.6%  empty 0/30 rtf 0.30
+nemotron3.5-560ms             clean       phone    exact 40%  wer 14.2%  empty 0/30 rtf 0.30
+nemotron3.5-560ms             clean       name     exact 13%  wer 27.2%  empty 0/30 rtf 0.35
+nemotron3.5-560ms             clean       general  exact 70%  wer 19.0%  empty 0/30 rtf 0.32
+nemotron3.5-560ms             clean       general  exact 30%  wer 18.7%  empty 1/30 rtf 0.30
+nemotron3.5-560ms             clean       digit    exact 3%  wer 96.9%  empty 28/30 rtf 0.34
+nemotron3.5-560ms             phone_noise order    exact 50%  wer 38.5%  empty 0/30 rtf 0.35

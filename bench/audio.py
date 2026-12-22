@@ -93,6 +93,10 @@ def build():
         items.append({"id": f"dg{i:03}", "source": "digits", "voice": "real", "kind": "digit", "text": w, "expect": "".join(normalise(w))})
         audio.append(_embedded(digits[i]["audio"]))
 
+    # Plain numbers go last, so adding them left the noise on every earlier clip as it was.
+    order = sorted(range(len(items)), key=lambda i: items[i]["kind"] == "plain")
+    items, audio = [items[i] for i in order], [audio[i] for i in order]
+
     noise = sf.read(SRC / "noise/STRAFFIC/ch01.wav", dtype="float32")[0]
     nrng = np.random.default_rng(5)
     for item, x in zip(items, audio, strict=True):

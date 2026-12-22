@@ -1,0 +1,18 @@
+   fastconformer-480ms | mber three nine double two eight double nine eight | it is or number three nine double to eight double nine eight
+   fastconformer-480ms | umber is A R double six triple three five four one | my order number is a r double six triple three five four one
+   fastconformer-480ms | The order ID is eight one nine double five nine | the odor id is eight one nine double five nine
+   fastconformer-480ms | It is order number two seven triple one | it is or number two seven triple one
+   fastconformer-480ms | er number is B S triple five five triple nine nine | my order number is be a triple five five triple nine nine
+   fastconformer-480ms | The order ID is two two two two triple eight six | the other id is to to triple eight six
+fastconformer-480ms           clean       order    exact 63%  wer 13.1%  empty 0/30 rtf 0.04
+fastconformer-480ms           clean       phone    exact 67%  wer 12.6%  empty 0/30 rtf 0.04
+fastconformer-480ms           clean       name     exact 3%  wer 30.6%  empty 0/30 rtf 0.04
+fastconformer-480ms           clean       general  exact 70%  wer 4.5%  empty 0/30 rtf 0.04
+fastconformer-480ms           clean       general  exact 40%  wer 12.9%  empty 0/30 rtf 0.04
+fastconformer-480ms           clean       digit    exact 77%  wer 25.0%  empty 3/30 rtf 0.04
+fastconformer-480ms           phone_noise order    exact 50%  wer 17.0%  empty 0/30 rtf 0.04
+fastconformer-480ms           phone_noise phone    exact 57%  wer 17.7%  empty 0/30 rtf 0.04
+fastconformer-480ms           phone_noise name     exact 3%  wer 32.2%  empty 0/30 rtf 0.04
+fastconformer-480ms           phone_noise general  exact 70%  wer 4.1%  empty 0/30 rtf 0.04
+fastconformer-480ms           phone_noise general  exact 17%  wer 32.3%  empty 0/30 rtf 0.04
+fastconformer-480ms           phone_noise digit    exact 63%  wer 37.5%  empty 6/30 rtf 0.04

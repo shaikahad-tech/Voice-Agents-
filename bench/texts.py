@@ -74,7 +74,11 @@ def _number(rng, length, first="123456789"):
 
 
 def stt_texts(seed=7):
-    """[{kind, text, expect}], 30 per kind. expect is what must be heard exactly."""
+    """[{kind, text, expect}], 30 per kind. expect is what must be heard exactly.
+
+    order and phone are deliberately heavy on double and triple. plain has neither, nor repeated digits: it shows
+    what asking for digits one at a time would gain, and takes no part in the selection (decision 23).
+    """
     rng, out = random.Random(seed), []
     for i in range(30):
         d = _number(rng, rng.choice([5, 6, 7, 8]))
@@ -92,6 +96,12 @@ def stt_texts(seed=7):
         lead = ["My name is", "This is", "The account is in the name of"][i % 3]
         out.append({"kind": "name", "text": f"{lead} {name}", "expect": name.lower()})
     out += [{"kind": "general", "text": t, "expect": t.lower()} for t in GENERAL]
+    for _ in range(30):
+        n, d = rng.choice([6, 8, 10]), rng.choice("123456789")
+        while len(d) < n:
+            d += rng.choice([c for c in "0123456789" if c != d[-1]])
+        groups = [" ".join(DIGITS[int(c)] for c in d[k : k + 3]) for k in range(0, n, 3)]
+        out.append({"kind": "plain", "text": f"The number is {', '.join(groups)}", "expect": d})
     return out
 
 

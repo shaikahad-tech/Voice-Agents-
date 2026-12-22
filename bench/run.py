@@ -186,7 +186,7 @@ class Run:
         def job(a):
             name, cond = a
             try:
-                r = Remote("stt", name, 2)
+                r = Remote("stt", name, 2 if name.startswith("moonshine") else 1)  # one thread wastes least when many run at once
                 for c in clips:
                     text = r("transcribe", clip(c, cond), "fast")[0]
                     wrong, words = errors(c["text"], text)
@@ -196,7 +196,7 @@ class Run:
             except Exception as e:
                 self.fail(name, f"accuracy-{cond}", e)
 
-        with ThreadPoolExecutor(4) as pool:
+        with ThreadPoolExecutor(5) as pool:
             list(pool.map(job, [(n, c) for c in CONDITIONS for n in self.alive(STT)]))
 
     def odd_inputs(self):

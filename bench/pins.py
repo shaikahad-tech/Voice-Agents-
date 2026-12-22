@@ -28,6 +28,9 @@ FILES = {
     SRC / "noise/s.zip": ("https://zenodo.org/api/records/1227121/files/STRAFFIC_16k.zip/content", "2df9b444afb3b789df92d96cb6f58a50653cdbbbe7e7e74fcd9de2af6385fbea"),
     SRC / "voices/0a67.wav": (f"{VOICES}/0a67_enhanced.wav", "f3d11f89eb6ee77ca0ab1ceed734755d0fff3d2791050cb4fe20428e0f6a76b3"),
 }
+# Built locally by bench/export/fastconformer.sh from huggingface.co/nvidia/stt_en_fastconformer_hybrid_large_streaming_multi
+# at ae98143333690bd7ced4bc8ec16769bcb8918374. A rebuild may differ in bytes, so a new hash needs a new full run.
+FASTCONFORMER = (MODELS / "fastconformer-multi-en-480ms-int8/encoder.int8.onnx", "2166872dae59f6b2ddc024fc0c9385b493ebd5956f25266efc4a5c6d49d83788")
 MOONSHINE = {"tiny": "TINY_STREAMING", "small": "SMALL_STREAMING", "medium": "MEDIUM_STREAMING"}
 
 
@@ -64,6 +67,11 @@ def fetch():
             with tarfile.open(archive) as t:
                 t.extractall(MODELS, filter="data")
             archive.unlink()
+    path, digest = FASTCONFORMER
+    if not path.exists():
+        raise SystemExit("run bench/export/fastconformer.sh first")
+    if sha256(path) != digest:
+        raise SystemExit(f"hash mismatch: {path}")
     import moonshine_voice as m
 
     for size, arch in MOONSHINE.items():

@@ -37,7 +37,7 @@ def normalise(text):
 def exact(kind, expect, heard):
     """Did the entity come through exactly? Single pass, not the SPEC 12 after-readback gate."""
     h = normalise(heard)
-    if kind in ("order", "phone"):
+    if kind in ("order", "phone", "plain"):
         return re.search(rf"(?<!\d){re.escape(expect)}(?!\d)", "".join(h)) is not None
     if kind == "name":
         return f" {expect} " in f" {' '.join(h)} "

@@ -1,0 +1,13 @@
+   nemotron3.5-560ms | mber three nine double two eight double nine eight | s order number three nine double two eight double nine eight
+   nemotron3.5-560ms | umber is A R double six triple three five four one | My order number is AR double six triple three five four one
+   nemotron3.5-560ms | The order ID is eight one nine double five nine | The other ID is eight one nine five nine
+   nemotron3.5-560ms | It is order number two seven triple one | It is order number two seven triple one
+   nemotron3.5-560ms | er number is B S triple five five triple nine nine | My order number is BS five five triple nine nine
+   nemotron3.5-560ms | The order ID is two two two two triple eight six | The order ID is two two two triple eight six
+nemotron3.5-560ms       en    clean       order    exact 53%  wer 11.9%  empty 0/30 rtf 0.29
+nemotron3.5-560ms       en    clean       phone    exact 33%  wer 10.0%  empty 0/30 rtf 0.29
+nemotron3.5-560ms       en    clean       name     exact 20%  wer 24.4%  empty 0/30 rtf 0.34
+nemotron3.5-560ms       en    clean       general  exact 83%  wer 3.1%  empty 0/30 rtf 0.33
+nemotron3.5-560ms       en    clean       general  exact 27%  wer 13.5%  empty 0/30 rtf 0.30
+nemotron3.5-560ms       en    clean       digit    exact 7%  wer 93.8%  empty 28/30 rtf 0.34
+nemotron3.5-560ms       en    phone_noise order    exact 57%  wer 14.9%  empty 0/30 rtf 0.35

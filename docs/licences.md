@@ -13,5 +13,6 @@
 | Common Voice India shard | - | CC0 upstream; the mirror states no licence | - | Test audio only, not redistributed |
 | spoken-digits-indian-english | - | CC0 | - | Yes |
 | Kroko zipformer (English) | - | CC-BY-SA community model (Banafo/Kroko-ASR model card) | - | Allowed with attribution and share-alike; the exact file is a k2-fsa export dated 2025-08-06, so confirm before choosing |
-| NeMo streaming fast conformer 480 ms | - | Not stated in the page metadata | - | Unclear until the model card is read; may be measured, not chosen |
+| NeMo streaming fast conformer 480 ms | - | NGC Terms of Use, no specific licence | - | Unclear; may be measured, not chosen |
 | DEMAND street noise | - | CC-BY-4.0 (attribution) | - | Test audio only |
+| NeMo fast conformer multi, 480 ms (built here) | Apache-2.0 export script | CC-BY-4.0 (attribution), nvidia/stt_en_fastconformer_hybrid_large_streaming_multi | - | Yes, with attribution |

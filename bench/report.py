@@ -146,7 +146,7 @@ def write(out):
               f"- Safe simultaneous calls for the pair: **{cap['safe_calls']}** (macOS {cap['macos'] and cap['macos']['safe_calls']}, "
               f"Linux container {cap['linux'] if isinstance(cap['linux'], str) else cap['linux']['safe_calls']}).", ""]
     names = [n for n in STT if any(r["model"] == n for r in acc)]
-    L += ["## Speech to text: exact match, single pass", "", "Not the SPEC 12 after-readback gate. `say` is synthetic Indian English; Common Voice and digits are real speakers.", ""]
+    L += ["## Speech to text: exact match, single pass", "", "Not the SPEC 12 after-readback gate. `say` is synthetic Indian English; Common Voice and digits are real speakers. Order and phone clips nearly all contain 'double', 'triple' or repeated digits, which is harder than everyday calls; plain numbers have none.", ""]
     body = []
     for n in names:
         line = [n]
@@ -155,8 +155,9 @@ def write(out):
                 v = [r["exact"] for r in acc if r["model"] == n and r["condition"] == cond and r["kind"] == k]
                 line.append(f"{100 * np.mean(v):.0f}%" if v else "-")
         v = [r["exact"] for r in acc if r["model"] == n and r["condition"] == "phone_noise" and r["kind"] == "digit"]
-        body.append([*line, f"{100 * np.mean(v):.0f}%" if v else "-"])
-    L += [table(["Model", "Order clean", "Phone clean", "Name clean", "Order phone+noise", "Phone phone+noise", "Name phone+noise", "Real digits phone+noise"], body), "",
+        plain = [r["exact"] for r in acc if r["model"] == n and r["condition"] == "phone_noise" and r["kind"] == "plain"]
+        body.append([*line, f"{100 * np.mean(v):.0f}%" if v else "-", f"{100 * np.mean(plain):.0f}%" if plain else "-"])
+    L += [table(["Model", "Order clean", "Phone clean", "Name clean", "Order phone+noise", "Phone phone+noise", "Name phone+noise", "Real digits phone+noise", "Plain numbers phone+noise"], body), "",
           "## Speech to text: word error rate", ""]
     body = []
     for n in names:

@@ -1,0 +1,15 @@
+   moonshine-medium | mber three nine double two eight double nine eight | It is order number 3928998.
+   moonshine-medium | umber is A R double six triple three five four one | My order number is ar6533541
+   moonshine-medium | The order ID is eight one nine double five nine | The other id is 819559
+   moonshine-medium | It is order number two seven triple one | It is order number 271111
+   moonshine-medium | er number is B S triple five five triple nine nine | My order number is bs55999
+   moonshine-medium | The order ID is two two two two triple eight six | The other id is 222886
+moonshine-medium              clean       order    exact 30%  wer 15.5%  empty 0/30 rtf 0.24
+moonshine-medium              clean       phone    exact 43%  wer 5.8%  empty 0/30 rtf 0.29
+moonshine-medium              clean       name     exact 47%  wer 12.2%  empty 0/30 rtf 0.22
+moonshine-medium              clean       general  exact 93%  wer 0.7%  empty 0/30 rtf 0.22
+moonshine-medium              clean       general  exact 43%  wer 11.0%  empty 0/30 rtf 0.25
+moonshine-medium              clean       digit    exact 70%  wer 78.1%  empty 0/30 rtf 0.08
+moonshine-medium              phone_noise order    exact 40%  wer 14.6%  empty 0/30 rtf 0.26
+moonshine-medium              phone_noise phone    exact 27%  wer 11.6%  empty 0/30 rtf 0.31
+moonshine-medium              phone_noise name     exact 47%  wer 11.7%  empty 0/30 rtf 0.24

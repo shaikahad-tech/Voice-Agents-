@@ -50,10 +50,12 @@ def test_noise_level_and_phone_band():
     assert power[hz > 4100].sum() / power.sum() < 1e-3
 
 
+KINDS = ("order", "phone", "name", "general", "plain")
+
+
 def test_text_sets():
     texts = stt_texts()
-    assert {k: sum(t["kind"] == k for t in texts) for k in ("order", "phone", "name", "general")} == dict.fromkeys(
-        ("order", "phone", "name", "general"), 30)
+    assert {k: sum(t["kind"] == k for t in texts) for k in KINDS} == dict.fromkeys(KINDS, 30)
     joined = " ".join(t["text"] for t in texts)
     assert "double" in joined and "triple" in joined
     for t in texts:  # the scorer must accept its own references

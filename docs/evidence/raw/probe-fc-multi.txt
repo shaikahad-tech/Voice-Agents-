@@ -1,0 +1,18 @@
+   fc-multi | mber three nine double two eight double nine eight | it is number three nine double to eight double nine eight
+   fc-multi | umber is A R double six triple three five four one | my order number is a a double six triple three five four one
+   fc-multi | The order ID is eight one nine double five nine | the odor id is a twenty nine double five nine
+   fc-multi | It is order number two seven triple one | it is a number two seven triple one
+   fc-multi | er number is B S triple five five triple nine nine | my number is to be a strible five five triple nine nine
+   fc-multi | The order ID is two two two two triple eight six | the order i d is two two two two triple eight six
+fc-multi                      clean       order    exact 50%  wer 17.6%  empty 0/30 rtf 0.04
+fc-multi                      clean       phone    exact 63%  wer 26.7%  empty 0/30 rtf 0.04
+fc-multi                      clean       name     exact 0%  wer 37.2%  empty 0/30 rtf 0.04
+fc-multi                      clean       general  exact 53%  wer 6.2%  empty 0/30 rtf 0.04
+fc-multi                      clean       general  exact 37%  wer 10.6%  empty 0/30 rtf 0.04
+fc-multi                      clean       digit    exact 67%  wer 43.8%  empty 8/30 rtf 0.04
+fc-multi                      phone_noise order    exact 47%  wer 16.1%  empty 0/30 rtf 0.04
+fc-multi                      phone_noise phone    exact 50%  wer 30.2%  empty 0/30 rtf 0.04
+fc-multi                      phone_noise name     exact 3%  wer 37.2%  empty 0/30 rtf 0.04
+fc-multi                      phone_noise general  exact 50%  wer 13.1%  empty 0/30 rtf 0.04
+fc-multi                      phone_noise general  exact 7%  wer 34.5%  empty 1/30 rtf 0.04
+fc-multi                      phone_noise digit    exact 60%  wer 46.9%  empty 5/30 rtf 0.04

@@ -1,0 +1,7 @@
+   parakeet-unified-560ms | mber three nine double two eight double nine eight | It is order number 3922898
+   parakeet-unified-560ms | umber is A R double six triple three five four one | My order number is AR663541
+   parakeet-unified-560ms | The order ID is eight one nine double five nine | The order ID is 81959
+   parakeet-unified-560ms | It is order number two seven triple one | It is order number 271
+   parakeet-unified-560ms | er number is B S triple five five triple nine nine | My order number is BS55599
+   parakeet-unified-560ms | The order ID is two two two two triple eight six | The order ID is to 8886
+parakeet-unified-560ms        clean       order    exact 13%  wer 21.5%  empty 0/30 rtf 2.22

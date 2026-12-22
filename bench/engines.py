@@ -15,13 +15,14 @@ SHERPA_STT = {
     "nemotron-160ms": ("sherpa-onnx-nemotron-speech-streaming-en-0.6b-160ms-int8-2026-04-25", 0.8),
     "nemotron-560ms": ("sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25", 1.2),
     "fastconformer-480ms": ("sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8", 1.2),
+    "fastconformer-multi": ("fastconformer-multi-en-480ms-int8", 1.2),
     "kroko": ("sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06", 1.2),
 }
 STT = [*SHERPA_STT, "moonshine-tiny", "moonshine-small", "moonshine-medium"]
 TTS = ["pocket-native", "pocket-sherpa", "supertonic-3", "kokoro-v1.0", "kokoro-v0.19"]
 EXPECTED_FAILURES = {"kokoro-v0.19"}
-# Rights to use the weights commercially, from docs/licences.md. Kroko and the fast conformer are unconfirmed.
-COMMERCIAL = {"nemotron-160ms", "nemotron-560ms", "moonshine-tiny", "moonshine-small", "moonshine-medium",
+# Rights to use the weights commercially, from docs/licences.md. Kroko and the 480 ms fast conformer are unconfirmed.
+COMMERCIAL = {"nemotron-160ms", "nemotron-560ms", "fastconformer-multi", "moonshine-tiny", "moonshine-small", "moonshine-medium",
               "pocket-native", "pocket-sherpa", "supertonic-3", "kokoro-v1.0"}
 
 
