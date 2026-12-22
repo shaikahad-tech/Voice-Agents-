@@ -17,6 +17,11 @@ def main():
     run.quick, run.out, run.failed = False, ROOT / "bench/out/full", {}
     run.clips = build()
     run.threads = {r["model"]: r["chosen"] for r in report.rows(run.out, "tune")}
+    have = {r["label"] for r in report.rows(run.out, "safe")}
+    for n in report.eligible_tts(run.out):  # the full run may not have got this far
+        if f"tts:{n}" not in have:
+            cost = report.compute_per_second(run.out, "tts", n)
+            run.stage(lambda n=n, c=cost: run.capacity(f"tts:{n}", max(1, round(1.2 / c)), False, tts=n, layouts=((2, 2), (3, 1), (4, 1))))
     safe = {r["label"][4:]: r for r in report.rows(run.out, "safe") if r["label"][:4] in ("stt:", "tts:")}
     stt, tts = report.choose_stt(run.out, safe)["chosen"], report.choose_tts(run.out, safe)["chosen"]
     if not stt or not tts:

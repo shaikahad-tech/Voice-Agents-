@@ -151,7 +151,7 @@ class Run:
     def stage(self, fn, *a):
         t0 = time.time()
         result = fn(*a)
-        self.row("stages", stage=fn.__name__, seconds=round(time.time() - t0, 1))
+        self.row("stages", stage=fn.__name__.strip("<>"), seconds=round(time.time() - t0, 1))
         print(f"{fn.__name__}: {time.time() - t0:.0f} s", flush=True)
         return result
 

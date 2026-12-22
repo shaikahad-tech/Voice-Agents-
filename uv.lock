@@ -1208,11 +1208,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/6c/33/e95df6d67fac720836b8240cb2512a253c0e64da85b9c485df31aad0ce71/pocket_tts-4.0.1-py3-none-any.whl", hash = "sha256:a6baf5fd9195399a632d7ef1cb75d4ee772b8d3534c85b90164b39c687a69961", size = 100708, upload-time = "2026-10-21T13:15:17.127Z" },
 ]
 
-[package.optional-dependencies]
-quantize = [
-    { name = "torchao" },
-]
-
 [[package]]
 name = "propcache"
 version = "0.5.4"
@@ -1828,15 +1823,6 @@ wheels = [
 ]
 
 [[package]]
-name = "torchao"
-version = "0.18.0"
-source = { registry = "https://pypi.org/simple" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/19/55/ed9ad98f0f09d5a1124d09830043d13a39e63539f9590d2bdb6d71cbc4a4/torchao-0.18.0-cp310-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6540b148e40ba81cbd4de86392225a076a1591146e9cebb099b3b234ba9feebe", size = 3372585, upload-time = "2026-08-03T19:43:10.993Z" },
-    { url = "https://files.pythonhosted.org/packages/c4/4d/485477bb8f05bd501016059c6d8abd742f830cb1b24ab7704e086c7cc35a/torchao-0.18.0-py3-none-any.whl", hash = "sha256:5c2b4485341bf28b7fed2c4fc95b9f298e209f41685350f067de85527a05585e", size = 1369798, upload-time = "2026-08-03T19:43:12.649Z" },
-]
-
-[[package]]
 name = "tqdm"
 version = "4.70.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1931,53 +1917,55 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "fastapi" },
-    { name = "jiwer" },
-    { name = "moonshine-voice" },
     { name = "numpy" },
     { name = "pipecat-ai", extra = ["webrtc"] },
-    { name = "psutil" },
-    { name = "scipy" },
+    { name = "pocket-tts" },
+    { name = "python-dotenv" },
     { name = "sherpa-onnx" },
-    { name = "soundfile" },
     { name = "soxr" },
+    { name = "tokenizers" },
     { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "httpx" },
-    { name = "pocket-tts", extra = ["quantize"] },
+    { name = "jiwer" },
+    { name = "moonshine-voice" },
+    { name = "psutil" },
     { name = "pyarrow" },
     { name = "pytest" },
     { name = "pytest-xdist" },
     { name = "ruff" },
-    { name = "tokenizers" },
+    { name = "scipy" },
+    { name = "soundfile" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.168.4" },
-    { name = "jiwer", specifier = ">=4.0.0" },
-    { name = "moonshine-voice", specifier = ">=0.1.6" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pipecat-ai", extras = ["webrtc"], specifier = "==1.19.0" },
-    { name = "psutil", specifier = ">=7.2.2" },
-    { name = "scipy", specifier = ">=1.18.1" },
-    { name = "sherpa-onnx", specifier = ">=2.0.4" },
-    { name = "soundfile", specifier = ">=0.13.1" },
+    { name = "pocket-tts", specifier = "==4.0.1" },
+    { name = "python-dotenv", specifier = ">=1.0.0" },
+    { name = "sherpa-onnx", specifier = "==2.0.4" },
     { name = "soxr", specifier = ">=1.2.0" },
+    { name = "tokenizers", specifier = "<1" },
     { name = "uvicorn", specifier = ">=0.58.0" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "httpx", specifier = ">=0.29.0" },
-    { name = "pocket-tts", extras = ["quantize"], specifier = ">=4.0.1" },
+    { name = "jiwer", specifier = ">=4.0.0" },
+    { name = "moonshine-voice", specifier = "==0.1.6" },
+    { name = "psutil", specifier = ">=7.2.2" },
     { name = "pyarrow", specifier = ">=27.0.0" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-xdist", specifier = ">=3.9.0" },
     { name = "ruff", specifier = ">=0.17.8" },
-    { name = "tokenizers", specifier = "<1" },
+    { name = "scipy", specifier = ">=1.18.1" },
+    { name = "soundfile", specifier = ">=0.13.1" },
 ]
 
 [[package]]
