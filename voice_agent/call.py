@@ -44,10 +44,10 @@ from pipecat.workers.runner import WorkerRunner
 
 from voice_agent.config import NUMBER_LINES, Business, Script, Settings
 from voice_agent.llm import make_llm
-from voice_agent.numbers import SAY, Capture, Format, Say, Step, groups, wanted
+from voice_agent.numbers import SAY, Capture, Format, Say, Step, groups, may_hold_number, wanted
 from voice_agent.record import Costs, Recorder, Turn
 from voice_agent.redact import redact
-from voice_agent.speech.pool import OUT_RATE, SpeechPool, TurnText
+from voice_agent.speech.pool import OUT_RATE, SpeechLost, SpeechPool, TurnText
 from voice_agent.speech.services import Clauses, PoolSTT, PoolTTS
 
 logger = logging.getLogger(__name__)
@@ -57,6 +57,7 @@ now = time.monotonic
 REPLY_S = 1.4  # from the end of the turn to the first audio of the reply
 STALL_S = 1.2  # silence in the middle of a reply before it is given up
 PAUSE_S = 1.5  # Smart Turn thinks they have not finished: how much more silence before answering anyway (Pipecat's 3 s breaks the 2 s limit)
+DIGIT_PAUSE_S = 1.2  # quiet that ends a number: longer than the pauses between digits said one by one, short enough to answer within 2 s
 GROUP_PAUSE_S = 0.25  # between groups of digits, so a caller can follow them
 KEYPAD_SHOWN_S = 1.2  # the page must confirm the keypad is on screen; the line that announces it waits for that
 KEYPAD_S = 60.0  # finding a bill and typing ten digits
@@ -142,7 +143,7 @@ class Gate(FrameProcessor):
         await super().process_frame(frame, direction)
         call = self._call
         if isinstance(frame, LLMContextFrame) and direction is FrameDirection.DOWNSTREAM:
-            if not call.take_turn(frame.context):
+            if not await call.take_turn(frame.context):
                 return
         elif isinstance(frame, ErrorFrame) and direction is FrameDirection.UPSTREAM:
             call.failed(frame.error)
@@ -245,9 +246,21 @@ class Call:
     def _on_wait(self, seconds):
         self.marks["tts_wait"] = self.marks.get("tts_wait", 0.0) + seconds
 
-    def take_turn(self, context: LLMContext) -> bool:
+    async def _finish_number(self):
+        """Wait for the rest of a number that is being said slowly, then read the stream a last time (decision 34)."""
+        while self.phase is Phase.LISTENING and (self.caller_speaking or now() - self.speech_ended_at < DIGIT_PAUSE_S):
+            await asyncio.sleep(0.02)
+        try:
+            self._turn_text.add(await self._stream.so_far(), final=True)
+        except SpeechLost:
+            self._turn_text.add(None)
+
+    async def take_turn(self, context: LLMContext) -> bool:
         """The caller's turn is over. True sends it to the LLM."""
         context.set_messages(context.get_messages()[:-1])  # Pipecat's own copy of the turn holds only markers
+        if self.phase is Phase.LISTENING and self._turn_text.text is not None and (
+                self._capture or self.script.captures_numbers and may_hold_number(self._turn_text.text)):
+            await self._finish_number()
         text, gap = self._turn_text.text, self._turn_text.gap
         self._turn_text.reset()
         self._stt.next_turn()

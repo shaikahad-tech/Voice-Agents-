@@ -127,6 +127,8 @@ class Ear:
                     else:
                         turn.add(text)
                 before = state
+        if not self._restart:
+            turn.add(await self._stream.so_far(), final=True)
         self._stream.next_turn()
         return (" ".join(filter(None, joined)), "" in joined) if self._restart else (turn.text, turn.gap)
 

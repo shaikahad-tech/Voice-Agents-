@@ -11,7 +11,8 @@ UNITS = {w: str(i) for i, w in enumerate("zero one two three four five six seven
 TEENS = {w: str(i + 10) for i, w in enumerate("ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
 TENS = {w: str(i + 2) for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split())}
 REPEAT = {"double": 2, "triple": 3}
-SOUNDS_LIKE = {"to": "2", "too": "2", "for": "4", "ate": "8", "o": "0", "won": "1", "tree": "3"}  # read as digits only between digits
+# Read as digits only between digits, at the very end of a sentence, or when the whole reply is digits (decision 33).
+SOUNDS_LIKE = {"to": "2", "too": "2", "for": "4", "foot": "4", "fire": "5", "ate": "8", "it": "8", "eat": "8", "o": "0", "won": "1", "tree": "3"}
 FILLER = {"uh", "um", "umm", "hmm", "ah", "er", "and", "then", "dash", "hyphen", "space", "plus"}
 WORD = re.compile(r"[a-z]+(?:'[a-z]+)?|[0-9]+", re.I)  # not \\d, which also matches digits of other scripts
 SAY = list(UNITS)[:10]
@@ -38,15 +39,17 @@ def find(text: str) -> list[Heard]:
     word = lambda k: words[k][2] if k < len(words) else ""  # noqa: E731
     solid = lambda w: w.isdigit() or w in UNITS or w in TEENS or w in TENS or w in REPEAT  # noqa: E731
 
+    only_digits = any(solid(w) for *_, w in words) and all(solid(w) or w in SOUNDS_LIKE or w in FILLER for *_, w in words)
+
     def goes_on(k):
-        """A run of soft words counts only if a real digit follows it."""
+        """A run of soft words counts only if a real digit or the end of the text follows it."""
         while word(k) in SOUNDS_LIKE or word(k) in FILLER:
             k += 1
-        return solid(word(k))
+        return k == len(words) or solid(word(k))
 
     out, i = [], 0
     while i < len(words):
-        if not solid(word(i)):
+        if not solid(word(i)) and not (only_digits and word(i) in SOUNDS_LIKE):
             i += 1
             continue
         digits, damaged, j, last = "", False, i, i
@@ -69,7 +72,7 @@ def find(text: str) -> list[Heard]:
                 follows = nxt in UNITS and UNITS[nxt] != "0"
                 digits += TENS[w] + (UNITS[nxt] if follows else "0")
                 j += follows
-            elif w in SOUNDS_LIKE and digits and goes_on(j + 1):
+            elif w in SOUNDS_LIKE and (digits or only_digits) and goes_on(j + 1):
                 digits += SOUNDS_LIKE[w]
             elif w in FILLER and digits and goes_on(j + 1):
                 j += 1
@@ -104,6 +107,11 @@ class Format:
 
 NAMES_NUMBER = re.compile(
     r"\b(?:order|booking|ticket|invoice|complaint|customer|account|reference|phone|mobile|contact)(?: id| no| number| num)\b", re.I)
+
+
+def may_hold_number(text: str) -> bool:
+    """Worth a moment's wait for more digits."""
+    return NAMES_NUMBER.search(text) is not None or any(len(h.digits) > 1 or h.damaged for h in find(text))
 
 
 def wanted(text: str, damaged=False) -> list[tuple[Kind, Heard | None]]:

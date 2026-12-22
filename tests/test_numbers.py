@@ -15,7 +15,7 @@ def test_numbers_are_read_the_way_callers_say_them(text, digits):
     assert h.digits == digits and not h.damaged
 
 
-@pytest.mark.parametrize("text", ["I need it for my mother", "I want to go too", "I ate the tree", "I won", "to for ate"])
+@pytest.mark.parametrize("text", ["I need it for my mother", "I want to go too", "I ate the tree", "I won", "to for ate", "it"])
 def test_ordinary_words_are_never_digits(text):
     assert find(text) == []
 
@@ -23,6 +23,15 @@ def test_ordinary_words_are_never_digits(text):
 def test_an_edge_word_is_left_out_not_guessed():
     assert [h.digits for h in find("change it to four four seven one")] == ["4471"]
     assert [h.digits for h in find("four four seven one for my flat")] == ["4471"]
+
+
+@pytest.mark.parametrize("text,digits", [
+    ("Seven nine six four eight foot", "796488"[:5] + "4"), ("It zero nine one two four", "809124"), ("four fire nine", "459"), ("to five", "25"),
+    ("my order number is four five foot", "454"),
+])
+def test_sound_alikes_count_when_the_reply_is_all_digits_or_at_the_end(text, digits):
+    (h,) = find(text)
+    assert h.digits == digits
 
 
 def test_a_double_with_nothing_after_it_is_damaged():

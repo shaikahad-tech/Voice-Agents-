@@ -271,15 +271,21 @@ class TurnText:
 
     def reset(self):
         self.text: str | None = ""  # None once any of the turn's audio was lost
-        self.gap = False  # some of their speech gave no words, or changed earlier ones: a number in this turn cannot be trusted
+        self._changed, self._owed = False, 0
 
-    def add(self, so_far: str | None):
-        """so_far is the whole turn up to this pause, or None if audio was lost."""
+    @property
+    def gap(self) -> bool:
+        """Some speech never became words, or earlier words changed: a number in this turn cannot be trusted."""
+        return self._changed or self._owed > 0
+
+    def add(self, so_far: str | None, final=False):
+        """so_far is the whole turn up to this pause, or None if audio was lost. final: a last read, with no new speech before it."""
         if so_far is None or self.text is None:
             self.text = None
             return
-        more = so_far[len(self.text) :]
-        self.gap |= not so_far.startswith(self.text) or not more.strip() or (bool(self.text) and more[0].isalnum())
+        self._changed |= not so_far.startswith(self.text)
+        added = len(so_far.split()) - len(self.text.split())
+        self._owed = max(0, self._owed + (not final) - added)  # each stretch of speech owes a word, which may come one pause late
         self.text = so_far
 
 

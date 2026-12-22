@@ -265,13 +265,21 @@ def test_capacity_file_sets_the_layout(tmp_path):
         SpeechConfig.from_capacity(f)
 
 
-@pytest.mark.parametrize("pauses,text,gap", [
-    (["four"], "four", False), (["four", "four five"], "four five", False), (["four", "four"], "four", True), ([""], "", True),
-    (["four", "for five"], "for five", True), (["re", "red"], "red", True), (["four", None, "six"], None, False),
-    (["four", "four, five"], "four, five", False),
+@pytest.mark.parametrize("pauses,last,text,gap", [
+    (["four"], "four", "four", False),
+    (["four", "four five"], "four five", "four five", False),
+    (["four", "four"], "four", "four", True),  # the second stretch never became a word
+    (["four", "four"], "four five", "four five", False),  # it came late
+    (["four", "four", "four five six"], "four five six", "four five six", False),
+    (["", "four"], "four", "four", True),
+    (["my order number is four", "my order number is four"], "my order number is four", "my order number is four", True),
+    (["four", "for five"], "for five", "for five", True),  # an earlier word changed
+    (["fi", "five six"], "five six", "five six", False),
+    (["four", None, "six"], "six", None, False),
 ])
-def test_what_a_turn_adds_up_to(pauses, text, gap):
+def test_what_a_turn_adds_up_to(pauses, last, text, gap):
     t = P.TurnText()
     for p in pauses:
         t.add(p)
+    t.add(last, final=True)
     assert (t.text, t.gap) == (text, gap)

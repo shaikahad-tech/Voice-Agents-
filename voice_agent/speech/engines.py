@@ -38,17 +38,17 @@ class Cancelled(Exception):
 class FakeStt:
     """Text is the distinct sample values heard, in order: a call that sends samples of 7 hears '7'.
 
-    options: texts (answers to give in turn instead), slow (seconds per finish), slow_on (only for turns with this value),
+    options: texts (answers to give in turn instead, one per caller turn), slow (seconds per read), slow_on (only for turns with this value),
     stall_on / crash_on (a sample value that hangs or kills the worker).
     """
 
     batched = False
 
     def __init__(self, options):
-        self.o = options
+        self.o, self.n = options, -1  # the first stream read is the warm-up
 
     def open(self):
-        return []
+        return {"heard": [], "text": None}
 
     def feed(self, s, pcm):
         for v in dict.fromkeys(pcm.tolist()):
@@ -56,17 +56,17 @@ class FakeStt:
                 time.sleep(3600)
             if v == self.o.get("crash_on"):
                 os._exit(9)
-            if v and v not in s:
-                s.append(v)
+            if v and v not in s["heard"]:
+                s["heard"].append(v)
 
     def so_far(self, s):
-        if texts := self.o.get("texts"):
-            self.n = getattr(self, "n", -2) + 1  # the first call is the warm-up
+        if self.o.get("slow_on") in (None, *s["heard"]):
             time.sleep(self.o.get("slow", 0))
-            return texts[max(self.n, 0) % len(texts)]
-        if self.o.get("slow_on") in (None, *s):
-            time.sleep(self.o.get("slow", 0))
-        return " ".join(map(str, s))
+        if not (texts := self.o.get("texts")):
+            return " ".join(map(str, s["heard"]))
+        if s["text"] is None:
+            s["text"], self.n = texts[max(self.n, 0) % len(texts)], self.n + 1
+        return s["text"]
 
 
 class FakeTts:
