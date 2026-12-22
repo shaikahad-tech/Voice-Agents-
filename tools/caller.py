@@ -28,8 +28,9 @@ class Voice(MediaStreamTrack):
 
     kind = "audio"
 
-    def __init__(self):
+    def __init__(self, silent_gaps=False):
         super().__init__()
+        self._silent_gaps = silent_gaps  # like a phone: send nothing at all while quiet
         self._pcm, self._n, self._start = np.zeros(0, "float32"), 0, None
         self._noise = np.random.default_rng(1).normal(0, 2e-4, RATE).astype("float32")
         self.spoke_until = 0.0  # when the last speech sample went out
@@ -43,8 +44,10 @@ class Voice(MediaStreamTrack):
 
     async def recv(self):
         self._start = self._start or now()
-        due = self._start + self._n * FRAME / RATE
-        await asyncio.sleep(max(0, due - now()))
+        await asyncio.sleep(max(0, self._start + self._n * FRAME / RATE - now()))
+        while self._silent_gaps and not self.talking and self._n > 10:
+            await asyncio.sleep(FRAME / RATE)
+            self._n += 1
         k = (self._n * FRAME) % (RATE - FRAME)
         x = self._noise[k : k + FRAME].copy()
         if n := min(len(self._pcm), FRAME):
@@ -58,9 +61,9 @@ class Voice(MediaStreamTrack):
 
 
 class Caller:
-    def __init__(self, base, business):
+    def __init__(self, base, business, silent_gaps=False):
         self.base, self.business = base, business
-        self.voice, self.sounds = Voice(), []  # (time, seconds) of every audible stretch received
+        self.voice, self.sounds = Voice(silent_gaps), []  # (time, seconds) of every audible stretch received
         self.closed = asyncio.Event()
 
     async def __aenter__(self):

@@ -15,6 +15,7 @@ from pipecat.frames.frames import (
     EndFrame,
     ErrorFrame,
     Frame,
+    InputAudioRawFrame,
     InterruptionFrame,
     LLMContextFrame,
     LLMFullResponseEndFrame,
@@ -82,6 +83,35 @@ class Muted(BaseUserMuteStrategy):
 
     async def process_frame(self, frame: Frame) -> bool:
         return self._call.phase not in (Phase.LISTENING, Phase.REPLYING) or self._call.speaking
+
+
+class FillGaps(FrameProcessor):
+    """Phones and WhatsApp send nothing while the caller is quiet. Without silence, nobody notices that they stopped speaking."""
+
+    GAP_S, PIECE_S = 0.1, 0.02
+
+    def __init__(self):
+        super().__init__()
+        self._last, self._task = None, None
+
+    async def process_frame(self, frame: Frame, direction: FrameDirection):
+        await super().process_frame(frame, direction)
+        if isinstance(frame, InputAudioRawFrame):
+            self._last = now()
+            self._task = self._task or self.create_task(self._fill(frame.sample_rate), "fill-gaps")
+        await self.push_frame(frame, direction)
+
+    async def _fill(self, rate):
+        while True:
+            await asyncio.sleep(self.GAP_S / 2)
+            while now() - self._last > self.GAP_S:
+                await self.push_frame(InputAudioRawFrame(b"\0\0" * int(rate * self.PIECE_S), rate, 1))
+                self._last += self.PIECE_S
+
+    async def cleanup(self):
+        if self._task:
+            await self.cancel_task(self._task)
+        await super().cleanup()
 
 
 class Gate(FrameProcessor):
@@ -335,7 +365,7 @@ class Call:
         self._gate = Gate(self)
         self._worker = PipelineWorker(
             Pipeline([
-                transport.input(), PoolSTT(self._stream, self._on_text), pair.user(), self._gate,
+                transport.input(), FillGaps(), PoolSTT(self._stream, self._on_text), pair.user(), self._gate,
                 make_llm(s, self.script.system), FirstText(self), LLMTextProcessor(text_aggregator=Clauses(), text_transforms=[("*", _redact)]),
                 PoolTTS(self._pool, self._on_wait), Mouth(self), transport.output(), pair.assistant()]),
             params=PipelineParams(audio_in_sample_rate=16000, audio_out_sample_rate=OUT_RATE, enable_metrics=True, enable_usage_metrics=True),

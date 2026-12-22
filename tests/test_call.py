@@ -145,13 +145,13 @@ def test_the_opening_cannot_be_talked_over_and_neither_can_a_reply(tmp_path):
         await rig.llm(reply="This is a long reply that goes on for a good while so that the caller can talk over all of it. " * 2)
         async with Caller(rig.base, "tarangini") as c:
             start = await c.hear(0)
-            c.voice.say(SPEECH)  # over the opening
+            c.voice.say(SPEECH[:48000])  # one second, over the opening
             await c.quiet()
             assert c.sounds[-1][0] - start > 1.4  # played to the end
             await asyncio.sleep(1)
             assert await rig.seen() == []
             assert await c.ask(SPEECH) is not None
-            c.voice.say(SPEECH)  # over the reply
+            c.voice.say(SPEECH[:48000])  # over the reply
             await c.quiet()
             await asyncio.sleep(1)
         assert len(await rig.seen()) == 1
@@ -231,6 +231,18 @@ def test_noise_is_not_answered_twice_in_a_row(tmp_path):
         assert len(await rig.records("fixed_line")) == 1 and await rig.seen() == []
 
     serve(tmp_path, t, [""])
+
+
+def test_a_caller_whose_phone_sends_nothing_while_quiet(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "tarangini", silent_gaps=True) as c:
+            await opened(c)
+            for _ in range(2):
+                assert await c.ask(SPEECH) < 2
+                await c.quiet()
+        assert [r["errors"] for r in await rig.records("reply", 2)] == [[], []]
+
+    serve(tmp_path, t)
 
 
 def test_time_limit_warns_then_ends_the_call(tmp_path):
