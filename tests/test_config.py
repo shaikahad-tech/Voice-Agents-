@@ -55,7 +55,23 @@ def test_a_prompt_field_nobody_fills_stops_startup(tmp_path):
     for f in (ROOT / "prompts/runtime").glob("*.v1.*"):
         (tmp_path / f.name).write_text(f.read_text() + ("\n{surprise}" if f.name.startswith("system") else ""))
     with pytest.raises(ConfigError, match="surprise"):
-        load_script(Business("a", "A", "x"), Settings(), tmp_path)
+        load_script(Business("a", "A", "x"), Settings(opening_version="v1"), tmp_path)
+
+
+def test_order_number_lengths(tmp_path):
+    base = 'id = "a"\nname = "A"\nfacts = "x"\n'
+    for extra, want in (("", (4, 11)), ("order_digits = 6", (6, 6)), ("order_digits = [5, 8]", (5, 8))):
+        (tmp_path / "a.toml").write_text(base + extra)
+        assert load_businesses(tmp_path)["a"].order_digits == want
+    for bad in ("order_digits = 3", "order_digits = 12", "order_digits = [8, 5]", 'order_digits = "6"', "order_digits = [6]"):
+        (tmp_path / "a.toml").write_text(base + bad)
+        with pytest.raises(ConfigError, match="order_digits"):
+            load_businesses(tmp_path)
+
+
+def test_old_opening_file_still_works_with_capture_off():
+    b = BUSINESSES["mithila"]
+    assert load_script(b, Settings()).captures_numbers and not load_script(b, Settings(opening_version="v1")).captures_numbers
 
 
 @pytest.mark.parametrize("s", SUITE["scenario"], ids=lambda s: s["id"])
@@ -75,7 +91,9 @@ def test_scenarios_cover_every_rule():
 
 
 def test_fixed_lines_are_short_enough_to_say():
-    lines = tomllib.loads((ROOT / "prompts/runtime/opening.v1.toml").read_text())
-    for b in BUSINESSES.values():
-        for text in [*lines["opening"].values(), *lines["lines"].values()]:
-            assert len(text.replace("{business_name}", b.name)) < 150
+    longest = "nine eight four five zero, one two three four seven"
+    for version in ("v1", "v2"):
+        lines = tomllib.loads((ROOT / f"prompts/runtime/opening.{version}.toml").read_text())
+        for b in BUSINESSES.values():
+            for text in [*lines["opening"].values(), *lines["lines"].values()]:
+                assert len(text.replace("{business_name}", b.name).replace("{digits}", longest)) < 150

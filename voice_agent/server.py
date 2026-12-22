@@ -27,6 +27,7 @@ from pydantic import BaseModel, Field
 from voice_agent.call import Call
 from voice_agent.config import ROOT, ConfigError, Settings, load_businesses, load_script
 from voice_agent.llm import FakeLlm
+from voice_agent.numbers import SAY
 from voice_agent.record import Costs, Recorder
 from voice_agent.speech.pool import SpeechConfig, SpeechPool
 
@@ -88,11 +89,22 @@ class HangUp(BaseModel):
     token: str = Field(max_length=1000)
 
 
+class KeypadInput(BaseModel):
+    """Sent when the page has shown the keypad (no digits), and when the caller presses Done."""
+
+    model_config = {"extra": "forbid"}
+    token: str = Field(max_length=1000)
+    id: str = Field(max_length=32)
+    digits: str | None = Field(default=None, max_length=20)
+
+
 async def _render(pool, script) -> dict[str, bytes]:
-    audio = {}
-    for name, text in {"opening": script.opening, **script.lines}.items():
-        audio[name] = b"".join([pcm async for pcm in pool.speak(text)])
-    return audio
+    texts = {"opening": script.opening, **script.lines}
+    if script.captures_numbers:
+        before, after = texts.pop("number_check").split("{digits}")
+        # Digits are spoken as part of a counting sentence would be, so each is recorded alone with a comma's intonation.
+        texts |= {"number_check_before": before.strip(), "number_check_after": after.strip(" ,")} | {f"digit_{i}": f"{w}," for i, w in enumerate(SAY)}
+    return {name: b"".join([pcm async for pcm in pool.speak(text)]) for name, text in texts.items()}
 
 
 def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAPI:
@@ -183,7 +195,7 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
             raise HTTPException(400, "the call could not be set up") from None
         transport = SmallWebRTCTransport(webrtc_connection=connection, params=TransportParams(audio_in_enabled=True, audio_out_enabled=True))
         call = Call(call_id, "web", businesses[business_id], scripts[business_id], app.state.audio[business_id], app.state.cfg, app.state.pool,
-                    app.state.recorder, costs)
+                    app.state.recorder, costs, show=connection.send_app_message)
 
         async def run():
             try:
@@ -195,6 +207,20 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
 
         calls[call_id] = call, asyncio.create_task(run(), name=f"call-{call_id}")
         return {"sdp": answer["sdp"], "type": answer["type"]}
+
+    @app.post("/api/keypad")
+    async def keypad(body: KeypadInput):
+        _, call_id = tokens.check(body.token, expired_ok=True)  # the token starts one call; the keypad may open minutes later
+        if call_id not in calls:
+            raise HTTPException(409, "the keypad is closed")
+        call = calls[call_id][0]
+        if body.digits is None:
+            result = "shown" if call.keypad_shown(body.id) else "closed"
+        else:
+            result = call.keypad_digits(body.id, body.digits)
+        if result == "closed":
+            raise HTTPException(409, "the keypad is closed")
+        return {"result": result}
 
     @app.post("/api/hangup")
     async def hangup(body: HangUp):

@@ -78,14 +78,14 @@ def _stt_main(pipe, cfg):
     e = make_stt(cfg.stt, cfg.stt_threads, cfg.stt_options)
     warm = e.open()
     e.feed(warm, np.zeros(STT_RATE, "float32"))
-    e.finish(warm)
+    e.so_far(warm)
     pipe.send(("ready",))
     streams = {}
     while True:
         batch = [pipe.recv()]  # EOFError when the parent dies ends the process
         while len(batch) < 256 and pipe.poll():
             batch.append(pipe.recv())
-        fed, touched, ended = {}, {}, []
+        fed, touched, paused = {}, {}, []
         for kind, sid, turn, *data in batch:
             if kind == "close":
                 streams.pop(sid, None)
@@ -102,17 +102,16 @@ def _stt_main(pipe, cfg):
                     touched[id(s[1])] = s[1]
                 else:
                     e.feed(s[1], pcm)
-            if kind == "end":
-                del streams[sid]
+            if kind == "pause":
                 if e.batched:
-                    e.end(s[1])
+                    e.flush_silence(s[1])
                     touched[id(s[1])] = s[1]
-                    ended.append((sid, turn, s[1]))
+                    paused.append((sid, turn, s[1]))
                 else:
-                    pipe.send(("text", sid, turn, e.finish(s[1])))
+                    pipe.send(("text", sid, turn, e.so_far(s[1])))
         if e.batched:
             e.run(list(touched.values()))
-            for sid, turn, s in ended:
+            for sid, turn, s in paused:
                 pipe.send(("text", sid, turn, e.text(s)))
         pipe.send(("fed", fed))
 
@@ -263,14 +262,17 @@ class _Worker:
 
 
 class SttStream:
-    """One call's ear. Turns are numbered, so a late result can never be taken for the current turn."""
+    """One call's ear. One engine stream runs through a whole turn, however often the caller pauses (decision 31).
+
+    Turns are numbered, so a late result can never be taken for the current turn.
+    """
 
     def __init__(self, pool, call_id, worker):
         self._pool, self.call_id, self._worker = pool, call_id, worker
         self._sid = pool._next()
         self._turn, self._sent, self._buffer = 0, False, bytearray()
         self._lost: str | None = None  # why this turn's audio is incomplete
-        self._results: dict[int, asyncio.Future] = {}  # turns being flushed
+        self._waiting: list[tuple[int, asyncio.Future]] = []  # pauses being read, oldest first
         self.pending = 0  # bytes at the worker
         self.dropped = 0  # bytes dropped over the whole call
         pool._streams[self._sid] = self
@@ -298,37 +300,40 @@ class SttStream:
         self._lost = why
         logger.warning(f"call {self.call_id}: caller audio lost, {why}; {self.dropped} bytes dropped earlier in the call")
 
-    async def finish(self) -> str:
-        """The turn's final text. Raises SpeechLost if any of its audio was lost.
+    async def so_far(self) -> str:
+        """Everything heard in this turn up to now. Raises SpeechLost if any of the turn's audio was lost.
 
-        Audio fed from the moment this is called belongs to the next turn.
+        Call it when the caller pauses. The turn goes on: audio fed meanwhile is part of it.
         """
-        self._send("end", bytes(self._buffer))
-        turn, lost = self._turn, self._lost
-        self._turn, self._sent, self._lost = turn + 1, False, None
+        self._send("pause", bytes(self._buffer))
         self._buffer.clear()
-        if lost is not None:
-            raise SpeechLost(lost)
-        result = self._results[turn] = asyncio.get_running_loop().create_future()
+        if self._lost is not None:
+            raise SpeechLost(self._lost)
+        entry = self._turn, asyncio.get_running_loop().create_future()
+        self._waiting.append(entry)
         try:
-            return await asyncio.wait_for(result, FINISH_S)
+            return await asyncio.wait_for(entry[1], FINISH_S)
         except TimeoutError:
-            raise SpeechLost(f"no final text within {FINISH_S} s") from None
+            if entry[0] == self._turn:
+                self._lost = "the speech-to-text worker was too slow"
+            raise SpeechLost(f"no text within {FINISH_S} s") from None
         finally:
-            del self._results[turn]
+            if entry in self._waiting:
+                self._waiting.remove(entry)
 
-    def discard(self) -> None:
-        """Forget what this turn has heard so far. The worker drops the old audio when the next turn's arrives."""
+    def next_turn(self) -> None:
+        """What was heard so far belongs to a finished turn. The worker opens a fresh engine stream for what comes next."""
         self._buffer.clear()
         self._turn, self._sent, self._lost = self._turn + 1, False, None
 
     def _text(self, turn, text):
-        result = self._results.get(turn)
-        if result and not result.done():
-            result.set_result(text)
+        for entry in self._waiting:
+            if entry[0] == turn and not entry[1].done():
+                entry[1].set_result(text)
+                return
 
     def _fail(self, why):
-        for result in self._results.values():
+        for _, result in self._waiting:
             if not result.done():
                 result.set_exception(SpeechLost(why))
 

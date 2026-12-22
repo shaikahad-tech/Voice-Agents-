@@ -31,6 +31,7 @@ class Business:
     id: str
     name: str
     facts: str
+    order_digits: tuple[int, int] = (4, 11)  # how short and how long an order number can be
 
 
 @dataclass(frozen=True)
@@ -47,7 +48,7 @@ class Settings:
     llm_key: str = field(default="", repr=False)
     speech: str = "measured"  # the models chosen in P0.2, or "fake"
     prompt_version: str = "v1"
-    opening_version: str = "v1"
+    opening_version: str = "v2"  # v1 has no number lines, which switches number capture off
     record_audio: bool = False
     max_call_s: int = 600
     warn_before_s: int = 60
@@ -90,11 +91,15 @@ def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
     found = {}
     for path in sorted(folder.glob("*.toml")):
         data = tomllib.loads(path.read_text())
+        digits = data.pop("order_digits", [4, 11])
+        digits = [digits, digits] if isinstance(digits, int) else digits
+        if len(digits) != 2 or not all(isinstance(n, int) for n in digits) or not 4 <= digits[0] <= digits[1] <= 11:
+            raise ConfigError(f"{path.name}: order_digits must be a number, or a shortest and longest, from 4 to 11")
         if set(data) != {"id", "name", "facts"} or not all(isinstance(v, str) and v.strip() for v in data.values()):
-            raise ConfigError(f"{path.name} must have exactly id, name and facts, all non-empty text")
+            raise ConfigError(f"{path.name} must have id, name and facts, all non-empty text, and may have order_digits")
         if not re.fullmatch(r"[a-z0-9_-]{1,40}", data["id"]) or data["id"] in found:
             raise ConfigError(f"{path.name}: id must be unique and use only a-z, 0-9, - and _")
-        found[data["id"]] = Business(data["id"], data["name"].strip(), data["facts"].strip())
+        found[data["id"]] = Business(data["id"], data["name"].strip(), data["facts"].strip(), tuple(digits))
     if not found:
         raise ConfigError(f"no business files in {folder}")
     return found
@@ -107,17 +112,26 @@ class Script:
     system: str
     disclosure: str  # which opening variant: transcribed, recorded or neither
     opening: str
-    lines: dict[str, str]
+    lines: dict[str, str]  # number_check keeps its {digits} field, filled during the call
+
+    @property
+    def captures_numbers(self) -> bool:
+        return "number_check" in self.lines
+
+
+NUMBER_LINES = {"number_check", "number_yes_no", "number_retry", "number_wrong_length", "keypad_open", "keypad_thanks", "number_given_up"}
 
 
 def load_script(business: Business, settings: Settings, folder: Path = ROOT / "prompts/runtime") -> Script:
     fixed = tomllib.loads((folder / f"opening.{settings.opening_version}.toml").read_text())
     # Transcripts are always stored, so "neither" is never true here and must never be said.
     disclosure = "recorded" if settings.record_audio else "transcribed"
-    say = lambda text: fill(text, business_name=business.name)  # noqa: E731
-    missing = {"say_again", "llm_failed", "time_warning", "time_up"} - set(fixed["lines"])
+    say = lambda text, **more: fill(text, business_name=business.name, **more)  # noqa: E731
+    need = {"say_again", "llm_failed", "time_warning", "time_up"} | (NUMBER_LINES if NUMBER_LINES & set(fixed["lines"]) else set())
+    missing = need - set(fixed["lines"])
     if missing:
         raise ConfigError(f"opening.{settings.opening_version}.toml has no {', '.join(sorted(missing))}")
     system = fill((folder / f"system.{settings.prompt_version}.md").read_text().strip(), business_name=business.name,
                   business_facts=business.facts, call_notice=fixed["call_notice"][disclosure])
-    return Script(system, disclosure, say(fixed["opening"][disclosure]), {k: say(v) for k, v in fixed["lines"].items()})
+    lines = {k: say(v, digits="{digits}") if k == "number_check" else say(v) for k, v in fixed["lines"].items()}
+    return Script(system, disclosure, say(fixed["opening"][disclosure]), lines)

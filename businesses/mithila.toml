@@ -1,6 +1,7 @@
 # Fictional. Used for development and isolation tests.
 id = "mithila"
 name = "Mithila Home Store"
+order_digits = 6
 facts = """
 Online shop for furniture, bedding and kitchenware. Delivers across India.
 Customer support from 10 am to 7 pm, Monday to Saturday. Closed on Sunday.

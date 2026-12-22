@@ -59,7 +59,7 @@ class FakeStt:
             if v and v not in s:
                 s.append(v)
 
-    def finish(self, s):
+    def so_far(self, s):
         if texts := self.o.get("texts"):
             self.n = getattr(self, "n", -2) + 1  # the first call is the warm-up
             time.sleep(self.o.get("slow", 0))
@@ -109,9 +109,9 @@ class SherpaStt:
     def accept(self, s, x):
         s.accept_waveform(SR, x)
 
-    def end(self, s):
+    def flush_silence(self, s):
+        """Pushes out the last chunk. The stream stays open: to the model, the caller simply paused a little longer."""
         s.accept_waveform(SR, np.zeros(int(self.flush * SR), "float32"))
-        s.input_finished()
 
     def run(self, streams):
         """Decode everything that is ready, batching across streams."""
@@ -125,8 +125,8 @@ class SherpaStt:
         self.accept(s, x)
         self.run([s])
 
-    def finish(self, s):
-        self.end(s)
+    def so_far(self, s):
+        self.flush_silence(s)
         self.run([s])
         return self.text(s)
 
@@ -151,11 +151,11 @@ class MoonshineStt:
     def feed(self, s, x):
         s.add_audio(x.tolist(), SR)
 
-    def finish(self, s):
-        result = s.stop()
-        text = " ".join(line.text.strip() for line in result.lines) if result else ""
-        s.close()
-        return text.strip()
+    def so_far(self, s):
+        from moonshine_voice import Transcriber
+
+        result = s.update_transcription(Transcriber.MOONSHINE_FLAG_FORCE_UPDATE)
+        return " ".join(line.text.strip() for line in result.lines).strip() if result else ""
 
 
 def clauses(text, least=20):

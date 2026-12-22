@@ -1,6 +1,7 @@
 # Fictional. Used for development and isolation tests.
 id = "tarangini"
 name = "Tarangini Broadband"
+order_digits = 8
 facts = """
 Home internet provider in Pune and Nashik. Not available in other cities.
 Support by phone from 8 am to 10 pm, every day.

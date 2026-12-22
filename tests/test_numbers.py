@@ -39,7 +39,7 @@ def test_a_double_with_nothing_after_it_is_damaged():
     ("my phone is dead and the complaint number is 45771", Kind.ORDER, "45771"),
 ])
 def test_a_caller_giving_a_number_starts_capture(text, kind, digits):
-    k, h = wanted(text)
+    ((k, h),) = wanted(text)
     assert (k, h.digits) == (kind, digits)
 
 
@@ -48,7 +48,7 @@ def test_a_caller_giving_a_number_starts_capture(text, kind, digits):
     "the card ending 4521", "my internet is not working", "two or three times",
 ])
 def test_other_numbers_do_not(text):
-    assert wanted(text) is None
+    assert wanted(text) == []
 
 
 @pytest.mark.parametrize("text,yes", [
@@ -57,6 +57,34 @@ def test_other_numbers_do_not(text):
 ])
 def test_yes_and_no(text, yes):
     assert answer(text) is yes
+
+
+def test_a_named_number_that_was_not_heard_properly_still_starts_capture():
+    assert wanted("my order number is 45")[0][1].digits == "45"
+    assert wanted("my order number is", damaged=True) == [(Kind.ORDER, None)]
+    assert wanted("my phone number is 98450", damaged=True) == [(Kind.PHONE, None)]
+    assert wanted("where is my order", damaged=True) == []
+
+
+def test_two_numbers_in_one_turn():
+    got = wanted("order number 45771 and my phone number is 98450 12345")
+    assert [(k, h.digits) for k, h in got] == [(Kind.ORDER, "45771"), (Kind.PHONE, "9845012345")]
+
+
+@pytest.mark.parametrize("text", ["let me talk to a person", "skip it", "I don't remember", "never mind"])
+def test_the_caller_can_always_stop(text):
+    for steps in ([], ["no"], ["no", "no"]):
+        c, _ = start()
+        for s in steps:
+            c.turn(s)
+        assert c.turn(text) is Say.GAVE_UP and c.step is Step.GAVE_UP and c.number == ""
+
+
+def test_speech_while_the_keypad_is_open_is_answered_once():
+    c, _ = start()
+    c.turn("no")
+    c.turn("no")
+    assert c.turn("four five") is Say.KEYPAD and c.turn("four five") is None and c.step is Step.KEYPAD
 
 
 def test_formats():
@@ -74,14 +102,14 @@ def test_grouping():
 
 
 def start(text="my order number is 45771", keypad=True, fmt=None):
-    kind, h = wanted(text)
+    ((kind, h),) = wanted(text)
     c = Capture(kind, fmt or Format(), keypad)
     return c, c.start(h)
 
 
 def test_yes_confirms():
     c, say = start()
-    assert say is Say.READ_BACK and c.number == "45771"
+    assert say is Say.CHECK and c.number == "45771"
     assert c.turn("yes that's right") is None
     assert c.step is Step.DONE and c.number == "45771" and c.by == "voice"
 
@@ -89,7 +117,7 @@ def test_yes_confirms():
 def test_no_leads_to_one_spoken_retry_then_the_keypad():
     c, _ = start()
     assert c.turn("no") is Say.RETRY and c.number == ""
-    assert c.turn("four five seven one two") is Say.READ_BACK
+    assert c.turn("four five seven one two") is Say.CHECK
     assert c.turn("that's not right") is Say.KEYPAD and c.step is Step.KEYPAD
     for bad in ("", "12", "4577a", "123456789012", "45 771"):
         assert c.keys(bad) is False and c.step is Step.KEYPAD
@@ -99,12 +127,12 @@ def test_no_leads_to_one_spoken_retry_then_the_keypad():
 def test_without_a_keypad_it_gives_up_honestly():
     c, _ = start(keypad=False)
     c.turn("no")
-    assert c.turn("I don't remember") is Say.GAVE_UP and c.step is Step.GAVE_UP and c.number == ""
+    assert c.turn("it is written somewhere") is Say.GAVE_UP and c.step is Step.GAVE_UP and c.number == ""
 
 
 def test_a_correction_is_read_back_never_just_accepted():
     c, _ = start()
-    assert c.turn("no it's four five double seven two") is Say.READ_BACK and c.number == "45772" and c.step is Step.CONFIRM
+    assert c.turn("no it's four five double seven two") is Say.CHECK and c.number == "45772" and c.step is Step.CONFIRM
     assert c.turn("no it's 45773") is Say.KEYPAD
 
 
@@ -117,7 +145,7 @@ def test_repeating_the_same_number_is_a_yes():
 @pytest.mark.parametrize("reply", ["", "hmm", "what did you say"])
 def test_silence_is_never_a_yes(reply):
     c, _ = start()
-    assert c.turn(reply) is Say.UNCLEAR and c.step is Step.CONFIRM
+    assert c.turn(reply) is Say.YES_NO and c.step is Step.CONFIRM
     assert c.turn(reply) is Say.RETRY and c.number == ""
 
 

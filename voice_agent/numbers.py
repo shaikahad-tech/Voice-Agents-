@@ -13,7 +13,7 @@ TENS = {w: str(i + 2) for i, w in enumerate("twenty thirty forty fifty sixty sev
 REPEAT = {"double": 2, "triple": 3}
 SOUNDS_LIKE = {"to": "2", "too": "2", "for": "4", "ate": "8", "o": "0", "won": "1", "tree": "3"}  # read as digits only between digits
 FILLER = {"uh", "um", "umm", "hmm", "ah", "er", "and", "then", "dash", "hyphen", "space", "plus"}
-WORD = re.compile(r"[a-z]+(?:'[a-z]+)?|\d+", re.I)
+WORD = re.compile(r"[a-z]+(?:'[a-z]+)?|[0-9]+", re.I)  # not \\d, which also matches digits of other scripts
 SAY = list(UNITS)[:10]
 
 MONEY = re.compile(r"^\W*(?:rupees?|rs|lakhs?|crores?|thousand|hundred|percent|days?|years?|months?|minutes?|hours?|am|pm|mbps|degrees?)\b", re.I)
@@ -98,25 +98,33 @@ class Format:
         """The number in its stored form, or None if it cannot be right."""
         if kind is Kind.PHONE:
             digits = digits[2:] if len(digits) == 12 and digits.startswith("91") else digits[1:] if len(digits) == 11 and digits[0] == "0" else digits
-            return digits if re.fullmatch(r"[6-9]\d{9}", digits) else None
-        return digits if digits.isdigit() and self.order_min <= len(digits) <= self.order_max else None
+            return digits if re.fullmatch(r"[6-9][0-9]{9}", digits) else None
+        return digits if re.fullmatch(r"[0-9]+", digits) and self.order_min <= len(digits) <= self.order_max else None
 
 
-def wanted(text: str) -> tuple[Kind, Heard] | None:
-    """The order or phone number a caller has just given, if any (decision 29)."""
+NAMES_NUMBER = re.compile(
+    r"\b(?:order|booking|ticket|invoice|complaint|customer|account|reference|phone|mobile|contact)(?: id| no| number| num)\b", re.I)
+
+
+def wanted(text: str, damaged=False) -> list[tuple[Kind, Heard | None]]:
+    """The order and phone numbers a caller has just given (decisions 29 and 32). None instead of a number: named, but not usable."""
+    out = []
     for h in find(text):
         before, after = text[: h.start], text[h.end :]
-        if len(h.digits) < 4 and not (h.damaged and (ORDER.search(before) or PHONE.search(before))):
-            continue
+        near = " ".join(before.split()[-8:])
+        phone, order = PHONE.search(near), ORDER.search(near)
         if MONEY.match(after) or BEFORE_OTHER.search(before):
             continue
-        near = " ".join(before.split()[-8:])
-        said_phone, said_order = PHONE.search(near), ORDER.search(near)
-        if said_phone and (not said_order or said_phone.end() > said_order.end()):
-            return Kind.PHONE, h
-        looks_phone = not said_order and Format().clean(Kind.PHONE, h.digits) is not None
-        return (Kind.PHONE if looks_phone else Kind.ORDER), h
-    return None
+        if len(h.digits) < 4 and not h.damaged and not NAMES_NUMBER.search(near):
+            continue
+        if phone and (not order or phone.end() > order.end()):
+            kind = Kind.PHONE
+        else:
+            kind = Kind.PHONE if not order and Format().clean(Kind.PHONE, h.digits) else Kind.ORDER
+        out.append((kind, None if damaged else h))
+    if not out and damaged and (m := NAMES_NUMBER.search(text)):
+        out.append((Kind.PHONE if PHONE.search(m.group()) else Kind.ORDER, None))
+    return out
 
 
 def answer(text: str) -> bool | None:
@@ -156,13 +164,20 @@ class Step(Enum):
 
 
 class Say(Enum):
-    READ_BACK = "number_check"
-    UNCLEAR = "number_unclear"
+    """The line to play. Values are the names in opening.v2.toml."""
+
+    CHECK = "number_check"
+    YES_NO = "number_yes_no"
     RETRY = "number_retry"
-    WRONG_LENGTH = "number_length"
+    WRONG_LENGTH = "number_wrong_length"
     KEYPAD = "keypad_open"
-    ACCEPTED = "keypad_thanks"
-    GAVE_UP = "number_gave_up"
+    THANKS = "keypad_thanks"
+    GAVE_UP = "number_given_up"
+
+
+STOP = re.compile(
+    r"\b(?:person|human|agent|someone|somebody|operator|representative|manager|supervisor)\b"
+    r"|\b(?:skip|leave it|forget it|never ?mind|stop|don't have (?:it|the number)|don't (?:know|remember))\b", re.I)
 
 
 class Capture:
@@ -171,14 +186,14 @@ class Capture:
     def __init__(self, kind: Kind, fmt: Format, keypad: bool):
         self.kind, self.fmt, self._keypad = kind, fmt, keypad
         self.step, self.number = Step.CONFIRM, ""
-        self.misses, self.exchanges, self._unclear, self.by = 0, 0, False, ""
+        self.misses, self.exchanges, self._unclear, self._reminded, self.by = 0, 0, False, False, ""
 
     def _offer(self, heard: Heard | None, damaged: bool) -> Say:
         number = None if heard is None or heard.damaged or damaged else self.fmt.clean(self.kind, heard.digits)
         if number is None:
             return self._miss(Say.WRONG_LENGTH if heard and not heard.damaged and not damaged else Say.RETRY)
         self.step, self.number, self._unclear = Step.CONFIRM, number, False
-        return Say.READ_BACK
+        return Say.CHECK
 
     def _miss(self, why: Say) -> Say:
         self.number, self._unclear = "", False
@@ -192,16 +207,21 @@ class Capture:
         self.step = Step.GAVE_UP
         return Say.GAVE_UP
 
-    def start(self, heard: Heard, damaged=False) -> Say:
-        return self._offer(heard, damaged)
+    def start(self, heard: Heard | None) -> Say:
+        return self._offer(heard, damaged=False)
 
     def turn(self, text: str, damaged=False) -> Say | None:
         """The caller spoke. damaged: some of their speech gave no words."""
         self.exchanges += 1
+        if STOP.search(text) and self.step is not Step.DONE:
+            return self.close()
         numbers = [h for h in find(text) if len(h.digits) >= 4 or h.damaged]
         said = max(numbers, key=lambda h: len(h.digits), default=None)
         if self.step is Step.RETRY:
             return self._offer(said, damaged)
+        if self.step is Step.KEYPAD and not self._reminded:
+            self._reminded = True
+            return Say.KEYPAD
         if self.step is not Step.CONFIRM:
             return None
         if said:  # "no, it's 4 4 7 1": a correction, which uses up the spoken retry
@@ -217,7 +237,7 @@ class Capture:
             return self._accept("voice")
         if reply is None and not self._unclear:
             self._unclear = True
-            return Say.UNCLEAR
+            return Say.YES_NO
         return self._miss(Say.RETRY)
 
     def _accept(self, by) -> None:
@@ -233,6 +253,6 @@ class Capture:
         return True
 
     def close(self) -> Say:
-        """The keypad failed, or the caller did not use it."""
-        self.step = Step.GAVE_UP
+        """The caller wants to stop, or the keypad failed."""
+        self.step, self.number = Step.GAVE_UP, ""
         return Say.GAVE_UP

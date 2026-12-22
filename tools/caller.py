@@ -61,14 +61,17 @@ class Voice(MediaStreamTrack):
 
 
 class Caller:
-    def __init__(self, base, business, silent_gaps=False):
-        self.base, self.business = base, business
+    def __init__(self, base, business, silent_gaps=False, screen=True):
+        self.base, self.business, self._screen = base, business, screen
+        self.messages = []  # what the server sent to the screen
         self.voice, self.sounds = Voice(silent_gaps), []  # (time, seconds) of every audible stretch received
         self.closed = asyncio.Event()
 
     async def __aenter__(self):
         self.pc = RTCPeerConnection(RTCConfiguration(iceServers=[]))
         self.pc.addTrack(self.voice)
+        if self._screen:
+            self.pc.createDataChannel("screen").on("message", lambda m: self.messages.append(json.loads(m)))
 
         @self.pc.on("track")
         def on_track(track):
@@ -93,6 +96,20 @@ class Caller:
         await self.pc.close()
         self._listener.cancel()
         await asyncio.gather(self._listener, return_exceptions=True)
+
+    async def keypad(self, timeout=10.0):
+        """Wait for the server to open the keypad, and return its ID."""
+        end = now() + timeout
+        while now() < end:
+            if self.messages and self.messages[-1].get("open"):
+                return self.messages[-1]["id"]
+            await asyncio.sleep(0.02)
+        return None
+
+    async def press(self, opening, digits=None, token=None):
+        async with httpx.AsyncClient(base_url=self.base) as http:
+            body = {"token": token or self.token, "id": opening} | ({} if digits is None else {"digits": digits})
+            return await http.post("/api/keypad", json=body)
 
     async def _listen(self, track):
         try:

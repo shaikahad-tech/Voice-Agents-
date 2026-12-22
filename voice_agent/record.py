@@ -20,7 +20,7 @@ class Turn:
     business: str
     channel: str
     turn: int
-    kind: str  # opening, reply, fixed_line, call_end
+    kind: str  # opening, reply, fixed_line, capture, call_end
     caller: str = ""
     agent: str = ""  # only what the caller heard
     ms: dict[str, float] = field(default_factory=dict)
@@ -33,6 +33,7 @@ class Turn:
     rupees: float | None = 0.0  # None when it cannot be known
     simulated: bool = False
     errors: list[str] = field(default_factory=list)
+    capture: dict | None = None  # for kind "capture": how an order or phone number was obtained
     at: float = field(default_factory=time.time)
 
 

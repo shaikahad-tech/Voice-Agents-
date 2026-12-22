@@ -33,3 +33,4 @@
 | 29 | 2026-12-23 | Code starts number capture when a caller's turn holds a number of 4 or more digits that is not money, a date or a postal code | Keeps the LLM out of it, as SPEC 6 asks |
 | 30 | 2026-12-23 | One exception to P1.2 item 7: the browser may also send keypad digits, on its own route with the call's token, only while the server has the keypad open for that call | The keypad needs a way in; nothing else changes |
 | 31 | 2026-12-23 | One speech-to-text stream runs through the caller's whole turn. At a pause it is flushed with silence and read, not closed | Restarting at each pause hears every slowly spoken digit alone, and Nemotron returned nothing for 37 of 80 real single digits |
+| 32 | 2026-12-23 | A turn that names an order or phone number but has under 4 digits, or was damaged, also starts capture, at the retry | Decision 29 alone would let the worst mishearings slip past to the LLM |

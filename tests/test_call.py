@@ -135,7 +135,7 @@ def test_secrets_reach_neither_the_llm_nor_the_records(tmp_path, capfd):
             assert secret not in kept
         assert rows[2]["caller"] == texts[2] and "45771" in seen and "560034" in seen
 
-    serve(tmp_path, t, texts)
+    serve(tmp_path, t, texts, opening_version="v1")  # without number capture, so the third sentence goes straight to the LLM
     logs = "".join(capfd.readouterr())
     assert "482913" not in logs and "45771" not in logs and "How else can I help" not in logs
 
@@ -243,6 +243,134 @@ def test_a_caller_whose_phone_sends_nothing_while_quiet(tmp_path):
         assert [r["errors"] for r in await rig.records("reply", 2)] == [[], []]
 
     serve(tmp_path, t)
+
+
+async def says(c, times=1):
+    for _ in range(times):
+        assert await c.ask(SPEECH) is not None
+        await c.quiet()
+
+
+ORDER = "where is my order number four five double seven one two"  # 457712; Mithila's order numbers have six digits
+
+
+def test_a_number_is_read_back_and_only_the_confirmed_one_reaches_the_llm(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await says(c)
+            assert await rig.seen() == []  # nothing until the caller has said yes
+            await says(c)
+        (request,) = await rig.seen()
+        assert request["messages"][-1] == {"role": "user", "content": "where is my order number 457712"}
+        assert "I heard" not in json.dumps(request) and "double" not in json.dumps(request["messages"][1:])
+        line, capture, reply = [r for r in await rig.records(wait=4) if r["kind"] in ("fixed_line", "capture", "reply")]
+        assert line["agent"].startswith("I heard four five seven, seven one two, is that right?")
+        assert capture["capture"].pop("seconds") < 20
+        assert capture["capture"] == {"type": "order", "result": "confirmed", "by": "voice", "misses": 0, "exchanges": 1}
+        assert reply["caller"] == "where is my order number 457712"
+
+    serve(tmp_path, t, [ORDER, "yes that's right"])
+
+
+def test_two_misses_open_the_keypad_and_it_accepts_only_the_right_input(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c, Caller(rig.base, "tarangini") as other:
+            await asyncio.gather(opened(c), opened(other))
+            assert (await c.press("anything", "457712")).status_code == 409  # closed
+            await says(c, 2)  # wrong number, "no"
+            c.voice.say(SPEECH)  # wrong length again
+            opening = await c.keypad()
+            assert opening and c.messages[-1]["kind"] == "order"
+            assert (await c.press(opening, "457712")).status_code == 409  # not shown yet
+            assert (await c.press(opening)).json() == {"result": "shown"}
+            assert await c.hear(now()) is not None
+            await c.quiet()
+            assert (await c.press(opening, "4577")).json() == {"result": "wrong"}
+            assert (await other.press(opening, "457712")).status_code == 409
+            assert (await c.press("0" * 16, "457712")).status_code == 409
+            assert (await c.press(opening, "1" * 21)).status_code == 422
+            assert (await c.press(opening, "457712", token="x.y")).status_code == 401
+            assert await rig.seen() == []
+            assert (await c.press(opening, "457712")).json() == {"result": "accepted"}
+            assert (await c.press(opening, "999999")).status_code == 409  # closed again
+            await c.hear(now())
+            await c.quiet(1.2)
+            assert c.messages[-1] == {"type": "keypad", "open": False, "id": opening}
+        assert [r["messages"][-1]["content"] for r in await rig.seen()] == ["where is my order number 457712"]
+        (row,) = await rig.records("capture")
+        assert row["capture"]["by"] == "keypad" and row["business"] == "mithila" and "4577" not in json.dumps(row)
+
+    serve(tmp_path, t, ["where is my order number 457711", "no that's wrong", "4577", "hello"])
+
+
+@pytest.mark.parametrize("bad", ["45771a", "４５７７１２", "-45771", "457 712"])
+def test_the_keypad_takes_nothing_but_digits(tmp_path, bad):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await says(c, 1)
+            c.voice.say(SPEECH)
+            opening = await c.keypad()
+            await c.press(opening)
+            for _ in range(2):
+                assert (await c.press(opening, bad)).json() == {"result": "wrong"}
+            assert (await c.press(opening, bad)).status_code == 409  # three tries, then it gives up
+            assert await c.hear(now()) is not None
+            await c.quiet()
+        assert await rig.seen() == []
+        assert (await rig.records("capture"))[0]["capture"]["result"] == "gave_up"
+
+    serve(tmp_path, t, ["my order number is 45", "4577"])
+
+
+def test_without_a_working_screen_the_caller_is_told_honestly(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila", screen=False) as c:
+            await opened(c)
+            await says(c, 1)
+            assert await c.ask(SPEECH) < 3
+            await c.quiet()
+        assert await rig.seen() == []
+        rows = await rig.records()
+        assert any("couldn't get that number" in r["agent"] for r in rows)
+        assert (await rig.records("capture"))[0]["capture"]["result"] == "gave_up"
+
+    serve(tmp_path, t, ["my order number is 45", "4577"])
+
+
+def test_a_dead_voice_worker_does_not_stop_the_read_back(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            os.kill(rig.app.state.pool._tts[0].pid, signal.SIGKILL)
+            assert await c.ask(SPEECH) < 2
+            await c.quiet()
+        assert "four five seven" in (await rig.records("fixed_line"))[0]["agent"]
+
+    serve(tmp_path, t, [ORDER])
+
+
+def test_secrets_said_during_capture_are_still_removed(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await says(c, 3)
+        kept = json.dumps(await rig.records()) + json.dumps(await rig.seen())
+        assert "4532" not in kept and "482913" not in kept and "[removed]" in kept
+
+    serve(tmp_path, t, [ORDER, "my card number is 4532015112830366", "the otp is 482913"])
+
+
+def test_the_old_opening_file_switches_capture_off(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await says(c)
+        assert (await rig.seen())[0]["messages"][-1]["content"] == ORDER
+        assert await rig.records("capture", 0) == []
+
+    serve(tmp_path, t, [ORDER], opening_version="v1")
 
 
 def test_time_limit_warns_then_ends_the_call(tmp_path):

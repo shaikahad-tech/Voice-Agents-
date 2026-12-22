@@ -22,20 +22,26 @@ from pipecat.utils.time import time_now_iso8601
 
 from voice_agent.speech.pool import FINISH_S, OUT_RATE, SpeechLost, SpeechPool, SttStream
 
-# Stand in for a piece of speech with no usable text. Pipecat ends a turn only once it has text, so these keep a damaged or
-# empty turn from hanging for seconds. Private-use characters: no speech engine can produce them.
-LOST, EMPTY = "\ue000", "\ue001"
+# What the transcript frame carries. Pipecat ends a turn only once it has text, so every pause must send some; the words
+# themselves go to on_text, because each pause gives the whole turn so far and Pipecat would join the versions together.
+HEARD = "\ue000"  # private use: no speech engine can produce it
 
 
 class PoolSTT(STTService):
+    """on_text(text, added) gets the whole turn so far, or None if any of it was lost. added: whether this stretch gave new words."""
+
     def __init__(self, stream: SttStream, on_text):
         super().__init__(ttfs_p99_latency=FINISH_S, settings=STTSettings(model="pool", language=None))
-        self._stream, self._on_text, self._deaf = stream, on_text, False
+        self._stream, self._on_text, self._deaf, self._before = stream, on_text, False, ""
+
+    def next_turn(self):
+        self._stream.next_turn()
+        self._before = ""
 
     async def process_frame(self, frame: Frame, direction: FrameDirection):
         if isinstance(frame, UserMuteStartedFrame):
             self._deaf = True
-            self._stream.discard()
+            self.next_turn()
         elif isinstance(frame, UserMuteStoppedFrame):
             self._deaf = False
         await super().process_frame(frame, direction)
@@ -51,18 +57,19 @@ class PoolSTT(STTService):
     async def _handle_vad_user_stopped_speaking(self, frame: VADUserStoppedSpeakingFrame):
         await super()._handle_vad_user_stopped_speaking(frame)
         if not self._deaf:
-            self.create_task(self._finish(), "stt-finish")  # audio keeps flowing while the last chunk is flushed
+            self.create_task(self._read(), "stt-read")  # audio keeps flowing while the last chunk is flushed
 
-    async def _finish(self):
+    async def _read(self):
         try:
-            text = await self._stream.finish() or EMPTY
+            text = await self._stream.so_far()
+            self._on_text(text, text != self._before)
+            self._before = text
         except SpeechLost:
-            text = LOST
-        self._on_text()
-        if not self._user_speaking:  # if they went on, this is only the first piece and must not end the turn
+            self._on_text(None, False)
+        if not self._user_speaking:  # if they went on, this is only part of it and must not end the turn
             self.request_finalize()
             self.confirm_finalize()
-        await self.push_frame(TranscriptionFrame(text, self._user_id, time_now_iso8601()))
+        await self.push_frame(TranscriptionFrame(HEARD, self._user_id, time_now_iso8601()))
 
 
 class PoolTTS(TTSService):

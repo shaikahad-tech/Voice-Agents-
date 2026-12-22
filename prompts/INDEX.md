@@ -9,3 +9,5 @@
 | [runtime/system.v1.md](runtime/system.v1.md) | runtime | Live system prompt | v1 | Approved for integration 2026-12-23 | Behaviour NOT RUN (needs a real LLM) |
 | [runtime/opening.v1.toml](runtime/opening.v1.toml) | runtime | Opening line, disclosure and fixed lines | v1 | Approved for integration 2026-12-23 | NOT RUN |
 | [runtime/scenarios.v1.toml](runtime/scenarios.v1.toml) | test | 31 scored scenarios for the system prompt | v1 | Approved for integration 2026-12-23 | Pattern self-check only |
+| [build/p1.3-spoken-numbers.v1.md](build/p1.3-spoken-numbers.v1.md) | build | Read-back, digit retry and keypad for order and phone numbers | v1 | APPROVED 2026-12-23 | In progress |
+| [runtime/opening.v2.toml](runtime/opening.v2.toml) | runtime | v1 plus the number and keypad lines; the default | v2 | Approved for integration 2026-12-23 | Audio NOT RUN |

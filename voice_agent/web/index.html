@@ -13,6 +13,14 @@
   button { min-width: 9rem; font-weight: 600; cursor: pointer; background: #14532d; color: #fff; border-color: #14532d; }
   button.end { background: #991b1b; border-color: #991b1b; }
   button:disabled { opacity: .6; cursor: default; }
+  #keypad { border: 1px solid GrayText; border-radius: .75rem; padding: 1rem; margin-top: 1.25rem; max-width: 17rem; }
+  #keypad[hidden] { display: none; }
+  #keypad input { font: 600 1.4rem/1.4 ui-monospace, monospace; letter-spacing: .08em; width: 100%; box-sizing: border-box; padding: .4rem .6rem; }
+  #keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .75rem; }
+  #keys button { min-width: 0; min-height: 3rem; background: ButtonFace; color: ButtonText; border-color: GrayText; }
+  #keys button.done { background: #14532d; color: #fff; border-color: #14532d; }
+  #wrong { color: #b91c1c; min-height: 1.5em; margin: .4rem 0 0; }
+  @media (prefers-color-scheme: dark) { #wrong { color: #fca5a5; } }
   :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
 </style>
 <h1>Test call</h1>
@@ -20,6 +28,12 @@
 <select id="business"></select>
 <button id="call">Start call</button>
 <p id="status" role="status">Choose a business, then start the call. Your browser will ask for the microphone.</p>
+<form id="keypad" hidden aria-labelledby="keypad-label">
+  <label id="keypad-label" for="digits">Enter your number</label>
+  <input id="digits" inputmode="none" autocomplete="off" maxlength="14" aria-describedby="wrong">
+  <p id="wrong" role="alert"></p>
+  <div id="keys" role="group" aria-label="Keypad"></div>
+</form>
 <audio id="agent" autoplay></audio>
 <script>
 const $ = id => document.getElementById(id);
@@ -40,8 +54,53 @@ function show(text, inCall) {
   $("business").disabled = inCall;
 }
 
+let opening;
+for (const k of ["1", "2", "3", "4", "5", "6", "7", "8", "9", "Delete", "0", "Done"]) {
+  const b = document.createElement("button");
+  b.type = k === "Done" ? "submit" : "button";
+  b.textContent = k;
+  if (k === "Done") b.className = "done";
+  else b.onclick = () => { $("digits").value = k === "Delete" ? $("digits").value.slice(0, -1) : ($("digits").value + k).slice(0, 14); };
+  $("keys").append(b);
+}
+$("digits").oninput = () => { $("digits").value = $("digits").value.replace(/[^0-9]/g, ""); };
+
+function closeKeypad() {
+  if ($("keypad").hidden) return;
+  const hadFocus = $("keypad").contains(document.activeElement);
+  opening = undefined;
+  $("digits").value = $("wrong").textContent = "";
+  $("keypad").hidden = true;
+  if (hadFocus) $("call").focus();
+}
+
+async function onServerMessage(e) {
+  let m;
+  try { m = JSON.parse(e.data); } catch { return; }
+  if (m.type !== "keypad") return;
+  if (!m.open) { if (m.id === opening) closeKeypad(); return; }
+  opening = m.id;
+  $("keypad-label").textContent = m.kind === "phone" ? "Enter your 10 digit phone number" : "Enter your order number";
+  $("digits").value = $("wrong").textContent = "";
+  $("keypad").hidden = false;
+  $("digits").focus();
+  await post("/api/keypad", { token, id: opening }).catch(closeKeypad);
+}
+
+$("keypad").onsubmit = async e => {
+  e.preventDefault();
+  const digits = $("digits").value;
+  if (!digits) { $("wrong").textContent = "Enter the number first."; return; }
+  try {
+    const { result } = await post("/api/keypad", { token, id: opening, digits });
+    if (result === "wrong") { $("wrong").textContent = "That is not the right number of digits. Check it and press Done again."; $("digits").focus(); }
+    else closeKeypad();
+  } catch { closeKeypad(); }
+};
+
 function end(text) {
   if (!pc) return;
+  closeKeypad();
   if (token) navigator.sendBeacon("/api/hangup", new Blob([JSON.stringify({ token })], { type: "application/json" }));
   pc.close();
   mic?.getTracks().forEach(t => t.stop());
@@ -56,6 +115,7 @@ async function start() {
     pc = new RTCPeerConnection();
     mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     pc.addTrack(mic.getAudioTracks()[0], mic);
+    pc.createDataChannel("screen").onmessage = onServerMessage;  // the server uses it to open and close the keypad
     pc.ontrack = e => { $("agent").srcObject = new MediaStream([e.track]); };
     const mine = pc;
     pc.onconnectionstatechange = () => {

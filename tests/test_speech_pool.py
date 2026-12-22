@@ -50,28 +50,64 @@ def test_calls_stay_separate_and_turns_leave_nothing_over():
             for _ in range(3):
                 a.feed(say(i))
                 b.feed(say(1000 + i))
-            assert await asyncio.gather(a.finish(), b.finish()) == [str(i), str(1000 + i)]
+            assert await asyncio.gather(a.so_far(), b.so_far()) == [str(i), str(1000 + i)]
+            a.next_turn()
+            b.next_turn()
         a.feed(b"\x05\x00" * 10)  # shorter than one chunk
-        assert await a.finish() == "5"
-        assert await a.finish() == ""
+        assert await a.so_far() == "5"
+        a.next_turn()
+        assert await a.so_far() == ""
 
     run(t)
 
 
-def test_audio_fed_during_a_flush_belongs_to_the_next_turn():
+def test_a_pause_does_not_end_the_turn():
     async def t(pool):
         s = pool.listen("a")
         for i in range(1, 6):
             s.feed(say(i))
-        first = asyncio.create_task(s.finish())
-        for i in range(6, 16):
+        first = asyncio.create_task(s.so_far())
+        for i in range(6, 16):  # the caller goes on while the pause is being read
             await asyncio.sleep(0.02)
             s.feed(say(i))
-        assert first.done() is False  # the flush really was still running
+        assert not first.done()
         assert await first == "1 2 3 4 5"
-        assert await s.finish() == "6 7 8 9 10 11 12 13 14 15"
+        assert await s.so_far() == "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"
 
     run(t, stt_options={"slow": 0.4})
+
+
+def test_audio_after_the_turn_ends_belongs_to_the_next():
+    async def t(pool):
+        s = pool.listen("a")
+        s.feed(say(1))
+        first = asyncio.create_task(s.so_far())
+        await asyncio.sleep(0.05)
+        s.next_turn()
+        s.feed(say(2))
+        assert await first == "1"
+        assert await s.so_far() == "2"
+
+    run(t, stt_options={"slow": 0.2})
+
+
+def test_a_loss_damages_the_whole_turn():
+    async def t(pool):
+        s = pool.listen("a")
+        s.feed(say(1))
+        assert await s.so_far() == "1"
+        os.kill(pool._stt[0].pid, signal.SIGKILL)
+        await asyncio.sleep(0.3)
+        await healthy(pool)
+        s.feed(say(2))
+        for _ in range(2):
+            with pytest.raises(SpeechLost):  # "2" alone would look like a complete turn
+                await s.so_far()
+        s.next_turn()
+        s.feed(say(3))
+        assert await s.so_far() == "3"
+
+    run(t)
 
 
 def test_killed_stt_worker_fails_every_open_turn_then_recovers():
@@ -79,7 +115,7 @@ def test_killed_stt_worker_fails_every_open_turn_then_recovers():
         a, b, quiet = pool.listen("a"), pool.listen("b"), pool.listen("quiet")
         a.feed(say(1))
         b.feed(say(2))
-        flushing = asyncio.create_task(a.finish())
+        flushing = asyncio.create_task(a.so_far())
         await asyncio.sleep(0.05)
         t0 = time.monotonic()
         os.kill(pool._stt[0].pid, signal.SIGKILL)
@@ -88,11 +124,13 @@ def test_killed_stt_worker_fails_every_open_turn_then_recovers():
         assert time.monotonic() - t0 < 0.5  # noticed from the process, not from a timeout
         assert not pool.healthy()
         with pytest.raises(SpeechLost):
-            await b.finish()
+            await b.so_far()
         await healthy(pool)
+        a.next_turn()
+        b.next_turn()
         for s, v in ((a, 3), (b, 4), (quiet, 5)):
             s.feed(say(v))
-            assert await s.finish() == str(v)
+            assert await s.so_far() == str(v)
 
     run(t, stt_options={"slow": 0.3})
 
@@ -107,12 +145,13 @@ def test_stalled_stt_worker_drops_audio_within_a_limit_and_is_replaced(monkeypat
         assert s.pending <= P.MAX_PENDING_S * 32000
         assert s.dropped > 5 * 32000
         with pytest.raises(SpeechLost, match="fell behind"):
-            await s.finish()
+            await s.so_far()
         await asyncio.sleep(P.STUCK_S + 0.5)
         await healthy(pool)
+        s.next_turn()
         assert pool._stt[0].pid != pid
         s.feed(say(9))
-        assert await s.finish() == "9"
+        assert await s.so_far() == "9"
 
     run(t, stt_options={"stall_on": 7})
 
@@ -122,11 +161,12 @@ def test_slow_final_text_is_an_error_not_a_hang_and_is_never_used_later():
         s = pool.listen("a")
         s.feed(say(1))
         t0 = time.monotonic()
-        with pytest.raises(SpeechLost, match="no final text"):
-            await s.finish()
+        with pytest.raises(SpeechLost, match="no text within"):
+            await s.so_far()
         assert time.monotonic() - t0 < P.FINISH_S + 0.2
+        s.next_turn()
         s.feed(say(2))  # the late "1" arrives while this turn is being flushed
-        assert await s.finish() == "2"
+        assert await s.so_far() == "2"
 
     run(t, stt_options={"slow": 1.5, "slow_on": 1})
 
