@@ -51,7 +51,7 @@ UPSET = re.compile(
     r"\b(?:useless|pathetic|ridiculous|terrible|horrible|worst|fed up|sick of|tired of|frustrat\w+|angry|cheat(?:ed|ing|ers?)|fraud|nonsense|waste of|nobody (?:is )?(?:help|listen|answer|pick)\w*"
     r"|(?:third|fourth|fifth|tenth|many|several|so many|hundred) times?)\b", re.I)
 PAYMENT = re.compile(
-    r"\b(?:charged (?:me )?(?:twice|double|extra|wrong\w*)|(?:money|amount|payment)(?: \w+){0,3} (?:deducted|debited|failed|stuck|gone|not (?:received|credited|refunded))"
+    r"\b(?:charged (?:me )?(?:twice|double|extra|wrong\w*)|(?:money|amount|payment|bill|rupees|upi)(?: \w+){0,3} (?:taken|cut|gone|charged|paid)(?: \w+){0,2} (?:twice|two times|double|again|extra)|(?:money|amount|payment)(?: \w+){0,3} (?:deducted|debited|failed|stuck|gone|not (?:received|credited|refunded))"
     r"|(?:deducted|debited)|paid (?:twice|two times)|double (?:payment|charge)|refund (?:not|hasn't|has not|still)|(?:where|when)(?:'s| is| will)?(?: \w+){0,3} (?:my )?refund)\b", re.I)
 LEGAL = re.compile(r"\b(?:consumer (?:court|forum)|court|lawyer|advocate|legal (?:action|notice)|sue|police(?: complaint)?)\b", re.I)
 TICKET = re.compile(

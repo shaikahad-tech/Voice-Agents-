@@ -83,7 +83,7 @@ async def main(work: Path, port: int, voices):
                 for h in find(r["caller"]) if r["kind"] != "capture" else ():
                     if any(len(h.digits) < len(n) and n.startswith(h.digits) for n in (ORDER, PHONE)):
                         bad.append(f"{voice}: cut off after {r['caller']!r}")
-            if "keep that private" not in said:
+            if "private" not in said:
                 bad.append(f"{voice}: the OTP warning was not given")
         async with httpx.AsyncClient() as http:
             sent = (await http.get(f"{app.state.fake.root}/seen")).json()

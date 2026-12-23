@@ -783,3 +783,9 @@ def test_the_callers_own_wait_may_be_named(broadband):
     assert d.check("I'm sorry you have waited three weeks.") is None
     for promise in ("A new connection takes three weeks.", "You will have to wait three weeks.", "It will take three weeks, not long.", "Sorry, only three weeks more."):
         assert d.check(promise) is not None, promise
+
+
+@pytest.mark.parametrize("said", ["Money was taken twice from my UPI for the same bill.", "the amount was cut two times", "my bill got paid twice"])
+def test_money_taken_twice_goes_to_a_person_and_not_to_the_llm(broadband, said):
+    """LIVE, system.v9: the LLM only repeated the problem and offered nothing."""
+    assert flow(broadband, said)[0] == ["person_offer"]

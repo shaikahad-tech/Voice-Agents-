@@ -5,7 +5,8 @@
 - Use the installed Cursor skills and plugins where they fit the task.
 - Keep call test runs small, about 5 calls each, to protect provider limits. Do not repeat a 40-call run without asking.
 - Run heavy work, such as large accuracy tests and benchmarks, on the user's Kaggle instead of their Mac, which overheats. Keep only light work on the Mac.
-- Improve the product in repeated rounds of test, fix and retest, with dedicated subagents writing and choosing the prompts.
+- Judge calls by how effective they are: the caller's problem gets solved, not just answered. Study examples of similar real calls online and apply what works.
+- Improve the product in repeated rounds of test, fix and retest, with several dedicated subagents writing and choosing the prompts.
 - Spend at most ₹20 on Sarvam speech unless the user raises the limit.
 
 ## Learned Workspace Facts
