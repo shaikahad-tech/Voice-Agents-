@@ -238,6 +238,7 @@ class Call:
         self._show, self._capture, self.keypad = show, None, None
         self._finishing = False  # waiting for the rest of a number
         self.filling = False  # a filler is on its way or playing
+        self._listening_since = 0.0  # when the agent last fell silent
         self._then = None  # what to do once the current line has been heard
         self._stt = PoolSTT(self._stream, self._on_text)
         self._begin()
@@ -265,9 +266,9 @@ class Call:
 
     async def _finish_number(self):
         """Wait for the rest of a number that is being said slowly, then read the stream a last time (decision 34)."""
-        limit, turn, pause = now() + DIGITS_S, self._stt.turn, DIGIT_PAUSE_S
+        limit, turn, pause, words_at = now() + DIGITS_S, self._stt.turn, DIGIT_PAUSE_S, 0.0
         while True:
-            while self.phase is Phase.LISTENING and now() < limit and (self.caller_speaking or now() - self.speech_ended_at < pause):
+            while self.phase is Phase.LISTENING and now() < limit and (self.caller_speaking or now() - max(self.speech_ended_at, words_at) < pause):
                 await asyncio.sleep(0.02)
             before = turn.text
             await self._stt.read(final=True)
@@ -279,10 +280,12 @@ class Call:
                     return
                 pause = MISSING_PAUSE_S
                 continue
+            if self._capture.step is not Step.RETRY and not find(turn.text):
+                return  # a late "right" after "yes that's" is no reason to keep them waiting
             pause = DIGIT_PAUSE_S
             # A short digit does not trigger voice detection. New words prove that they are still speaking, so the wait starts again,
             # and "One moment", which would mute them in the middle of the number, waits too.
-            self.speech_ended_at = now()
+            words_at = now()
 
     def _too_short(self, text) -> bool:
         """They are giving the number again, and what came so far has fewer digits than it must have."""
@@ -298,6 +301,11 @@ class Call:
     async def take_turn(self, context: LLMContext) -> bool:
         """The caller's turn is over. True sends it to the LLM."""
         turn = self._stt.turn
+        if self.phase is Phase.LISTENING and not turn.text and turn.text is not None and self.speech_ended_at < self._listening_since + 0.2:
+            # Sound from before the agent finished speaking. It cannot be an answer, and must not count as one.
+            context.set_messages([m for m in context.get_messages() if HEARD not in str(m["content"])])
+            self._stt.next_turn()
+            return False
         if self.phase is Phase.LISTENING:
             self._begin()  # before the wait below, so that a "One moment" said during it is kept with this turn
         if self.phase is Phase.LISTENING and turn.text is not None and (
@@ -316,7 +324,7 @@ class Call:
         self.heard = redact(" ".join((text or "").split()))
         if self._capture:
             self._empties = 0
-            self._capture_says(self._capture.turn(self.heard, damaged=text is None or gap and not self._whole_number(text)))
+            self._capture_says(self._capture.turn(self.heard, damaged=text is None or gap and not (self._capture.step is Step.RETRY and self._whole_number(text))))
             return False
         if text is None:
             self.errors.append("caller audio lost")
@@ -515,7 +523,7 @@ class Call:
         self.mark("playing")
 
     async def playback_stopped(self):
-        self.speaking = False
+        self.speaking, self._listening_since = False, now()
         if self.filling:
             self.filling = False
             return

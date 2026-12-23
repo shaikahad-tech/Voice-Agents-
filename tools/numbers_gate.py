@@ -389,7 +389,8 @@ def report(gate, misses, first=()):
     L = ["# Spoken numbers", "",
          f"SIMULATED. Seed {meta['seed']}, capture code at commit {meta['commit']}, speech to text {meta['stt']}. 200 order and 200 phone numbers, each on a clean 8 kHz phone "
          f"line and with traffic noise at {SNR_DB} dB. The callers are macOS `say` voices (Aman, Tara, Rishi).", "",
-         "**A pass here does not close the SPEC 12 gate.** NOT RUN: real callers' voices, people noticing a wrong read-back, people using the keypad, and phone keys.", "",
+         "The dialogues use the product's voice detection, speech stream, redaction and capture logic, but not the live call's waiting and turn-ending (decisions 34, 43 to 45). "
+         "Only the real calls below cover that, and they are few.", "", "**A pass here does not close the SPEC 12 gate.** NOT RUN: real callers' voices, people noticing a wrong read-back, people using the keypad, and phone keys.", "",
          "## The gate", "", "Right by voice: the number accepted after the read-back and at most one spoken retry is exactly the true one. Keypad entries never count.", "", gate_table(rows), "",
          f"- {styles(rows)}.", f"- Failures: {causes(rows)}.", ""]
     if misses and (OUT / f"{misses}.jsonl").exists():

@@ -12,3 +12,5 @@
 | [build/p1.3-spoken-numbers.v1.md](build/p1.3-spoken-numbers.v1.md) | build | Read-back, digit retry and keypad for order and phone numbers | v1 | APPROVED 2026-12-23 | Built, awaiting verdict |
 | [runtime/opening.v2.toml](runtime/opening.v2.toml) | runtime | v1 plus the number and keypad lines | v2 | Approved for integration 2026-12-23 | Audio NOT RUN |
 | [runtime/opening.v3.toml](runtime/opening.v3.toml) | runtime | v2 plus "One moment." and a clearer wrong-length line; the default | v3 | Approved for integration 2026-12-23 | Audio NOT RUN |
+| [build/p2.1-smooth-conversation.v1.md](build/p2.1-smooth-conversation.v1.md) | build | Turn-taking, interruptions, silence, cached audio | v1 | Draft, awaiting approval | Not started: waits for phase 1 acceptance |
+| [runtime/opening.v4.toml](runtime/opening.v4.toml) | runtime | v3 plus silence and "hold on" lines, for phase 2 | v4 | Draft, awaiting approval | Not in use |

@@ -336,6 +336,41 @@ def test_a_digit_too_short_for_voice_detection_does_not_end_the_number(tmp_path)
     serve(tmp_path, t, ["my order number is 4577", ["4 5 7 7", "4 5 7 7 1", "4 5 7 7 1 2"]])
 
 
+def test_a_lost_word_beside_the_number_never_confirms_it(tmp_path):
+    from voice_agent.speech.pool import TurnText
+
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await says(c)
+            call = next(iter(rig.app.state.calls.values()))[0]
+            call._stt.turn = TurnText()
+            call._stt.turn._changed = True  # part of this reply was lost: it may have been "no"
+            await says(c)
+            assert await rig.seen() == []
+            assert "Is the number right" in (await rig.records("fixed_line", 2))[-1]["agent"]
+
+    serve(tmp_path, t, ["my order number is 457712", "457712"])
+
+
+def test_sound_from_before_the_agent_stopped_is_not_an_answer():
+    from types import SimpleNamespace
+
+    from voice_agent.call import Call, Phase
+    from voice_agent.speech.pool import TurnText
+
+    async def main():
+        dropped = []
+        turn = TurnText()
+        turn.add("")
+        c = SimpleNamespace(phase=Phase.LISTENING, speech_ended_at=10.0, _listening_since=10.1,
+                            _stt=SimpleNamespace(turn=turn, next_turn=lambda: dropped.append(1)))
+        context = SimpleNamespace(get_messages=lambda: [], set_messages=lambda m: None)
+        assert await Call.take_turn(c, context) is False and dropped == [1]  # it would fail on _begin() if it went any further
+
+    asyncio.run(main())
+
+
 def test_a_complete_number_is_not_thrown_away_over_a_blip(tmp_path):
     from types import SimpleNamespace
 
