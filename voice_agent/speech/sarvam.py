@@ -60,7 +60,11 @@ class SarvamStream:
             del self._before[: max(0, len(self._before) - int(BEFORE_S * 32000))]
             return
         self._buffer += pcm16k
-        while len(self._buffer) >= CHUNK:
+        self._send_buffer()
+
+    def _send_buffer(self, rest=False):
+        """In pieces of 100 ms. They end the session if one piece is longer than 500 ms."""
+        while len(self._buffer) >= (1 if rest else CHUNK):
             self._out.put_nowait(bytes(self._buffer[:CHUNK]))
             del self._buffer[:CHUNK]
 
@@ -70,10 +74,10 @@ class SarvamStream:
         if not self._open and self._before and np.abs(np.frombuffer(bytes(self._before[: len(self._before) // 2 * 2]), "int16")).max() > LOUD:
             self.speech_started()  # something short that voice detection missed
         if self._open:
-            self._out.put_nowait(bytes(self._buffer))
-            self._buffer.clear()
+            self._send_buffer(rest=True)
             self._open = False
             turn, result = self._turn, asyncio.get_running_loop().create_future()
+            result.add_done_callback(lambda f: f.cancelled() or f.exception())  # it may fail after nobody waits any more
             self._waiting.append((turn, result))
             self._out.put_nowait({"event": "flush"})
             try:
@@ -142,16 +146,20 @@ class SarvamStream:
                 continue
             d = json.loads(m.data)
             if d.get("event") == "transcript.final":
+                self._pool.worked("stt")
                 if self._waiting:
                     _, result = self._waiting.popleft()
                     if result and not result.done():
                         result.set_result(d.get("text", "").strip())
             elif d.get("event") == "error":
-                self._pool.failed("stt", d.get("code"))
+                logger.error("call %s: Sarvam reports %s", self.call_id, d.get("code"))  # this call's trouble, not everyone's
+                if d.get("status_code") in (401, 402, 403, 429) or d.get("code") == "invalid_subscription_key":
+                    self._pool.failed("stt", d.get("status_code") or 401)
                 if d.get("is_fatal"):
                     break
         if ws is self._ws:
-            self._pool.failed("stt", ws.close_code) if ws.close_code not in (None, 1000, 1005, 1008) else None
+            if ws.close_code in (1003, 1011):  # over the limit or a bad key, and trouble on their side
+                self._pool.failed("stt", ws.close_code)
             self._break("Sarvam closed the connection")
 
     def _break(self, why):

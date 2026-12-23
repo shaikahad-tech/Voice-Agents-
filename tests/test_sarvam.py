@@ -32,6 +32,9 @@ class Fake:
         async for m in ws:
             if m.type is WSMsgType.BINARY:
                 self.audio += len(m.data) * on
+                if len(m.data) > 16000:
+                    await ws.send_json({"event": "error", "code": "transcriber_error", "is_fatal": True})
+                    return ws
                 continue
             event = json.loads(m.data)["event"]
             if event == "speech_start":
@@ -110,6 +113,16 @@ def test_a_short_digit_that_voice_detection_missed_is_sent(monkeypatch):
         assert await s.so_far() == "one two three"
 
     use(monkeypatch, Fake(["one two", "three"]), t)
+
+
+def test_a_missed_sound_is_sent_in_small_pieces_and_harms_no_other_call(monkeypatch):
+    async def t(pool):
+        s = pool.listen("c")
+        for _ in range(10):
+            s.feed(LOUD)  # a whole second, and voice detection never fired
+        assert await s.so_far() == "seven" and pool.healthy()
+
+    use(monkeypatch, Fake(["seven"]), t)
 
 
 def test_words_of_a_dropped_turn_never_reach_the_next(monkeypatch):
