@@ -224,7 +224,7 @@ def render(prices, a, capacity, cap_note, on_server=True):
     body = []
     for ch in CHANNELS:
         c, v = cells[ch, m], verdicts[ch]
-        body.append([ch, rs(c["variable"]), t["variable"][ch], f"**{v['variable']}**", rs(c["all_in"]), t["all_in"][ch], f"**{v['all_in']}**" if on_server or not capacity else f"**UNKNOWN**; {v['all_in']} only if the server holds {capacity} calls", smallest_safe_calls(ch, prices, a) or "none"])
+        body.append([ch, rs(c["variable"]), t["variable"][ch], f"**{v['variable']}**", rs(c["all_in"]), t["all_in"][ch], f"**{v['all_in']}**" if on_server or not capacity else f"**UNKNOWN**; {v['all_in']} if the server holds {capacity} calls", smallest_safe_calls(ch, prices, a) or "none"])
     out += table(["Channel", "Variable", "Limit", "Verdict", f"All-in at {m:,} min", "Limit", "Verdict", "Smallest safe_calls that passes all-in"], body)
     if capacity and not on_server:
         out += [f"**The all-in cost of a rented server is not known.** Every all-in figure below assumes that it holds the {capacity} calls measured on the laptop. An early Linux run in Docker, before the voice engine's eight-bit mode, could not hold 9 calls (decisions 47 and 48). While the Mac is the host there is no rent to pay, and that case is not modelled.", ""]

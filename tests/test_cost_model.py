@@ -124,7 +124,7 @@ def test_smallest_safe_calls_is_the_edge():
 
 
 def test_command_writes_a_report(tmp_path):
-    (tmp_path / "c.json").write_text(json.dumps({"safe_calls": 2, "hardware": "test"}))
+    (tmp_path / "c.json").write_text(json.dumps({"safe_calls": 2, "hardware": "test", "linux": {"safe_calls": 2}}))
     model.main(["--capacity", str(tmp_path / "c.json"), "--out", str(tmp_path / "o.md")])
     text = (tmp_path / "o.md").read_text()
     assert "Closest design" in text and "**FAIL**" in text and "SIMULATED" in text
@@ -152,5 +152,5 @@ def test_caching_flip_is_measured_from_the_base_case():
 def test_no_all_in_verdict_for_a_server_that_was_never_measured():
     prices, a = model.load_prices(model.ROOT / "cost/prices.toml"), tomllib.loads((model.ROOT / "cost/assumptions.toml").read_text())
     laptop, server = (model.render(prices, a, 9, "", on_server=s)[0] for s in (False, True))
-    assert laptop.count("**UNKNOWN**; PASS only if the server holds 9 calls") == 3 and "is not known" in laptop
+    assert laptop.count("**UNKNOWN**; PASS if the server holds 9 calls") == 3 and "is not known" in laptop
     assert "UNKNOWN" not in server
