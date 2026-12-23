@@ -26,6 +26,19 @@ def step(n, stt, tts, want=100, cap=900, seed=1):
     return asyncio.run(_step(n, stt, tts, want, cap, seed))
 
 
+def usage(pids, cpu):
+    """Memory in MB. A worker killed for being stuck gets a new pid, or none while it restarts; its lost turns are counted elsewhere."""
+    rss = 0
+    for pid in filter(None, pids):
+        try:
+            p = psutil.Process(pid)
+            rss += p.memory_info().rss
+            cpu[pid] = sum(p.cpu_times()[:2])
+        except psutil.NoSuchProcess:
+            pass
+    return rss / 1e6
+
+
 async def _step(n, stt, tts, want, cap, seed):
     pool = await SpeechPool.start(SpeechConfig(stt[0], stt[1], stt[2], tts[0], tts[1], tts[2]))
     clips = [(np.clip(clip(i, "phone")[: i["eos"]], -1, 1) * 32767).astype("int16") for i in build() if i["source"] == "say"]
@@ -94,16 +107,15 @@ async def _step(n, stt, tts, want, cap, seed):
             t = max(t, now())
 
     calls = [asyncio.create_task(one(k)) for k in range(n)]
-    workers = [psutil.Process(w.pid) for w in [*pool._stt, *pool._tts]]
-    peak = 0.0
+    peak, cpu = 0.0, {}
     while min(len(finals), len(firsts)) < want and now() - begin < cap:
         await asyncio.sleep(0.5)
-        peak = max(peak, sum(p.memory_info().rss for p in workers) / 1e6)
+        peak = max(peak, usage([w.pid for w in [*pool._stt, *pool._tts]], cpu))
         for c in calls:
             if c.done():
                 c.result()
     wall = now() - begin
-    cores = sum(sum(p.cpu_times()[:2]) for p in workers) / wall
+    cores = sum(cpu.values()) / wall
     for c in calls:
         c.cancel()
     await asyncio.gather(*calls, return_exceptions=True)
