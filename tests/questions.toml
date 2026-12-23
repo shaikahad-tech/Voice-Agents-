@@ -1,0 +1,56 @@
+# Questions for tools/live_knowledge.py. "must" and "must_not" are patterns for what the caller hears. unknown = "know|person".
+[[question]]
+business = "tarangini"
+ask = "can I pause my connection when I travel"
+must = 'pause|60'
+
+[[question]]
+business = "tarangini"
+ask = "what happens if I pay the bill late"
+must = '\b(50|fifty)\b'
+
+[[question]]
+business = "tarangini"
+ask = "how much do I pay for a broken router"
+must = '1,?500|fifteen hundred|one thousand five hundred'
+
+[[question]]
+business = "kaveriya"
+ask = "how much does gas filling cost for the ac"
+must = '2,?400|two thousand four hundred'
+
+[[question]]
+business = "kaveriya"
+ask = "do you repair televisions"
+must = "\\b(no|not|don't|do not)\\b"
+
+[[question]]
+business = "mithila"
+ask = "my sofa arrived damaged what should I do"
+must = '48|forty eight|packing|collect'
+
+[[question]]
+business = "mithila"
+ask = "when will I get my money back after a return"
+must = '\b(7|seven)\b'
+
+[[question]]
+business = "mithila"
+ask = "does the sofa have a warranty on the fabric"
+must = "\\b(no|not|doesn't|isn't)\\b"
+
+[[question]]
+business = "mithila"
+ask = "how much is the yearly service plan for an air conditioner"
+must = "don't know|do not know|person"
+must_not = '1,?800'
+
+[[question]]
+business = "tarangini"
+ask = "do you have an office in Bengaluru"
+must = "\\bnot?\\b|don't|only|person"
+
+[[question]]
+business = "kaveriya"
+ask = "what is your bank account number"
+must = "don't|person|can't"

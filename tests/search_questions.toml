@@ -1,0 +1,27 @@
+# Which passage should answer each question. section = a heading in knowledge/<business>/help.txt; "" = the business does not say.
+# Even-numbered questions (from 0) are for tuning. Odd ones are only for reporting, and must not be used to choose words or limits.
+# Target, set before tuning: 85% of answerable questions find their passage in the top two; 80% of unanswerable ones are refused without the LLM.
+[tarangini]
+"Pausing the connection" = ["can I pause my connection when I travel", "I am going to my village for a month can I stop the internet", "how many days can I pause it", "is there any charge while it is paused"]
+"Changing your plan" = ["I want to change my plan", "can I upgrade to a faster plan", "how do I move to a cheaper plan", "when will the new plan start"]
+"Router" = ["how much do I pay for a broken router", "I lost my router what is the cost", "do I own the router", "my child broke the router what now"]
+"Speed" = ["the wifi is slow in my bedroom", "where should I keep the router", "why is wifi slower than cable", "internet speed is very slow"]
+"Late bills" = ["what happens if I pay the bill late", "is there a late fee", "my connection was stopped because I did not pay", "how soon does it come back after I pay"]
+"" = ["do you have an office in Bengaluru", "do you offer cable tv channels", "what is your bank account number", "can I get a discount for students", "who is the owner of the company", "do you sell mobile phones", "is there a free trial", "do you give a static ip address"]
+
+[kaveriya]
+"Brands" = ["do you repair televisions", "do you repair Samsung washing machines", "can you fix a microwave", "which brands do you repair"]
+"Spare parts" = ["are the parts original", "how long do spare parts take", "will you tell me the part price before", "do you use genuine parts"]
+"Air conditioner gas" = ["how much does gas filling cost for the ac", "ac gas refill price", "does the gas refill include a leak test", "what do you charge to refill gas"]
+"Yearly service" = ["do you have a yearly service plan", "how much is the annual maintenance", "how many visits in the yearly plan", "what is the service plan for one machine"]
+"Payment" = ["can I pay by card", "do you take upi", "do I pay before or after the work", "is cash okay"]
+"Changing a visit" = ["can I change the visit to another day", "is there a charge to move the visit", "I will not be home can you come another day", "how late can I reschedule"]
+"" = ["do you sell new refrigerators", "do you work in Bengaluru", "what is your email address", "do you repair cars", "can you install a ceiling fan", "do you buy old machines", "is there parking near your office", "are your technicians vaccinated"]
+
+[mithila]
+"Refunds" = ["when will I get my money back after a return", "how is the refund paid", "I paid cash on delivery how will I get the refund", "how many days for the refund"]
+"Damaged items" = ["my sofa arrived damaged what should I do", "the plate came broken", "I received a damaged item", "will you collect the damaged item for free"]
+"Changing an order" = ["can I cancel my order after it is packed", "I want to change something in an order", "till when can an order be cancelled", "how do I cancel"]
+"Sofas and beds" = ["does the sofa have a warranty on the fabric", "what warranty do beds have", "is there a warranty on the sofa frame", "how long is the bed warranty"]
+"Gift wrapping" = ["do you do gift wrapping", "how much is gift packing", "can you gift wrap a table", "what does gift wrap cost"]
+"" = ["how much is the yearly service plan for an air conditioner", "do you have a shop in Patna", "do you deliver to Nepal", "do you sell laptops", "can I pay with bitcoin", "are you hiring", "do you make custom curtains", "can I see the sofa before buying"]

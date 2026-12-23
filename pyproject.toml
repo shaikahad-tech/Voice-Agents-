@@ -51,6 +51,7 @@ ignore = ["B023"]
 "tests/test_ingest.py" = ["E501"]
 "voice_agent/desk.py" = ["E501"]
 "tests/test_desk.py" = ["E501"]
+"tools/search_score.py" = ["E501"]
 "tests/test_knowledge.py" = ["E501"]
 "voice_agent/redact.py" = ["E501"]
 

@@ -5,34 +5,43 @@ import re
 from dataclasses import dataclass, field
 from enum import Enum, auto
 
-STOP = set("""a about actually also am an and any are as at be been being but by can could did do does for from get give going got had has have hello
-hey hi how i if in into is it its just know let like long many may me mean might more my near need now of ok okay on or our out please question say see should
+STOP = set("""a about actually also am an and any are as at be been being but by can could did do does for from get give going got had has have hello happen happens
+hey hi how i if in into is it its just know let like long many may me mean might more my near need now of ok okay on or our out people please question say see should
 so some sir madam take takes tell than thank thanks that the their them then there these they thing this those to too um uh us very want was we well were what
 whats when where which who will with would yes you your""".split())
-SAME = {  # different words for one thing, and common mishearings; the right side is already stemmed
+SAME = {  # different words for one thing, and common mishearings
     "timing": "open", "hour": "open", "opening": "open", "close": "open", "closed": "open", "closing": "open", "shut": "open",
     "cost": "price", "charge": "price", "rate": "price", "fee": "price", "much": "price", "rupee": "price", "tariff": "price",
     "wifi": "internet", "net": "internet", "broadband": "internet", "connection": "internet", "fridge": "refrigerator", "ac": "aircon",
     "conditioner": "aircon", "washer": "washing", "address": "location", "located": "location", "deliver": "delivery", "shipping": "delivery",
     "ship": "delivery", "guarantee": "warranty", "cod": "cash", "fix": "repair", "mend": "repair", "refund": "return", "exchange": "return",
-    "shift": "move", "relocate": "move", "sundays": "sunday", "setup": "install", "installation": "install", "installing": "install",
+    "shift": "move", "relocate": "move", "reschedule": "move", "postpone": "move", "paid": "pay", "payment": "pay", "bought": "buy", "broke": "broken", "upgrade": "faster",
+    "annual": "yearly", "year": "yearly", "genuine": "original", "pack": "packing", "damage": "broken", "slow": "slower", "refill": "gas", "filling": "gas", "sundays": "sunday", "setup": "install", "installation": "install", "installing": "install",
 }
 ACCOUNT = re.compile(r"\b(?:my|our) (?:\w+ )?(?:order|bill|account|complaint|ticket|booking|refund|payment|delivery|parcel|repair|plan|visit|technician)\b", re.I)
 EARLIER = re.compile(r"\b(?:earlier|again|last time|you said|you told|same one|that one|the other one|instead)\b", re.I)
 NEGATED = re.compile(r"\b(?:not|no|never|without|except|\w+n't|dont|cannot)\b", re.I)
 SERVE, LEAD = 0.72, 0.15  # how close a question must be to an approved one, and how far ahead of the next answer
-FOUND = 0.5  # share of the question's meaning a passage must hold; below it, the answer is "I don't know"
+FOUND = 0.42  # share of the question's meaning a passage must hold; below it, the answer is "I don't know"
 
 
-def stem(word: str) -> str:
-    word = word.removesuffix("'s")
-    if word in SAME:
-        return SAME[word]
-    for end, keep in (("ies", "y"), ("ing", ""), ("ed", ""), ("es", "e"), ("s", "")):
+def _root(word: str) -> str:
+    """Cuts the common endings, so "changing", "changes" and "change" are one word."""
+    for end, keep in (("ies", "y"), ("ing", ""), ("ed", ""), ("s", "")):
         if word.endswith(end) and len(word) - len(end) >= 3 and not word.endswith("ss"):
             word = word[: -len(end)] + keep
             break
-    return SAME.get(word, word)
+    if len(word) > 3 and word[-1] == word[-2] and word[-1] not in "ls":  # stopp, wrapp
+        word = word[:-1]
+    return word.removesuffix("e") if len(word) > 3 else word
+
+
+SAME = {_root(k): _root(v) for k, v in SAME.items()}
+
+
+def stem(word: str) -> str:
+    root = _root(word.removesuffix("'s"))
+    return SAME.get(root, root)
 
 
 def terms(text: str) -> list[str]:
@@ -49,6 +58,9 @@ class Weights:
         for d in docs:
             for w in d:
                 self._seen[w] = self._seen.get(w, 0) + 1
+
+    def knows(self, word) -> bool:
+        return word in self._seen
 
     def __call__(self, words) -> float:
         return sum(math.log(1 + (self._n + 1) / (self._seen.get(w, 0) + 0.5)) for w in words)
@@ -224,6 +236,12 @@ def invented(said: str, *sources: str) -> set[str]:
     return figures(said) - {"1"} - set().union(*(figures(s) for s in sources))
 
 
+UNKNOWN = 0.7  # in a search, how much a word that the business never uses counts against a match
+
+
 def covers(weights: Weights, question: str, passage: str) -> float:
+    """The share of the question's meaning that the passage holds."""
     q = set(terms(question))
-    return weights(q & set(terms(passage))) / weights(q) if q else 0.0
+    hit = weights(q & set(terms(passage)))
+    known = {w for w in q if weights.knows(w)}
+    return hit / (weights(known) + UNKNOWN * weights(q - known)) if hit else 0.0

@@ -14,6 +14,17 @@ Tests on real calls are kept to 5 calls each, at the user's request.
 
 Result labels: LIVE (real services), SIMULATED (synthetic audio, fake providers, or a stand-in machine), NOT RUN.
 
+## Phase 3, on branch work/safety-guards (not accepted)
+
+Built ahead of phase 2 at the user's request not to wait. SIMULATED unless marked.
+
+- Safety replies, reply length and planted instructions are handled in code (decision 49).
+- Knowledge from PDF, web and text, approved answers, and repair guides given one step at a time (decisions 50, 51, 53).
+- Order status after an identity check, tickets, callbacks and goodbyes (decision 52). The orders are made up. Staff read requests with `make queue`; nobody is called automatically.
+- 610 tests passed at commit 10f61c5. Whole-call tests use fake speech and the fake LLM.
+- LIVE, gpt-oss-20b: 10 of 11 document questions right, 7 requests; the miss was search, since improved and not rerun. Full 31-scenario suite with system.v4: NOT RUN. Live web calls: NOT RUN. Groq's 100 free requests for 2026-12-23 are used up.
+- NOT RUN: routing by code against LLM tool calls, real callers, how misheard words affect routing and search, and the Acceptor's and Red Team's checks.
+
 ## Work packages
 
 | ID | Package | State | Evidence |

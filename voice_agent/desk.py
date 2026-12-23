@@ -14,7 +14,7 @@ from enum import Enum, auto
 
 from voice_agent.knowledge import FOUND, Approved, Guide, GuideRun, Heard, Weights, covers, invented, reads, terms
 from voice_agent.numbers import SAY, Kind, answer
-from voice_agent.store import Store, Unavailable
+from voice_agent.store import Passage, Store, Unavailable
 
 INDIA = timezone(timedelta(hours=5, minutes=30))
 LIMIT_S = 1.0  # longest a caller waits for the database
@@ -64,6 +64,12 @@ HOUR = "twelve one two three four five six seven eight nine ten eleven".split()
 def claims_action(said: str) -> bool:
     """The LLM says that it did or will do something. It has no tools, so this is never true."""
     return any(p.search(said) for p in CLAIM) and not HEARD_YOU.search(said)
+
+
+def find_passages(weights: Weights, question: str, rows: list[Passage], facts: list[str]) -> tuple[list[Passage], bool]:
+    """The best two passages that hold enough of the question, and whether the business's fixed facts do."""
+    scored = sorted(((covers(weights, question, f"{r.section} {r.text}"), i, r) for i, r in enumerate(rows)), key=lambda x: (-x[0], x[1]))
+    return [r for c, _, r in scored if c >= FOUND][:2], max((covers(weights, question, f) for f in facts), default=0) >= FOUND
 
 
 def spoken_day(day: date) -> str:
@@ -224,9 +230,9 @@ class Desk:
                 self._weights = Weights([*texts, *self._facts.splitlines()])
         except Unavailable:
             rows, self._weights = [], self._weights or Weights(self._facts.splitlines())
-        good = sorted(((covers(self._weights, said, f"{r.section} {r.text}"), i, r) for i, r in enumerate(rows)), key=lambda x: (-x[0], x[1]))
-        self.passages = tuple(f"{r.section}: {r.text}" if r.section else r.text for c, _, r in good if c >= FOUND)[:2]
-        if not self.passages and max((covers(self._weights, said, f) for f in self._facts.splitlines()), default=0) < FOUND:
+        good, in_facts = find_passages(self._weights, said, rows, self._facts.splitlines())
+        self.passages = tuple(f"{r.section}: {r.text}" if r.section else r.text for r in good)
+        if not self.passages and not in_facts:
             return self._resume(line("not_known"))
         return Act(Do.LLM, passages=self.passages)
 
