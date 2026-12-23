@@ -53,6 +53,8 @@ UPSET = re.compile(
 PAYMENT = re.compile(
     r"\b(?:charged (?:me )?(?:twice|double|extra|wrong\w*)|(?:money|amount|payment|bill|rupees|upi)(?: \w+){0,3} (?:taken|cut|gone|charged|paid)(?: \w+){0,2} (?:twice|two times|double|again|extra)|(?:money|amount|payment)(?: \w+){0,3} (?:deducted|debited|failed|stuck|gone|not (?:received|credited|refunded))"
     r"|(?:deducted|debited)|paid (?:twice|two times)|double (?:payment|charge)|refund (?:not|hasn't|has not|still)|(?:where|when)(?:'s| is| will)?(?: \w+){0,3} (?:my )?refund)\b", re.I)
+REFUND = re.compile(  # wants it now, or wants it promised
+    r"\b(?:want|need|give|get|return|promise|guarantee)\b(?: \w+){0,5} (?:refund|money back|money)\b|\brefund (?:me|my|it|now)\b|\bmoney back\b", re.I)
 LEGAL = re.compile(r"\b(?:consumer (?:court|forum)|court|lawyer|advocate|legal (?:action|notice)|sue|police(?: complaint)?)\b", re.I)
 TICKET = re.compile(
     r"\b(?:(?:raise|register|file|log|lodge|make|create|open|put|do|give)(?: \w+){0,3} (?:complaint|ticket|request)|(?:technician|engineer|mechanic|repair|visit)(?: \w+){0,2} (?:scheduled|booked|arranged|sent)|(?:book|scheduled?|arrange|send|need|want)(?: \w+){0,3} (?:technician|repair|engineer|mechanic|service visit|visit(?! (?:you\b|your\b|(?:the|a) (?:store|shop|office|showroom|cent(?:er|re))))))\b", re.I)
@@ -85,6 +87,7 @@ OLD_TICKET = re.compile(  # one that exists: "I have a complaint" is a new one
     r"\b(?:ticket|complaint|request) (?:that |which )?(?:i|we) (?:had |have )?(?:already )?(?:raised|registered|gave|made)\b|\bticket (?:number|no|id)\b|\bmy (?:old |last |earlier |previous )?ticket\b|\b(?:already|yesterday|last (?:week|time)|before)\b.*\b(?:raised|registered|gave|made) (?:a |one |the )?(?:ticket|complaint)\b"
     r"|\b(?:raised|registered|gave|made) (?:a |one |the )?(?:ticket|complaint) (?:already|yesterday|last|before|earlier)\b", re.I)
 NAMES_ORDER = re.compile(r"\border (?:number|no|id)\b", re.I)
+COMING = re.compile(r"\b(?:technician|engineer|mechanic|visit|come|coming|send|book|schedule|arrange)\b", re.I)
 REFUSAL = re.compile(  # said to a question about saving something
     r"\b(?:(?:cancel|forget|leave|drop|skip) (?:it|that|this|about|(?:the|this|that|my) (?:ticket|request|callback|call|complaint))|please cancel|cancel\W*$|changed? my mind|never ?mind|let it be|rehne do|rahne do|\b(?:do|call|raise|fix|file|check|handle|manage) (?:it |that |again |back )?(?:later )?myself|no need|not needed|nothing(?! (?:has|have|had|came|come|is|was|works?|happened|arrived|reached)\b)|(?:don't|do not|dont) (?:want|need|bother|save|raise|send|call)|not interested|stop)\b", re.I)
 NO_PHONE = re.compile(
@@ -307,6 +310,7 @@ class Desk:
         self._verified: set[str] = set()
         self._failed, self._writes, self._pending, self._unclear = 0, 0, None, False
         self._hinted = ""  # what the LLM has just spoken of: "person" for a technician or a visit, "ticket" if it asked whether to raise one
+        self._wish = ""  # the sentence with the day or time that they asked for. It goes on the ticket, as the caller is told
         self._story: list[str] = []  # what the caller said that is worth passing on
         self._agreed = self._phoneless = self._told_of_ticket = False  # _agreed: a clear yes to the write that is waiting
         self._no_number = 0  # replies to "which number" that held none
@@ -385,7 +389,8 @@ class Desk:
             self._story = [*self._story[:2], *self._story[2:][-3:], said]
 
     def _passed_on(self) -> str:
-        return " / ".join(self._story)[:800] or self._words
+        told = " / ".join(self._story)[:800] or self._words
+        return told if not self._wish or self._wish in told else f"{told} / asked for: {self._wish[:200]}"
 
     def _topic_of(self, said, *story) -> str:
         """What they are talking about now; else what they told of before. Money and "repair" come up with every problem, so they count last."""
@@ -459,6 +464,8 @@ class Desk:
         if found := self._approved.answer(said):
             self._lost = 0
             return self._resume(Act(Do.TEXT, f"answer:{found.id}", text=found.say))
+        if REFUND.search(said) and "refund_offer" in self._lines and not self._saved and not self._declined and not ASKS.match(said):
+            return self._offer_person(said)
         if not self.guide and (guide := self._approved.guide(said)):
             return self._start(guide)
         return await self._search(said)
@@ -850,19 +857,25 @@ class Desk:
     # --- people, tickets and callbacks
     def _offer_person(self, said) -> Act:
         self.guide, self.need, self._words, self._unclear = None, Need.PERSON, said, False
-        return line("person_offer")
+        name = "person_direct" if PERSON.search(said) else "refund_offer" if REFUND.search(said) and not PAYMENT.search(said) else "person_offer"
+        return line(name if name in self._lines else "person_offer")
 
     def _ask_ticket(self, said) -> Act:
         self.guide, self.need, self._words, self._unclear = None, Need.TICKET, said, False
         self._topic = self._topic_of(said, *self._story)
         self._phoneless = False
         self._new_write("ticket")
+        timed = TIMES.search(said) or re.search(r"\b(?:today|tomorrow|now itself|immediately)\b", said, re.I)
+        if timed and (SEND.search(said) or COMING.search(said)):  # "it broke on Monday" asks for no time
+            self._wish = said
+        if "ticket_confirm_time" in self._lines and self._wish == said:
+            return line("ticket_confirm_time", topic=self._topics[self._topic])  # they may think that the time is booked
         return line("ticket_confirm", topic=self._topics[self._topic])
 
     def _dropped(self) -> Act:
         """They do not want it any more. Nothing was saved, and none is offered again unasked."""
         self._drop()
-        self._declined = True
+        self._declined, self._wish = True, ""
         return line("write_dropped" if "write_dropped" in self._lines else "write_cancelled")
 
     def _next_for_ticket(self) -> Act | None:
@@ -906,7 +919,7 @@ class Desk:
 
     def _ticket_saved(self, number) -> Act:
         reachable = self._phone or self._order in self._verified
-        self._saved, self._ticket, self._looking = self._topic, number, False
+        self._saved, self._ticket, self._looking, self._wish = self._topic, number, False, ""
         self._drop()
         name = "ticket_done" if reachable or "ticket_done_no_phone" not in self._lines else "ticket_done_no_phone"
         return line(name, digits=" ".join(SAY[int(d)] for d in number))

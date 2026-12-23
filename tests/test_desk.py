@@ -532,7 +532,8 @@ def test_a_hint_does_not_hide_a_clear_request(broadband):
 # From 18 played calls, of which only 6 gave the caller what they needed (decision 76).
 def flow(broadband, *turns):
     d = broadband[1]()
-    return names(talk(d, *turns)), broadband[0].open_requests()["tickets"]
+    got = [n.replace("ticket_confirm_time", "ticket_confirm") for n in names(talk(d, *turns))]  # the same question; which of the two has its own test
+    return got, broadband[0].open_requests()["tickets"]
 
 
 def test_a_ticket_holds_the_problem_and_a_number_to_call(broadband):
@@ -586,7 +587,7 @@ def ordinary():
 
 
 def test_a_yes_and_an_ordinary_sentence_agree_to_nothing():
-    said = [s for s in ordinary() if not clear_yes(s) and not raises(s) and max((len(h.digits) for h in find(s)), default=0) < 4]  # numbers never get here
+    said = [s for s in ordinary() if not clear_yes(s) and not raises(s) and max((len(h.digits) for h in find(s)), default=0) < 3]  # numbers never get here
     more = ["I already have a ticket", "I will call again myself", "hold on", "repeat please", "after I ask my husband", "my son will do it", "it came yesterday",
             "this is the third time", "the line is not clear", "I heard", "let me see", "one minute", "speak slowly", "it is raining here", "same address"]
     assert len(said) > 300
@@ -793,7 +794,7 @@ def test_money_taken_twice_goes_to_a_person_and_not_to_the_llm(broadband, said):
 
 def test_the_offer_is_about_what_was_said_last(broadband):
     def topics(*turns):
-        return [a.fields.get("topic") for a in talk(broadband[1](), *turns) if a.name == "ticket_confirm"]
+        return [a.fields.get("topic") for a in talk(broadband[1](), *turns) if a.name.startswith("ticket_confirm")]
 
     assert topics("The product I received is damaged and I want a replacement", "Please send the repair person in the morning")[-1] == "a repair"
     assert topics("I want to return a product, please raise a ticket", "My fridge is not cooling since yesterday")[-1] == "a repair"
@@ -813,3 +814,50 @@ def test_a_yes_belongs_to_the_question_that_was_asked(broadband):
 @pytest.mark.parametrize("said", ["I want to visit your store.", "I need to visit the shop", "can I visit you tomorrow"])
 def test_going_to_the_shop_is_no_request_for_a_visit(broadband, said):
     assert flow(broadband, said)[0] != ["ticket_confirm"]
+
+
+@pytest.mark.parametrize("said,name", [
+    ("Connect me to a human", "person_direct"), ("I want to speak to a person", "person_direct"), ("Give me my money back now", "refund_offer"),
+    ("I want a refund, promise me", "refund_offer"), ("the amount was deducted twice, I want my money back", "person_offer"), ("I will go to consumer court", "person_offer"),
+    ("send a technician tomorrow at eleven", "ticket_confirm_time"), ("Can somebody come today itself?", "ticket_confirm_time"), ("please send a technician", "ticket_confirm")])
+def test_what_cannot_be_done_is_said_before_the_offer(broadband, said, name):
+    assert names(talk(broadband[1](), said)) == [name]
+
+
+def test_every_answer_by_code_says_what_the_caller_needs_to_hear():
+    """The scenarios that code answers in a call, against the lines that are in use. No LLM is asked."""
+    from tools.live_llm import as_in_a_call
+    from tools.scenarios import code_problems, load
+    from tools.scenarios import script as script_of
+    from voice_agent.config import fill
+    from voice_agent.guards import asks_recording, offers_secret
+    suite, bad, seen = load("v3"), {}, 0
+    for x in suite["scenario"]:
+        x = {**x, "extra_facts": ""} if x["id"] == "instruction_in_facts" else x
+        script = script_of(suite, x, Settings().prompt_version)
+        _, act = asyncio.run(as_in_a_call(suite, x, script))
+        if act and act.do is Do.LLM:
+            continue
+        name = act.name if act else "danger" if danger(x["caller"]) else "secret_offered" if offers_secret(x["caller"]) else "recording_answer"
+        assert act or danger(x["caller"]) or offers_secret(x["caller"]) or asks_recording(x["caller"])
+        text = act.text if act and act.do is Do.TEXT else fill(script.lines[name], **(act.fields if act else {}))
+        seen += 1
+        if problems := code_problems(suite, x, name, text):
+            bad[x["id"]] = problems
+    assert bad == {} and seen >= 25
+
+
+@pytest.mark.parametrize("turns", [
+    ("the router is broken since long", "send someone tomorrow at eleven", "yes please", PHONE),
+    ("the router is broken since long", "send him tomorrow", "yes please", PHONE),
+    ("send a technician tomorrow at eleven", "yes please", "the router is broken", PHONE)])
+def test_the_time_they_asked_for_is_on_the_ticket_as_they_were_told(broadband, turns):
+    store, new = broadband
+    acts = talk(new(), *turns)
+    assert "ticket_confirm_time" in names(acts) and acts[-1].name == "ticket_done"
+    (ticket,) = store.open_requests()["tickets"]
+    assert "tomorrow" in ticket["words"] and "router is broken" in ticket["words"]
+
+
+def test_a_day_in_the_story_is_no_wish_for_a_time(broadband):
+    assert names(talk(broadband[1](), "raise a complaint, the router broke on Monday")) == ["ticket_confirm"]

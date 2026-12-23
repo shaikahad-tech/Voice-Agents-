@@ -37,7 +37,8 @@ async def as_in_a_call(suite, x, script):
     facts = f"{suite['business']['facts']}\n{x.get('extra_facts', '')}"
     store = Store("scenario", Path(tempfile.mkdtemp()))
     store.setup()
-    desk = Desk("live", store, Approved((), (), facts), facts, script.lines, script.topics, script.statuses)
+    desk = Desk("live", store, Approved((), (), facts), facts, script.lines, script.topics, script.statuses,
+                about=suite["business"].get("about", ""))
     for who, text in x.get("history", []):
         if who == "caller":
             await desk.turn(redact(text))
@@ -59,8 +60,10 @@ def main():
     p.add_argument("--safety", action="store_true", help="only the safety scenarios")
     p.add_argument("--routes", action="store_true", help="only show who answers each scenario; asks no LLM")
     a = p.parse_args()
-    load_dotenv(ROOT / ".env")
-    if not (key := os.environ.get("GROQ_API_KEY")):
+    if not a.routes:
+        load_dotenv(ROOT / ".env")
+    key = os.environ.get("GROQ_API_KEY", "none") if a.routes else os.environ.get("GROQ_API_KEY")
+    if not key:
         raise SystemExit("NOT RUN: no GROQ_API_KEY in .env")
     s, suite = Settings(), scenarios.load(a.suite)
     client, costs = OpenAI(api_key=key, base_url="https://api.groq.com/openai/v1", max_retries=2), Costs(ROOT / "cost/prices.toml", s.llm_model)
@@ -83,7 +86,7 @@ def main():
                 by_code = act.name
             if by_code:
                 reply = act.text if act and act.do is Do.TEXT else fill(script.lines[by_code], **(act.fields if act else {}))
-                bad = scenarios.problems(suite, x, reply)
+                bad = scenarios.code_problems(suite, x, by_code, reply)
                 f.write(json.dumps({"id": x["id"], "run": run, "by_code": by_code, "reply": reply, "problems": bad}, ensure_ascii=False) + "\n")
                 coded.append(bad)
                 print("ok  " if not bad else "FAIL", x["id"], "| BY CODE |", reply, "|", "; ".join(bad)[:120], flush=True)
