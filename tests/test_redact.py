@@ -56,6 +56,15 @@ GONE = [
     "2345 6789 and then the rest is 0123",
     "the code is 482913",
     "my OTP is 9845012345",
+    "my GPay pin code is 482913",
+    "the PhonePe pin code is 482913",
+    "the pin code for my UPI is 482913",
+    "my password is not working it is tiger22",
+    "my password is still hunter2",
+    "my verification number is 482913",
+    "the three digit number on the back of my card is 123",
+    "the OTP for my order number is 482913",
+    "OTP is for ate to nine",
     "it is 919845012345",  # phone or Aadhaar: unclear, so removed
 ]
 KEPT = [
@@ -81,6 +90,8 @@ KEPT = [
     "pin code 560034 it is Bangalore",
     "it shows error code 4521",
     "I asked for the OTP two times",
+    "I am not getting OTP on 98450 12345",
+    "call me back on 98450 12345 my card is not working",
     "I do not want one, do you have three",
     "I forgot my password",
     "my password is not working",
@@ -113,4 +124,5 @@ def test_ordinary_numbers_survive(text):
 def test_only_the_secret_goes():
     assert redact("My order is 45771 and my OTP is 482913, please check") == "My order is 45771 and my OTP is [removed], please check"
     assert redact("Aadhaar 2345 6789 0123, phone 98450 12345") == "Aadhaar [removed], phone 98450 12345"
+    assert redact("OTP is 482913 rupees 500").startswith("OTP is [removed]")
     assert redact(redact("my PIN is 4521")) == "my PIN is [removed]"

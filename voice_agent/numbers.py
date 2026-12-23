@@ -23,15 +23,15 @@ SAY = list(UNITS)[:10]
 MONEY = re.compile(r"^\W*(?:rupees?|rs|lakhs?|crores?|thousand|hundred|percent|days?|years?|months?|minutes?|hours?|am|pm|mbps|degrees?)\b", re.I)
 MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december"
 WHEN = re.compile(rf"\b(?:{MONTHS}|in|since|on|at|from|by|around|till|until|before|after|between|year|time)\W*$", re.I)  # a year or a time follows
-BEFORE_OTHER = re.compile(r"(?:₹|\b(?:rs|rupees|pin ?code|postal code|date|on the|year|card ending)(?:\s+(?:is|was|number))*)\W*$", re.I)
+BEFORE_OTHER = re.compile(r"(?:₹|\b(?:paid|pay|costs?|charged|price|rs|rupees|pin ?code|postal code|date|on the|year|card ending)(?:\s+(?:is|was|number))*)\W*$", re.I)
 PHONE = re.compile(r"\b(?:phone|mobile|whats ?app|call(?:ing)? me|contact|reach me)\b", re.I)
-ORDER = re.compile(r"\b(?:order|booking|ticket|invoice|complaint|customer|account|reference)\b", re.I)
+ORDER = re.compile(r"\b(?:order|booking|ticket|invoice|complaint|customer|consumer|account|reference|docket|registration)\b", re.I)
 NO = re.compile(r"\b(?:no|nope|nah|nahi|nahin|wrong|incorrect|not|galat|never|\w+n't)\b", re.I)
 YES = {*"yes yeah yep yup ya haan han haa correct right exactly perfect sahi".split()}  # not "okay": people say it while they think
 # Words that may stand beside a yes. Anything else, such as "but", "think" or a digit, makes the reply unclear, never a yes.
 WITH_YES = YES | {
     *"that's thats that is it's its it this the number my all please thank thanks you".split(),
-    *"sir madam ma'am ji hai absolutely sure fine good okay ok".split()}
+    *"sir madam ma'am ji hai absolutely sure fine good okay ok only".split()}
 
 
 @dataclass(frozen=True)
@@ -56,6 +56,11 @@ def find(text: str, soft=True, loose=False) -> list[Heard]:
     filler = FILLER | BETWEEN if loose else FILLER
     only_digits = any(solid(w) for *_, w in words) and all(solid(w) or w in SOUNDS_LIKE or w in FILLER for *_, w in words)
 
+    def leads_to_digit(k):
+        while word(k) in alike:
+            k += 1
+        return solid(word(k))
+
     def goes_on(k):
         """A run of soft words counts only if a real digit or the end of the text follows it."""
         while word(k) in SOUNDS_LIKE or word(k) in filler:
@@ -64,7 +69,7 @@ def find(text: str, soft=True, loose=False) -> list[Heard]:
 
     out, i = [], 0
     while i < len(words):
-        if not solid(word(i)) and not (word(i) in alike and (only_digits or loose and solid(word(i + 1)))):
+        if not solid(word(i)) and not (word(i) in alike and (only_digits or loose and leads_to_digit(i))):
             i += 1
             continue
         digits, damaged, j, last = "", False, i, i
@@ -122,7 +127,7 @@ class Format:
 
 DATE = re.compile(r"(?:0?[1-9]|[12]\d|3[01])(?:0?[1-9]|1[0-2])(?:19|20)\d\d")  # 15 12 2025, said or written without a word between
 NAMES_NUMBER = re.compile(
-    r"\b(?:order|oder|odor|booking|ticket|invoice|complaint|customer|account|reference|phone|mobile|contact)(?: id| no| number| num)\b", re.I)
+    r"\b(?:order|oder|odor|booking|ticket|invoice|complaint|customer|consumer|account|reference|docket|registration|phone|mobile|contact)(?: id| no| number| num)\b", re.I)
 
 
 CALL_ME_ON = re.compile(r"\b(?:call|reach|contact) me (?:on|at)\b", re.I)
@@ -202,15 +207,18 @@ def answer(text: str) -> bool | None:
 
 IS_MY_PHONE = re.compile(r"\W*(?:is|that's|that is) my (?:phone|mobile|contact|whats ?app)", re.I)
 WITH_NUMBER = FILLER | {  # words that may stand beside a number given as a bare answer
-    *"it's its it is the number my that's this yes yeah sure okay ok so sorry sir madam ma'am please one second and here".split()}
+    *"it's its it is the number my that's this yes yeah sure okay ok so sorry sir madam ma'am please one second and here only".split()}
 
 
 def _agrees(text: str) -> bool:
     """Nothing but agreement, or nothing at all beside the number itself."""
     words = _words(text)
     asks = "?" in text or words[:1] in (["is"], ["was"])  # "is that right?" is a question back
-    wants_change = re.search(r"\bplease correct\b|\bcorrect (?:it|this|the|my|number)\b", text, re.I)  # here "correct" is a request
-    return set(words) <= WITH_YES and not asks and not wants_change
+    if "correct" in words and not YES & set(words) - {"correct"}:  # alone it can be a request: "correct that please"
+        if not re.fullmatch(r"\W*(?:(?:that's|thats|that is|it's|it is|this is|(?:the |my )?number is)\W+)?(?:absolutely )?correct(?:\W+(?:sir|madam|ma'am|thank you|thanks))*\W*",
+                            text, re.I):
+            return False
+    return set(words) <= WITH_YES and not asks and not re.search(r"\bcorrect (?:it|this|that|the|my|number)\b", text, re.I)
 
 
 def _words(text):

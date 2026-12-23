@@ -68,7 +68,8 @@ def test_other_numbers_do_not(text):
     ("that's not right", False), ("that is not correct", False), ("", None), ("hmm", None), ("what", None),
     ("I don't think that's right", False), ("that can't be right", False), ("yes that's wrong", False), ("isn't that right", False),
     ("yes, but the last digit is two", None), ("maybe that's right", None), ("I think that's right", None), ("almost correct", None),
-    ("right, one more thing", None), ("yes that is right thank you", True), ("please correct it", None), ("please correct the number", None), ("correct", True), ("yes correct", True), ("haan ji sahi hai", True),
+    ("right, one more thing", None), ("yes that is right thank you", True), ("please correct it", None), ("correct that", None), ("correct that please", None), ("sir correct please", None), ("correct please", None),
+    ("that is correct", True), ("the number is correct", True), ("correct sir", True), ("yes correct please", True), ("please correct the number", None), ("correct", True), ("yes correct", True), ("haan ji sahi hai", True),
 ])
 def test_yes_and_no(text, yes):
     assert answer(text) is yes
@@ -97,7 +98,7 @@ def test_a_real_secret_is_never_asked_for_again(text):
 
 @pytest.mark.parametrize("text", [
     "my order number is 457712 I ordered it on 15 12 2025", "my order number is 457712 and two items are missing",
-    "my order number is 457712 for 2400 rupees", "where is my order 457712", "it's 457712", "457712", "my order is 457712"])
+    "my order number is 457712 for 2400 rupees", "my order number is 457712 I paid 2400", "it is 457712 only", "my consumer number is 457712", "where is my order 457712", "it's 457712", "457712", "my order is 457712"])
 def test_the_right_number_is_picked_out(text):
     assert [(k, h.digits) for k, h in wanted(text)] == [(Kind.ORDER, "457712")]
 
