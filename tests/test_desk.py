@@ -387,3 +387,14 @@ def test_a_real_question_is_not_brushed_off(store, said, name):
 
 def test_two_unknowns_in_a_row_say_what_can_be_asked(store):
     assert names(talk(desk(store, about=ABOUT), "who won the cricket match", "do you like tea in Kolkata", "who is the prime minister")) == ["not_known", "about", "not_known"]
+
+
+@pytest.mark.parametrize("said", ["Sir, one small doubt is there.", "It is so hot today, no?", "I am not getting you, tell properly.", "Wait, what was it, I was going to ask something.",
+                                  "So the thing is, you know, that one is doing like that only.", "Grinder.", "Nothing, I was just checking whether this number works."])
+def test_ordinary_talk_is_not_met_with_i_dont_know(store, said):
+    assert names(talk(desk(store, about=ABOUT), said)) != ["not_known"]
+
+
+@pytest.mark.parametrize("said", ["who won the cricket match", "do you have parking", "till how many days can I return it", "how much is a new fridge in Kolkata"])
+def test_real_questions_without_an_answer_still_say_so(store, said):
+    assert names(talk(desk(store, about=ABOUT), said)) == ["not_known"]

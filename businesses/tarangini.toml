@@ -16,7 +16,7 @@ sources = ["help.txt"]
 
 [[answers]]
 id = "hours"
-ask = ["what are your timings", "when are you open", "when is support available", "are you open on sunday", "till what time are you open"]
+ask = ["what are your timings", "when are you open", "when is support available", "are you open on sunday", "till what time are you open", "till what time in the evening are you there", "what time do you close", "how late are you open"]
 say = "Our support line is open from 8 am to 10 pm, every day."
 
 [[answers]]

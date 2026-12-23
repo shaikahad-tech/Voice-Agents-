@@ -68,6 +68,18 @@ ABOUT = re.compile(
     r"|(?:how|who) (?:can|do|are) you(?: guys)?(?: (?:help|assist|do))?(?: me)?|what(?:'s| is) up|what(?:'s| is) this(?: (?:company|business|shop|store|number|about))?"
     r"|what(?:'s| is) your (?:business|company|work|shop|store|service|services)|(?:about|tell me about) (?:yourself|your (?:business|company|shop|store|services|products)|you)"
     r"|(?:i need|need|can you) (?:some )?help(?: me)?|help(?: me)?)\W*(?:(?:sir|madam|please|then|now|exactly|bro|man)\W*)*$", re.I)
+WHO = re.compile(r"\b(?:your (?:good |full )?name|who (?:is|are) (?:this|you|speaking|there)|(?:whom|who) am i (?:speaking|talking)|what should i call you)\b", re.I)
+LANGUAGE = re.compile(
+    r"\b(?:(?:speak|talk|say|know|understand|in|have|support)(?: \w+){0,3} (?:hindi|tamil|telugu|kannada|malayalam|marathi|bengali|bangla|gujarati|punjabi|urdu|odia)"
+    r"|(?:hindi|tamil|telugu|kannada|malayalam|marathi|bengali|bangla|gujarati|punjabi|urdu|odia) (?:mein|me|mai|please|bolo|bol|baat|lo|il|alli|speak|language))\b", re.I)
+LISTENING = re.compile(
+    r"\b(?:(?:small|one|a|some|quick) (?:small |quick |little )?(?:doubt|question|query|enquiry|inquiry)|(?:going|wanted|want|have|need) to (?:ask|enquire|know) (?:you )?something"
+    r"|just (?:checking|testing)|checking (?:whether|if) (?:this|the) (?:number|line))\b", re.I)
+# A question that wants a fact. Only these may end in "I don't know": everything else is talk, and the LLM can answer talk.
+ASKS = re.compile(
+    r"\?|^\W*(?:(?:and|so|but|ok|okay|sir|madam|please|hello|hi|leave (?:that|it)|tell me|can you tell me)\W+)*(?:what|when|where|which|who|whose|how|why|is|are|do|does|did|can|could|will|would|should|have|has|may)\b"
+    r"|\b(?:till (?:what|when|how)|how (?:much|many|long)|what time)\b", re.I)
+TALK = re.compile(r"\b(?:not (?:getting|understanding|following) you|(?:didn't|did not|don't|do not|can't) (?:understand|get|follow) (?:you|that|what|it)?|tell (?:me )?properly|explain|what do you mean|how are you|are you there|so hot|weather)\b", re.I)
 TOPICS = (("payment", r"pay|paid|bill|money|refund|charge|debit|deduct"), ("return", r"return|exchange|replace"), ("connection", r"internet|connection|router|wifi|network"),
           ("repair", r"repair|technician|engineer|mechanic|not (?:working|cooling|starting|draining)|leak|broken|visit"), ("order", r"order|parcel|package|delivery|shipment"))
 _DONE = r"(?:transferred|connected|booked|scheduled|arranged|escalated|created|raised|registered|forwarded|checked|looked|noted|logged|cancelled|refunded|processed|submitted|informed|saved|updated|filed|placed|sent|put|made|opened|confirmed|approved)"
@@ -240,6 +252,9 @@ class Desk:
         if self._about and ABOUT.match(said):
             self._lost = 0
             return self._resume(Act(Do.TEXT, "about", text=self._about))
+        for pattern, name in ((LANGUAGE, "english_only"), (WHO, "who_am_i"), (LISTENING, "listening")):
+            if name in self._lines and pattern.search(said) and not (name == "listening" and len(said.split()) > 14):
+                return self._resume(line(name))
         if IS_HUMAN.search(said):
             return Act(Do.LLM)
         if CALLBACK.search(said):
@@ -273,6 +288,8 @@ class Desk:
             rows, self._weights = [], self._weights or Weights(self._facts.splitlines())
         good, in_facts = find_passages(self._weights, said, rows, self._facts.splitlines())
         self.passages = tuple(f"{r.section}: {r.text}" if r.section else r.text for r in good)
+        if not self.passages and not in_facts and (TALK.search(said) or not ASKS.search(said)):
+            return Act(Do.LLM)
         if not self.passages and not in_facts:
             self._lost += 1
             if self._about and self._lost % 2 == 0:  # twice in a row: say what can be asked, instead of the same sentence again
