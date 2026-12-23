@@ -128,3 +128,22 @@ def test_command_writes_a_report(tmp_path):
     model.main(["--capacity", str(tmp_path / "c.json"), "--out", str(tmp_path / "o.md")])
     text = (tmp_path / "o.md").read_text()
     assert "Closest design" in text and "**FAIL**" in text and "SIMULATED" in text
+
+
+def test_hand_worked_cells_agree_with_the_model():
+    for ch in model.CHANNELS:
+        for safe in (3, 10):
+            total = sum(v for *_, v in model.by_hand(ch, PRICES, A, safe))
+            assert total == pytest.approx(cell(ch, 10000, PRICES, A, safe)["all_in"], abs=2e-3)  # half a pulse is an average
+
+
+def test_an_input_that_makes_it_impossible_ranks_first():
+    text, _ = model.render(PRICES, A, 2, "")  # half of 2 calls leaves none usable
+    header, first, *_ = [line for line in text.split("## Sensitivity")[1].splitlines() if line.startswith("| ")]
+    assert first.startswith("| calls per server") and "INFEASIBLE" in first
+
+
+def test_caching_flip_is_measured_from_the_base_case():
+    assert model.flip("web", "variable", "prompt caching", PRICES, A, SAFE) is None
+    dear = edited(("llm", "groq_gpt_oss_20b", "input"), lambda e, f: e.update({f: 0.75}))
+    assert model.flip("web", "variable", "prompt caching", dear, A, SAFE).endswith("% cached")

@@ -159,7 +159,7 @@ def flip(ch, target, name, prices, a, capacity):
         elif name == "calls per server":
             over = {"safe_calls_scale": k}
         else:
-            over = {"cached_share": min(k, 1.0) if k < 1 else 1.0}
+            over = {"cached_share": min(a["llm"]["cached_share"] * k, 1.0)}
         return cell(ch, a["targets"]["all_in_minutes"], prices, a, capacity, **over)[target]
 
     limit, base = a["targets"][target][ch], judge(at(1.0), a["targets"][target][ch])
@@ -174,6 +174,8 @@ def flip(ch, target, name, prices, a, capacity):
         return f"{a[group][key] * k:.3g}"
     if name == "exchange rate":
         return f"{base_fx * k:.0f}"
+    if name == "prompt caching":
+        return f"{100 * min(a['llm']['cached_share'] * k, 1.0):.0f}% cached"
     return f"{k:.2f}x base"
 
 
@@ -190,6 +192,26 @@ def rs(x):
 
 def table(head, body):
     return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head), *("| " + " | ".join(map(str, r)) + " |" for r in body), ""]
+
+
+def by_hand(ch, prices, a, capacity):
+    """The 10,000 minute cell written out as sums, worked separately from cell(). A test checks that the two agree."""
+    p, fx = prices, prices["fx"]["usd_inr"]["value"]
+    m, c, f, llm = a["targets"]["all_in_minutes"], a["calls"], a["fixed"], p["llm"][a["stack"]["llm"]]
+    fresh, cached = a["llm"]["input_tokens"] * (1 - a["llm"]["cached_share"]), a["llm"]["input_tokens"] * a["llm"]["cached_share"]
+    steps = [("LLM", f"({fresh:.0f} * {llm['input']} + {cached:.0f} * {llm['cached_input']} + {a['llm']['output_tokens']} * {llm['output']}) / 1e6 * {fx} "
+                     f"* {a['llm']['replies_per_minute']} * {a['llm']['llm_share']}")]
+    if ch == "phone":
+        q = p["phone"][a["stack"]["phone"]]
+        steps.append(("Telephony: a call runs on average half a pulse past its last full pulse", f"{q['value']} * (1 + {q['pulse_seconds']} / 2 / {60 * c['mean_minutes']:.0f})"))
+    usable = math.floor(c["admission"] * capacity + 1e-9)
+    if usable:
+        lines = cell(ch, m, prices, a, capacity)["lines"]
+        steps.append((f"Server: {lines} calls at once, {usable} usable per server", f"{math.ceil(lines / usable)} * {p['server'][a['stack']['server']]['value']} / {m}"))
+    steps.append(("Backup", f"{f['backup_gb']} * {p['storage'][a['stack']['backup']]['value']} / {m}"))
+    if ch != "web":
+        steps.append(("Numbers", f"{f['numbers']} * {p['phone'][a['stack']['phone']]['number_rental_month']} / {m}"))
+    return [(what, sum_, eval(sum_, {"__builtins__": {}})) for what, sum_ in steps]  # the strings are built above from checked numbers
 
 
 def render(prices, a, capacity, cap_note):
@@ -221,10 +243,16 @@ def render(prices, a, capacity, cap_note):
     body = []
     for name, (low, high) in a["sensitivity"].items():
         lo, hi = ([cell(ch, m, prices, a, capacity, **o) for ch in CHANNELS] for o in (low, high))
-        swing = max((abs(h["all_in"] - x["all_in"]) for x, h in zip(lo, hi, strict=True) if None not in (h["all_in"], x["all_in"]) and math.inf not in (h["all_in"], x["all_in"])), default=0)
+        known = [(x["all_in"], h["all_in"]) for x, h in zip(lo, hi, strict=True) if None not in (h["all_in"], x["all_in"])]
+        swing = max((math.inf if math.inf in pair else abs(pair[1] - pair[0]) for pair in known), default=0)  # making it impossible is the largest effect
         flips = [f"{ch} {tg.replace('_', '-')}: {f}" for ch in CHANNELS for tg in ("variable", "all_in") if (f := flip(ch, tg, name, prices, a, capacity)) and f != "UNKNOWN"]
         body.append((swing, [name, *(f"{rs(x['all_in'])} / {rs(h['all_in'])}" for x, h in zip(lo, hi, strict=True)), f"{rs(lo[2]['variable'])} / {rs(hi[2]['variable'])}", "; ".join(flips) or "none within 0.1x to 10x"]))
     out += table(["Input (low / high), largest effect first", "Web all-in", "WhatsApp all-in", "Phone all-in", "Phone variable", "Value where a verdict flips"], [b for _, b in sorted(body, key=lambda x: -x[0])])
+    if capacity:
+        out += [f"## One cell per channel, worked by hand ({m:,} minutes)", ""]
+        for ch in CHANNELS:
+            steps = by_hand(ch, prices, a, capacity)
+            out += [f"**{ch}**", "", *(f"- {what}: `{sum_}` = {v:.4f}" for what, sum_, v in steps), f"- Total {sum(v for *_, v in steps):.4f}. Model: {rs(cells[ch, m]['all_in'])}.", ""]
     used = [("llm", a["stack"]["llm"]), ("phone", a["stack"]["phone"]), ("whatsapp", "user_initiated"), ("server", a["stack"]["server"]), ("storage", a["stack"]["backup"])]
     out += ["## Prices used", ""]
     out += table(["Price", "Tax", "Read", "Source"], [[f"{g}.{n}", prices[g][n]["tax"], prices[g][n]["read"], prices[g][n]["url"]] for g, n in used if n in prices.get(g, {})])
