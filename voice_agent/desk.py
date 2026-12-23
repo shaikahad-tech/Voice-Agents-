@@ -55,7 +55,7 @@ PAYMENT = re.compile(
     r"|(?:deducted|debited)|paid (?:twice|two times)|double (?:payment|charge)|refund (?:not|hasn't|has not|still)|(?:where|when)(?:'s| is| will)?(?: \w+){0,3} (?:my )?refund)\b", re.I)
 LEGAL = re.compile(r"\b(?:consumer (?:court|forum)|court|lawyer|advocate|legal (?:action|notice)|sue|police(?: complaint)?)\b", re.I)
 TICKET = re.compile(
-    r"\b(?:(?:raise|register|file|log|lodge|make|create|open|put|do|give)(?: \w+){0,3} (?:complaint|ticket|request)|(?:technician|engineer|mechanic|repair|visit)(?: \w+){0,2} (?:scheduled|booked|arranged|sent)|(?:book|scheduled?|arrange|send|need|want)(?: \w+){0,3} (?:technician|repair|engineer|mechanic|service visit|visit))\b", re.I)
+    r"\b(?:(?:raise|register|file|log|lodge|make|create|open|put|do|give)(?: \w+){0,3} (?:complaint|ticket|request)|(?:technician|engineer|mechanic|repair|visit)(?: \w+){0,2} (?:scheduled|booked|arranged|sent)|(?:book|scheduled?|arrange|send|need|want)(?: \w+){0,3} (?:technician|repair|engineer|mechanic|service visit|visit(?! (?:you\b|your\b|(?:the|a) (?:store|shop|office|showroom|cent(?:er|re))))))\b", re.I)
 HINT = re.compile(r"\b(?:technician|engineer|mechanic|(?:a|the|home|repair) visit(?! (?:cost|price|charge|is))|ticket|someone|a person|arrange\w*|schedul\w*)\b", re.I)  # the LLM spoke of something only a person can do
 TAKES_UP = re.compile(r"\b(?:send|arrange|book|schedule|raise|do (?:it|that|so)|go ahead)\b", re.I)
 ALREADY = re.compile(r"^\W*(?:(?:hello|hi|sir|madam|please|so|and|can you tell me)\W+)*(?:when|what time|what day|where|why|is|has|was|did|will)\b.*\b(?:my|the) (?:\w+ ){0,2}(?:technician|engineer|mechanic|repair|visit)\b", re.I)  # asks about a visit, does not want a new one
@@ -513,6 +513,8 @@ class Desk:
             return "nothing_done"
         if "?" in said and re.search(r"\b(?:raise|raised|open|create|register)\b", said, re.I) and re.search(r"\bticket\b", said, re.I):
             self._hinted = "ticket"
+        elif "?" in said and not re.search(r"\b(?:technician|engineer|mechanic|ticket|person|team|someone|arrange\w*|schedul\w*|book\w*|call you)\b", said, re.I):
+            self._hinted = ""  # it asked about something else, and a yes is a yes to that: "shall I tell you the address?"
         elif HINT.search(said):
             self._hinted = self._hinted or "person"
         # What the caller claimed is no source: "my friend said I get 50 percent off". It may only be repeated as theirs.

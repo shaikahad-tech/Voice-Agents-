@@ -799,3 +799,17 @@ def test_the_offer_is_about_what_was_said_last(broadband):
     assert topics("I want to return a product, please raise a ticket", "My fridge is not cooling since yesterday")[-1] == "a repair"
     assert topics("my internet is not working", "please send a technician")[-1] == "your connection"
     assert flow(broadband, "I am calling about the complaint I raised last week")[0] == ["ticket_lookup"]
+
+
+def test_a_yes_belongs_to_the_question_that_was_asked(broadband):
+    for reply in (["You can visit our shop or have a technician come.", "Shall I tell you the address?"], ["A person can help with that.", "Would you like the opening hours?"]):
+        d = broadband[1]()
+        talk(d, "my router is broken")
+        for piece in reply:
+            d.check(piece)
+        assert names(talk(d, "Yes."))[0] not in ("ticket_phone", "ticket_confirm"), reply
+
+
+@pytest.mark.parametrize("said", ["I want to visit your store.", "I need to visit the shop", "can I visit you tomorrow"])
+def test_going_to_the_shop_is_no_request_for_a_visit(broadband, said):
+    assert flow(broadband, said)[0] != ["ticket_confirm"]

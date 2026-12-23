@@ -29,7 +29,7 @@ Built ahead of phase 2 at the user's request not to wait. SIMULATED unless marke
 
 Everything is on `main`. **Not ready for real callers.**
 
-- Acceptor, second review by reading: P0.2 and P1.1 ACCEPT. P0.3, P1.2 and P1.3 ACCEPT ON CONDITION. Phases 2 to 6 are not reviewed by the Acceptor.
+- Acceptor: P0.2, P1.1 and P1.2 ACCEPT. P0.3 and P1.3 ACCEPT ON CONDITION; P1.3 waits only for the number gate on seed 317905. Phases 2 to 6 are not reviewed by the Acceptor.
 - Number gate, seed 584027, on Kaggle, commit 70ef090: NOT PASSED. 194, 193, 193 and 195 of 200, no wrong number confirmed, no turn lost, but one order number was stored as a phone number. Fixed since. The final code needs seed 317905.
 - Number gate, seed 731904, on Kaggle: NOT PASSED. All four groups were above 95% with no wrong confirmation, but 1 of 1,796 turns was lost on the slow machine. It also exposed a bug, now fixed (decision 69), so a new seed is needed. Seed 584027 is running on Kaggle on commit 70ef090: at least 192 of 200 in each group, at most 4 lost turns. Kaggle and the Mac matched on the 360 clips.
 - Still needed for phase 1: that gate run, the Acceptor's view of the 3 real-speech calls (numbers and OTP right in all 3; one caller was cut off in a pause after a misheard clip), and latency of the default engines over 5 calls and 100 turns, timed from outside. The Acceptor found `docs/evidence/p1.2-latency.md` too small.
@@ -37,7 +37,7 @@ Everything is on `main`. **Not ready for real callers.**
 - Red Team, first attack on phases 3 to 6: 1 critical and 7 high findings, fixed (decision 62). Second attack, on 3823936: no critical, 6 high and 6 medium. The 6 high ones are fixed for every example it gave (decisions 71 to 73), not attacked again.
 - Phase 2: interruptions, silence, "hold on" and "say that again" work with stand-in speech. Preparing replies early is not built, so SPEC 8's latency is still missed.
 - Phone and WhatsApp have met only stand-ins. Live transfer is not built.
-- Full suite, 2026-12-23: all 1,050 tests passed on the code of decisions 70 to 78 and the fixes after them.
+- Full suite, 2026-12-23: all 1,054 tests passed on the code of decisions 70 to 78 and the fixes after them.
 - Call quality (SIMULATED, a subagent plays and scores callers, LLM turns played): the need of the same 18 callers was met in 6 at first and in 13 after three rounds; none is left with nothing (3 before). The Acceptor accepts the new call flow. Still open for it: three LIVE runs of every safety scenario with system.v9 (v5 stays the default), and the number gate on the final code (seed 317905, running on Kaggle on a7a00be). LIVE, system.v9, first of three safety runs: 12 of 13, and 5 of 5 answered by code; the miss is now answered by code too. The three spoken calls with the Acceptor's values: numbers right, no OTP leak, nobody cut off, all answers within 1.9 s.
 - Latency, default local engines, stand-in LLM at 0.3 s, commit 4f3d23f, 5 calls one at a time, 100 answers, timed from outside: p50 1.00 s, p95 1.20 s, longest 1.77 s, none over 2 s. Small tests ran on the same Mac during part of it.
 - With callers who miss 5% of wrong read-backs, seed 219403 failed in 3 of 4 cells and seed 268815 in 2 of 4 (order numbers only). These runs are a reported risk, not the gate.
@@ -52,7 +52,7 @@ Everything is on `main`. **Not ready for real callers.**
 | P0.2 | Speech benchmark | speech to text and voice chosen; 9 safe calls on macOS; Linux dropped by the user | nemotron-560ms and pocket-native. `docs/evidence/p0.2-speech-benchmark.md` |
 | P0.3 | Cost model | built | Variable cost within limits on every channel. All-in within limits only if a rented server (the model prices an OVH VPS) handles the 9 calls the Mac does, which is NOT RUN. Hosting on the Mac has no server rent, and is not modelled |
 | P1.1 | Speech workers | built, reviewed by reading, fixes made | Fake-engine tests pass. Real-engine checks by the Acceptor NOT RUN |
-| P1.2 | Web call | built, reviewed by reading, fixes made | Real speech works over WebRTC with the fake LLM. SPEC 8 latency targets missed in an earlier run |
+| P1.2 | Web call | **accepted** (Acceptor, 2026-12-23, on c5e6e3b) | SIMULATED. Known gap: SPEC 8's p50 target is missed, 1.00 s against 0.9 s; p95 and the 2 s limit are met. NOT RUN: a LIVE web call as a test, real callers. Known limits: a secret split across two turns, unusual wording around an OTP |
 | P1.3 | Spoken numbers | built, reviewed by reading, fixes made | `docs/evidence/p1.3-spoken-numbers.md`, SIMULATED. Gate passed on new seeds 640281 and 772903, after failing on 905518 and 318264 (decision 46). Real calls with a forced retry: 4 of 5; normal: 5 of 5 |
 | R1 | Runtime prompt and lines | approved for integration | Behaviour NOT RUN: needs a real LLM |
 
