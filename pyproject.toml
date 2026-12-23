@@ -3,6 +3,7 @@ name = "voice-era"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "cryptography>=43",
     "fastapi>=0.168.4",
     "numpy>=2.5.5",
     "pipecat-ai[webrtc]==1.19.0",
@@ -54,6 +55,8 @@ ignore = ["B023"]
 "voice_agent/desk.py" = ["E501"]
 "tests/test_desk.py" = ["E501"]
 "tools/search_score.py" = ["E501"]
+"tools/cost_report.py" = ["E501"]
+"tests/test_cost_report.py" = ["E501"]
 "tests/test_knowledge.py" = ["E501"]
 "voice_agent/redact.py" = ["E501"]
 

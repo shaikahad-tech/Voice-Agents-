@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Starts the server at login and restarts it if it stops. NOT INSTALLED. docs/runbook.md says how. Replace FOLDER and UV first. -->
+<plist version="1.0">
+<dict>
+	<key>Label</key><string>local.voice-agent</string>
+	<key>WorkingDirectory</key><string>FOLDER</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/caffeinate</string><string>-is</string>
+		<string>UV</string><string>run</string><string>--frozen</string><string>python</string><string>-m</string><string>voice_agent</string>
+	</array>
+	<key>RunAtLoad</key><true/>
+	<key>KeepAlive</key><true/>
+	<key>ThrottleInterval</key><integer>10</integer>
+	<!-- Longer than VOICE_DRAIN_S, so active calls can finish. -->
+	<key>ExitTimeOut</key><integer>75</integer>
+	<key>StandardErrorPath</key><string>FOLDER/data/server.log</string>
+	<key>StandardOutPath</key><string>/dev/null</string>
+	<key>Umask</key><integer>63</integer>
+</dict>
+</plist>

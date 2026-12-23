@@ -1,4 +1,4 @@
-.PHONY: serve models bench-numbers numbers-report test-call test lint bench-speech bench-speech-quick bench-speech-linux cost-model
+.PHONY: ingest queue cost-report backup serve models bench-numbers numbers-report test-call test lint bench-speech bench-speech-quick bench-speech-linux cost-model
 
 # Fetches the speech models the first time (about 700 MB), then serves http://127.0.0.1:8700.
 serve: models
@@ -14,15 +14,23 @@ bench-numbers:
 numbers-report:
 	uv run python -m tools.numbers_gate report --gate gate-640281 --gate-misses gate-772903-misses --first gate-260412 gate-780113 gate-905518
 
-# Needs `make serve` running in another terminal. Speaks to all three businesses and times the replies.
-# Read a business's documents into its database: make ingest BUSINESS=mithila
+# Read a business's documents into its database: make ingest BUSINESS=mithila. Without BUSINESS, all of them.
 ingest:
-	uv run python -m voice_agent.ingest $(BUSINESS)
+	@for b in $(or $(BUSINESS),$(basename $(notdir $(wildcard businesses/*.toml)))); do uv run python -m voice_agent.ingest $$b || exit 1; done
 
 # Open tickets and callbacks: make queue BUSINESS=mithila
 queue:
 	uv run python -m tools.desk queue $(BUSINESS)
 
+# What calls cost, from the records: make cost-report DAYS=30 RENT=0
+cost-report:
+	uv run python -m tools.cost_report --days $(or $(DAYS),30) --rent $(or $(RENT),0)
+
+# Encrypted, and restored once as a test: make backup TO=/Volumes/disk/voice KEY=~/voice-backup.key
+backup:
+	uv run python -m tools.backup make "$(TO)" --key "$(KEY)"
+
+# Needs `make serve` running in another terminal. Speaks to all three businesses and times the replies.
 test-call:
 	uv run python -m tools.caller --turns 10
 

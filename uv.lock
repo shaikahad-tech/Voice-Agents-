@@ -1925,6 +1925,7 @@ name = "voice-era"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "cryptography" },
     { name = "fastapi" },
     { name = "numpy" },
     { name = "pipecat-ai", extra = ["webrtc"] },
@@ -1953,6 +1954,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "cryptography", specifier = ">=43" },
     { name = "fastapi", specifier = ">=0.168.4" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pipecat-ai", extras = ["webrtc"], specifier = "==1.19.0" },

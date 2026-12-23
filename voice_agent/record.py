@@ -52,8 +52,25 @@ class Costs:
         return ((input_tokens - cached) * r["input"] + cached * r["cached_input"] + output * r["output"]) / 1e6
 
 
+def forget(path: Path, days: float) -> int:
+    """Delete turns older than this many days. The new file replaces the old one in one step."""
+    before, kept, gone = time.time() - days * 86400, path.with_suffix(".tidy"), 0
+    with open(path, encoding="utf-8") as old, open(kept, "w", encoding="utf-8", opener=lambda p, flags: os.open(p, flags, 0o600)) as new:
+        for line in old:
+            try:
+                keep = json.loads(line)["at"] >= before
+            except (ValueError, KeyError, TypeError):
+                keep = False  # unreadable, so its age cannot be known
+            gone += not keep
+            if keep:
+                new.write(line)
+    os.replace(kept, path)
+    return gone
+
+
 class Recorder:
-    def __init__(self, path: Path, on_add=None):
+    def __init__(self, path: Path, on_add=None, keep_days=30):
+        self._keep, self._tidied = keep_days, 0.0
         self.path, self.dropped, self._on_add = path, 0, on_add
         self._queue: asyncio.Queue = asyncio.Queue(MAX_WAITING)
         self._task = asyncio.create_task(self._write(), name="recorder")
@@ -87,6 +104,9 @@ class Recorder:
         with open(self.path, "a", encoding="utf-8", errors="replace", opener=lambda p, flags: os.open(p, flags, 0o600)) as f:
             os.fchmod(f.fileno(), 0o600)  # the file may be older than this rule
             f.write(text)
+        if time.time() - self._tidied > 86400:  # here, because only this task writes the file
+            self._tidied = time.time()
+            forget(self.path, self._keep)
 
     async def close(self):
         await self._queue.join()

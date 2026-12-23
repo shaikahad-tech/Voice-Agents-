@@ -76,6 +76,7 @@ class Settings:
     record_audio: bool = False
     max_call_s: int = 600
     warn_before_s: int = 60
+    keep_days: int = 30  # how long turn records, which hold what callers said, are kept
     drain_s: int = 60  # how long SIGTERM waits for active calls
     records: Path = ROOT / "data/turns.jsonl"
     data: Path = ROOT / "data/business"  # one database per business
@@ -85,7 +86,8 @@ class Settings:
         env = os.environ if env is None else env
         kw = {}
         for name, cast in (("HOST", str), ("PORT", int), ("LLM", str), ("LLM_MODEL", str), ("LLM_REASONING", str), ("SPEECH", str),
-                           ("PROMPT_VERSION", str), ("OPENING_VERSION", str), ("MAX_CALL_S", int), ("WARN_BEFORE_S", int), ("DRAIN_S", int),
+                           ("PROMPT_VERSION", str), ("OPENING_VERSION", str), ("MAX_CALL_S", int), ("WARN_BEFORE_S", int),
+                           ("DRAIN_S", int), ("KEEP_DAYS", int),
                            ("TOKENS_PER_MINUTE", int), ("RECORDS", Path), ("DATA", Path),
                            ("LLM_LIMITS", str), ("SAFE_CALLS", int), ("PHONE", _on), ("WHATSAPP", _on)):
             if raw := env.get(f"VOICE_{name}"):
@@ -110,6 +112,8 @@ class Settings:
             raise ConfigError("VOICE_LLM_LIMITS must be four whole numbers separated by commas")
         if s.speech not in ("measured", "fake"):
             raise ConfigError(f"VOICE_SPEECH must be measured or fake, not {s.speech!r}")
+        if s.keep_days < 1:
+            raise ConfigError("VOICE_KEEP_DAYS must be at least 1")
         if not 0 < s.warn_before_s < s.max_call_s:
             raise ConfigError("VOICE_WARN_BEFORE_S must be between 0 and VOICE_MAX_CALL_S")
         return s

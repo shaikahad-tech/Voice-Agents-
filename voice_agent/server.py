@@ -38,7 +38,7 @@ from voice_agent.metrics import page as metrics_html
 from voice_agent.numbers import SAY
 from voice_agent.record import Costs, Recorder
 from voice_agent.speech.pool import SpeechConfig, SpeechPool
-from voice_agent.store import Store
+from voice_agent.store import Store, Unavailable
 
 logger = logging.getLogger(__name__)
 
@@ -139,7 +139,15 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
     state = {"draining": False}
 
     async def watch(app):
+        tidied = 0.0
         while True:
+            if time.time() - tidied > 86400:
+                tidied = time.time()
+                for s in stores.values():
+                    try:
+                        await asyncio.to_thread(s.delete_expired)
+                    except Unavailable:
+                        metrics.alerts.once("old data could not be deleted")
             up = app.state.pool.ready()
             for kind in up.values():
                 if kind[0] < kind[1]:
@@ -158,7 +166,7 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
             fake = await asyncio.to_thread(FakeLlm)
             cfg = replace(settings, llm_url=fake.url)
         pool = await SpeechPool.start(speech)
-        recorder = Recorder(settings.records, metrics.turn)
+        recorder = Recorder(settings.records, metrics.turn, settings.keep_days)
         for s in stores.values():
             await asyncio.to_thread(s.setup)
         audio = {b: await _render(pool, s, businesses[b]) for b, s in scripts.items()}
