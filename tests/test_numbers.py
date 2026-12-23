@@ -57,7 +57,7 @@ def test_a_caller_giving_a_number_starts_capture(text, kind, digits):
 @pytest.mark.parametrize("text", [
     "I need two for my flat", "I paid 2400 rupees", "it cost rs 5000", "my pin code is 560034", "it stopped on the 12", "I have waited 1500 days",
     "I ordered it in December 2025", "are you open from nine to five thirty", "it broke in 2024", "come at 10 30", "I ordered it on 15 12 2025", "Call me any time, nine to five thirty", "call me at 10 30", "since 2019 I am a customer",
-    "between 9 30 and 10 30", "the card ending 4521", "my internet is not working", "two or three times",
+    "between 9 30 and 10 30", "my bill was 2450 last month", "I paid 2400", "my flat number is 1204", "the card ending 4521", "my internet is not working", "two or three times",
 ])
 def test_other_numbers_do_not(text):
     assert wanted(text) == []
@@ -68,7 +68,7 @@ def test_other_numbers_do_not(text):
     ("that's not right", False), ("that is not correct", False), ("", None), ("hmm", None), ("what", None),
     ("I don't think that's right", False), ("that can't be right", False), ("yes that's wrong", False), ("isn't that right", False),
     ("yes, but the last digit is two", None), ("maybe that's right", None), ("I think that's right", None), ("almost correct", None),
-    ("right, one more thing", None), ("yes that is right thank you", True), ("haan ji sahi hai", True),
+    ("right, one more thing", None), ("yes that is right thank you", True), ("please correct it", None), ("please correct the number", None), ("correct", True), ("yes correct", True), ("haan ji sahi hai", True),
 ])
 def test_yes_and_no(text, yes):
     assert answer(text) is yes
@@ -93,6 +93,24 @@ def test_a_number_misheard_so_long_that_it_was_redacted_is_asked_for_again(text,
                                   "my order number is wrong and my card is [removed]", "order number, card [removed]"])
 def test_a_real_secret_is_never_asked_for_again(text):
     assert wanted(text) == []
+
+
+@pytest.mark.parametrize("text", [
+    "my order number is 457712 I ordered it on 15 12 2025", "my order number is 457712 and two items are missing",
+    "my order number is 457712 for 2400 rupees", "where is my order 457712", "it's 457712", "457712", "my order is 457712"])
+def test_the_right_number_is_picked_out(text):
+    assert [(k, h.digits) for k, h in wanted(text)] == [(Kind.ORDER, "457712")]
+
+
+def test_an_order_and_a_phone_number_named_afterwards():
+    got = wanted("my order number is 457712 and 98450 12345 is my phone number")
+    assert [(k, h.digits) for k, h in got] == [(Kind.ORDER, "457712"), (Kind.PHONE, "9845012345")]
+
+
+@pytest.mark.parametrize("reply", ["yes that's right my pin code is 560034", "yes that's right and my phone number is 98450 12345", "yes I paid 2400 rupees"])
+def test_a_yes_with_another_kind_of_number_never_swaps_it_in(reply):
+    c, _ = start()
+    assert c.turn(reply) is Say.YES_NO and c.number == "45771"
 
 
 def test_a_named_number_may_still_look_like_a_year():
@@ -198,7 +216,7 @@ def test_repeating_the_same_number_is_a_yes():
     assert c.step is Step.DONE
 
 
-@pytest.mark.parametrize("reply", ["45771 is my old number", "45771 but the last digit is three", "is it correct?", "45771?", "did you say 45771", "I think 45771"])
+@pytest.mark.parametrize("reply", ["45771 is my old number", "45771 but the last digit is three", "is it correct?", "45771?", "please correct 45771", "is it 45771", "is that 45771", "did you say 45771", "I think 45771"])
 def test_repeating_the_number_inside_something_else_is_not_a_yes(reply):
     c, _ = start()
     assert c.turn(reply) is Say.YES_NO and c.step is Step.CONFIRM

@@ -218,6 +218,7 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
                 logger.exception("call %s failed", call_id)
             finally:
                 calls.pop(call_id, None)
+                await connection.disconnect()  # a call hung up before it began never reaches Pipecat's own clean-up
 
         call.connection = connection
         calls[call_id] = call, asyncio.create_task(run(), name=f"call-{call_id}")

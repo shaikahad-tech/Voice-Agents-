@@ -427,6 +427,35 @@ def test_words_said_just_before_a_reply_do_not_spoil_the_next_number(tmp_path):
     serve(tmp_path, t, ["what time do you open", ORDER, ORDER, ORDER])
 
 
+def test_an_otp_said_during_a_call_is_never_read_aloud(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await says(c)
+        kept = json.dumps(await rig.records()) + json.dumps(await rig.seen())
+        assert "482913" not in kept and "four eight two" not in kept and "I heard four" not in kept
+
+    serve(tmp_path, t, ["the OTP for my order is 482913"])
+
+
+def test_one_moment_is_said_once(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await rig.llm(delay_s=1.2)
+            c.voice.say(SPEECH)
+            while c.voice.talking:
+                await asyncio.sleep(0.01)
+            end = c.voice.spoke_until
+            assert await c.hear(end) - end < 2
+            await c.quiet(1.5)
+        (row,) = await rig.records("reply")
+        starts = [b[0] for a, b in zip(c.sounds, c.sounds[1:], strict=False) if b[0] - a[0] > 0.15 and b[0] > end]
+        assert len(starts) <= 2 and "filler" in row["ms"]
+
+    serve(tmp_path, t, ["I have called ten times"])
+
+
 def test_the_old_opening_file_switches_capture_off(tmp_path):
     async def t(rig):
         async with Caller(rig.base, "mithila") as c:

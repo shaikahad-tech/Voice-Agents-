@@ -272,6 +272,8 @@ class Call:
     async def take_turn(self, context: LLMContext) -> bool:
         """The caller's turn is over. True sends it to the LLM."""
         turn = self._stt.turn
+        if self.phase is Phase.LISTENING:
+            self._begin()  # before the wait below, so that a "One moment" said during it is kept with this turn
         if self.phase is Phase.LISTENING and turn.text is not None and (
                 self._capture or self.script.captures_numbers and may_hold_number(turn.text)):
             self._finishing = True
@@ -283,7 +285,6 @@ class Call:
         self._stt.next_turn()
         if self.phase is not Phase.LISTENING:
             return False
-        self._begin()
         self.mark("turn")
         self._turns += 1
         self.heard = redact(" ".join((text or "").split()))

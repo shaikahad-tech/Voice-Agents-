@@ -227,7 +227,7 @@ def write(out):
     if bad:
         L += ["## FAILED", "", table(["Model", "Stage", "Error", "Expected"], [[n, r["stage"], str(r["error"])[:140].replace("|", "/"), "yes" if r["expected"] else "NO"] for n, r in bad.items()]), ""]
     L += ["## Capacity", "", "Real time, at least 100 timings a step. A count is safe only if it passes twice and the next step fails.",
-          "'pair' runs whole calls through the product's own speech pool. The 'stt:' and 'tts:' rows are the benchmark's own loop, with nonstop talkers.",
+          "'pair' runs whole calls through the product's own speech pool. It assumes a pause in 3 of 10 turns and a number in 1 of 4, which are guesses. The 'stt:' and 'tts:' rows are the benchmark's own loop, with nonstop talkers.",
           *([f"The pair was measured at commit {c['git'][:8]}."] if (c := (rows(out, 'chosen') or [{}])[-1]).get("git") else []), ""]
     body = []
     for host, d in (("macOS", out), ("Linux", out.parent / "linux")):

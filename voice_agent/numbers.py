@@ -13,10 +13,10 @@ TENS = {w: str(i + 2) for i, w in enumerate("twenty thirty forty fifty sixty sev
 REPEAT = {"double": 2, "triple": 3}
 # Read as digits only between digits, at the very end of a sentence, or when the whole reply is digits (decision 33).
 SOUNDS_LIKE = {"to": "2", "too": "2", "for": "4", "foot": "4", "fire": "5", "ate": "8", "it": "8", "eat": "8", "o": "0", "won": "1", "tree": "3"}
-FILLER = {"uh", "um", "umm", "hmm", "ah", "er", "and", "then", "dash", "hyphen", "space", "plus"}
+FILLER = {"uh", "um", "umm", "hmm", "ah", "er", "dash", "hyphen", "space", "plus"}
 HINDI = {"ek": "1", "do": "2", "teen": "3", "char": "4", "chaar": "4", "paanch": "5", "panch": "5", "chhe": "6", "chhah": "6", "che": "6",
          "saat": "7", "aath": "8", "nau": "9", "shunya": "0"}
-BETWEEN = {"okay", "ok", "yes", "haan", "ji", "right", "next", "hundred", "thousand", "lakh", "is"}  # said between groups of a long number
+BETWEEN = {*"and then okay ok yes haan ji right next hundred thousand lakh is".split()}  # said between groups of a long number
 WORD = re.compile(r"[a-z]+(?:'[a-z]+)?|[0-9]+", re.I)  # not \\d, which also matches digits of other scripts
 SAY = list(UNITS)[:10]
 
@@ -120,6 +120,7 @@ class Format:
         return digits if re.fullmatch(r"[0-9]+", digits) and self.order_min <= len(digits) <= self.order_max else None
 
 
+DATE = re.compile(r"(?:0?[1-9]|[12]\d|3[01])(?:0?[1-9]|1[0-2])(?:19|20)\d\d")  # 15 12 2025, said or written without a word between
 NAMES_NUMBER = re.compile(
     r"\b(?:order|oder|odor|booking|ticket|invoice|complaint|customer|account|reference|phone|mobile|contact)(?: id| no| number| num)\b", re.I)
 
@@ -127,6 +128,14 @@ NAMES_NUMBER = re.compile(
 CALL_ME_ON = re.compile(r"\b(?:call|reach|contact) me (?:on|at)\b", re.I)
 GIVES_NUMBER = re.compile(
     rf"(?:{NAMES_NUMBER.pattern}|\b(?:call|reach) me)(?:\W+(?!card|aadha?ar|adhar|otp|pin|password|cvv)[\w']+){{0,3}}\W*\[removed\]", re.I)
+
+
+def _something_else(text: str, h: Heard, kind: Kind) -> bool:
+    """A number that is plainly not the one being checked."""
+    before = text[: h.start]
+    near = " ".join(before.split()[-5:])
+    other_kind = NAMES_NUMBER.search(near) and (PHONE.search(near) is not None) is not (kind is Kind.PHONE)
+    return bool(MONEY.match(text[h.end :]) or BEFORE_OTHER.search(before) or DATE.fullmatch(h.digits) or other_kind)
 
 
 def without_numbers(text: str) -> str:
@@ -147,25 +156,32 @@ def wanted(text: str, damaged=False) -> list[tuple[Kind, Heard | None]]:
     """The order and phone numbers a caller has just given (decisions 29 and 32). None instead of a number: named, but not usable."""
     out = []
     # Sound-alikes count only once the caller is known to be giving a number: "open from nine to five thirty" is not one.
-    for h in find(text, soft=bool(NAMES_NUMBER.search(text) or CALL_ME_ON.search(text))):
+    named_somewhere = NAMES_NUMBER.search(text) or CALL_ME_ON.search(text)
+    runs = find(text, soft=bool(named_somewhere))
+    if any(MONEY.match(text[h.end :]) for h in runs):  # "457712 for 2400 rupees": here "for" is only a word
+        runs = find(text, soft=False)
+    last = 0
+    for h in runs:
         before, after = text[: h.start], text[h.end :]
-        near = " ".join(before.split()[-8:])
-        named = NAMES_NUMBER.search(near) or len(h.digits) > 4 and CALL_ME_ON.search(near)
+        near = " ".join(text[last : h.start].split()[-8:])  # a name counts for the first number after it, not for later ones
+        last = h.end
         phone, order = PHONE.search(near), ORDER.search(near)
-        if MONEY.match(after) or BEFORE_OTHER.search(before):
+        named = NAMES_NUMBER.search(near) or len(h.digits) > 4 and CALL_ME_ON.search(near)
+        looks_phone = Format().clean(Kind.PHONE, h.digits) is not None
+        when = WHEN.search(before) and len(h.digits) < 10 or DATE.fullmatch(h.digits)
+        if MONEY.match(after) or BEFORE_OTHER.search(before) or when and not named:
             continue
-        if not named and len(h.digits) < 10 and WHEN.search(before):
+        unnamed = not (named or order or phone or looks_phone)
+        if out and out[-1][1] and unnamed and len(h.digits) >= 3 and len(text[out[-1][1].end : h.start].split()) <= 5:
+            out[-1] = (out[-1][0], None)  # more of the same number, heard apart
             continue
-        if not named and len(h.digits) < 4 and not (h.damaged and order):
+        alone = set(_words(text[: h.start] + " " + after)) <= WITH_NUMBER
+        if not (named or order or looks_phone or alone) or not named and len(h.digits) < 4 and not (h.damaged and order):
             continue
-        if phone and (not order or phone.end() > order.end()):
-            if not named and len(h.digits) < 8:
-                continue  # "call me any time, nine to five thirty"
-            kind = Kind.PHONE
-        else:
-            looks_phone = Format().clean(Kind.PHONE, h.digits) is not None
-            # "call me about my order on 98450 12345": the order is only mentioned, and the number is a phone number.
-            kind = Kind.PHONE if looks_phone and (not order or PHONE.search(near) and not NAMES_NUMBER.search(near)) else Kind.ORDER
+        # "call me about my order on 98450 12345": the order is only mentioned, and the number is a phone number.
+        by_name = phone and (not order or phone.end() > order.end()) or IS_MY_PHONE.match(after)
+        by_look = looks_phone and (not order or phone and not NAMES_NUMBER.search(near))
+        kind = Kind.PHONE if by_name or by_look else Kind.ORDER
         out.append((kind, None if damaged else h))
     if len(out) > 1 and len(ORDER.findall(text)) + len(PHONE.findall(text)) < len(out):
         out = [(out[0][0], None)]  # one number heard in pieces, so none of the pieces can be it
@@ -181,9 +197,20 @@ def answer(text: str) -> bool | None:
     """Yes, no, or None when it is not clear. A doubtful yes is not a yes."""
     if NO.search(text):
         return False
+    return True if YES & set(_words(text)) and _agrees(text) else None
+
+
+IS_MY_PHONE = re.compile(r"\W*(?:is|that's|that is) my (?:phone|mobile|contact|whats ?app)", re.I)
+WITH_NUMBER = FILLER | {  # words that may stand beside a number given as a bare answer
+    *"it's its it is the number my that's this yes yeah sure okay ok so sorry sir madam ma'am please one second and here".split()}
+
+
+def _agrees(text: str) -> bool:
+    """Nothing but agreement, or nothing at all beside the number itself."""
     words = _words(text)
     asks = "?" in text or words[:1] in (["is"], ["was"])  # "is that right?" is a question back
-    return True if not asks and YES & set(words) and set(words) <= WITH_YES else None
+    wants_change = re.search(r"\bplease correct\b|\bcorrect (?:it|this|the|my|number)\b", text, re.I)  # here "correct" is a request
+    return set(words) <= WITH_YES and not asks and not wants_change
 
 
 def _words(text):
@@ -280,15 +307,18 @@ class Capture:
         if self.step is not Step.CONFIRM:
             return None
         other = [h for h in numbers if h.damaged or self.fmt.clean(self.kind, h.digits) != self.number]
+        if other and all(_something_else(text, h, self.kind) for h in other):
+            return self._unsure()  # "yes, and my pin code is 560034": ask about this number again, never swap it
         if other:  # "no, it's 4 4 7 1": a correction, which uses up the spoken retry
             if self.misses:
                 return self._miss(Say.RETRY)
             self.misses = 1
             return self._offer(other[-1], damaged)
         if numbers and not NO.search(text):  # the same number again: a yes only if nothing else was said with it
-            rest = "".join(text[a.end : b.start] + " " for a, b in zip([Heard("", 0, 0), *numbers], [*numbers, Heard("", len(text), 0)], strict=True))
-            alone = "?" not in text and not damaged and set(_words(rest)) <= WITH_YES
-            return self._accept("voice") if alone else self._unsure()
+            rest = text
+            for h in reversed(numbers):
+                rest = rest[: h.start] + " " + rest[h.end :]
+            return self._accept("voice") if _agrees(rest) and not damaged else self._unsure()
         reply = answer(text)
         if reply and damaged:
             reply = None  # part of what they said was lost, and it may have been the part that mattered

@@ -82,6 +82,7 @@ class Recorder:
         self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         # Transcripts are private: only this user may read them. Broken characters from the LLM are replaced, not fatal.
         with open(self.path, "a", encoding="utf-8", errors="replace", opener=lambda p, flags: os.open(p, flags, 0o600)) as f:
+            os.fchmod(f.fileno(), 0o600)  # the file may be older than this rule
             f.write(text)
 
     async def close(self):

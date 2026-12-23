@@ -1,7 +1,8 @@
 """Whole calls against the product's own speech pool, in real time. Used for the number that decides cost: safe calls per server.
 
 Every call sends audio the whole time. Three in ten turns have a pause in the middle, which the product reads too, and one in four holds
-a number, which it reads once more. Every reply is synthesised. Voice detection, Smart Turn, WebRTC and the LLM are not included.
+a number, which it reads once more. Those two shares are guesses; a caller spelling out a number slowly pauses far more often.
+Every reply is synthesised. Voice detection, Smart Turn, WebRTC and the LLM are not included.
 """
 
 import asyncio
@@ -48,7 +49,10 @@ async def _step(n, stt, tts, want, cap, seed):
                 got = now() - eos
                 if number:
                     await asyncio.sleep(max(0, eos + 1.2 - now()))
+                    asked = now()
                     await stream.so_far()
+                    if measured:
+                        finals.append(now() - asked)  # the caller waits for this read too
             except SpeechLost:
                 got = LOST
                 state["lost"] += 1
