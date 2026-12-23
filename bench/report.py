@@ -133,7 +133,7 @@ def capacity_json(out, linux):
             good = [r for r in steps if r["n"] == safe["safe"] and r["passed"]]
             sides[host] = {"safe_calls": safe["safe"], "first_failing": safe["first_failing"], "failed_limits": bad[0]["failed"] if bad else [],
                            "peak_mb": round(max((r["peak_mb"] for r in good), default=0)), "cores_used": round(max((r["cores_used"] for r in good), default=0), 1),
-                           "raw_sha256": sha256(d / "capacity.jsonl"), **{k: rows(d, "meta")[0][k] for k in ("git", "dirty", "platform")}}
+                           "raw_sha256": sha256(d / "capacity.jsonl"), "git": chosen["git"] if host == "macos" and chosen.get("git") else rows(d, "meta")[0]["git"], "platform": rows(d, "meta")[0]["platform"]}
     data = {
         "stt": chosen and chosen["stt"], "tts": chosen and chosen["tts"], "voice": "marius (CC0)" if chosen and chosen["tts"] == "pocket-native" else None,
         "stt_processes_threads": chosen and chosen["stt_layout"], "tts_processes_threads": chosen and chosen["tts_layout"],

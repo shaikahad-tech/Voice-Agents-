@@ -3,6 +3,7 @@
 import argparse
 import json
 import multiprocessing as mp
+import os
 import platform
 import resource
 import subprocess
@@ -126,6 +127,14 @@ def peak_mb(_e):
 JOBS = {"transcribe": transcribe, "speak": speak, "peak": peak_mb}
 
 
+def commit():
+    """(commit, whether the benchmark had uncommitted changes). The Linux container has no git, so it is told."""
+    if told := os.environ.get("BENCH_COMMIT"):
+        return told, False
+    git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, cwd=ROOT).stdout.strip()  # noqa: E731
+    return git("rev-parse", "HEAD"), bool(git("status", "--porcelain", "bench", "voice_agent", "DECISIONS.md"))
+
+
 class Run:
     def __init__(self, mode):
         self.quick, self.out = mode == "quick", ROOT / "bench/out" / mode
@@ -133,9 +142,8 @@ class Run:
         for f in self.out.glob("*.jsonl"):
             f.unlink()
         self.failed, self.threads = {}, {}
-        git = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain", "bench", "DECISIONS.md"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
-        self.row("meta", git=git, dirty=bool(dirty), mode=mode, platform=platform.platform(), machine=platform.machine(),
+        git, dirty = commit()
+        self.row("meta", git=git, dirty=dirty, mode=mode, platform=platform.platform(), machine=platform.machine(),
                  versions=versions(), provider="cpu", date=time.strftime("%Y-%m-%d"))
         self.clips = build()
 

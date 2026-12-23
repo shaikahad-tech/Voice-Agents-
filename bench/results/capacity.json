@@ -2,10 +2,33 @@
   "stt": "nemotron-560ms",
   "tts": "pocket-native",
   "voice": "marius (CC0)",
-  "stt_processes_threads": [4, 1],
-  "tts_processes_threads": [2, 2],
-  "safe_calls": null,
-  "note": "Provisional: models chosen from accuracy and latency (decisions 12, 16 and 26). Text-to-speech layout and safe_calls are not measured yet. Overwritten by python -m bench.pair.",
+  "stt_processes_threads": [
+    2,
+    2
+  ],
+  "tts_processes_threads": [
+    2,
+    1
+  ],
+  "safe_calls": 9,
+  "macos": {
+    "safe_calls": 9,
+    "first_failing": 10,
+    "failed_limits": [
+      "tts_first_audio_p95",
+      "underruns"
+    ],
+    "peak_mb": 3967,
+    "cores_used": 3.5,
+    "raw_sha256": "5ef00962af7c7da9e7853835c93951bf34625a87a76aab68ac64ed838e169cd3",
+    "git": "6b47be87ba186a1a2d6a985a326b8683854227fd",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "linux": "NOT RUN",
+  "hardware": "Apple M5 laptop, 10 cores, 16 GB (stand-in for the server)",
   "label": "SIMULATED",
-  "excluded": ["vad", "smart_turn"]
+  "excluded": [
+    "vad",
+    "smart_turn"
+  ]
 }

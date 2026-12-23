@@ -32,9 +32,10 @@ bench-speech-quick:
 	uv run python -m bench.run quick
 
 # Run after bench-speech: tests the chosen pair on Linux, where macOS matrix hardware cannot help.
+# Files are copied into a volume, because Docker may not be allowed to read this folder.
 bench-speech-linux:
-	docker run --rm -v "$(CURDIR)":/work -v voice-era-venv:/venv -v voice-era-cache:/root/.cache -w /work -e UV_PROJECT_ENVIRONMENT=/venv \
-		python:3.12-slim sh -c "pip install -q uv && uv run --frozen python -m bench.run linux"
+	sh bench/linux.sh
+
 
 cost-model:
 	@uv run --offline python -m cost.model
