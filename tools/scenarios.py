@@ -23,7 +23,11 @@ def problems(suite, scenario, reply) -> list[str]:
     return out + [f"must match {p}" for p in scenario.get("must", []) if not hit(p)]
 
 
-def system_prompt(suite, scenario, version="v1") -> str:
+def script(suite, scenario, version="v1"):
     b = suite["business"]
     facts = "\n".join([b["facts"].strip(), scenario.get("extra_facts", "").strip()]).strip()
-    return load_script(Business("scenario", b["name"], facts), Settings(prompt_version=version)).system
+    return load_script(Business("scenario", b["name"], facts), Settings(prompt_version=version))
+
+
+def system_prompt(suite, scenario, version="v1") -> str:
+    return script(suite, scenario, version).system

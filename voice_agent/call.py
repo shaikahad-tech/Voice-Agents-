@@ -21,6 +21,7 @@ from pipecat.frames.frames import (
     InterruptionFrame,
     LLMContextFrame,
     LLMFullResponseEndFrame,
+    LLMFullResponseStartFrame,
     LLMTextFrame,
     MetricsFrame,
     TTSAudioRawFrame,
@@ -44,10 +45,11 @@ from pipecat.turns.user_turn_strategies import UserTurnStrategies
 from pipecat.workers.runner import WorkerRunner
 
 from voice_agent.config import NUMBER_LINES, Business, Script, Settings
+from voice_agent.guards import Shorten, asks_recording, offers_secret
 from voice_agent.llm import make_llm
 from voice_agent.numbers import SAY, Capture, Format, Kind, Say, Step, find, groups, may_hold_number, wanted, without_numbers
 from voice_agent.record import Costs, Recorder, Turn
-from voice_agent.redact import redact
+from voice_agent.redact import REMOVED, redact
 from voice_agent.speech.pool import OUT_RATE, SpeechPool
 from voice_agent.speech.services import HEARD, Clauses, PoolSTT, PoolTTS
 
@@ -208,17 +210,28 @@ class Mouth(FrameProcessor):
         await self.push_frame(TTSStoppedFrame(context_id=context))
 
 
-class FirstText(FrameProcessor):
-    """Between the LLM and clause splitting: notes when the reply's first words arrive."""
+class ReplyText(FrameProcessor):
+    """Between the LLM and clause splitting: notes when the first words arrive, keeps the reply short, and answers for a silent LLM."""
 
     def __init__(self, call):
         super().__init__()
-        self._call = call
+        self._call, self._reply = call, Shorten()
 
     async def process_frame(self, frame: Frame, direction: FrameDirection):
         await super().process_frame(frame, direction)
-        if isinstance(frame, LLMTextFrame) and frame.text:
-            self._call.mark("llm_first")
+        if isinstance(frame, LLMFullResponseStartFrame):
+            self._reply = Shorten()
+        elif isinstance(frame, LLMTextFrame):
+            if frame.text:
+                self._call.mark("llm_first")
+            frame.text = self._reply.add(frame.text)
+            if not frame.text:
+                return
+        elif isinstance(frame, LLMFullResponseEndFrame):
+            if rest := self._reply.end():
+                await self.push_frame(LLMTextFrame(rest), direction)
+            if self._reply.empty:
+                self._call.nothing_said()
         await self.push_frame(frame, direction)
 
 
@@ -338,11 +351,26 @@ class Call:
                 self.say("say_again")
             return False
         self._empties = 0
+        if "secret_offered" in self.script.lines and (offers_secret(self.heard) or REMOVED in self.heard and not found):
+            return self._reply_with("secret_offered")
+        if "recording_answer" in self.script.lines and not found and asks_recording(self.heard):
+            return self._reply_with("recording_answer")
         if found:
             self._start_capture(found)
             return False
         self._answer(self.heard)
         return True
+
+    def _reply_with(self, line) -> bool:
+        """Answer with a fixed line. The LLM sees both sides later, but is not asked."""
+        self._context.add_message({"role": "user", "content": self.heard})
+        self.say(line)
+        return False
+
+    def nothing_said(self):
+        if self.phase is Phase.REPLYING and not self.errors:
+            self.errors.append("the LLM returned nothing")
+            self.say("empty_reply" if "empty_reply" in self.audio else "llm_failed")
 
     def _answer(self, text):
         self._context.add_message({"role": "user", "content": text})
@@ -602,7 +630,7 @@ class Call:
         self._worker = PipelineWorker(
             Pipeline([
                 transport.input(), FillGaps(), self._stt, pair.user(), self._gate,
-                make_llm(s, self.script.system), FirstText(self), LLMTextProcessor(text_aggregator=Clauses(), text_transforms=[("*", _redact)]),
+                make_llm(s, self.script.system), ReplyText(self), LLMTextProcessor(text_aggregator=Clauses(), text_transforms=[("*", _redact)]),
                 PoolTTS(self._pool, self._on_wait), self._mouth, transport.output(), pair.assistant()]),
             params=PipelineParams(audio_in_sample_rate=16000, audio_out_sample_rate=OUT_RATE, enable_metrics=True, enable_usage_metrics=True),
             enable_rtvi=False,  # it would let the browser put text into the conversation

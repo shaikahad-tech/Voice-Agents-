@@ -55,7 +55,7 @@ def test_a_prompt_field_nobody_fills_stops_startup(tmp_path):
     for f in (ROOT / "prompts/runtime").glob("*.v1.*"):
         (tmp_path / f.name).write_text(f.read_text() + ("\n{surprise}" if f.name.startswith("system") else ""))
     with pytest.raises(ConfigError, match="surprise"):
-        load_script(Business("a", "A", "x"), Settings(opening_version="v1"), tmp_path)
+        load_script(Business("a", "A", "x"), Settings(opening_version="v1", prompt_version="v1"), tmp_path)
 
 
 def test_order_number_lengths(tmp_path):

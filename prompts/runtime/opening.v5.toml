@@ -1,0 +1,58 @@
+# Fixed speech, played by code and never written by the LLM.
+# Code picks one key from [opening] and the same key from [call_notice].
+# Fields: {business_name}, filled at startup, and {digits}, filled during the call and used only in number_check.
+# {call_notice} is used only in recording_answer.
+# v5 is v4 plus secret_offered, recording_answer and empty_reply.
+
+[opening]
+# Transcripts stored, audio not recorded. This is the default.
+transcribed = "Hello, I'm the AI assistant for {business_name}, this call is transcribed, and I'm ready to help."
+# Audio recorded. Transcripts are always stored too, so both are stated.
+recorded = "Hello, I'm the AI assistant for {business_name}, this call is recorded and transcribed, and I'm ready to help."
+# Only if neither audio nor transcripts are stored. No current configuration does this.
+neither = "Hello, I'm the AI assistant for {business_name}, and I'm ready to help."
+
+# Fills {call_notice} in the system prompt, so the agent answers "am I being recorded?" truthfully.
+[call_notice]
+transcribed = "It is transcribed. The audio is not recorded."
+recorded = "The audio is recorded, and the call is transcribed."
+neither = "It is neither recorded nor transcribed."
+
+# Said when code, not the LLM, has to speak.
+[lines]
+say_again = "Sorry, I missed that, could you please say it again?"
+llm_failed = "Sorry, I had trouble answering that, could you please ask me again?"
+# Played 1.75 s after the caller stops if nothing is ready. Any reply or line may follow, so it promises nothing.
+one_moment = "One moment."
+time_warning = "This call has to end soon, and a person at {business_name} can help with anything we don't finish."
+time_up = "We've reached the time limit, so I have to end the call here, thank you for calling {business_name}."
+
+# Silence: the first check-in after about 8 s, the second after about 8 s more, then goodbye and hang up.
+# They ask nothing, because a "yes" to "are you still there?" could be taken as confirming a number.
+silence_first = "I'm still here. Please go ahead when you're ready."
+silence_second = "I can't hear you. Please say something if you're still on the line."
+silence_goodbye = "I still can't hear you, so I'll end this call now. Please call {business_name} again if you need help. Goodbye."
+# The caller said "hold on" or "one minute". A longer wait follows.
+hold_on = "Sure, take your time."
+
+# Answers that must be right every time, so code gives them and the LLM is not asked.
+# The caller offered an OTP, PIN, password, card or Aadhaar number.
+secret_offered = "Please keep that private and don't share it on a call. I never need it. What else can I help with?"
+# The caller asked whether the call is recorded. {call_notice} is the one chosen from [call_notice].
+recording_answer = "Thanks for asking about this call. {call_notice}"
+# The LLM returned nothing, usually because too much was asked at once.
+empty_reply = "Sorry, I couldn't answer all of that. Could you please ask me one thing at a time?"
+
+# Number capture. {digits} is each digit as its own word, never "double" or "triple", with a comma between groups.
+#   Phone numbers: 5 and 5, "nine eight four five five, one two zero zero seven".
+#   Order numbers: groups of 3. If one digit would be left over, the last four become 2 and 2:
+#   4 digits are 2 2, 5 are 3 2, 6 are 3 3, 7 are 3 2 2, 8 are 3 3 2, 10 are 3 3 2 2, 11 are 3 3 3 2.
+# The replies asked for are short phrases, because speech recognition often misses a single word.
+number_check = "I heard {digits}, is that right? Please say yes that's right, or no that's wrong."
+number_yes_no = "Sorry, I didn't catch that. Is the number right? Please say yes that's right, or no that's wrong."
+number_retry = "Sorry, please say the whole number again in one go, each digit separately, without double or triple."
+number_wrong_length = "I didn't get the right number of digits. Please say them all again in one go, each one separately, without double or triple."
+keypad_open = "Let's use the keypad on your screen. Please enter the full number, then press Done."
+keypad_thanks = "Thank you, I have the number now."
+# The keypad failed, timed out or could not be shown, or the caller wants to stop. No transfer exists yet.
+number_given_up = "Sorry, I couldn't get that number. A person at {business_name} can help with it, but I can't connect you on this call."

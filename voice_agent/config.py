@@ -7,6 +7,8 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from voice_agent.guards import planted
+
 ROOT = Path(__file__).resolve().parent.parent
 FIELD = re.compile(r"\{([a-z_]+)\}")
 
@@ -47,8 +49,8 @@ class Settings:
     llm_url: str = ""  # filled in for the local fake
     llm_key: str = field(default="", repr=False)
     speech: str = "measured"  # the models chosen in P0.2, or "fake"
-    prompt_version: str = "v1"
-    opening_version: str = "v3"  # v1 has no number lines, which switches number capture off
+    prompt_version: str = "v3"
+    opening_version: str = "v5"  # v1 has no number lines, which switches number capture off
     record_audio: bool = False
     max_call_s: int = 600
     warn_before_s: int = 60
@@ -99,6 +101,8 @@ def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
             raise ConfigError(f"{path.name} must have id, name and facts, all non-empty text, and may have order_digits")
         if not re.fullmatch(r"[a-z0-9_-]{1,40}", data["id"]) or data["id"] in found:
             raise ConfigError(f"{path.name}: id must be unique and use only a-z, 0-9, - and _")
+        if bad := planted(data["facts"]):
+            raise ConfigError(f"{path.name}: write facts, not instructions to the assistant: {bad[0][:80]!r}")
         found[data["id"]] = Business(data["id"], data["name"].strip(), data["facts"].strip(), tuple(digits))
     if not found:
         raise ConfigError(f"no business files in {folder}")
@@ -126,7 +130,7 @@ def load_script(business: Business, settings: Settings, folder: Path = ROOT / "p
     fixed = tomllib.loads((folder / f"opening.{settings.opening_version}.toml").read_text())
     # Transcripts are always stored, so "neither" is never true here and must never be said.
     disclosure = "recorded" if settings.record_audio else "transcribed"
-    say = lambda text, **more: fill(text, business_name=business.name, **more)  # noqa: E731
+    say = lambda text, **more: fill(text, business_name=business.name, call_notice=fixed["call_notice"][disclosure], **more)  # noqa: E731
     need = {"say_again", "llm_failed", "time_warning", "time_up"} | (NUMBER_LINES if NUMBER_LINES & set(fixed["lines"]) else set())
     missing = need - set(fixed["lines"])
     if missing:

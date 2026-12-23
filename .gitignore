@@ -4,11 +4,11 @@ __pycache__/
 .env
 .env.*
 !.env.example
-models/
+models
 bench/audio/
 bench/out/
 .pytest_cache/
 .ruff_cache/
 .DS_Store
-data/
+/data/
 .cursor/

@@ -85,7 +85,7 @@ def test_a_call_is_heard_answered_and_recorded(tmp_path):
         assert one["agent"].startswith("I heard you say, my router is not working.")
         assert {"end_of_turn", "speech_to_text", "llm", "speech", "playout", "total"} <= set(one["ms"])
         assert one["ms"]["total"] == pytest.approx(sum(one["ms"][k] for k in ("end_of_turn", "llm", "speech", "playout")), abs=1)
-        assert two["cached_tokens"] > 0 and one["simulated"] and one["prompt"] == "system.v1" and one["model"] == "openai/gpt-oss-20b"
+        assert two["cached_tokens"] > 0 and one["simulated"] and one["prompt"] == "system.v3" and one["model"] == "openai/gpt-oss-20b"
         fresh = two["input_tokens"] - two["cached_tokens"]
         assert two["rupees"] == pytest.approx((fresh * 0.17 + two["cached_tokens"] * 0.09 + two["output_tokens"] * 0.36) / 1e6 * 92.496665)
         assert end["kind"] == "call_end"
@@ -96,6 +96,42 @@ def test_a_call_is_heard_answered_and_recorded(tmp_path):
         assert not rig.app.state.calls and not rig.app.state.pool._streams
 
     serve(tmp_path, t, ["my router is not working", "the light is green"])
+
+
+def test_some_answers_are_never_left_to_the_llm(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "tarangini") as c:
+            await opened(c)
+            for _ in range(2):
+                assert 0 < await c.ask(SPEECH) < 2
+                await c.quiet()
+            assert await rig.seen() == []
+            await c.ask(SPEECH)
+            await c.quiet()
+        secret, recording = (await rig.records("fixed_line", 2))[:2]
+        assert "keep that private" in secret["agent"] and "482913" not in json.dumps(secret)
+        assert "transcribed" in recording["agent"] and "not recorded" in recording["agent"]
+        told = (await rig.seen())[0]["messages"]  # the LLM still knows what was said
+        assert "keep that private" in json.dumps(told) and "482913" not in json.dumps(told)
+
+    serve(tmp_path, t, ["my OTP is 482913", "are you recording this call", "my router is not working"])
+
+
+def test_a_long_reply_is_cut_and_a_silent_llm_is_covered(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "tarangini") as c:
+            await opened(c)
+            await rig.llm(reply="We are open every day. " + "Our plans start at a low price and include tax and support. " * 5)
+            assert 0 < await c.ask(SPEECH) < 2
+            await c.quiet()
+            await rig.llm(reply=" ")
+            assert 0 < await c.ask(SPEECH) < 2
+            await c.quiet()
+        long, silent = (await rig.records("reply", 2))[:2]
+        assert long["agent"].startswith("We are open every day.") and len(long["agent"]) < 150 and long["agent"].endswith("support.")
+        assert "one thing at a time" in silent["agent"] and silent["errors"] == ["the LLM returned nothing"]
+
+    serve(tmp_path, t, ["tell me everything", "and the rest"])
 
 
 def test_businesses_never_mix(tmp_path):
