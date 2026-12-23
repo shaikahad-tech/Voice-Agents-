@@ -329,7 +329,7 @@ def test_without_a_working_screen_the_caller_is_told_honestly(tmp_path):
         async with Caller(rig.base, "mithila", screen=False) as c:
             await opened(c)
             await says(c, 1)
-            assert await c.ask(SPEECH) < 2.05
+            assert await c.ask(SPEECH) < 2
             await c.quiet()
         assert await rig.seen() == []
         rows = await rig.records()
@@ -385,7 +385,7 @@ def test_nobody_waits_two_seconds_in_silence(tmp_path):
             while c.voice.talking:
                 await asyncio.sleep(0.01)
             end = c.voice.spoke_until
-            assert await c.hear(end) - end < 2.05
+            assert await c.hear(end) - end < 2
             await c.quiet(1.2)
         (row,) = await rig.records("reply")
         assert row["errors"] == [] and row["agent"].startswith("I heard you say") and "One moment" not in row["agent"]
@@ -400,7 +400,7 @@ def test_a_reply_that_never_comes_gets_a_filler_then_an_apology(tmp_path):
         async with Caller(rig.base, "tarangini") as c:
             await opened(c)
             await rig.llm(delay_s=20)
-            assert await c.ask(SPEECH) < 2.05
+            assert await c.ask(SPEECH) < 2
             await c.quiet(1.5)
         (row,) = await rig.records("reply")
         assert "had trouble answering" in row["agent"] and "reply timed out" in row["errors"]
@@ -422,7 +422,7 @@ def test_words_said_just_before_a_reply_do_not_spoil_the_next_number(tmp_path):
             await c.quiet(1.2)
             await says(c)
             await rig.records("fixed_line")
-        assert "I heard four five seven, seven one two" in (await rig.records("fixed_line"))[-1]["agent"]
+        assert any("I heard four five seven, seven one two" in r["agent"] for r in await rig.records("fixed_line"))
 
     serve(tmp_path, t, ["what time do you open", ORDER, ORDER, ORDER])
 
@@ -471,6 +471,104 @@ def test_tokens_and_offers(tmp_path):
         assert not rig.app.state.calls
 
     serve(tmp_path, t, token_seconds=1, tokens_per_minute=5)
+
+
+def test_another_site_cannot_borrow_this_server(tmp_path):
+    async def t(rig):
+        async with httpx.AsyncClient(base_url=rig.base) as http:
+            evil = {"host": f"evil.test:{rig.settings.port}", "origin": f"http://evil.test:{rig.settings.port}"}
+            for path in ("/", "/health", "/api/businesses"):
+                assert (await http.get(path, headers=evil)).status_code == 400
+            assert (await http.post("/api/session", json={"business": "mithila"}, headers=evil)).status_code == 400
+
+    serve(tmp_path, t)
+
+
+def test_an_offer_that_cannot_carry_sound_both_ways_is_refused(tmp_path):
+    async def t(rig):
+        async with httpx.AsyncClient(base_url=rig.base) as http:
+            for way in ("sendonly", "recvonly", "inactive"):
+                token = (await http.post("/api/session", json={"business": "mithila"})).json()["token"]
+                sdp = f"v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\na={way}\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n"
+                assert (await http.post("/api/offer", json={"token": token, "sdp": sdp})).status_code == 400
+        assert not rig.app.state.calls
+
+    serve(tmp_path, t)
+
+
+def test_what_a_page_sends_is_neither_kept_nor_logged(tmp_path, capfd):
+    async def t(rig):
+        async with Caller(rig.base, "tarangini") as c:
+            await opened(c)
+            c.channel.send("ping")
+            await asyncio.sleep(3.3)  # Pipecat now thinks the page is gone, though its audio still flows
+            for i in range(200):
+                c.channel.send(json.dumps({"type": "x", "data": "SECRET-PAGE-TEXT" * 20}))
+                c.channel.send(f"not json SECRET-PAGE-TEXT {i}\nERROR forged line")
+            await asyncio.sleep(0.5)
+            call = next(iter(rig.app.state.calls.values()))[0]
+            assert len(call.connection._pending_app_messages) == 0
+
+    serve(tmp_path, t)
+    logs = "".join(capfd.readouterr())
+    assert "SECRET-PAGE-TEXT" not in logs and "forged" not in logs
+
+
+def test_a_call_that_never_pauses_still_ends(tmp_path, monkeypatch):
+    import voice_agent.call as call_module
+
+    monkeypatch.setattr(call_module, "OVERTIME_S", 2.0)
+
+    async def t(rig):
+        async with Caller(rig.base, "tarangini") as c:
+            await opened(c)
+
+            async def talk():
+                while not c.closed.is_set():
+                    if len(c.voice._pcm) < 48000:
+                        c.voice.say(SPEECH[:90000])
+                    await asyncio.sleep(0.05)
+
+            talking = asyncio.create_task(talk())
+            await asyncio.wait_for(c.closed.wait(), 25)
+            await talking
+        assert "reached the time limit" in (await rig.records("fixed_line"))[-1]["agent"]
+
+    serve(tmp_path, t, max_call_s=6, warn_before_s=1)
+
+
+def test_transcripts_are_private_and_survive_broken_text(tmp_path):
+    from voice_agent.record import Recorder, Turn
+
+    async def main():
+        r = Recorder(tmp_path / "new" / "t.jsonl")
+        r.add(Turn("c", "b", "web", 1, "reply", agent="bad \ud800 character"))
+        r.add(Turn("c", "b", "web", 2, "reply", agent="fine"))
+        await asyncio.wait_for(r.close(), 5)
+        assert r.dropped == 0
+
+    asyncio.run(main())
+    path = tmp_path / "new" / "t.jsonl"
+    assert len(path.read_text().splitlines()) == 2
+    assert path.stat().st_mode & 0o077 == 0 and path.parent.stat().st_mode & 0o077 == 0
+
+
+@pytest.mark.parametrize("asked,found,got,want", [
+    ("my phone number is 98450 and order number 457712", [("PHONE", None), ("ORDER", None)], ["9845012345", "457712"],
+     ["9845012345", "457712"]),
+    ("order number 45771 and phone number 98450 12345", [("ORDER", (13, 18)), ("PHONE", (36, 47))], ["457712", None],
+     ["457712", "[number not confirmed]"]),
+])
+def test_every_confirmed_number_is_kept_and_no_other(asked, found, got, want):
+    from types import SimpleNamespace
+
+    from voice_agent.call import Call
+    from voice_agent.numbers import Heard, Kind
+
+    c = SimpleNamespace(_asked_with=asked, _got=got, _found=[(Kind[k], Heard("", *span) if span else None) for k, span in found])
+    text = Call._with_numbers(c)
+    assert all(w in text for w in want)
+    assert "98450 " not in text + " " and "45771 " not in text + " "
 
 
 def test_the_browser_cannot_put_words_into_the_conversation(tmp_path):

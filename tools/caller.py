@@ -72,7 +72,8 @@ class Caller:
         self.pc = RTCPeerConnection(RTCConfiguration(iceServers=[]))
         self.pc.addTrack(self.voice)
         if self._screen:
-            self.pc.createDataChannel("screen").on("message", lambda m: self.messages.append(json.loads(m)))
+            self.channel = self.pc.createDataChannel("screen")
+            self.channel.on("message", lambda m: self.messages.append(json.loads(m)))
 
         @self.pc.on("track")
         def on_track(track):

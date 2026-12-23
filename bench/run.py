@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import soundfile as sf
 
-from bench import load, report
+from bench import load, pool_load, report
 from bench.audio import CONDITIONS, SR, build
 from bench.audio import load as clip
 from bench.engines import EXPECTED_FAILURES, STT, TTS, clauses, make_stt, make_tts, native_log, trim_lead
@@ -284,7 +284,7 @@ class Run:
         def once(n, layout, want=100):
             side = {"stt": (stt, *layout) if stt and not tts else stt, "tts": (tts, *layout) if tts and not stt else tts}
             for attempt in range(3):
-                r = load.step(n, **side, want=want, seed=attempt + 1)
+                r = (pool_load if stt and tts else load).step(n, **side, want=want, seed=attempt + 1)  # whole calls use the product's pool
                 self.row("capacity", label=label, **r)
                 print(f"  {label} n={n} {layout} stt95={r['stt_p95']} tts95={r['tts_p95']} gaps={r['underruns']} cores={r['cores_used']:.1f} "
                       f"{'PASS' if r['passed'] else r['failed']}{'' if r['generator_ok'] else ' (generator late, retry)'}", flush=True)

@@ -93,7 +93,7 @@ def choose_stt(out, safe):
     """Best exact match on order numbers, phones and names under phone plus noise; if within noise, most safe streams."""
     names = eligible_stt(out)
     if not names:
-        return {"best": None, "chosen": None, "ranked": [], "tied": [], "clearest": None, "good": [], "decision_12_alone": None}
+        return {"best": None, "chosen": None, "ranked": [], "tied": [], "clearest": None, "good": [], "decision_12_alone": None, "untested": []}
     ranked = sorted(names, key=lambda n: -sum(entity_hits(out, n).values()))
     tied = [n for n in ranked if n == ranked[0] or within_noise(out, ranked[0], n)[0]]
     streams = lambda n: safe[n]["safe"] if n in safe else 0  # noqa: E731
@@ -101,7 +101,7 @@ def choose_stt(out, safe):
     good = [n for n in tied if real_speaker_gap(out, n, clearest)[1] <= 0]  # decision 26
     pool = good or [ranked[0]]
     return {"best": ranked[0], "chosen": max(pool, key=streams) if safe else pool[0], "ranked": ranked, "tied": tied, "clearest": clearest, "good": good,
-            "decision_12_alone": max(tied, key=streams) if safe else None}
+            "decision_12_alone": max(tied, key=streams) if safe and all(n in safe for n in tied) else None, "untested": [n for n in tied if n not in safe]}
 
 
 def choose_tts(out, safe):
@@ -144,13 +144,19 @@ def capacity_json(out, linux):
     return data
 
 
+def _threads(out):
+    """Evidence for the limiter: the same clips get faster with more threads, so compute is what they wait for."""
+    t = next((r for r in rows(out, "tune") if r["model"] == "nemotron-560ms"), None)
+    return "" if not t else "In the tuning runs, nemotron-560ms went from " + " to ".join(f"{ms(v)} ms with {k}" for k, v in t["median_s"].items()) + " threads."
+
+
 def write(out):
     quick = out.name == "quick"
     bad, safes = failed(out), {r["label"]: r for r in rows(out, "safe")}
     acc, L = rows(out, "accuracy"), []
     meta = rows(out, "meta")[0]
     L += [f"# Speech benchmark{' (QUICK: proves the stages work, choose nothing from it)' if quick else ''}", "",
-          f"SIMULATED, {meta['date']}, {meta['platform']}, CPU only. Commit {meta['git'][:8]}{' with uncommitted changes' if meta['dirty'] else ''}. {', '.join(meta['versions'])}.",
+          f"SIMULATED, {meta['date']}, {meta['platform']}, CPU only (every engine was asked for its CPU provider). Commit {meta['git'][:8]}{' with uncommitted changes' if meta['dirty'] else ''}. {', '.join(meta['versions'])}.",
           "The laptop stands in for the planned server (OVH VPS-4, 8 shared cores; its price is a 'from' price that may need a commitment).",
           "Capacity is an upper bound: voice activity detection and Smart Turn are not included. Voice clarity: NOT RUN until humans score it.", ""]
     if not quick:
@@ -158,7 +164,8 @@ def write(out):
         tpick = choose_tts(out, {k[4:]: v for k, v in safes.items() if k.startswith("tts:")})
         cap = capacity_json(out, out.parent / "linux")
         L += ["## Result", "", f"- Speech to text: **{pick['chosen']}**. Most accurate: {pick['best']}. Statistically tied with it: {', '.join(pick['tied']) or '-'}. Of those, not significantly worse than {pick['clearest']} on real speakers: {', '.join(pick['good']) or '-'}.",
-              f"- Decision 12 alone, the rule before decision 26 changed it, would have chosen {pick['decision_12_alone']}.",
+              "- Decision 12 alone, the rule before decision 26 changed it, would have chosen "
+              + (f"{pick['decision_12_alone']}." if not pick["untested"] else f"by streams per server: NOT RUN for {', '.join(pick['untested'])}, which decision 26 rules out anyway."),
               f"- Text to speech: **{tpick['chosen']}** (provisional). Runner-up: {tpick['ranked'][1] if len(tpick['ranked']) > 1 else 'none eligible'}.",
               f"- Safe simultaneous calls for the pair: **{cap['safe_calls']}** (macOS {cap['macos'] and cap['macos']['safe_calls']}, "
               f"Linux container {cap['linux'] if isinstance(cap['linux'], str) else cap['linux']['safe_calls']}).", ""]
@@ -187,7 +194,7 @@ def write(out):
     L += [table(["Model", *(f"{s} {c}" for s in ("say", "real") for c in ("clean", "phone", "noise", "phone+noise"))], body), "",
           "## Speech to text: time from last speech sample to final text", "",
           "End-of-turn detection is excluded: the harness says when the speech ended. Median of the runs, with the range, in ms. Limit: p95 500 ms.",
-          "Limiter: model compute on the flush chunks; the clock only counts time spent inside the engine.", ""]
+          f"Limiter: model compute. {_threads(out)}", ""]
     body = []
     for n in names:
         if n in bad:
@@ -216,10 +223,12 @@ def write(out):
                      "yes" if all(x["streams"] for x in r) else "no", sum(x["underruns"] for x in r), ", ".join(skipped) or "none",
                      f"{100 * sum(w['wrong'] for w in words) / max(1, sum(w['words'] for w in words)):.0f}%", mem["threads"], f"{mem['peak_mb']:.0f}"])
     L += [table(["Engine", "p50 ms", "p95 ms", "n", "Cold ms", "Compute s per audio s", "Streams", "Gaps", "Words the engine skipped", "Words misheard back", "Threads", "Peak MB"], body), "",
-          "'Words misheard back' uses the chosen speech-to-text model as listener, so its own errors on names are included. It compares engines; it is not a clarity score.", ""]
+          f"'Words misheard back' uses {', '.join(sorted({w['judge'] for w in rows(out, 'words')})) or 'no model'} as listener, so its own errors on names are included. It compares engines; it is not a clarity score. Listening to each missing word, which the prompt asks for, is NOT RUN: it needs a person.", ""]
     if bad:
         L += ["## FAILED", "", table(["Model", "Stage", "Error", "Expected"], [[n, r["stage"], str(r["error"])[:140].replace("|", "/"), "yes" if r["expected"] else "NO"] for n, r in bad.items()]), ""]
-    L += ["## Capacity", "", "Real time, at least 100 timings a step. A count is safe only if it passes twice and the next step fails.", ""]
+    L += ["## Capacity", "", "Real time, at least 100 timings a step. A count is safe only if it passes twice and the next step fails.",
+          "'pair' runs whole calls through the product's own speech pool. The 'stt:' and 'tts:' rows are the benchmark's own loop, with nonstop talkers.",
+          *([f"The pair was measured at commit {c['git'][:8]}."] if (c := (rows(out, 'chosen') or [{}])[-1]).get("git") else []), ""]
     body = []
     for host, d in (("macOS", out), ("Linux", out.parent / "linux")):
         for r in rows(d, "capacity") if d.exists() and (host == "macOS" or not quick) else []:

@@ -9,6 +9,7 @@ from enum import Enum, auto
 
 from pipecat.audio.turn.smart_turn.base_smart_turn import SmartTurnParams
 from pipecat.audio.turn.smart_turn.local_smart_turn_v3 import LocalSmartTurnAnalyzerV3
+from pipecat.audio.vad.silero import SileroVADAnalyzer
 from pipecat.frames.frames import (
     BotStartedSpeakingFrame,
     BotStoppedSpeakingFrame,
@@ -56,9 +57,11 @@ now = time.monotonic
 # The caller must hear something within 2 s of going quiet (SPEC 8). Ending the turn takes about 0.4 s of that.
 REPLY_S = 1.4  # from the end of the turn to the first audio of the reply
 STALL_S = 1.2  # silence in the middle of a reply before it is given up
-FILLER_S = 1.75  # after the caller stops, if nothing has been said yet: a caller hears it about 0.2 s later, inside the 2 s limit
-PAUSE_S = 1.5  # Smart Turn thinks they have not finished: how much more silence before answering anyway (Pipecat's 3 s breaks the 2 s limit)
+FILLER_S = 1.6  # after the caller stops, if nothing has been said yet: a caller hears it about 0.25 s later, inside the 2 s limit
+PAUSE_S = 1.3  # Smart Turn thinks they have not finished: how much more silence before answering anyway (Pipecat's 3 s breaks the 2 s limit)
 DIGIT_PAUSE_S = 1.2  # quiet that ends a number: longer than the pauses between digits said one by one, short enough to answer within 2 s
+DIGITS_S = 20.0  # the longest wait for a number to be finished, if the line never goes quiet
+OVERTIME_S = 15.0  # past the time limit, a call that never pauses is cut off
 GROUP_PAUSE_S = 0.25  # between groups of digits, so a caller can follow them
 KEYPAD_SHOWN_S = 1.2  # the page must confirm the keypad is on screen; the line that announces it waits for that
 KEYPAD_S = 60.0  # finding a bill and typing ten digits
@@ -230,7 +233,9 @@ class Call:
         self._pool = pool
         self._turns, self._empties, self._line, self._line_begun = 0, 0, "", False
         self._tasks: list[asyncio.Task] = []
+        self._worker, self._ended_early = None, None
         self._show, self._capture, self.keypad = show, None, None
+        self._finishing = False  # waiting for the rest of a number
         self.filling = False  # a filler is on its way or playing
         self._then = None  # what to do once the current line has been heard
         self._stt = PoolSTT(self._stream, self._on_text)
@@ -259,7 +264,8 @@ class Call:
 
     async def _finish_number(self):
         """Wait for the rest of a number that is being said slowly, then read the stream a last time (decision 34)."""
-        while self.phase is Phase.LISTENING and (self.caller_speaking or now() - self.speech_ended_at < DIGIT_PAUSE_S):
+        limit = now() + DIGITS_S
+        while self.phase is Phase.LISTENING and now() < limit and (self.caller_speaking or now() - self.speech_ended_at < DIGIT_PAUSE_S):
             await asyncio.sleep(0.02)
         await self._stt.read(final=True)
 
@@ -268,8 +274,9 @@ class Call:
         turn = self._stt.turn
         if self.phase is Phase.LISTENING and turn.text is not None and (
                 self._capture or self.script.captures_numbers and may_hold_number(turn.text)):
-            await self._finish_number()
-            turn = self._stt.turn
+            self._finishing = True
+            await self._finish_number()  # adds to this same turn, even if a filler has started and the next turn with it
+            self._finishing = False
         text, gap = turn.text, turn.gap
         # Pipecat's own copy of a turn holds only markers. There can be two, if the caller went on during the wait.
         context.set_messages([m for m in context.get_messages() if HEARD not in str(m["content"])])
@@ -355,10 +362,16 @@ class Call:
 
     def _with_numbers(self):
         """The caller's sentence with each number as confirmed, or marked as not confirmed."""
-        text = self._asked_with
-        for (kind, heard), number in reversed(list(zip(self._found, self._got + [None] * len(self._found), strict=False))):
-            said = number or "[number not confirmed]"
-            text = f"{without_numbers(text)} ({kind.value} number {said})" if heard is None else text[: heard.start] + said + text[heard.end :]
+        text, numbers = self._asked_with, self._got + [None] * (len(self._found) - len(self._got))
+        marks = [chr(0xE100 + i) for i in range(len(self._found))]  # held in place while stray digits are taken out
+        for (_, heard), mark in reversed(list(zip(self._found, marks, strict=True))):
+            if heard:
+                text = text[: heard.start] + mark + text[heard.end :]
+        for (kind, heard), mark in zip(self._found, marks, strict=True):
+            if not heard:
+                text = f"{without_numbers(text)} ({kind.value} number {mark})"
+        for mark, number in zip(marks, numbers, strict=True):
+            text = text.replace(mark, number or "[number not confirmed]")
         return text.strip()
 
     def _close_keypad(self):
@@ -408,11 +421,17 @@ class Call:
         while self.phase is not Phase.ENDING:
             await asyncio.sleep(0.05)
             t = now()
-            waiting = self.phase is Phase.REPLYING or self.phase is Phase.LISTENING and self.keypad and not self.keypad.shown
+            waiting = self.phase is Phase.REPLYING or self.phase is Phase.LISTENING and (self._finishing or self.keypad and not self.keypad.shown)
             if waiting and not self._filled and not self.play_until and not self.caller_speaking and t - self.speech_ended_at > FILLER_S:
                 self._filled = True
                 if "one_moment" in self.audio:
                     await self._mouth.fill("one_moment")
+            if t - start > self.settings.max_call_s + OVERTIME_S and self.phase not in (Phase.LINE, Phase.CONNECTING, Phase.OPENING):
+                await self._gate.push_frame(InterruptionFrame())
+                self.speaking = False
+                self._begin()
+                self.say("time_up")
+                continue
             never_connected = self.phase is Phase.CONNECTING and t - start > OPENING_S + 10
             if never_connected or (self.phase is Phase.OPENING and not self.speaking and t - self.marks["asked"] > OPENING_S):
                 logger.error("call %s: the opening could not be played, ending the call", self.id)
@@ -530,16 +549,18 @@ class Call:
         if self.phase is not Phase.ENDING:  # a hang-up and the disconnect it causes both land here
             self._ended_early = self.phase
             self.phase = Phase.ENDING
-        await self._worker.cancel()
+        if self._worker:
+            await self._worker.cancel()
 
     async def run(self, transport):
         s = self.settings
         self._context = LLMContext()
-        smart_turn = LocalSmartTurnAnalyzerV3(params=SmartTurnParams(stop_secs=PAUSE_S))
+        # Loading these takes tens of milliseconds, which other calls would hear.
+        smart_turn, vad = await asyncio.to_thread(lambda: (LocalSmartTurnAnalyzerV3(params=SmartTurnParams(stop_secs=PAUSE_S)), SileroVADAnalyzer()))
         turns = UserTurnStrategies(start=[VADUserTurnStartStrategy(enable_interruptions=False)],
                                    stop=[TurnAnalyzerUserTurnStopStrategy(turn_analyzer=smart_turn)])
         pair = LLMContextAggregatorPair(self._context, user_params=LLMUserAggregatorParams(
-            user_turn_strategies=turns, user_mute_strategies=[Muted(self)]))
+            vad_analyzer=vad, user_turn_strategies=turns, user_mute_strategies=[Muted(self)]))
         self._gate, self._mouth = Gate(self), Mouth(self)
         self._worker = PipelineWorker(
             Pipeline([
@@ -549,7 +570,6 @@ class Call:
             params=PipelineParams(audio_in_sample_rate=16000, audio_out_sample_rate=OUT_RATE, enable_metrics=True, enable_usage_metrics=True),
             enable_rtvi=False,  # it would let the browser put text into the conversation
             idle_timeout_secs=None)  # the time limit here ends quiet calls; Pipecat's would end every call on the runner
-        self._ended_early = None
 
         @transport.event_handler("on_client_connected")
         async def connected(_t, _c):
@@ -565,8 +585,9 @@ class Call:
         runner = WorkerRunner(handle_sigint=False, handle_sigterm=False)
         began = now()
         try:
-            await runner.add_workers(self._worker)
-            await runner.run()
+            if self.phase is not Phase.ENDING:  # hung up before it began
+                await runner.add_workers(self._worker)
+                await runner.run()
         finally:
             last, self.phase = self._ended_early or self.phase, Phase.ENDING
             watch.cancel()

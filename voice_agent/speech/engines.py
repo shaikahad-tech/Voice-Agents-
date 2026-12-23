@@ -10,7 +10,7 @@ import numpy as np
 
 STT_RATE = SR = 16000
 MODELS = Path(__file__).resolve().parents[2] / "models"
-POCKET_REFERENCE = MODELS / "voices/0a67.wav"  # the voice for the sherpa build of Pocket, CC0
+POCKET_REFERENCE = MODELS.parent / "bench/audio/src/voices/0a67.wav"  # the voice for the sherpa build of Pocket, CC0; benchmark only
 # name: (folder, silence in seconds that flushes the last chunk). Measured: errors stop falling at these values.
 SHERPA_STT = {
     "nemotron-160ms": ("sherpa-onnx-nemotron-speech-streaming-en-0.6b-160ms-int8-2026-04-25", 0.8),

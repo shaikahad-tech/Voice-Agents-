@@ -45,6 +45,8 @@ def test_a_double_with_nothing_after_it_is_damaged():
     ("you can call me on 98450 12345", Kind.PHONE, "9845012345"),
     ("it is 98450 12345", Kind.PHONE, "9845012345"),
     ("the order is 9845012345", Kind.ORDER, "9845012345"),
+    ("call me on 98450 12345", Kind.PHONE, "9845012345"),
+    ("call me about my order on 98450 12345", Kind.PHONE, "9845012345"),
     ("my phone is dead and the complaint number is 45771", Kind.ORDER, "45771"),
 ])
 def test_a_caller_giving_a_number_starts_capture(text, kind, digits):
@@ -54,7 +56,7 @@ def test_a_caller_giving_a_number_starts_capture(text, kind, digits):
 
 @pytest.mark.parametrize("text", [
     "I need two for my flat", "I paid 2400 rupees", "it cost rs 5000", "my pin code is 560034", "it stopped on the 12", "I have waited 1500 days",
-    "I ordered it in December 2025", "are you open from nine to five thirty", "it broke in 2024", "come at 10 30", "since 2019 I am a customer",
+    "I ordered it in December 2025", "are you open from nine to five thirty", "it broke in 2024", "come at 10 30", "I ordered it on 15 12 2025", "Call me any time, nine to five thirty", "call me at 10 30", "since 2019 I am a customer",
     "between 9 30 and 10 30", "the card ending 4521", "my internet is not working", "two or three times",
 ])
 def test_other_numbers_do_not(text):
@@ -62,7 +64,7 @@ def test_other_numbers_do_not(text):
 
 
 @pytest.mark.parametrize("text,yes", [
-    ("yes", True), ("Yes, that's right.", True), ("haan correct", True), ("ok", True), ("no", False), ("no that's wrong", False),
+    ("yes", True), ("Yes, that's right.", True), ("haan correct", True), ("ok", None), ("okay yes", True), ("is that right?", None), ("is that right", None), ("no", False), ("no that's wrong", False),
     ("that's not right", False), ("that is not correct", False), ("", None), ("hmm", None), ("what", None),
     ("I don't think that's right", False), ("that can't be right", False), ("yes that's wrong", False), ("isn't that right", False),
     ("yes, but the last digit is two", None), ("maybe that's right", None), ("I think that's right", None), ("almost correct", None),
@@ -172,6 +174,18 @@ def test_without_a_keypad_it_gives_up_honestly():
     assert c.turn("it is written somewhere") is Say.GAVE_UP and c.step is Step.GAVE_UP and c.number == ""
 
 
+@pytest.mark.parametrize("reply,then", [
+    ("you said 45771 but it should be 45772", "45772"), ("it is 45772 not 45771", "45772"), ("45772 I said, 45771 is wrong", "45772")])
+def test_a_different_number_is_always_a_correction(reply, then):
+    c, _ = start()
+    assert c.turn(reply) is Say.CHECK and c.number == then and c.step is Step.CONFIRM
+
+
+def test_not_that_number_is_a_no():
+    c, _ = start()
+    assert c.turn("no not 45771") is Say.RETRY
+
+
 def test_a_correction_is_read_back_never_just_accepted():
     c, _ = start()
     assert c.turn("no it's four five double seven two") is Say.CHECK and c.number == "45772" and c.step is Step.CONFIRM
@@ -182,6 +196,13 @@ def test_repeating_the_same_number_is_a_yes():
     c, _ = start()
     c.turn("four five seven seven one")
     assert c.step is Step.DONE
+
+
+@pytest.mark.parametrize("reply", ["45771 is my old number", "45771 but the last digit is three", "is it correct?", "45771?", "did you say 45771", "I think 45771"])
+def test_repeating_the_number_inside_something_else_is_not_a_yes(reply):
+    c, _ = start()
+    assert c.turn(reply) is Say.YES_NO and c.step is Step.CONFIRM
+    assert c.turn("yes 45771 that's right") is None and c.step is Step.DONE
 
 
 @pytest.mark.parametrize("reply", ["", "hmm", "what did you say"])

@@ -14,20 +14,24 @@ REPEAT = {"double": 2, "triple": 3}
 # Read as digits only between digits, at the very end of a sentence, or when the whole reply is digits (decision 33).
 SOUNDS_LIKE = {"to": "2", "too": "2", "for": "4", "foot": "4", "fire": "5", "ate": "8", "it": "8", "eat": "8", "o": "0", "won": "1", "tree": "3"}
 FILLER = {"uh", "um", "umm", "hmm", "ah", "er", "and", "then", "dash", "hyphen", "space", "plus"}
+HINDI = {"ek": "1", "do": "2", "teen": "3", "char": "4", "chaar": "4", "paanch": "5", "panch": "5", "chhe": "6", "chhah": "6", "che": "6",
+         "saat": "7", "aath": "8", "nau": "9", "shunya": "0"}
+BETWEEN = {"okay", "ok", "yes", "haan", "ji", "right", "next", "hundred", "thousand", "lakh", "is"}  # said between groups of a long number
 WORD = re.compile(r"[a-z]+(?:'[a-z]+)?|[0-9]+", re.I)  # not \\d, which also matches digits of other scripts
 SAY = list(UNITS)[:10]
 
 MONEY = re.compile(r"^\W*(?:rupees?|rs|lakhs?|crores?|thousand|hundred|percent|days?|years?|months?|minutes?|hours?|am|pm|mbps|degrees?)\b", re.I)
 MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december"
-WHEN = re.compile(rf"\b(?:{MONTHS}|in|since|at|from|by|around|till|until|before|after|between|year)\W*$", re.I)  # a year or a time follows
+WHEN = re.compile(rf"\b(?:{MONTHS}|in|since|on|at|from|by|around|till|until|before|after|between|year|time)\W*$", re.I)  # a year or a time follows
 BEFORE_OTHER = re.compile(r"(?:₹|\b(?:rs|rupees|pin ?code|postal code|date|on the|year|card ending)(?:\s+(?:is|was|number))*)\W*$", re.I)
 PHONE = re.compile(r"\b(?:phone|mobile|whats ?app|call(?:ing)? me|contact|reach me)\b", re.I)
 ORDER = re.compile(r"\b(?:order|booking|ticket|invoice|complaint|customer|account|reference)\b", re.I)
 NO = re.compile(r"\b(?:no|nope|nah|nahi|nahin|wrong|incorrect|not|galat|never|\w+n't)\b", re.I)
-YES = {*"yes yeah yep yup ya haan han haa correct right exactly perfect sahi okay ok".split()}
+YES = {*"yes yeah yep yup ya haan han haa correct right exactly perfect sahi".split()}  # not "okay": people say it while they think
 # Words that may stand beside a yes. Anything else, such as "but", "think" or a digit, makes the reply unclear, never a yes.
 WITH_YES = YES | {
-    *"that's thats that is it's its it this the number my all please thank thanks you sir madam ma'am ji hai absolutely sure fine good".split()}
+    *"that's thats that is it's its it this the number my all please thank thanks you".split(),
+    *"sir madam ma'am ji hai absolutely sure fine good okay ok".split()}
 
 
 @dataclass(frozen=True)
@@ -38,50 +42,54 @@ class Heard:
     damaged: bool = False  # part of it was plainly lost, such as "double" with no digit after it
 
 
-def find(text: str, soft=True) -> list[Heard]:
-    """Every spoken or written number, in order. soft: whether words that sound like digits may count."""
+def find(text: str, soft=True, loose=False) -> list[Heard]:
+    """Every spoken or written number, in order. soft: whether words that sound like digits may count.
+
+    loose is for finding what must be hidden, where taking too much is the safe mistake: sound-alikes count at the edges, Hindi digits
+    count, and a word like "okay" or "hundred" does not end a number.
+    """
     words = [(m.start(), m.end(), m.group().lower()) for m in WORD.finditer(text)]
     word = lambda k: words[k][2] if k < len(words) else ""  # noqa: E731
-    solid = lambda w: w.isdigit() or w in UNITS or w in TEENS or w in TENS or w in REPEAT  # noqa: E731
-
+    units = UNITS | HINDI if loose else UNITS
+    solid = lambda w: w[:1].isdigit() or w in units or w in TEENS or w in TENS or w in REPEAT  # noqa: E731
+    alike = SOUNDS_LIKE if soft or loose else {}
+    filler = FILLER | BETWEEN if loose else FILLER
     only_digits = any(solid(w) for *_, w in words) and all(solid(w) or w in SOUNDS_LIKE or w in FILLER for *_, w in words)
 
     def goes_on(k):
         """A run of soft words counts only if a real digit or the end of the text follows it."""
-        while word(k) in SOUNDS_LIKE or word(k) in FILLER:
+        while word(k) in SOUNDS_LIKE or word(k) in filler:
             k += 1
         return k == len(words) or solid(word(k))
 
-    alike = SOUNDS_LIKE if soft else {}
-
     out, i = [], 0
     while i < len(words):
-        if not solid(word(i)) and not (only_digits and word(i) in alike):
+        if not solid(word(i)) and not (word(i) in alike and (only_digits or loose and solid(word(i + 1)))):
             i += 1
             continue
         digits, damaged, j, last = "", False, i, i
         while j < len(words):
             w, nxt = word(j), word(j + 1)
-            if w.isdigit():
+            if w[:1].isdigit():
                 digits += w
             elif w in REPEAT:
-                d = nxt if nxt.isdigit() else UNITS.get(nxt) or alike.get(nxt)
+                d = nxt if nxt[:1].isdigit() else units.get(nxt) or alike.get(nxt)
                 if d:
                     digits += d[0] * REPEAT[w] + d[1:]
                     j += 1
                 else:
                     damaged = True
-            elif w in UNITS:
-                digits += UNITS[w]
+            elif w in units:
+                digits += units[w]
             elif w in TEENS:
                 digits += TEENS[w]
             elif w in TENS:
                 follows = nxt in UNITS and UNITS[nxt] != "0"
                 digits += TENS[w] + (UNITS[nxt] if follows else "0")
                 j += follows
-            elif w in alike and (digits or only_digits) and goes_on(j + 1):
+            elif w in alike and (loose or (digits or only_digits) and goes_on(j + 1)):
                 digits += alike[w]
-            elif w in FILLER and digits and goes_on(j + 1):
+            elif w in filler and digits and goes_on(j + 1) and j + 1 < len(words):
                 j += 1
                 continue
             else:
@@ -116,6 +124,7 @@ NAMES_NUMBER = re.compile(
     r"\b(?:order|oder|odor|booking|ticket|invoice|complaint|customer|account|reference|phone|mobile|contact)(?: id| no| number| num)\b", re.I)
 
 
+CALL_ME_ON = re.compile(r"\b(?:call|reach|contact) me (?:on|at)\b", re.I)
 GIVES_NUMBER = re.compile(
     rf"(?:{NAMES_NUMBER.pattern}|\b(?:call|reach) me)(?:\W+(?!card|aadha?ar|adhar|otp|pin|password|cvv)[\w']+){{0,3}}\W*\[removed\]", re.I)
 
@@ -138,20 +147,25 @@ def wanted(text: str, damaged=False) -> list[tuple[Kind, Heard | None]]:
     """The order and phone numbers a caller has just given (decisions 29 and 32). None instead of a number: named, but not usable."""
     out = []
     # Sound-alikes count only once the caller is known to be giving a number: "open from nine to five thirty" is not one.
-    for h in find(text, soft=bool(ORDER.search(text) or PHONE.search(text))):
+    for h in find(text, soft=bool(NAMES_NUMBER.search(text) or CALL_ME_ON.search(text))):
         before, after = text[: h.start], text[h.end :]
         near = " ".join(before.split()[-8:])
+        named = NAMES_NUMBER.search(near) or len(h.digits) > 4 and CALL_ME_ON.search(near)
         phone, order = PHONE.search(near), ORDER.search(near)
         if MONEY.match(after) or BEFORE_OTHER.search(before):
             continue
-        if len(h.digits) < 10 and WHEN.search(before) and not NAMES_NUMBER.search(near):
+        if not named and len(h.digits) < 10 and WHEN.search(before):
             continue
-        if len(h.digits) < 4 and not h.damaged and not NAMES_NUMBER.search(near):
+        if not named and len(h.digits) < 4 and not (h.damaged and order):
             continue
         if phone and (not order or phone.end() > order.end()):
+            if not named and len(h.digits) < 8:
+                continue  # "call me any time, nine to five thirty"
             kind = Kind.PHONE
         else:
-            kind = Kind.PHONE if not order and Format().clean(Kind.PHONE, h.digits) else Kind.ORDER
+            looks_phone = Format().clean(Kind.PHONE, h.digits) is not None
+            # "call me about my order on 98450 12345": the order is only mentioned, and the number is a phone number.
+            kind = Kind.PHONE if looks_phone and (not order or PHONE.search(near) and not NAMES_NUMBER.search(near)) else Kind.ORDER
         out.append((kind, None if damaged else h))
     if len(out) > 1 and len(ORDER.findall(text)) + len(PHONE.findall(text)) < len(out):
         out = [(out[0][0], None)]  # one number heard in pieces, so none of the pieces can be it
@@ -167,8 +181,13 @@ def answer(text: str) -> bool | None:
     """Yes, no, or None when it is not clear. A doubtful yes is not a yes."""
     if NO.search(text):
         return False
-    words = [w.lower() for w in re.findall(r"[\w']+", text.replace("’", "'"))]
-    return True if YES & set(words) and set(words) <= WITH_YES else None
+    words = _words(text)
+    asks = "?" in text or words[:1] in (["is"], ["was"])  # "is that right?" is a question back
+    return True if not asks and YES & set(words) and set(words) <= WITH_YES else None
+
+
+def _words(text):
+    return [w.lower() for w in re.findall(r"[\w']+", text.replace("’", "'"))]
 
 
 def groups(kind: Kind, digits: str) -> list[str]:
@@ -253,31 +272,36 @@ class Capture:
         if STOP.search(text) and self.step is not Step.DONE:
             return self.close()
         numbers = [h for h in find(text) if len(h.digits) >= 4 or h.damaged]
-        said = max(numbers, key=lambda h: len(h.digits), default=None)
         if self.step is Step.RETRY:
-            return self._offer(said, damaged)
+            return self._offer(max(numbers, key=lambda h: len(h.digits), default=None), damaged)
         if self.step is Step.KEYPAD and not self._reminded:
             self._reminded = True
             return Say.KEYPAD
         if self.step is not Step.CONFIRM:
             return None
-        if said:  # "no, it's 4 4 7 1": a correction, which uses up the spoken retry
-            same = self.fmt.clean(self.kind, said.digits) == self.number and not said.damaged and not damaged
-            if same and not NO.search(text):
-                return self._accept("voice")
+        other = [h for h in numbers if h.damaged or self.fmt.clean(self.kind, h.digits) != self.number]
+        if other:  # "no, it's 4 4 7 1": a correction, which uses up the spoken retry
             if self.misses:
                 return self._miss(Say.RETRY)
             self.misses = 1
-            return self._offer(said, damaged)
+            return self._offer(other[-1], damaged)
+        if numbers and not NO.search(text):  # the same number again: a yes only if nothing else was said with it
+            rest = "".join(text[a.end : b.start] + " " for a, b in zip([Heard("", 0, 0), *numbers], [*numbers, Heard("", len(text), 0)], strict=True))
+            alone = "?" not in text and not damaged and set(_words(rest)) <= WITH_YES
+            return self._accept("voice") if alone else self._unsure()
         reply = answer(text)
         if reply and damaged:
             reply = None  # part of what they said was lost, and it may have been the part that mattered
         if reply:
             return self._accept("voice")
-        if reply is None and not self._unclear:
-            self._unclear = True
-            return Say.YES_NO
-        return self._miss(Say.RETRY)
+        return self._unsure() if reply is None else self._miss(Say.RETRY)
+
+    def _unsure(self) -> Say:
+        """Ask once more; a second unclear answer counts as a no."""
+        if self._unclear:
+            return self._miss(Say.RETRY)
+        self._unclear = True
+        return Say.YES_NO
 
     def _accept(self, by) -> None:
         self.step, self.by = Step.DONE, by

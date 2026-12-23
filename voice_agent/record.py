@@ -3,6 +3,7 @@
 import asyncio
 import json
 import logging
+import os
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -70,16 +71,17 @@ class Recorder:
                 batch.append(self._queue.get_nowait())
             try:
                 await asyncio.to_thread(self._append, "".join(json.dumps(asdict(t), ensure_ascii=False) + "\n" for t in batch))
-            except OSError as e:
+            except Exception as e:  # whatever went wrong, later turns must still be recorded
                 self.dropped += len(batch)
-                logger.error("%d turn records lost: %s", len(batch), e)
+                logger.error("%d turn records lost: %s", len(batch), type(e).__name__)
             finally:
                 for _ in batch:
                     self._queue.task_done()
 
     def _append(self, text):
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.path, "a") as f:
+        self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        # Transcripts are private: only this user may read them. Broken characters from the LLM are replaced, not fatal.
+        with open(self.path, "a", encoding="utf-8", errors="replace", opener=lambda p, flags: os.open(p, flags, 0o600)) as f:
             f.write(text)
 
     async def close(self):

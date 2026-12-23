@@ -12,6 +12,7 @@ GONE = [
     "two three four five. six seven eight nine, uh, zero one two three",  # split by a pause
     "two three for five six seven ate nine zero one to three",  # misheard digits
     "My Aadhaar is two three four five six it nine zero one two three four",  # "it" for eight
+    "two three four five six seven eight nine zero one two eat",  # misheard at the end
     "two three foot five six seven eat nine zero one fire three",
     "adhar number is 2345 6789 01",
     "my aadhaar number is triple four double five six seven eight nine one two",
@@ -27,6 +28,19 @@ GONE = [
     "my card number is 4532015112830366 and the CVV is 123",
     "my password is blue tiger 22",
     "Password: hunter2",
+    "the OTP sent to my phone is four eight two nine one three",
+    "the OTP I received on my mobile is 482913",
+    "the OTP that I got on the app just now is 482913",
+    "I got an OTP for my order it is 482913",
+    "the OTP came on my mobile number it is 482913",
+    "my UPI pin code is 482913",
+    "my card number is 4532 okay 0151 okay 1283 okay 0366",
+    "my aadhaar is 2345 yes 6789 yes 0123",
+    "My Aadhaar for the mobile number is 2345 6789 01",
+    "the password for my wifi is tiger22",
+    "my otp is chaar aath do nau ek teen",
+    "OTP is four hundred eighty two nine hundred thirteen",
+    "otp is four eight two foot",
     "it is 919845012345",  # phone or Aadhaar: unclear, so removed
 ]
 KEPT = [
@@ -43,6 +57,8 @@ KEPT = [
     "my pin code is 560034",
     "pin code five six zero zero three four",
     "the OTP did not come for order number 45771",
+    "the OTP did not come, my phone number is 98450 12345",
+    "I do not want one, do you have three",
     "I forgot my password",
     "my password is not working",
     "my password is wrong",
@@ -51,6 +67,8 @@ KEPT = [
     "the card ending 4521 was charged",
     "I need one more for my mother and two for me",
     "I paid by card for order number 12345678",
+    "nine eight four five zero one two three four five for delivery",
+    "nine eight four five zero one two three four five to",
 ]
 
 
@@ -60,7 +78,7 @@ def test_secrets_are_removed(text):
     assert "[removed]" in out
     left = out.replace("[removed]", "").lower()
     assert not any(c.isdigit() for c in left), out
-    for word in ("tiger", "hunter", "four", "five", "eight", "seven", "nine"):
+    for word in ("tiger", "hunter", "four", "five", "eight", "seven", "nine", "chaar", "teen", "foot", "hundred"):
         assert word not in left, out
 
 

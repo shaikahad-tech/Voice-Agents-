@@ -23,6 +23,7 @@ from pipecat.transports.base_transport import TransportParams
 from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
 from pipecat.transports.smallwebrtc.transport import SmallWebRTCTransport
 from pydantic import BaseModel, Field
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from voice_agent.call import Call
 from voice_agent.config import ROOT, ConfigError, Settings, load_businesses, load_script
@@ -144,6 +145,8 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
                 fake.close()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    if settings.loopback:  # otherwise another site could point its own name at this machine and pass the origin check
+        app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "[::1]"])
     app.state.settings = settings
 
     @app.exception_handler(Exception)
@@ -181,9 +184,12 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
         if state["draining"] or not app.state.pool.healthy():
             raise HTTPException(503, "not ready for calls")
         tokens.use(call_id)
-        if not re.search(r"^m=audio [1-9]", body.sdp, re.M):  # the WebRTC library accepts anything, which would start a silent call
+        audio = re.search(r"^m=audio [1-9].*?(?=^m=|\Z)", body.sdp, re.M | re.S)
+        # The WebRTC library accepts anything. A call that cannot carry sound both ways could never play the opening.
+        if not audio or re.search(r"^a=(?:sendonly|recvonly|inactive)", audio[0], re.M):
             raise HTTPException(400, "the call could not be set up")
         connection = SmallWebRTCConnection(ice_servers=[])
+        connection._pending_app_messages = deque(maxlen=0)  # Pipecat would keep every message a page sends, without limit
         try:
             await connection.initialize(sdp=body.sdp, type="offer")
             answer = connection.get_answer()
@@ -213,6 +219,7 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
             finally:
                 calls.pop(call_id, None)
 
+        call.connection = connection
         calls[call_id] = call, asyncio.create_task(run(), name=f"call-{call_id}")
         return {"sdp": answer["sdp"], "type": answer["type"]}
 
@@ -241,9 +248,12 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
 
 
 def quiet_logs():
-    """Pipecat writes what callers and the agent say to its debug log, so only its warnings are kept."""
+    """Pipecat writes what callers and the agent say to its debug log, so only its warnings are kept.
+
+    It also logs any message a page sends that it cannot read, in full. on_message is dropped: that text is the caller's to choose.
+    """
     pipecat_log.remove()
-    pipecat_log.add(sys.stderr, level="WARNING", format="{time:HH:mm:ss} {level} {name}: {message}")
+    pipecat_log.add(sys.stderr, level="WARNING", format="{time:HH:mm:ss} {level} {name}: {message}", filter=lambda r: r["function"] != "on_message")
 
 
 def main():
