@@ -18,6 +18,7 @@ from dataclasses import replace
 from importlib.metadata import version
 from urllib.parse import urlsplit
 
+import numpy as np
 import uvicorn
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
@@ -111,6 +112,18 @@ class KeypadInput(BaseModel):
     digits: str | None = Field(default=None, max_length=20)
 
 
+GAP_S = 0.45  # the longest silence inside a line. The local voice leaves up to 1.9 s between sentences, and callers take that for their turn
+
+
+def close_gaps(pcm: bytes) -> bytes:
+    x = np.frombuffer(pcm, "int16")
+    loud, most = np.flatnonzero(np.abs(x.astype("int32")) > 327), int(GAP_S * OUT_RATE)
+    keep = np.ones(len(x), bool)
+    for i in np.flatnonzero(np.diff(loud) > most):
+        keep[loud[i] + 1 + most // 2 : loud[i + 1] - (most - most // 2)] = False  # from the middle, so no word is touched
+    return x[keep].tobytes()
+
+
 async def _spoken(pool, text, speech, folder) -> bytes:
     """A fixed line's sound, kept on disk. The name covers all that shapes it, so changed words or another voice never play old sound."""
     if speech.tts == "fake":
@@ -118,13 +131,13 @@ async def _spoken(pool, text, speech, folder) -> bytes:
     made_by = f"{speech.tts}|{speech.voice}|{version('pocket-tts')}|{sys.platform}|{OUT_RATE}|{SOUND_VERSION}"
     path = folder / f"{hashlib.sha256(f'{made_by}|{text}'.encode()).hexdigest()}.pcm"
     if path.exists():
-        return await asyncio.to_thread(path.read_bytes)
+        return close_gaps(await asyncio.to_thread(path.read_bytes))
     pcm = b"".join([pcm async for pcm in pool.speak(text)])
     folder.mkdir(parents=True, exist_ok=True)
     part = path.with_suffix(f".{os.getpid()}")
     await asyncio.to_thread(part.write_bytes, pcm)
     os.replace(part, path)
-    return pcm
+    return close_gaps(pcm)
 
 
 async def _render(pool, script, business, speech, folder) -> dict[str, bytes]:

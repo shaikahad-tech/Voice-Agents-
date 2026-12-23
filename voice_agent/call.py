@@ -80,6 +80,7 @@ REPLY_S = 1.4  # from the end of the turn to the first audio of the reply
 STALL_S = 1.2  # silence in the middle of a reply before it is given up
 FILLER_S = 1.6  # after the caller stops, if nothing has been said yet: a caller hears it about 0.25 s later, inside the 2 s limit
 PAUSE_S = 1.3  # Smart Turn thinks they have not finished: how much more silence before answering anyway (Pipecat's 3 s breaks the 2 s limit)
+YES_S = 0.35  # the same, for a plain yes to a number that was read back
 FINISHED_S = 0.6  # the same, when the words make a whole sentence. If the caller goes on all the same, the reply is taken back (decision 63)
 DIGIT_PAUSE_S = 1.2  # quiet that ends a number: longer than the pauses between digits said one by one, short enough to answer within 2 s
 MISSING_PAUSE_S = 1.55  # the same, when digits are plainly still missing
@@ -362,6 +363,10 @@ class Call:
     async def _finish_number(self):
         """Wait for the rest of a number that is being said slowly, then read the stream a last time (decision 34)."""
         limit, turn, pause, words_at = now() + DIGITS_S, self._stt.turn, DIGIT_PAUSE_S, 0.0
+        if self._plain_yes(turn.text):
+            await self._stt.read(final=True)
+            if self._plain_yes(turn.text) and not self._stt.hears_speech:
+                return
         while True:
             # The gate is held up by this wait and sees no new speech, so ask the ear, which does.
             while self.phase is Phase.LISTENING and now() < limit and (
@@ -394,6 +399,11 @@ class Call:
             # and "One moment", which would mute them in the middle of the number, waits too.
             words_at = now()
 
+    def _plain_yes(self, text) -> bool:
+        """A whole yes to "is that right?": there is no number to wait for. A "no" is often followed by the right one, and "yes that's" by "right"."""
+        return bool(text) and self._capture is not None and self._capture.step is Step.CONFIRM and answer(text) is True \
+            and text.lower().split()[-1].strip(".,") not in ("that's", "thats", "that", "is", "it's", "its", "it", "this", "the", "my")
+
     def _too_short(self, text) -> bool:
         """They are giving a number, and what came so far has fewer digits than it must have."""
         phone = self._capture.kind is Kind.PHONE if self._capture else PHONE.search(text or "")
@@ -407,7 +417,7 @@ class Call:
             return any(Format().clean(Kind.PHONE, h.digits) for h in find(text))
         if not self._capture:  # it is not known yet which kind it will be
             return bool(text) and low == high and any(len(h.digits) == low for h in find(text) if low != 10)
-        if self._capture.guessed:  # ten digits may be the start of a longer order number
+        if self._capture.guessed and high > 10:  # ten digits may be the start of a longer order number
             return False
         kind = self._capture.kind
         return bool(text) and (kind is Kind.PHONE or low == high) and any(Format(low, high).clean(kind, h.digits) for h in find(text))
@@ -957,6 +967,8 @@ class Call:
         text = self._stt.turn.text
         if self._turn_end and self.settings.interruptions and not self._capture and not may_hold_number(text or "") and sounds_finished(text):
             self._turn_end.wait(FINISHED_S)
+        elif self._turn_end and self._plain_yes(text):
+            self._turn_end.wait(YES_S)
         if self._over and not self._stt.hears_speech:
             self._judge(self._stt.turn.text)
 

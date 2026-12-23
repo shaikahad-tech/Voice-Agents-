@@ -490,6 +490,24 @@ def test_sound_from_before_the_agent_stopped_is_not_an_answer():
     asyncio.run(main())
 
 
+def test_only_a_whole_yes_is_answered_without_waiting():
+    from types import SimpleNamespace
+
+    from voice_agent.call import Call
+    from voice_agent.numbers import Capture, Format, Kind, Step
+
+    c = SimpleNamespace(_capture=Capture(Kind.ORDER, Format(), True))
+    for text, whole in (("Yes, that's right.", True), ("yes", True), ("yes that's", False), ("no that's wrong", False), ("yes but", False),
+                        ("yes 4 5 7", False), (None, False), ("", False)):
+        assert Call._plain_yes(c, text) is whole, text
+    c._capture.step = Step.RETRY
+    assert not Call._plain_yes(c, "yes")
+    for digits, whole in ((6, True), ((4, 11), False)):  # a guess with ten digits may go on only where order numbers can be that long
+        c.business = SimpleNamespace(order_digits=(digits, digits) if isinstance(digits, int) else digits)
+        c._capture = Capture(Kind.PHONE, Format(), True, guessed=True)
+        assert Call._whole_number(c, "9 8 4 5 0 1 2 3 4 5") is whole
+
+
 def test_a_complete_number_is_not_thrown_away_over_a_blip(tmp_path):
     from types import SimpleNamespace
 

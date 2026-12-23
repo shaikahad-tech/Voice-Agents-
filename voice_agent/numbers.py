@@ -143,7 +143,7 @@ def counted(text: str, keep=(), every=True) -> str:
     one_by_one = lambda h: sum(w in UNITS or w in HINDI or w in REPEAT or len(w) == 1 and w.isdigit() for w in words_in(text[h.start : h.end]))  # noqa: E731
     runs = [h for h in find(text, loose=True) if len(h.digits) >= 3 and one_by_one(h) >= min(3, len(h.digits) - 1)]
     if every:
-        runs += [h for h in find(text) if all(h.end <= r.start or h.start >= r.end for r in runs)]
+        runs += [h for h in find(text) if len(h.digits) > 1 and all(h.end <= r.start or h.start >= r.end for r in runs)]
     for h in sorted(runs, key=lambda h: -h.start):
         if h.digits not in keep:
             text = f"{text[: h.start]}[{len(h.digits)} digits]{text[h.end :]}"

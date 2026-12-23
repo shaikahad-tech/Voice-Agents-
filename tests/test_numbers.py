@@ -390,3 +390,5 @@ def test_records_keep_how_many_digits_were_heard_and_not_which():
     assert counted("char paanch saat") == counted("seven three zero", every=False) == "[3 digits]"
     for harmless in ("100 Mbps for 599 rupees", "two thousand four hundred rupees", "from nine to five thirty", "15 December 2026", "I want to go too"):
         assert counted(harmless, every=False) == harmless
+    line = "Sorry, please say the whole number again in one go, without double or triple."
+    assert counted(line) == line

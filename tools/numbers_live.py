@@ -1,6 +1,7 @@
 """Plays number dialogues as real WebRTC calls to a running server (`make serve`). `python -m tools.numbers_live --seed 5`.
 
 Unlike the gate, this includes Smart Turn, real timing and the page's keypad messages. Order numbers have the length each business states.
+It reads what the agent read back from the server's records, so start the server with VOICE_KEEP_REJECTED_NUMBERS=on.
 """
 
 import argparse
