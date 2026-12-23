@@ -14,3 +14,17 @@
 | [runtime/opening.v3.toml](runtime/opening.v3.toml) | runtime | v2 plus "One moment." and a clearer wrong-length line; the default | v3 | Approved for integration 2026-12-23 | Audio NOT RUN |
 | [build/p2.1-smooth-conversation.v1.md](build/p2.1-smooth-conversation.v1.md) | build | Turn-taking, interruptions, silence, cached audio | v1 | Draft, awaiting approval | Not started: waits for phase 1 acceptance |
 | [runtime/opening.v4.toml](runtime/opening.v4.toml) | runtime | v3 plus silence and "hold on" lines, for phase 2 | v4 | Draft, awaiting approval | Not in use |
+| [build/p7.1-sarvam-speech.v1.md](build/p7.1-sarvam-speech.v1.md) | build | Sarvam as a second speech provider, compared with the local engines | v1 | Draft, awaiting approval | Paid checks BLOCKED until the user approves an amount |
+| [runtime/scenarios.v2.toml](runtime/scenarios.v2.toml) | test | v1 plus 24 openings real callers use | v2 | Draft, awaiting approval | Pattern self-check only |
+
+## Loop
+
+Round 1 is P7.1 and scenarios v2. The next rounds, most valuable first. Each starts from the evidence of the one before, so the order may change.
+
+| Round | Goal | Evidence behind it | Limits |
+|---|---|---|---|
+| 2. The first minute | Every scenario in v2 gets a useful answer through the whole product, not only the prompt | The owner's first four questions all failed. Decision 51 sends unmatched turns to search, and `system.v4` has never been run on the full suite | 55 Groq requests at most for one pass, so failures only are repeated |
+| 3. Close phase 1 | The number gate on new seed 731904, 3 real-speech calls and a latency file | The Acceptor's open conditions on P0.3, P1.2 and P1.3. Decision 59 changed which digits are kept, and says the gate must be rerun | The gate is heavy on the Mac. The calls need no paid service |
+| 4. Answer sooner | p95 under 1.5 s from outside, without cutting callers off | 2.4 s at p95 on earlier code. Smart Turn doubted 17 of 100 finished turns. The owner's calls waited 1.5 to 2.4 s. Decision 66's effect is not measured, and decision 65 left early replies unbuilt | Early replies use extra Groq requests, and phone has about ₹0.05 a minute to spare |
+| 5. Numbers from real voices | Fewer wrong numbers confirmed when the caller is not paying attention | 53 to 58% right on one hearing with real Indian voices joined digit by digit, and 12 to 17 of 60 wrong without being noticed. Seed 219403 failed 3 of 4 cells when callers missed 5% of wrong read-backs | Needs consented recordings to prove anything about real callers |
+| 6. Attack and accept phases 2 to 6 | A second Red Team attack, Acceptor verdicts and the soak | The first attack found 1 critical and 7 high problems. Their fixes have not been attacked, phases 2 to 6 have no verdict, and the soak is NOT RUN | The soak needs the Mac alone for about 40 minutes |
