@@ -8,6 +8,7 @@ Open from 9 am to 8 pm, every day including Sunday.
 A visit costs 350 rupees. The charge is waived if the customer goes ahead with the repair.
 Repairs have a 90 day warranty on parts and work.
 Visits are usually the same day if booked before noon."""
+about = "We repair washing machines, refrigerators and air conditioners at your home. You can ask me about timings, visit prices or a repair, or I can raise a ticket. What do you need?"
 hours = [9, 20]
 sources = ["help.txt"]
 

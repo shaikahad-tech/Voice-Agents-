@@ -132,6 +132,7 @@ async def _render(pool, script, business, speech, folder) -> dict[str, bytes]:
     Lines with fields other than digits are made during the call."""
     texts = {"opening": script.opening, **{k: v for k, v in script.lines.items() if k == "number_check" or "{" not in v}}
     if script.has_desk:
+        texts |= {"about": business.about} if business.about else {}
         texts |= {f"answer:{a.id}": a.say for a in business.answers}
         texts |= {f"step:{g.id}:{i}": f"{s.say} {s.check}" for g in business.guides for i, s in enumerate(g.steps)}
     if script.captures_numbers:
@@ -326,7 +327,7 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
         """Start a call that has a place, on any channel. after() runs once it is over. The place is given back however it ends."""
         b, script = businesses[business_id], scripts[business_id]
         desk = script.has_desk and Desk(call_id, stores[b.id], approved[b.id], b.facts, script.lines, script.topics, script.statuses,
-                                        b.hours, b.closed)
+                                        b.hours, b.closed, b.about)
         call = Call(call_id, channel, b, script, app.state.audio[business_id], app.state.cfg, app.state.pool,
                     app.state.recorder, costs, show=show, desk=desk or None, gate=gate, busy=place.busy, keys=keys)
 

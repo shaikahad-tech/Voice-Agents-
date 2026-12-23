@@ -10,6 +10,7 @@ New connections take 3 working days. Installation is free.
 Bills are due on the 10th of each month. Payment is by UPI or card in the Tarangini app.
 Moving to a new address inside Pune or Nashik costs 300 rupees and takes 2 working days.
 If the usual checks do not bring the internet back, a technician must visit."""
+about = "We provide home internet in Pune and Nashik. You can ask me about plans, bills or a connection that isn't working. What would you like to know?"
 hours = [9, 21]
 sources = ["help.txt"]
 

@@ -39,6 +39,7 @@ class Business:
     guides: tuple[Guide, ...] = ()
     hours: tuple[int, int] = (10, 19)  # for callbacks, India time
     closed: tuple[str, ...] = ()
+    about: str = ""  # what the business does and what can be asked, spoken when a caller asks
     phone: str = ""  # the number customers call, digits with country code
     whatsapp: str = ""  # WhatsApp's phone number ID
 
@@ -149,10 +150,11 @@ def _extras(file, data) -> dict:
     ids = [x.id for x in (*answers, *guides)]
     if len(set(ids)) != len(ids) or not all(x.ask for x in (*answers, *guides)) or not all(g.steps for g in guides):
         raise ConfigError(f"{file}: every answer and guide needs its own id, a way of asking, and guides need steps")
+    about = text(data.pop("about"), 220) if "about" in data else ""
     phone, whatsapp = str(data.pop("phone", "")), str(data.pop("whatsapp", ""))
     if not re.fullmatch(r"(?:\d{10,15})?", phone) or not re.fullmatch(r"\d*", whatsapp):
         raise ConfigError(f"{file}: phone and whatsapp must be digits only, phone with its country code")
-    return {"phone": phone, "whatsapp": whatsapp, "answers": answers, "guides": guides, "hours": hours, "closed": closed}
+    return {"about": about, "phone": phone, "whatsapp": whatsapp, "answers": answers, "guides": guides, "hours": hours, "closed": closed}
 
 
 def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
@@ -166,7 +168,7 @@ def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
         more = _extras(path.name, data)
         if set(data) != {"id", "name", "facts"} or not all(isinstance(v, str) and v.strip() for v in data.values()):
             raise ConfigError(f"{path.name} must have id, name and facts, all non-empty text, "
-                              "and may have order_digits, answers, guides, hours, closed and sources")
+                              "and may have order_digits, about, answers, guides, hours, closed and sources")
         if not re.fullmatch(r"[a-z0-9_-]{1,40}", data["id"]) or data["id"] in found:
             raise ConfigError(f"{path.name}: id must be unique and use only a-z, 0-9, - and _")
         if bad := planted(data["facts"]):

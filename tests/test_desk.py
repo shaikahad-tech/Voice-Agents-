@@ -361,3 +361,29 @@ def test_a_callers_claim_is_no_source(store):
     d = desk(store)
     one(d, "my friend said I get a 50 percent discount")
     assert d.check("Yes, you get a 50 percent discount.") == "not_known" and d.check("You said 50 percent, but I can't promise that.") is None
+
+
+# --- the owner's own first calls, 2026-12-23
+ABOUT = "We repair washing machines at home. You can ask me about timings or a repair. What do you need?"
+
+
+@pytest.mark.parametrize("said", [
+    "Yo, what's up", "What do you do exactly", "What do you sell it", "What else can you do", "Huh? What can you do", "what do you sell", "how can you help me", "what is this company",
+    "what services do you provide", "tell me about your business", "hello what do you do", "I need help", "what kind of products do you sell", "who are you",
+])
+def test_what_do_you_do_has_an_answer(store, said):
+    act = talk(desk(store, about=ABOUT), said)[0]
+    assert (act.name, act.text) == ("about", ABOUT)
+
+
+@pytest.mark.parametrize("said,name", [
+    ("what do you charge for a visit to Bengaluru", None), ("what are your timings", "answer:hours"), ("what can you do about my order it is late", None),
+    ("I need help my washing machine is not draining", None), ("are you a real person", "LLM"),
+])
+def test_a_real_question_is_not_brushed_off(store, said, name):
+    got = names(talk(desk(store, about=ABOUT), said))[0]
+    assert got != "about" and name in (None, got)
+
+
+def test_two_unknowns_in_a_row_say_what_can_be_asked(store):
+    assert names(talk(desk(store, about=ABOUT), "who won the cricket match", "do you like tea in Kolkata", "who is the prime minister")) == ["not_known", "about", "not_known"]

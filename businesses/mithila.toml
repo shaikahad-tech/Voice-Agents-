@@ -10,6 +10,7 @@ Delivery is free above 999 rupees. Below that it costs 79 rupees.
 Returns are accepted within 10 days if the item is unused and in its original packing. Mattresses cannot be returned.
 Cash on delivery is available up to 5,000 rupees.
 Furniture assembly is free in Delhi, Mumbai, Bengaluru, Hyderabad and Chennai."""
+about = "We sell furniture, bedding and kitchenware online, and deliver across India. You can ask me about delivery, returns or your order. What would you like to know?"
 hours = [10, 19]
 closed = ["sunday"]
 sources = ["help.txt"]

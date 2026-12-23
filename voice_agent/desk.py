@@ -59,6 +59,15 @@ STATUS = re.compile(
 MINE = re.compile(r"\b(?:my|the|our|this) (?:\w+ )?(?:order|parcel|package|delivery|shipment)\b|\border (?:number|id|no)\b|\btrack\w*\b", re.I)
 BYE = re.compile(r"^\W*(?:(?:ok|okay|no|alright|all right|thanks?|thank you|thank you so much|great|good|fine|sir|madam|that's all|that is all|that's it|nothing else|very much)\W+)*(?:good ?bye|bye(?: bye)?|that's all|that is all|nothing else|have a (?:good|nice) day)(?:\W+(?:thanks?|thank you|bye|sir|madam|for now))*\W*$", re.I)
 CHAT = re.compile(r"^\W*(?:hello|hi|hey|namaste|good (?:morning|afternoon|evening)|thanks?|thank you|okay|ok|who (?:are|is) (?:you|this)|how are you|can you hear me|what can you do|help me|i need help)\b", re.I)
+# "What do you do?", "what do you sell", "what can you do", "what's up": answered with the business's own description.
+ABOUT = re.compile(
+    r"^\W*(?:(?:yo|hey|hi|hello|huh|ok|okay|so|and|well|um|uh|please|tell me|can you tell me|i want to know|sorry|no|sir|madam)\W+)*"
+    r"(?:what(?:'s| is| all| else| exactly| kind of (?:things|work|products|services|stuff)| things| products| services| work| type of (?:products|services|work))*"
+    r" (?:do|can|does|are|will) (?:you|u|this company|your company|the company|this shop|your shop|this store|your store|this business|it|they) ?(?:guys|people|all|really|actually|even|exactly|deal|help|do|sell|offer|provide|repair|have|make|doing|selling)*"
+    r"(?: (?:do|sell|offer|provide|help|with|in|me|for|exactly|here|it|about|there))*"
+    r"|(?:how|who) (?:can|do|are) you(?: guys)?(?: (?:help|assist|do))?(?: me)?|what(?:'s| is) up|what(?:'s| is) this(?: (?:company|business|shop|store|number|about))?"
+    r"|what(?:'s| is) your (?:business|company|work|shop|store|service|services)|(?:about|tell me about) (?:yourself|your (?:business|company|shop|store|services|products)|you)"
+    r"|(?:i need|need|can you) (?:some )?help(?: me)?|help(?: me)?)\W*(?:(?:sir|madam|please|then|now|exactly|bro|man)\W*)*$", re.I)
 TOPICS = (("payment", r"pay|paid|bill|money|refund|charge|debit|deduct"), ("return", r"return|exchange|replace"), ("connection", r"internet|connection|router|wifi|network"),
           ("repair", r"repair|technician|engineer|mechanic|not (?:working|cooling|starting|draining)|leak|broken|visit"), ("order", r"order|parcel|package|delivery|shipment"))
 _DONE = r"(?:transferred|connected|booked|scheduled|arranged|escalated|created|raised|registered|forwarded|checked|looked|noted|logged|cancelled|refunded|processed|submitted|informed|saved|updated|filed|placed|sent|put|made|opened|confirmed|approved)"
@@ -156,7 +165,7 @@ class Need(Enum):
 
 class Desk:
     def __init__(self, call_id: str, store: Store, approved: Approved, facts: str, lines: dict, topics: dict, statuses: dict,
-                 hours=(10, 19), closed=(), clock=time.time, waiting=None):
+                 hours=(10, 19), closed=(), about="", clock=time.time, waiting=None):
         """waiting(): called once when a lookup takes long enough that the caller should hear something."""
         self._id, self._store, self._approved, self._facts, self._lines = call_id, store, approved, facts, lines
         self._topics, self._statuses, self._hours, self._closed, self._clock, self._waiting = topics, statuses, hours, closed, clock, waiting
@@ -165,6 +174,7 @@ class Desk:
         self._order = self._phone = ""  # confirmed by the caller in this call; proves nothing yet
         self._verified: set[str] = set()
         self._failed, self._writes, self._pending, self._unclear = 0, 0, None, False
+        self._about, self._lost = about, 0  # _lost: how many questions in a row had no answer
         self._unsure_write = None
         self._windows, self._window, self._words, self._topic = [], None, "", "other"
         self._weights: Weights | None = None
@@ -227,6 +237,9 @@ class Desk:
     async def _fresh(self, said) -> Act:
         if BYE.match(said) and not self.guide:
             return line("goodbye", hang_up=True)
+        if self._about and ABOUT.match(said):
+            self._lost = 0
+            return self._resume(Act(Do.TEXT, "about", text=self._about))
         if IS_HUMAN.search(said):
             return Act(Do.LLM)
         if CALLBACK.search(said):
@@ -261,7 +274,11 @@ class Desk:
         good, in_facts = find_passages(self._weights, said, rows, self._facts.splitlines())
         self.passages = tuple(f"{r.section}: {r.text}" if r.section else r.text for r in good)
         if not self.passages and not in_facts:
+            self._lost += 1
+            if self._about and self._lost % 2 == 0:  # twice in a row: say what can be asked, instead of the same sentence again
+                return self._resume(Act(Do.TEXT, "about", text=self._about))
             return self._resume(line("not_known"))
+        self._lost = 0
         return Act(Do.LLM, passages=self.passages)
 
     def check(self, said: str) -> str | None:
