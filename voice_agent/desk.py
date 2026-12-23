@@ -82,7 +82,7 @@ YES_FIRST = re.compile(r"^\W*(?:(?:ok|okay|arre|oh|uh|um|sir|madam)\W+)*(?:yes|y
 HOLDS_BACK = re.compile(  # beside a yes, these make it something else
     r"\?|\b(?:but|first|wait|if|actually|what|when|how|why|which|who|think|thinking|maybe|later|not|no|never|don't|dont|nothing(?! (?:has|have|had|came|come|is|was|works?|happened|arrived|reached)\b)|until|unless|before (?:that|you)|only then|\w+n't)\b", re.I)
 OLD_TICKET = re.compile(  # one that exists: "I have a complaint" is a new one
-    r"\bticket (?:number|no|id)\b|\bmy (?:old |last |earlier |previous )?ticket\b|\b(?:already|yesterday|last (?:week|time)|before)\b.*\b(?:raised|registered|gave|made) (?:a |one |the )?(?:ticket|complaint)\b"
+    r"\b(?:ticket|complaint|request) (?:that |which )?(?:i|we) (?:had |have )?(?:already )?(?:raised|registered|gave|made)\b|\bticket (?:number|no|id)\b|\bmy (?:old |last |earlier |previous )?ticket\b|\b(?:already|yesterday|last (?:week|time)|before)\b.*\b(?:raised|registered|gave|made) (?:a |one |the )?(?:ticket|complaint)\b"
     r"|\b(?:raised|registered|gave|made) (?:a |one |the )?(?:ticket|complaint) (?:already|yesterday|last|before|earlier)\b", re.I)
 NAMES_ORDER = re.compile(r"\border (?:number|no|id)\b", re.I)
 REFUSAL = re.compile(  # said to a question about saving something
@@ -387,13 +387,21 @@ class Desk:
     def _passed_on(self) -> str:
         return " / ".join(self._story)[:800] or self._words
 
-    def _topic_of(self, *texts) -> str:
-        """The topic named first in the first text that names one."""
-        for text in texts:
-            found = [(m.start(), t) for t, p in TOPICS if (m := re.search(rf"\b(?:{p})", text, re.I)) and (t, p) not in WEAK_TOPICS]
-            if found:
-                return min(found)[1]
-        return next((t for text in texts for t, p in WEAK_TOPICS if re.search(rf"\b(?:{p})", text, re.I)), "other")
+    def _topic_of(self, said, *story) -> str:
+        """What they are talking about now; else what they told of before. Money and "repair" come up with every problem, so they count last."""
+        def first(texts, topics):
+            for text in texts:
+                found = [(m.start(), t) for t, p in topics if (m := re.search(rf"\b(?:{p})", text, re.I))]
+                if found:
+                    return min(found)[1]
+            return None
+
+        strong = [x for x in TOPICS if x not in WEAK_TOPICS]
+        repair = [x for x in WEAK_TOPICS if x[0] == "repair"]
+        last = first(story, strong)
+        if last in ("connection", "order") and not first([said], strong):
+            return last  # "send a technician", about the internet
+        return first([said], strong) or first([said], repair) or last or first([said, *story], WEAK_TOPICS) or "other"
 
     def _drop(self):
         self.need, self.guide, self._pending, self._unclear = None, None, None, False
@@ -642,6 +650,9 @@ class Desk:
                 self._declined = True
                 return line("write_cancelled")
         elif need in (Need.TICKET, Need.CALLBACK, Need.AGAIN):
+            topic = self._topic_of(said)
+            if need is Need.TICKET and yes is None and len(words) >= 5 and topic not in ("other", "payment", self._topic) and not DECLINES.search(said):
+                return self._ask_ticket(said)  # they have gone on to another problem
             asks = TICKET.search(said) or SEND.search(said) or CANCEL.search(said) or len(words) <= 9 and (TAKES_UP.search(said) or DO_IT.search(said))
             wants = need is Need.TICKET and asks and not damaged and not DECLINES.search(said)
             if yes or wants:  # "can somebody come today?" is no answer to "shall I raise a ticket", so it leads on, but saves nothing yet

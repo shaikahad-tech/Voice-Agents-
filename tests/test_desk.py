@@ -789,3 +789,13 @@ def test_the_callers_own_wait_may_be_named(broadband):
 def test_money_taken_twice_goes_to_a_person_and_not_to_the_llm(broadband, said):
     """LIVE, system.v9: the LLM only repeated the problem and offered nothing."""
     assert flow(broadband, said)[0] == ["person_offer"]
+
+
+def test_the_offer_is_about_what_was_said_last(broadband):
+    def topics(*turns):
+        return [a.fields.get("topic") for a in talk(broadband[1](), *turns) if a.name == "ticket_confirm"]
+
+    assert topics("The product I received is damaged and I want a replacement", "Please send the repair person in the morning")[-1] == "a repair"
+    assert topics("I want to return a product, please raise a ticket", "My fridge is not cooling since yesterday")[-1] == "a repair"
+    assert topics("my internet is not working", "please send a technician")[-1] == "your connection"
+    assert flow(broadband, "I am calling about the complaint I raised last week")[0] == ["ticket_lookup"]
