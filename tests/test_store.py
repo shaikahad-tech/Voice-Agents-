@@ -46,6 +46,13 @@ def test_one_key_makes_one_ticket(store):
     assert len(store.open_requests()["callbacks"]) == 1
 
 
+def test_requests_can_be_closed(store):
+    number = store.add_ticket("k", "repair", "x", None, False)
+    store.add_callback("k", "9845012345", 1, 2, "")
+    assert store.close_request(number) and not store.close_request(number) and store.close_request("c1") and not store.close_request("c9")
+    assert store.open_requests() == {"tickets": [], "callbacks": []}
+
+
 def test_a_bad_database_is_unavailable_and_never_not_found(store):
     store.put_order("457712", "9845012345", "shipped")
     lock = sqlite3.connect(store.path, isolation_level=None)

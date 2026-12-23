@@ -171,6 +171,12 @@ class Store:
             db.row_factory = sqlite3.Row
             return {t: [dict(r) for r in db.execute(f"SELECT * FROM {t} WHERE state = 'open' ORDER BY at")] for t in ("tickets", "callbacks")}
 
+    def close_request(self, item: str) -> bool:
+        """A ticket number, or c and a callback's ID."""
+        table, column, value = ("callbacks", "id", item[1:]) if item.startswith("c") else ("tickets", "number", item)
+        with self._write() as db:
+            return db.execute(f"UPDATE {table} SET state = 'done' WHERE {column} = ? AND state = 'open'", (value,)).rowcount == 1
+
     # --- records and retention
     def add_tool_call(self, call_id, tool, given, result, ms):
         with self._write() as db:

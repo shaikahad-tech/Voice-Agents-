@@ -27,10 +27,12 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from voice_agent.call import Call
 from voice_agent.config import ROOT, ConfigError, Settings, load_businesses, load_script
+from voice_agent.desk import Desk
 from voice_agent.llm import FakeLlm
 from voice_agent.numbers import SAY
 from voice_agent.record import Costs, Recorder
 from voice_agent.speech.pool import SpeechConfig, SpeechPool
+from voice_agent.store import Store
 
 logger = logging.getLogger(__name__)
 
@@ -99,8 +101,12 @@ class KeypadInput(BaseModel):
     digits: str | None = Field(default=None, max_length=20)
 
 
-async def _render(pool, script) -> dict[str, bytes]:
-    texts = {"opening": script.opening, **script.lines}
+async def _render(pool, script, business) -> dict[str, bytes]:
+    """Every line that never changes, made once at startup. Lines with fields other than digits are made during the call."""
+    texts = {"opening": script.opening, **{k: v for k, v in script.lines.items() if k == "number_check" or "{" not in v}}
+    if script.has_desk:
+        texts |= {f"answer:{a.id}": a.say for a in business.answers}
+        texts |= {f"step:{g.id}:{i}": f"{s.say} {s.check}" for g in business.guides for i, s in enumerate(g.steps)}
     if script.captures_numbers:
         before, after = texts.pop("number_check").split("{digits}")
         # Digits are spoken as part of a counting sentence would be, so each is recorded alone with a comma's intonation.
@@ -111,6 +117,8 @@ async def _render(pool, script) -> dict[str, bytes]:
 def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAPI:
     businesses = load_businesses()
     scripts = {b.id: load_script(b, settings) for b in businesses.values()}
+    stores = {b: Store(b, settings.data) for b in businesses}
+    approved = {b.id: b.approved for b in businesses.values()}
     costs = Costs(ROOT / "cost/prices.toml", settings.llm_model)
     speech = speech or SpeechConfig() if settings.speech == "fake" else SpeechConfig.from_capacity(ROOT / "bench/results/capacity.json")
     tokens = Tokens(settings.session_secret, settings.token_seconds, settings.tokens_per_minute)
@@ -125,7 +133,9 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
             cfg = replace(settings, llm_url=fake.url)
         pool = await SpeechPool.start(speech)
         recorder = Recorder(settings.records)
-        audio = {b: await _render(pool, s) for b, s in scripts.items()}
+        for s in stores.values():
+            await asyncio.to_thread(s.setup)
+        audio = {b: await _render(pool, s, businesses[b]) for b, s in scripts.items()}
         for name, value in {"pool": pool, "recorder": recorder, "audio": audio, "cfg": cfg, "fake": fake, "calls": calls}.items():
             setattr(app.state, name, value)
         logger.warning("ready on http://%s:%d", settings.host, settings.port)
@@ -208,8 +218,11 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
             return True
 
         transport = SmallWebRTCTransport(webrtc_connection=connection, params=TransportParams(audio_in_enabled=True, audio_out_enabled=True))
-        call = Call(call_id, "web", businesses[business_id], scripts[business_id], app.state.audio[business_id], app.state.cfg, app.state.pool,
-                    app.state.recorder, costs, show=show)
+        b, script = businesses[business_id], scripts[business_id]
+        desk = script.has_desk and Desk(call_id, stores[b.id], approved[b.id], b.facts, script.lines, script.topics, script.statuses,
+                                        b.hours, b.closed)
+        call = Call(call_id, "web", b, script, app.state.audio[business_id], app.state.cfg, app.state.pool,
+                    app.state.recorder, costs, show=show, desk=desk or None)
 
         async def run():
             try:

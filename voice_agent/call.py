@@ -44,13 +44,14 @@ from pipecat.turns.user_stop.turn_analyzer_user_turn_stop_strategy import TurnAn
 from pipecat.turns.user_turn_strategies import UserTurnStrategies
 from pipecat.workers.runner import WorkerRunner
 
-from voice_agent.config import NUMBER_LINES, Business, Script, Settings
+from voice_agent.config import NUMBER_LINES, Business, Script, Settings, fill
+from voice_agent.desk import DANGER, SAFE, Act, Desk, Do
 from voice_agent.guards import Shorten, asks_recording, offers_secret
 from voice_agent.llm import make_llm
 from voice_agent.numbers import SAY, Capture, Format, Kind, Say, Step, find, groups, may_hold_number, wanted, without_numbers
 from voice_agent.record import Costs, Recorder, Turn
 from voice_agent.redact import REMOVED, redact
-from voice_agent.speech.pool import OUT_RATE, SpeechPool
+from voice_agent.speech.pool import OUT_RATE, SpeechLost, SpeechPool
 from voice_agent.speech.services import HEARD, Clauses, PoolSTT, PoolTTS
 
 logger = logging.getLogger(__name__)
@@ -66,10 +67,19 @@ MISSING_PAUSE_S = 1.55  # the same, when digits are plainly still missing
 DIGITS_S = 20.0  # the longest wait for a number to be finished, if the line never goes quiet
 OVERTIME_S = 15.0  # past the time limit, a call that never pauses is cut off
 GROUP_PAUSE_S = 0.25  # between groups of digits, so a caller can follow them
+# Lines the LLM never sees.
+PRIVATE = {"order_status", "order_status_no_day", "ticket_done", "callback_phone", "callback_choice", "callback_confirm", "callback_done"}
+REFERENCE = "<reference>"
 KEYPAD_SHOWN_S = 1.2  # the page must confirm the keypad is on screen; the line that announces it waits for that
 KEYPAD_S = 60.0  # finding a bill and typing ten digits
 KEYPAD_TRIES = 3  # entries of the wrong length before giving up
 OPENING_S = 5.0  # an opening that has not started by now cannot be played
+
+
+def _lasting(message) -> bool:
+    """False for Pipecat's markers, and for passages, which belong to one turn only."""
+    text = str(message["content"])
+    return HEARD not in text and not text.startswith(REFERENCE)
 
 
 class Phase(Enum):
@@ -237,7 +247,7 @@ class ReplyText(FrameProcessor):
 
 class Call:
     def __init__(self, call_id: str, channel: str, business: Business, script: Script, audio: dict[str, bytes],
-                 settings: Settings, pool: SpeechPool, recorder: Recorder, costs: Costs, show=None):
+                 settings: Settings, pool: SpeechPool, recorder: Recorder, costs: Costs, show=None, desk: Desk | None = None):
         """show(message) sends a small message to the caller's screen, and says whether it could. Without it there is no keypad."""
         self.id, self.channel, self.business, self.script, self.audio = call_id, channel, business, script, audio
         self.settings, self._recorder, self._costs = settings, recorder, costs
@@ -252,6 +262,9 @@ class Call:
         self._finishing = False  # waiting for the rest of a number
         self.filling = False  # a filler is on its way or playing
         self._listening_since = 0.0  # when the agent last fell silent
+        self._desk, self._at_desk, self._made, self._hang_up_after = desk, False, {}, False  # _made: lines with fields, as (words, sound)
+        if desk:
+            desk._waiting = self._looking_up
         self._then = None  # what to do once the current line has been heard
         self._stt = PoolSTT(self._stream, self._on_text)
         self._begin()
@@ -262,7 +275,7 @@ class Call:
         self.said: list[str] = []
         self.errors: list[str] = []
         self.usage, self.llm_done, self.play_until, self.heard, self._llm_started = None, False, 0.0, "", False
-        self._filled = False
+        self._filled, self._stopped = False, False  # _stopped: the rest of this LLM reply must not be spoken
 
     def mark(self, name):
         self.marks.setdefault(name, now())
@@ -316,7 +329,7 @@ class Call:
         turn = self._stt.turn
         if self.phase is Phase.LISTENING and not turn.text and turn.text is not None and self.speech_ended_at < self._listening_since + 0.2:
             # Sound from before the agent finished speaking. It cannot be an answer, and must not count as one.
-            context.set_messages([m for m in context.get_messages() if HEARD not in str(m["content"])])
+            context.set_messages([m for m in context.get_messages() if _lasting(m)])
             self._stt.next_turn()
             return False
         if self.phase is Phase.LISTENING:
@@ -328,7 +341,7 @@ class Call:
             self._finishing = False
         text, gap = turn.text, turn.gap
         # Pipecat's own copy of a turn holds only markers. There can be two, if the caller went on during the wait.
-        context.set_messages([m for m in context.get_messages() if HEARD not in str(m["content"])])
+        context.set_messages([m for m in context.get_messages() if _lasting(m)])
         self._stt.next_turn()
         if self.phase is not Phase.LISTENING or not turn.heard_from:
             return False  # not our turn to listen, or left over from pauses inside a turn that has already been answered
@@ -353,13 +366,78 @@ class Call:
         self._empties = 0
         if "secret_offered" in self.script.lines and (offers_secret(self.heard) or REMOVED in self.heard and not found):
             return self._reply_with("secret_offered")
+        if self._desk and DANGER.search(self.heard) and not SAFE.search(self.heard):
+            return await self._ask_desk()
         if "recording_answer" in self.script.lines and not found and asks_recording(self.heard):
             return self._reply_with("recording_answer")
         if found:
+            if self._desk and self._desk.wants and len(found) == 1:  # we just asked for this kind
+                found = [(self._desk.wants, found[0][1])]
             self._start_capture(found)
             return False
+        if self._desk:
+            return await self._ask_desk()
         self._answer(self.heard)
         return True
+
+    # --- the desk: what code decides instead of the LLM
+    async def _looking_up(self):
+        if self.phase in (Phase.LISTENING, Phase.REPLYING) and not self._filled:
+            self._filled = True
+            await self._mouth.fill("lookup_wait")
+
+    async def _ask_desk(self, got=None) -> bool:
+        """got: the numbers just confirmed. True sends the turn to the LLM."""
+        heard, before, self._at_desk = self.heard, self.phase, True
+        try:
+            act: Act = await (self._desk.turn(heard) if got is None else self._desk.numbers(heard, got))
+        finally:
+            self._at_desk = False
+        self.marks["turn"] = now()  # the reply's own time limit starts here
+        if self.phase is not before:
+            return False  # the call ended, or ran out of time, during a lookup
+        if act.do is Do.LLM:
+            if act.passages:
+                self._context.add_message({"role": "user", "content": f"{REFERENCE}\n" + "\n".join(act.passages) + "\n</reference>"})
+            self._answer(heard)
+            return True
+        if got is None and act.name not in PRIVATE:
+            self._context.add_message({"role": "user", "content": heard})
+        self._hang_up_after = act.hang_up
+        if act.do is Do.TEXT:
+            self._made[act.name] = act.text, self.audio[act.name]
+            self.say(act.name)
+        elif act.fields:
+            self.phase = Phase.REPLYING
+            self._spawn(self._say_filled(act.name, act.fields))
+        else:
+            self.say(act.name)
+        return False
+
+    async def _say_filled(self, name, fields):
+        text = fill(self.script.lines[name], **fields)
+        try:
+            pcm = b"".join([p async for p in self._pool.speak(text)])
+        except SpeechLost as e:
+            self.errors.append(f"speech lost: {e}")
+            if self.phase is Phase.REPLYING:
+                self.say("llm_failed")
+            return
+        if self.phase is Phase.REPLYING:
+            self._made[name] = text, pcm
+            self.say(name)
+
+    async def _speakable(self, text, _type):
+        """The last look at each piece of an LLM reply. A made-up figure or a false claim ends the reply, and code says something true."""
+        text = redact(text)
+        if self._stopped:
+            return ""
+        if self._desk and self.phase is Phase.REPLYING and (instead := self._desk.check(text)):
+            self._stopped = True
+            self.errors.append(f"reply stopped: {instead}")
+            self.say(instead)
+            return ""
+        return text
 
     def _reply_with(self, line) -> bool:
         """Answer with a fixed line. The LLM sees both sides later, but is not asked."""
@@ -408,6 +486,8 @@ class Call:
             "seconds": round(now() - self._capture_began, 1)}))
         self._got.append(None if gave_up else c.number)
         if gave_up:
+            if self._desk:
+                self._desk.gave_up()
             self._context.add_message({"role": "user", "content": self._with_numbers()})
             self.say(Say.GAVE_UP.value)
         elif c.by == "keypad":
@@ -421,8 +501,16 @@ class Call:
             return
         self.heard = self._with_numbers()
         self.marks.setdefault("turn", now())
+        if self._desk:
+            self.phase = Phase.REPLYING  # not listening during a lookup
+            self._spawn(self._after_numbers())
+            return
         self._answer(self.heard)
         self._spawn(self._gate.push_frame(LLMContextFrame(context=self._context)))
+
+    async def _after_numbers(self):
+        if await self._ask_desk([(kind, n) for (kind, _), n in zip(self._found, self._got, strict=True)]):
+            await self._gate.push_frame(LLMContextFrame(context=self._context))
 
     def _with_numbers(self):
         """The caller's sentence with each number as confirmed, or marked as not confirmed."""
@@ -485,7 +573,7 @@ class Call:
         while self.phase is not Phase.ENDING:
             await asyncio.sleep(0.05)
             t = now()
-            waiting = self.phase is Phase.REPLYING or self.phase is Phase.LISTENING and (
+            waiting = self.phase is Phase.REPLYING and not self._at_desk or self.phase is Phase.LISTENING and (
                 self._finishing and not self._capture or self.keypad and not self.keypad.shown)
             if waiting and not self._filled and not self.play_until and not self.caller_speaking and t - self.speech_ended_at > FILLER_S:
                 self._filled = True
@@ -501,7 +589,7 @@ class Call:
             if never_connected or (self.phase is Phase.OPENING and not self.speaking and t - self.marks["asked"] > OPENING_S):
                 logger.error("call %s: the opening could not be played, ending the call", self.id)
                 await self.hang_up()
-            elif self.phase is Phase.REPLYING:
+            elif self.phase is Phase.REPLYING and not self._at_desk:
                 quiet = t > self.play_until + STALL_S if self.play_until else t > self.marks["turn"] + REPLY_S
                 if quiet and not (self.llm_done and self.speaking):
                     self.errors.append("reply timed out")
@@ -530,18 +618,18 @@ class Call:
 
     def line_audio(self, name, digit_groups) -> bytes:
         if name != "number_check":
-            return self.audio[name]
+            return self._made[name][1] if name in self._made else self.audio[name]
         pause = b"\0\0" * int(OUT_RATE * GROUP_PAUSE_S)
         read = pause.join(b"".join(self.audio[f"digit_{d}"] for d in g) for g in digit_groups)
         return self.audio["number_check_before"] + pause + read + pause + self.audio["number_check_after"]
 
     def line_starting(self, name, digit_groups):
-        text = self.script.opening if name == "opening" else self.script.lines[name]
+        text = self.script.opening if name == "opening" else self._made[name][0] if name in self._made else self.script.lines[name]
         if digit_groups:
             text = text.replace("{digits}", ", ".join(" ".join(SAY[int(d)] for d in g) for g in digit_groups))
         self.said.append(text)
         self._line_begun = True  # a stop before this belongs to the reply it interrupted
-        if name == "opening" or name not in NUMBER_LINES or name == Say.GAVE_UP.value:  # the LLM never sees a number being checked
+        if name not in NUMBER_LINES | PRIVATE or name == Say.GAVE_UP.value:  # the LLM never sees a number being checked
             self._context.add_message({"role": "assistant", "content": text})
 
     def playback_started(self):
@@ -562,7 +650,7 @@ class Call:
         elif self.phase is Phase.LINE and self._line_begun:
             self._record("reply" if self._llm_started else "fixed_line")
             then, self._then = self._then, None
-            if self._line == "time_up":
+            if self._line == "time_up" or self._hang_up_after:
                 await self.hang_up()
             else:
                 self.phase = Phase.LISTENING
@@ -594,6 +682,8 @@ class Call:
                 t.rupees = self._costs.rupees(t.input_tokens, t.cached_tokens, t.output_tokens)
             else:
                 t.rupees = None  # the request was made but its token count never arrived
+        if self._desk:
+            t.tools, self._desk.calls = self._desk.calls, []
         self._recorder.add(t)
 
     # --- life
@@ -630,7 +720,8 @@ class Call:
         self._worker = PipelineWorker(
             Pipeline([
                 transport.input(), FillGaps(), self._stt, pair.user(), self._gate,
-                make_llm(s, self.script.system), ReplyText(self), LLMTextProcessor(text_aggregator=Clauses(), text_transforms=[("*", _redact)]),
+                make_llm(s, self.script.system), ReplyText(self),
+                LLMTextProcessor(text_aggregator=Clauses(), text_transforms=[("*", self._speakable)]),
                 PoolTTS(self._pool, self._on_wait), self._mouth, transport.output(), pair.assistant()]),
             params=PipelineParams(audio_in_sample_rate=16000, audio_out_sample_rate=OUT_RATE, enable_metrics=True, enable_usage_metrics=True),
             enable_rtvi=False,  # it would let the browser put text into the conversation
@@ -670,7 +761,3 @@ class Call:
                 self.errors.append(f"{self._stream.dropped} bytes of caller audio dropped")
             self._recorder.add(Turn(self.id, self.business.id, self.channel, self._turns, "call_end", ms={"length": round((now() - began) * 1000)},
                                     simulated=s.llm == "fake", errors=list(self.errors)))
-
-
-async def _redact(text, _type):
-    return redact(text)

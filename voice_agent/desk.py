@@ -186,6 +186,10 @@ class Desk:
     def _drop(self):
         self.need, self.guide, self._pending, self._unclear = None, None, None, False
 
+    def gave_up(self):
+        """A number could not be captured. The caller has just been told that a person can help."""
+        self._drop()
+
     async def _fresh(self, said) -> Act:
         if BYE.match(said) and not self.guide:
             return line("goodbye", hang_up=True)

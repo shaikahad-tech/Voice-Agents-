@@ -15,6 +15,14 @@ numbers-report:
 	uv run python -m tools.numbers_gate report --gate gate-640281 --gate-misses gate-772903-misses --first gate-260412 gate-780113 gate-905518
 
 # Needs `make serve` running in another terminal. Speaks to all three businesses and times the replies.
+# Read a business's documents into its database: make ingest BUSINESS=mithila
+ingest:
+	uv run python -m voice_agent.ingest $(BUSINESS)
+
+# Open tickets and callbacks: make queue BUSINESS=mithila
+queue:
+	uv run python -m tools.desk queue $(BUSINESS)
+
 test-call:
 	uv run python -m tools.caller --turns 10
 

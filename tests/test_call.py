@@ -47,7 +47,9 @@ def serve(tmp_path, test, texts=("hello there",), speech=None, **settings):
         with socket.socket() as s:
             s.bind(("127.0.0.1", 0))
             port = s.getsockname()[1]
-        rig.settings = Settings(port=port, speech="fake", records=tmp_path / "turns.jsonl", **settings)
+        # Written for calls without a desk. tests/test_call_desk.py covers calls with one.
+        versions = {"opening_version": "v5", "prompt_version": "v3", **settings}
+        rig.settings = Settings(port=port, speech="fake", records=tmp_path / "turns.jsonl", data=tmp_path / "business", **versions)
         rig.app = create_app(rig.settings, SpeechConfig(stt_options={"texts": list(texts)}, **(speech or {})))
         rig.base = f"http://127.0.0.1:{port}"
         rig.server = uvicorn.Server(uvicorn.Config(rig.app, port=port, log_level="error"))

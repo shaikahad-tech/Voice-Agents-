@@ -10,3 +10,26 @@ Delivery is free above 999 rupees. Below that it costs 79 rupees.
 Returns are accepted within 10 days if the item is unused and in its original packing. Mattresses cannot be returned.
 Cash on delivery is available up to 5,000 rupees.
 Furniture assembly is free in Delhi, Mumbai, Bengaluru, Hyderabad and Chennai."""
+hours = [10, 19]
+closed = ["sunday"]
+sources = ["help.txt"]
+
+[[answers]]
+id = "hours"
+ask = ["what are your timings", "when are you open", "are you open on sunday", "till what time are you open"]
+say = "Customer support is open from 10 am to 7 pm, Monday to Saturday. We are closed on Sunday."
+
+[[answers]]
+id = "delivery_time"
+ask = ["how long does delivery take", "how many days for delivery", "what is your delivery time"]
+say = "Delivery takes 4 to 7 working days. Furniture takes 10 to 14 working days."
+
+[[answers]]
+id = "delivery_price"
+ask = ["what are the delivery charges", "is delivery free", "how much is delivery"]
+say = "Delivery is free above 999 rupees. Below that, it costs 79 rupees."
+
+[[answers]]
+id = "returns"
+ask = ["what is your return policy", "can I return an item", "how do returns work"]
+say = "You can return unused items in their original packing within 10 days. Mattresses can't be returned."

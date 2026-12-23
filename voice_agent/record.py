@@ -34,6 +34,7 @@ class Turn:
     rupees: float | None = 0.0  # None when it cannot be known
     simulated: bool = False
     errors: list[str] = field(default_factory=list)
+    tools: list[dict] = field(default_factory=list)  # name, result and time of each lookup or write
     capture: dict | None = None  # for kind "capture": how an order or phone number was obtained
     at: float = field(default_factory=time.time)
 

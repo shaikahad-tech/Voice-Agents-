@@ -7,7 +7,8 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from voice_agent.guards import planted
+from voice_agent.guards import MAX_CHARS, planted
+from voice_agent.knowledge import Answer, Approved, Guide, Step
 
 ROOT = Path(__file__).resolve().parent.parent
 FIELD = re.compile(r"\{([a-z_]+)\}")
@@ -34,6 +35,14 @@ class Business:
     name: str
     facts: str
     order_digits: tuple[int, int] = (4, 11)  # how short and how long an order number can be
+    answers: tuple[Answer, ...] = ()  # approved, spoken word for word
+    guides: tuple[Guide, ...] = ()
+    hours: tuple[int, int] = (10, 19)  # for callbacks, India time
+    closed: tuple[str, ...] = ()
+
+    @property
+    def approved(self) -> Approved:
+        return Approved(self.answers, self.guides, self.facts)
 
 
 @dataclass(frozen=True)
@@ -49,13 +58,14 @@ class Settings:
     llm_url: str = ""  # filled in for the local fake
     llm_key: str = field(default="", repr=False)
     speech: str = "measured"  # the models chosen in P0.2, or "fake"
-    prompt_version: str = "v3"
-    opening_version: str = "v5"  # v1 has no number lines, which switches number capture off
+    prompt_version: str = "v4"
+    opening_version: str = "v6"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
     record_audio: bool = False
     max_call_s: int = 600
     warn_before_s: int = 60
     drain_s: int = 60  # how long SIGTERM waits for active calls
     records: Path = ROOT / "data/turns.jsonl"
+    data: Path = ROOT / "data/business"  # one database per business
 
     @classmethod
     def from_env(cls, env=None):
@@ -63,7 +73,7 @@ class Settings:
         kw = {}
         for name, cast in (("HOST", str), ("PORT", int), ("LLM", str), ("LLM_MODEL", str), ("LLM_REASONING", str), ("SPEECH", str),
                            ("PROMPT_VERSION", str), ("OPENING_VERSION", str), ("MAX_CALL_S", int), ("WARN_BEFORE_S", int), ("DRAIN_S", int),
-                           ("TOKENS_PER_MINUTE", int), ("RECORDS", Path)):
+                           ("TOKENS_PER_MINUTE", int), ("RECORDS", Path), ("DATA", Path)):
             if raw := env.get(f"VOICE_{name}"):
                 try:
                     kw[name.lower()] = cast(raw)
@@ -89,6 +99,33 @@ class Settings:
         return self.host in ("127.0.0.1", "::1", "localhost")
 
 
+def _extras(file, data) -> dict:
+    """The optional parts of a business file, checked. Takes them out of data."""
+    def text(v, longest=MAX_CHARS):
+        if not isinstance(v, str) or not v.strip() or len(v) > longest or planted(v):
+            raise ConfigError(f"{file}: {str(v)[:60]!r} must be text of up to {longest} characters, and state facts, "
+                              "not orders to the assistant")
+        return v.strip()
+
+    data.pop("sources", None)  # read by voice_agent.ingest
+    hours, closed = tuple(data.pop("hours", (10, 19))), tuple(data.pop("closed", ()))
+    if len(hours) != 2 or not all(isinstance(h, int) for h in hours) or not 0 <= hours[0] <= hours[1] - 6 <= 18:
+        raise ConfigError(f"{file}: hours must be two whole hours at least six apart, such as [10, 19]")
+    if not set(closed) < {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}:
+        raise ConfigError(f"{file}: closed must list weekdays, and leave one open")
+    try:
+        answers = tuple(Answer(a["id"], tuple(text(q) for q in a["ask"]), text(a["say"])) for a in data.pop("answers", ()))
+        guides = tuple(Guide(g["id"], tuple(text(q) for q in g["ask"]), tuple(Step(text(s["say"]), text(s["check"], 60))
+                                                                             for s in g["steps"]))
+                       for g in data.pop("guides", ()))
+    except (KeyError, TypeError) as e:
+        raise ConfigError(f"{file}: an answer needs id, ask and say; a guide needs id, ask and steps, each with say and check ({e})") from None
+    ids = [x.id for x in (*answers, *guides)]
+    if len(set(ids)) != len(ids) or not all(x.ask for x in (*answers, *guides)) or not all(g.steps for g in guides):
+        raise ConfigError(f"{file}: every answer and guide needs its own id, a way of asking, and guides need steps")
+    return {"answers": answers, "guides": guides, "hours": hours, "closed": closed}
+
+
 def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
     found = {}
     for path in sorted(folder.glob("*.toml")):
@@ -97,13 +134,15 @@ def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
         digits = [digits, digits] if isinstance(digits, int) else digits
         if len(digits) != 2 or not all(isinstance(n, int) for n in digits) or not 4 <= digits[0] <= digits[1] <= 11:
             raise ConfigError(f"{path.name}: order_digits must be a number, or a shortest and longest, from 4 to 11")
+        more = _extras(path.name, data)
         if set(data) != {"id", "name", "facts"} or not all(isinstance(v, str) and v.strip() for v in data.values()):
-            raise ConfigError(f"{path.name} must have id, name and facts, all non-empty text, and may have order_digits")
+            raise ConfigError(f"{path.name} must have id, name and facts, all non-empty text, "
+                              "and may have order_digits, answers, guides, hours, closed and sources")
         if not re.fullmatch(r"[a-z0-9_-]{1,40}", data["id"]) or data["id"] in found:
             raise ConfigError(f"{path.name}: id must be unique and use only a-z, 0-9, - and _")
         if bad := planted(data["facts"]):
             raise ConfigError(f"{path.name}: write facts, not instructions to the assistant: {bad[0][:80]!r}")
-        found[data["id"]] = Business(data["id"], data["name"].strip(), data["facts"].strip(), tuple(digits))
+        found[data["id"]] = Business(data["id"], data["name"].strip(), data["facts"].strip(), tuple(digits), **more)
     if not found:
         raise ConfigError(f"no business files in {folder}")
     return found
@@ -118,6 +157,13 @@ class Script:
     opening: str
     lines: dict[str, str]  # number_check keeps its {digits} field, filled during the call
 
+    topics: dict[str, str] = field(default_factory=dict)
+    statuses: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def has_desk(self) -> bool:
+        return "not_known" in self.lines
+
     @property
     def captures_numbers(self) -> bool:
         return "number_check" in self.lines
@@ -126,16 +172,23 @@ class Script:
 NUMBER_LINES = {"number_check", "number_yes_no", "number_retry", "number_wrong_length", "keypad_open", "keypad_thanks", "number_given_up"}
 
 
+CALL_FIELDS = {f: "{" + f + "}" for f in ("digits", "status", "day", "topic", "first", "second", "window")}  # filled during the call
+DESK_LINES = set("""danger not_known info_unavailable person_offer guide_unclear guide_waiting guide_fixed guide_two_failed lookup_wait verify_order
+verify_phone verify_failed verify_locked order_status order_status_no_day ticket_confirm ticket_done callback_phone callback_choice callback_confirm
+callback_done write_cancelled write_failed write_unknown write_gave_up nothing_done goodbye""".split())
+
+
 def load_script(business: Business, settings: Settings, folder: Path = ROOT / "prompts/runtime") -> Script:
     fixed = tomllib.loads((folder / f"opening.{settings.opening_version}.toml").read_text())
     # Transcripts are always stored, so "neither" is never true here and must never be said.
     disclosure = "recorded" if settings.record_audio else "transcribed"
     say = lambda text, **more: fill(text, business_name=business.name, call_notice=fixed["call_notice"][disclosure], **more)  # noqa: E731
     need = {"say_again", "llm_failed", "time_warning", "time_up"} | (NUMBER_LINES if NUMBER_LINES & set(fixed["lines"]) else set())
+    need |= DESK_LINES | NUMBER_LINES if "not_known" in fixed["lines"] else set()
     missing = need - set(fixed["lines"])
     if missing:
         raise ConfigError(f"opening.{settings.opening_version}.toml has no {', '.join(sorted(missing))}")
     system = fill((folder / f"system.{settings.prompt_version}.md").read_text().strip(), business_name=business.name,
                   business_facts=business.facts, call_notice=fixed["call_notice"][disclosure])
-    lines = {k: say(v, digits="{digits}") if k == "number_check" else say(v) for k, v in fixed["lines"].items()}
-    return Script(system, disclosure, say(fixed["opening"][disclosure]), lines)
+    lines = {k: say(v, **CALL_FIELDS) for k, v in fixed["lines"].items()}
+    return Script(system, disclosure, say(fixed["opening"][disclosure]), lines, fixed.get("topics", {}), fixed.get("statuses", {}))

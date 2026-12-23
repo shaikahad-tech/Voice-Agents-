@@ -7,6 +7,37 @@ Repairs washing machines, refrigerators and air conditioners at home in Chennai,
 Open from 9 am to 8 pm, every day including Sunday.
 A visit costs 350 rupees. The charge is waived if the customer goes ahead with the repair.
 Repairs have a 90 day warranty on parts and work.
-Visits are usually the same day if booked before noon.
-If a washing machine does not drain: step 1, switch it off at the wall. Step 2, check that the drain hose is not bent. Step 3, clean the small filter at the bottom front. If it still does not drain, a technician must visit.
-If an air conditioner is not cooling: step 1, set it to cool mode at 24 degrees. Step 2, clean the front filter. If it still does not cool, a technician must visit."""
+Visits are usually the same day if booked before noon."""
+hours = [9, 20]
+sources = ["help.txt"]
+
+[[answers]]
+id = "hours"
+ask = ["what are your timings", "when are you open", "are you open on sunday", "till what time are you open"]
+say = "We are open from 9 am to 8 pm, every day including Sunday."
+
+[[answers]]
+id = "visit_price"
+ask = ["how much is a visit", "what are the visiting charges", "what does a home visit cost", "service charge for a visit"]
+say = "A visit costs 350 rupees. We waive it if you go ahead with the repair."
+
+[[answers]]
+id = "warranty"
+ask = ["what is the warranty on repairs", "do repairs have a warranty", "is there a guarantee on the repair"]
+say = "Repairs have a 90 day warranty, on parts and on our work."
+
+[[guides]]
+id = "not_draining"
+ask = ["my washing machine is not draining", "water is not going out of the washing machine", "washing machine water is stuck", "washing machine does not drain"]
+steps = [
+    { say = "Please switch the machine off at the wall. Then check that the drain hose at the back is not bent.", check = "Is it draining now?" },
+    { say = "With the machine still off at the wall, please clean the small filter at the bottom front.", check = "Is it draining now?" },
+]
+
+[[guides]]
+id = "not_cooling"
+ask = ["my air conditioner is not cooling", "my ac is not cooling", "the ac is blowing warm air", "the air conditioner is not giving cold air"]
+steps = [
+    { say = "Please set it to cool mode at 24 degrees, and wait five minutes.", check = "Is it cooling now?" },
+    { say = "Please switch it off, clean the front filter, and switch it on again.", check = "Is it cooling now?" },
+]
