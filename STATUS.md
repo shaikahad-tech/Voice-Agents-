@@ -1,8 +1,8 @@
 # Status
 
-**Next steps (2026-12-24):** the trained Kaveriya model FAILED its one-time test (decision 81) and is not accepted; it runs only in the owner's own local version. 1. Teach it to notice the word that changes a question (window AC, tenant, spare parts), and the rules to tell figures of speech from danger; 2. a new one-time test by a new author; 3. replay the 30 callers; 4. two more LIVE safety runs of system.v9. The number gate on seed 317905 PASSED.
+**Next steps (2026-12-24):** the trained Kaveriya model FAILED two one-time tests (decisions 81 and 82: the second heard 76 of 86 dangers) and is not accepted, not even for the owner's local trial. 1. Train on more dangers in other languages and on near misses; 2. a third one-time test by a new author, limits unchanged; 3. replay the 36 callers; 4. two more LIVE safety runs of system.v9. ACCEPTED so far: P0.2, P1.1, P1.2, P1.3 (SIMULATED; real callers NOT RUN).
 
-**Not complete.** Phases 0 and 1 are built but not accepted. Every item in SPEC 14 is open.
+**Not complete.** Phases 0 and 1 are built; P0.3 is accepted on condition only. Every item in SPEC 14 is open.
 
 What remains, in order:
 

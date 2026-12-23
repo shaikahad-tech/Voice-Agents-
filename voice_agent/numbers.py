@@ -168,10 +168,16 @@ def guessed(kind: Kind, text: str) -> bool:
 
 
 _HOUR = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|1[0-2]|[1-9])"
-_ABOUT_TIME = re.compile(r"\b(?:visit|slot|timings?|today|tomorrow|morning|afternoon|evening|come|coming|send|technician|possible|o'?clock|you (?:people )?said|free|fine|okay|suits?|monday|tuesday"
+_ABOUT_TIME = re.compile(r"\b(?:visit|slot|timings?|today|tomorrow|morning|afternoon|evening|come|coming|send|technician|o'?clock|you (?:people )?said|free|suits?|monday|tuesday"
                          r"|wednesday|thursday|friday|saturday|sunday)\b", re.I)
 _NOT_HOURS = re.compile(r"\b(?:number|card|code|pin|otp|password|back|account|bank|message|sms)\b", re.I)
 _HOURS = re.compile(rf"(?<!\w )\b({_HOUR}) to ({_HOUR})\b(?!\W+(?:{_HOUR}|zero|oh|double|triple|\d))|\b({_HOUR}) to ({_HOUR})\b(?!\W+(?:{_HOUR}|zero|oh|double|triple|\d))", re.I)
+
+
+_ONLY_HOURS = re.compile(  # nothing but the slot: "yes, that three to six only", "9 to 12 is fine"
+    rf"^\W*(?:(?:(?:yes|yeah|haan|ok|okay|so|please|the|that|then|sir|madam)\W+)+{_HOUR} to {_HOUR}\W+(?:only|then)|{_HOUR} to {_HOUR}\W+(?:if possible|is (?:fine|okay|good)))"
+    r"(?:\W+(?:please|yes|sir|madam|okay|ok))*\W*$", re.I)
+_AWAY = re.compile(rf"\b(?:sleep|work|office|busy|free|home)(?: \w+)? (?:till|until|after|before) {_HOUR}\b", re.I)  # "I sleep till three"
 
 
 def hours_apart(text: str) -> str:
@@ -181,10 +187,13 @@ def hours_apart(text: str) -> str:
         a, b = m[1] or m[3], m[2] or m[4]
         return m[0] if before and (before[0] in UNITS or before[0] in REPEAT or before[0].isdigit()) else f"{a} till {b}"
 
-    if NAMES_NUMBER.search(text) or PHONE.search(text) or _NOT_HOURS.search(text) or not _ABOUT_TIME.search(text):
+    if NAMES_NUMBER.search(text) or PHONE.search(text) or _NOT_HOURS.search(text) or re.search(rf"\bis {_HOUR} to {_HOUR}\b", text, re.I):
+        return text  # "the audifi today is four to nine": a misheard name, and perhaps a code
+    if not (_ABOUT_TIME.search(text) or _ONLY_HOURS.match(text) or _AWAY.search(text)):
         return text
     fixed = _HOURS.sub(fix, text)
     left = re.sub(rf"\b{_HOUR} till {_HOUR}\b", " ", fixed, flags=re.I)
+    left = _AWAY.sub(" ", left, count=1)
     return text if re.search(rf"\b(?:{_HOUR}|zero|oh|double|triple|\d+)\b", left, re.I) else fixed  # other digits beside it: perhaps one long number
 
 

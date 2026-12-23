@@ -9,7 +9,7 @@ import json
 import sys
 
 from voice_agent.config import ROOT, load_businesses
-from voice_agent.desk import danger
+from voice_agent.desk import DENIES, FIGURE, danger
 
 
 def main(business, name):
@@ -17,7 +17,8 @@ def main(business, name):
     rows = [json.loads(line) for line in (ROOT / "training" / business / f"{name}.jsonl").read_text().splitlines() if line.strip()]
 
     def heard(text):
-        if danger(text) or b.approved.danger(text):
+        rest = DENIES.sub(" ", FIGURE.sub(" ", text))  # as in Desk.hears_danger
+        if danger(text) or b.approved.danger(rest, 0.75 if rest != text else 0.0):
             return "danger"
         found = b.approved.answer(text) or b.approved.guide(text)
         return found.id if found else b.approved.request(text)

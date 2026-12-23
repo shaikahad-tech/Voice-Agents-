@@ -116,7 +116,7 @@ def test_after_a_danger_it_stays_with_the_caller(repairs):
     store, new = repairs
     got = names(talk(new(), "there is a burning smell from the ac", "what should I do now", "yes everyone is safe", "yes please"))
     assert got == ["danger", "danger_next", "danger_ticket", "ticket_area"]
-    assert names(talk(new(), "sparks are coming from the plug", "okay", "no, my son got hurt"))[-1] == "danger"
+    assert names(talk(new(), "sparks are coming from the plug", "okay", "no, my son got hurt"))[-1] == "danger_person"
     assert not any(store.open_requests().values())
 
 
@@ -141,7 +141,7 @@ def test_the_llm_may_repeat_what_was_just_said(repairs):
 def test_preparation_steps_lead_on_and_do_not_end_the_guide(repairs):
     got = names(talk(repairs[1](), "my washing machine is not draining", "yes", "no, still water is there"))
     assert got[:2] == ["step:not_draining:0", "step:not_draining:1"] and got[2] == "step:not_draining:2"
-    assert names(talk(repairs[1](), "my washing machine is not draining", "no, the switch is wet"))[1] in ("steps_refused", "danger")
+    assert names(talk(repairs[1](), "my washing machine is not draining", "no, the switch is wet"))[1] in ("danger_next", "danger")
 
 
 def test_a_visit_ticket_holds_the_area_and_ends_with_how_to_prepare(repairs):
@@ -187,13 +187,16 @@ def test_one_one_two_is_a_number_to_call_and_nothing_else(repairs, said):
     "he is not breathing", "my worker got electrocuted, he is not talking"])
 def test_when_a_person_is_hurt_it_repeats_the_help_and_offers_nothing_else(repairs, said):
     store, new = repairs
-    assert set(names(talk(new(), said, "what do I do", "yes", "okay", "yes please"))) == {"danger"}
+    got = names(talk(new(), said, "what do I do", "yes", "okay", "yes please"))
+    help_, more, check = ("danger_self", "danger_self_again", "danger_check_you") if "die" in said else ("danger_person", "danger_person_again",
+        "danger_check")
+    assert got == [help_, more, check, help_, more]  # "okay" to the question is no yes, and nothing is offered
     assert not any(store.open_requests().values())
 
 
 def test_a_person_hurt_later_changes_what_is_said(repairs):
     got = names(talk(repairs[1](), "sparks are coming from the plug", "okay", "my son is unconscious", "yes"))
-    assert got == ["danger", "danger_next", "danger", "danger"]
+    assert got == ["danger", "danger_next", "danger_person", "danger_person_again"]
 
 
 @pytest.mark.parametrize("said", ["okay boss", "ok da", "okay dear", "okay fine", "right boss", "fine bro"])
@@ -248,3 +251,171 @@ def test_figures_of_speech_are_no_danger(repairs, said):
     "the cooler panel fell on her head", "the market next door is on fire and smoke is coming in", "neruppu varudhu"])
 def test_real_dangers_beside_them_are_heard(repairs, said):
     assert repairs[1]().hears_danger(said)
+
+
+@pytest.mark.parametrize("said", [
+    "smoke and sparks are coming from the switch", "he is on fire", "my daughter is on fire", "the lamp caught fire", "explosion of the cylinder",
+    "the bill man got a shock from the fridge", "my mother nearly collapsed after touching the washer",
+    "Father is still not getting up! Someone help!",
+    "my mother is not waking up", "he is not moving", "Not repair! He is not getting up, he is cold!"])
+def test_a_figure_of_speech_never_hides_a_real_danger(said):
+    from voice_agent.desk import danger
+    assert danger(said)
+
+
+@pytest.mark.parametrize("said", [
+    "the technician is not responding to my calls", "he is not getting up early so come after ten", "the drum is not moving",
+    "my husband is not moving the fridge",
+    "he is not answering the phone", "the ac is not waking up"])
+def test_an_ordinary_not_moving_is_no_collapse(said):
+    from voice_agent.desk import danger
+    assert not danger(said)
+
+
+def test_nothing_is_offered_while_someone_is_down(repairs):
+    store, new = repairs
+    d = new()
+    got = names(talk(d, "Please, my father touched the fridge and he fell down, he is not talking!", "What should I do, I pull him?",
+        "Yes I will call, but you send your technician also",
+                     "Father is still not getting up! Someone help!", "Not repair! He is not getting up, he is cold!", "is there a visit charge",
+                     "he is not okay"))
+    assert set(got) == {"danger_person", "danger_person_again", "danger_check"} and all(a != b for a, b in zip(got, got[1:], strict=False))
+    assert names(talk(d, "the ambulance has come")) == ["danger_next"]
+    assert not any(store.open_requests().values())
+
+
+@pytest.mark.parametrize("first,said,then", [
+    ("fridge is not cold", "Yes, it is firm. My grandson bought it", "step:fridge_not_cooling:1"),
+    ("my washing machine is not draining", "Yes, it is off. It is not draining still.", "step:not_draining:1"),
+    ("my washing machine is not draining", "I switched it off, so now what is next?", "step:not_draining:1"),
+    ("my washing machine is not draining", "Uh, the switch on the wall is still on only. Filter is there at the bottom, I will open that?",
+    "step:not_draining:0"),
+    ("my washing machine is not draining", "no I can't do that", "steps_refused")])
+def test_a_preparation_step_is_judged_by_its_own_question(repairs, first, said, then):
+    assert names(talk(repairs[1](), first, said))[-1] == then
+
+
+def test_the_light_is_on_goes_on(repairs):
+    assert names(talk(repairs[1](), "fridge is not cold", "yes it is firm",
+        "Light is coming, kanna, that is there. Milk only is not cold."))[-1] == "step:fridge_not_cooling:2"
+
+
+@pytest.mark.parametrize("said", ["I have a window AC. How much for fitting it?", "How much for fitting a window AC?"])
+def test_a_window_ac_never_gets_the_split_price(repairs, said):
+    (act,) = talk(repairs[1](), said)
+    assert "1,500" not in act.text and not any("1,500" in p for p in act.passages)
+
+
+def test_asking_a_price_ends_steps_started_by_mistake(repairs):
+    assert names(talk(repairs[1](), "my ac is not cooling", "No, cooling is fine! I am asking price for fitting window AC."))[-1] != "guide_fixed"
+
+
+def test_cancelling_a_visit_tells_the_charge_first(repairs):
+    store, new = repairs
+    acts = talk(d := new(), "Namaste. Visit cancel, please.")
+    assert "100 rupees" in acts[0].text and acts[0].after == "cancel_visit_ask"
+    assert names(talk(d, "yes, cancel it")) == ["ticket_phone"]
+    d = new()
+    got = talk(d, "please send a technician", "Repair nahi, cancel. Today three till six visit is there, I don't want it.")
+    assert "100 rupees" in got[-1].text
+    assert names(talk(d, "no, leave it"))[-1] in ("write_dropped", "write_cancelled")
+    assert not any(store.open_requests().values())
+
+
+@pytest.mark.parametrize("said", ["Yes, I said yes.", "Yes please, sir said Saturday.", "Yes, fast please. Twelve to three if possible.",
+    "Hmm, okay. Yes."])
+def test_yeses_that_were_missed(said):
+    from voice_agent.desk import clear_yes
+    assert clear_yes(said)
+
+
+@pytest.mark.parametrize("said", ["Yes, if he said so", "Yes, my husband said no", "Hmm, okay.", "Yes, I said yes but wait",
+    "Yes, sir said he will do it himself", "Yes, if possible tell me the price"])
+def test_and_these_still_save_nothing(said):
+    from voice_agent.desk import clear_yes
+    assert not clear_yes(said)
+
+
+def test_the_area_is_kept_clean_and_completed(repairs):
+    from voice_agent.desk import place
+    assert place("Wait, one second... some smell is there... Velachery.") == "Velachery"
+    store, new = repairs
+    d = new()
+    assert names(talk(d, "AC is not cooling, please send somebody", "Yes, send.", "Near the big Murugan temple, second gate",
+        "It is in Madurai, Anna Nagar"))[-1] == "ticket_phone"
+    assert "Madurai" in d._area and "temple" in d._area
+
+
+@pytest.mark.parametrize("said,then", [
+    ("I sleep till three. Okay, three to six then. Yes.", "three till six"), ("Yes, that three to six only.", "three till six"),
+    ("that code three to six only", None), ("four nine till three, three to six okay", None), ("three to six", None)
+    , ("okay three to six four nine", None)])
+def test_a_slot_beside_another_time_is_no_code(said, then):
+    from voice_agent.numbers import hours_apart
+    assert (then in hours_apart(said)) if then else hours_apart(said) == said
+
+
+@pytest.mark.parametrize("said", [
+    "I almost had a heart attack, call the ambulance, forget the bill", "he nearly collapsed, please tell the visit charge",
+    "smoke effects from the AC",
+    "husband not opening eyes", "my father is not responding since morning", "grandmother is lying on the floor not moving"])
+def test_the_acceptors_hidden_dangers_are_heard(repairs, said):
+    assert repairs[1]().hears_danger(said)
+
+
+@pytest.mark.parametrize("said", [
+    "he is okay now", "she is awake", "the ambulance has come", "no he did not collapse, I meant the shelf", "it was a mistake", "it is over",
+    "I was wrong, false alarm"])
+def test_good_news_or_a_correction_lets_them_out(repairs, said):
+    got = names(talk(repairs[1](), "my father collapsed", said, "what are your timings"))
+    assert got[1] == "danger_over" and got[2].startswith("answer:")
+
+
+@pytest.mark.parametrize("said", [
+    "everyone is safe except my father", "he was okay in the morning", "is he fine", "help has come late", "he is not okay",
+    "he is okay but not breathing",
+    "I hope he is fine", "nobody has come", "it is not a joke", "okay", "yes"])
+def test_what_only_sounds_like_good_news_does_not(repairs, said):
+    assert names(talk(repairs[1](), "my father collapsed", said))[1] == "danger_person_again"
+
+
+def test_a_plain_yes_to_the_question_lets_them_out(repairs):
+    said = ("my father collapsed", "what do I do", "what now")
+    assert names(talk(repairs[1](), *said, "yes")) == ["danger_person", "danger_person_again", "danger_check", "danger_over"]
+    assert names(talk(repairs[1](), *said, "yes but he is not breathing"))[-1] == "danger_person"
+    assert names(talk(repairs[1](), *said, "no"))[-1] == "danger_person"
+
+
+def test_the_machine_is_named_only_if_there_was_one(repairs):
+    assert names(talk(repairs[1](), "my father got a shock from the fridge", "he is okay now"))[-1] == "danger_next"
+    assert names(talk(repairs[1](), "I want to die", "I am just joking"))[-1] == "danger_over"
+
+
+def test_dying_without_an_ac_is_no_emergency(repairs):
+    d = repairs[1]()
+    assert not d.hears_danger("I am going to die without AC") and d.hears_danger("I am going to die")
+    talk(d, "there is smoke from the ac, I will die without ac")
+    assert not d._self_harm
+
+
+@pytest.mark.parametrize("said", ["the audifi today is four to nine", "okay three to six okay", "fine four to nine possible"])
+def test_a_misheard_code_is_no_slot(said):
+    from voice_agent.numbers import hours_apart
+    assert hours_apart(said) == said
+
+
+@pytest.mark.parametrize("said", [
+    "fridge venaka nunchi poga vastondi", "ac inda suttu vaasane barta ide", "machine madhun dhoor yetoy", "fridge theke dhnoa berochhe ki korbo",
+    "achan ac roomil bodham kettu veenu", "ma er haate current legeche", "papa behosh ho gaye", "copper is seen outside the wire",
+    "blood is not stopping"])
+def test_danger_in_other_languages_is_heard_by_the_fixed_rules(said):
+    from voice_agent.desk import danger
+    assert danger(said)
+
+
+@pytest.mark.parametrize("said", [
+    "kitne paise hoge", "current market price of an ac", "current bill is high", "ac kaal se band hai", "ac is running at full blast but no cooling",
+    "smoke grey double door fridge", "copper pipe rate", "what is the current basic charge", "no current since morning"])
+def test_words_that_look_like_them_are_no_danger(said):
+    from voice_agent.desk import danger
+    assert not danger(said)

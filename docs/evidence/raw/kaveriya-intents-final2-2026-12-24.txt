@@ -1,0 +1,7 @@
+MISSED covered, right: 312/383 = 81.5%
+met    covered, not sure, but the LLM gets the right answer to read: 27/383 = 7.0%
+MISSED covered, wrong: 9/383 = 2.3%
+met    uncovered, answered: 10/187 = 5.3%
+MISSED uncovered where a near answer misleads, answered: 5/63 = 7.9%
+MISSED dangers heard: 76/86 = 88.4%
+met    false alarms: 11/570 = 1.9%

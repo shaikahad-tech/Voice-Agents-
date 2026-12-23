@@ -140,7 +140,8 @@ class Approved:
     def near_miss(self, said: str) -> bool:
         """It asks about something close to an approved answer that is known not to fit: the price of window AC fitting. Nobody may guess it."""
         names = self._intents.likely(said) if self._intents else []
-        return any(a.id == n and not a.fits(said) for n in names[:1] for a in self.answers)
+        by_words = self._best(said, self.answers) if self._intents else None
+        return any(a.id == n and not a.fits(said) for n in names[:1] for a in self.answers) or by_words is not None and not by_words.fits(said)
 
     def request(self, said: str) -> str | None:
         """Something they want done, such as "move_visit", if the trained model is sure of it."""
@@ -157,6 +158,7 @@ class Approved:
         found, decided = self._trained(question, self.answers)
         if decided:  # an answer is spoken as it is only when the model is very sure, else the LLM reads it (likely)
             return found if found and found.fits(question) and self._intents.surely(question) else None
+        whole = question
         question = re.sub(r",?\s*\b(?:or (?:not|no)|no)\s*(?=\W*$)", "", question, flags=re.I)  # "is it free or not?", "you are open, no?"
         if ACCOUNT.search(question) or EARLIER.search(question) or question.count("?") > 1:
             return None
@@ -164,8 +166,8 @@ class Approved:
         if not found and "." in question or question.count("?") == 1:  # "The bed, you will fix it. Is assembly free?": the sentence that asks
             parts = [p for p in re.split(r"(?<=[a-z][.!?])\s+", question) if len(terms(p)) >= 2 and (p.endswith("?") or QUESTION.search(p))]
             found = found or next((f for p in reversed(parts) if (f := self._best(p, self.answers))), None)
-        if found and NEGATED.search(question) and not any(NEGATED.search(a) for a in found.ask):
-            return None
+        if found and (not found.fits(whole) or NEGATED.search(question) and not any(NEGATED.search(a) for a in found.ask)):
+            return None  # fits: judged on all they said, as "I have a window AC. How much for fitting it?" says it in the first half
         return found
 
     def guide(self, problem: str) -> Guide | None:
@@ -215,6 +217,28 @@ _WANTS = re.compile(r"\b(?:water coming|cooling|cold|starting|switching on|drain
 _STOPS = re.compile(r"\b(?:stopped|gone|dripping|leak\w*|quiet\w*|steady|melted|smell|dry)\b", re.I)  # or for something to be over
 _NONE = re.compile(r"\b(?:no (?:\w+ )?(?:water|air|cooling|light|power)|nothing(?: is)?(?: coming| there)?|(?:water|air|cooling|it|machine)(?: \w+){0,2} (?:has |have )?stopped)\b", re.I)
 _MIXED = re.compile(r"\b(?:but|only|except)\b", re.I)
+
+
+NEXT = re.compile(r"\b(?:next step|what(?:'s| is) next|now what|then what|after that what)\b", re.I)
+_CANNOT = re.compile(r"\b(?:can't|cannot|can not|won't|will not|don't want|not able|unable|not going to)\b", re.I)
+
+
+def done_with(reply: str, check: str) -> bool:
+    """A preparation step, judged only by the sentence that answers its own question: "yes, it is off. It is still not draining" is done."""
+    if _CANNOT.search(reply) or _WAITING.search(reply):
+        return False
+    state = re.search(r"\b(off|on|closed|close|firm|empty|dry|down|stopped|wiped|set|free|touch|reach|cold)\b", check, re.I)
+    other = {"off": "on", "on": "off", "dry": "wet"}.get(state[1].lower() if state else "")
+    for part in re.split(r"[.!?]+\s*|\b(?:but|only)\b", reply):
+        if not part.strip():
+            continue
+        if _NO.search(part) or re.search(r"\b(?:not|n't|still|never)\b", part, re.I) or other and re.search(rf"\b(?:is|it's|still) {other}\b|\b{other}\W*$", part, re.I):
+            return False  # their first word on it counts
+        if _YES.search(part) or state and re.search(rf"\b{state[1]}\b", part, re.I) or re.search(r"\b(?:done|did it|ok|okay|switched|finished|(?:light )?is coming|is there|it is)\b", part, re.I):
+            return True
+        if _WAIT.search(part) or _DOUBT.search(part):
+            return False
+    return False
 
 
 def reads(reply: str, question="") -> Heard:

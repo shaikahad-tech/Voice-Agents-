@@ -98,7 +98,8 @@ SILENCE_S, HOLD_S = 8.0, 30.0  # quiet before checking in, and after the caller 
 SECOND_S = 4.0  # a second sound this soon after the first means it, even if no word was made out
 ASKED_S = 0.4  # with this little left of a question, a short word is its answer
 SILENCES = ("silence_first", "silence_second", "silence_goodbye")
-WHOLE_LINES = {"time_up", "goodbye", "silence_goodbye", "speech_failed", "danger"}  # never interrupted
+WHOLE_LINES = {"time_up", "goodbye", "silence_goodbye", "speech_failed", "danger", "danger_again", "danger_person",
+               "danger_person_again", "danger_self", "danger_self_again"}  # never interrupted
 KEYPAD_SHOWN_S = 1.2  # the page must confirm the keypad is on screen; the line that announces it waits for that
 KEYPAD_S = 60.0  # finding a bill and typing ten digits
 KEY_GAP_S = 5.0  # this long after the last phone key, the number counts as finished without a hash
@@ -574,6 +575,8 @@ class Call:
             text, sound = act.text, self.audio[act.name]
             if act.before:
                 text, sound = f"{self.script.lines[act.before]} {text}", self.audio[act.before] + sound
+            if act.after:
+                text, sound = f"{text} {self.script.lines[act.after]}", sound + self.audio[act.after]
             self._made[act.name] = text, sound
             self.say(act.name)
         elif act.fields:
