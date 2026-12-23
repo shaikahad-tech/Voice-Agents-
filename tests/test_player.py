@@ -4,7 +4,7 @@ import time
 import numpy as np
 import pytest
 
-from voice_agent.overlap import AGAIN, HOLD, Over, corrects, meaning
+from voice_agent.overlap import AGAIN, HOLD, Over, corrects, meaning, sounds_finished
 from voice_agent.player import LEAD_S, Player
 
 RATE = 24000
@@ -116,3 +116,13 @@ def test_say_that_again(said):
 @pytest.mark.parametrize("said", ["wait for the technician", "one minute ago it stopped", "repeat order please", "I said hold on to my order"])
 def test_neither(said):
     assert not HOLD.match(said) and not AGAIN.match(said)
+
+
+@pytest.mark.parametrize("said", ["how long does delivery take", "my internet is not working", "what do you sell", "I want to change my plan"])
+def test_whole_sentences_wait_less(said):
+    assert sounds_finished(said)
+
+
+@pytest.mark.parametrize("said", ["I want to", "my order number is", "hello", "it is not working and", "I bought it from,", "call me on nine 8", "", None, "so I was um"])
+def test_unfinished_ones_wait_the_full_time(said):
+    assert not sounds_finished(said)

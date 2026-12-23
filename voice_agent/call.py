@@ -49,7 +49,7 @@ from voice_agent.guards import Shorten, asks_recording, offers_secret
 from voice_agent.limits import LlmGate
 from voice_agent.llm import make_llm
 from voice_agent.numbers import PHONE, SAY, Capture, Format, Kind, Say, Step, answer, find, groups, may_hold_number, wanted, without_numbers
-from voice_agent.overlap import AGAIN, HOLD, Over, corrects, meaning
+from voice_agent.overlap import AGAIN, HOLD, Over, corrects, meaning, sounds_finished
 from voice_agent.player import Player
 from voice_agent.record import Costs, Recorder, Turn
 from voice_agent.redact import REMOVED, redact
@@ -64,6 +64,7 @@ REPLY_S = 1.4  # from the end of the turn to the first audio of the reply
 STALL_S = 1.2  # silence in the middle of a reply before it is given up
 FILLER_S = 1.6  # after the caller stops, if nothing has been said yet: a caller hears it about 0.25 s later, inside the 2 s limit
 PAUSE_S = 1.3  # Smart Turn thinks they have not finished: how much more silence before answering anyway (Pipecat's 3 s breaks the 2 s limit)
+FINISHED_S = 0.6  # the same, when the words make a whole sentence. If the caller goes on all the same, the reply is taken back (decision 63)
 DIGIT_PAUSE_S = 1.2  # quiet that ends a number: longer than the pauses between digits said one by one, short enough to answer within 2 s
 MISSING_PAUSE_S = 1.55  # the same, when digits are plainly still missing
 DIGITS_S = 20.0  # the longest wait for a number to be finished, if the line never goes quiet
@@ -90,6 +91,13 @@ def _lasting(message) -> bool:
     """False for Pipecat's markers, and for passages, which belong to one turn only."""
     text = str(message["content"])
     return HEARD not in text and not text.startswith(REFERENCE)
+
+
+class TurnEnd(LocalSmartTurnAnalyzerV3):
+    """Smart Turn, with a wait that can change during a pause."""
+
+    def wait(self, seconds):
+        self._stop_ms = seconds * 1000
 
 
 class Phase(Enum):
@@ -308,7 +316,7 @@ class Call:
         if desk:
             desk._waiting = self._looking_up
         self._then = None  # what to do once the current line has been heard
-        self._mouth = None
+        self._mouth = self._turn_end = None
         self._stt = None if busy else PoolSTT(self._stream, self._on_text)
         self._begin()
 
@@ -898,6 +906,8 @@ class Call:
 
     def heard_sound(self):
         """Voice detection fired. Silence first, and decide once there are words."""
+        if self._turn_end:
+            self._turn_end.wait(PAUSE_S)
         if not self.interruptible or self._at_desk:
             return
         if self.phase is Phase.REPLYING and not self.replying:
@@ -910,6 +920,9 @@ class Call:
 
     def _on_text(self):
         self.text_at = now()
+        text = self._stt.turn.text
+        if self._turn_end and self.settings.interruptions and not self._capture and not may_hold_number(text or "") and sounds_finished(text):
+            self._turn_end.wait(FINISHED_S)
         if self._over and not self._stt.hears_speech:
             self._judge(self._stt.turn.text)
 
@@ -1024,7 +1037,8 @@ class Call:
     async def _talking_pipeline(self, transport):
         s = self.settings
         # Loading these takes tens of milliseconds, which other calls would hear.
-        smart_turn, vad = await asyncio.to_thread(lambda: (LocalSmartTurnAnalyzerV3(params=SmartTurnParams(stop_secs=PAUSE_S)), SileroVADAnalyzer()))
+        smart_turn, vad = await asyncio.to_thread(lambda: (TurnEnd(params=SmartTurnParams(stop_secs=PAUSE_S)), SileroVADAnalyzer()))
+        self._turn_end = smart_turn
         turns = UserTurnStrategies(start=[VADUserTurnStartStrategy(enable_interruptions=False)],
                                    stop=[TurnAnalyzerUserTurnStopStrategy(turn_analyzer=smart_turn)])
         pair = LLMContextAggregatorPair(self._context, user_params=LLMUserAggregatorParams(

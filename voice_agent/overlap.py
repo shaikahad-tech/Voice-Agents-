@@ -15,6 +15,18 @@ AGAIN = re.compile(
     r"(?:(?:repeat|say) (?:that|it|this)(?: (?:again|once more|one more time))?|repeat|come again|say again|what did you say|pardon|once more)\W*(?:(?:please|sir|madam)\W*)*$", re.I)
 
 
+# A sentence that stops on one of these is going on: "my order is", "I want to", "and".
+GOING_ON = set("""a about after also an and any are as at because been before but by can could do does during for from had has have he how i if in into is it's its
+just like may might my need no not of on or our please she should so than that the their then there these they this those to um uh er hmm umm until very want
+was we were what when where which while who why will with without would you your actually basically means mean number order""".split())
+
+
+def sounds_finished(text: str | None) -> bool:
+    """The words so far could be a whole sentence. Used only when Smart Turn doubts it, to wait less (decision 66)."""
+    words = _words(text or "")
+    return len(words) >= 3 and words[-1] not in GOING_ON and not words[-1].isdigit() and not text.rstrip().endswith((",", "-", "..."))
+
+
 class Over(Enum):
     GO_ON = auto()  # a cough, "haan", or the agent's own echo
     CUT = auto()  # the caller wants to speak
