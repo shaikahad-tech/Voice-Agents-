@@ -181,3 +181,9 @@ def test_the_agents_own_words_are_not_the_callers():
     for text in ("call emergency services on one one two now", "I heard four five seven, seven one two, is that right?"):
         assert redact(text, agent=True) == text
     assert "0366" not in redact("the card is 4532 0151 1283 0366", agent=True)
+
+
+@pytest.mark.parametrize("text", ["the audifi I received is eight seven one nine zero nine", "my order P is four eight two nine one three", "my order TP is four eight two nine one three",
+                                  "Lysin is one five one two two zero two five"])
+def test_codes_that_look_like_dates_or_order_letters(text):
+    assert "[removed]" in redact(text) and "[removed]" in redact(text, asked=True)

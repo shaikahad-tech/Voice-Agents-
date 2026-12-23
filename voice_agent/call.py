@@ -48,7 +48,7 @@ from voice_agent.desk import Act, Desk, Do, danger
 from voice_agent.guards import Shorten, asks_recording, offers_secret
 from voice_agent.limits import LlmGate
 from voice_agent.llm import make_llm
-from voice_agent.numbers import SAY, Capture, Format, Kind, Say, Step, answer, find, groups, may_hold_number, wanted, without_numbers
+from voice_agent.numbers import PHONE, SAY, Capture, Format, Kind, Say, Step, answer, find, groups, may_hold_number, wanted, without_numbers
 from voice_agent.overlap import AGAIN, HOLD, Over, corrects, meaning
 from voice_agent.player import Player
 from voice_agent.record import Costs, Recorder, Turn
@@ -370,12 +370,15 @@ class Call:
 
     def _too_short(self, text) -> bool:
         """They are giving a number, and what came so far has fewer digits than it must have."""
-        need = 10 if self._capture and self._capture.kind is Kind.PHONE else self.business.order_digits[0]
+        phone = self._capture.kind is Kind.PHONE if self._capture else PHONE.search(text or "")
+        need = 10 if phone else self.business.order_digits[0]
         return (not self._capture or self._capture.step is Step.RETRY) and 0 < max((len(h.digits) for h in find(text or "")), default=0) < need
 
     def _whole_number(self, text) -> bool:
         """The text already holds a number of exactly the expected length, so there is nothing more to wait for."""
         low, high = self.business.order_digits
+        if not self._capture and PHONE.search(text or ""):
+            return any(Format().clean(Kind.PHONE, h.digits) for h in find(text))
         if not self._capture:  # it is not known yet which kind it will be
             return bool(text) and low == high and any(len(h.digits) == low for h in find(text) if low != 10)
         kind = self._capture.kind
@@ -440,7 +443,9 @@ class Call:
         if self._capture:
             self._empties = 0
             complete = self._capture.step is Step.RETRY and self._whole_number(text)
-            self._capture_says(self._capture.turn(self.heard, damaged=text is None or gap and not complete))
+            damaged = text is None or gap and not complete
+            self._replies.append(f"{self.heard}{' (damaged)' if damaged else ''}")
+            self._capture_says(self._capture.turn(self.heard, damaged=damaged))
             return False
         if text is None:
             self.errors.append("caller audio lost")
@@ -573,6 +578,7 @@ class Call:
     def _next_number(self):
         kind, heard = self._found[len(self._got)]
         self._capture, self._capture_began = Capture(kind, Format(*self.business.order_digits), keypad=self._show is not None), now()
+        self._replies = []  # what the caller said to each question about this number, redacted
         self._capture_says(self._capture.start(heard))
 
     def _capture_says(self, say: Say | None):
@@ -597,7 +603,7 @@ class Call:
         self._close_keypad()
         self._recorder.add(Turn(self.id, self.business.id, self.channel, self._turns, "capture", simulated=self.settings.llm == "fake", capture={
             "type": c.kind.value, "result": "gave_up" if gave_up else "confirmed", "by": c.by, "misses": c.misses, "exchanges": c.exchanges,
-            "seconds": round(now() - self._capture_began, 1)}))
+            "seconds": round(now() - self._capture_began, 1), "heard": self._replies}))
         self._got.append(None if gave_up else c.number)
         if gave_up:
             if self._desk:

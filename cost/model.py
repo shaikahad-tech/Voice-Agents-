@@ -241,7 +241,7 @@ def render(prices, a, capacity, cap_note, on_server=True):
                  [[ch, f"{v:,}", *(rs(c["cost"][k]) for k in COMPONENTS), rs(c["variable"]), rs(c["all_in"]), f"{c['erlangs']:.2f}", c["lines"], c["servers"] if c["servers"] is not None else "UNKNOWN"]
                   for (ch, v), c in cells.items()])
     ph, ph60 = cells["phone", m], cell("phone", m, prices, a, capacity, pulse_seconds=60)
-    out += [f"Phone per billed minute: ₹{rs(ph['per_billed_minute'])}. At a 60 s pulse (Plivo's generic page) phone variable is ₹{rs(ph60['variable'])} ({judge(ph60['variable'], t['variable']['phone'])}) and all-in ₹{rs(ph60['all_in'])} ({judge(ph60['all_in'], t['all_in']['phone'])}).", "",
+    out += [f"Phone per billed minute: ₹{rs(ph['per_billed_minute'])}. At a 60 s pulse (Plivo's generic page) phone variable is ₹{rs(ph60['variable'])} ({judge(ph60['variable'], t['variable']['phone'])}) and all-in ₹{rs(ph60['all_in'])} ({judge(ph60['all_in'], t['all_in']['phone']) if on_server or not capacity else 'UNKNOWN: capacity was not measured on a rented server'}).", "",
             f"## Sensitivity at {m:,} minutes, one input at a time", ""]
     body = []
     for name, (low, high) in a["sensitivity"].items():

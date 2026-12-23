@@ -15,6 +15,7 @@ import time
 from collections import deque
 from contextlib import asynccontextmanager
 from dataclasses import replace
+from importlib.metadata import version
 from urllib.parse import urlsplit
 
 import uvicorn
@@ -39,7 +40,7 @@ from voice_agent.metrics import Metrics
 from voice_agent.metrics import page as metrics_html
 from voice_agent.numbers import SAY
 from voice_agent.record import Costs, Recorder
-from voice_agent.speech.pool import SpeechConfig, SpeechPool
+from voice_agent.speech.pool import OUT_RATE, SpeechConfig, SpeechPool
 from voice_agent.store import Store, Unavailable
 
 logger = logging.getLogger(__name__)
@@ -109,8 +110,24 @@ class KeypadInput(BaseModel):
     digits: str | None = Field(default=None, max_length=20)
 
 
-async def _render(pool, script, business) -> dict[str, bytes]:
-    """Every line that never changes, made once at startup. Lines with fields other than digits are made during the call."""
+async def _spoken(pool, text, speech, folder) -> bytes:
+    """A fixed line's sound, kept on disk. The name covers all that shapes it, so changed words or another voice never play old sound."""
+    if speech.tts == "fake":
+        return b"".join([pcm async for pcm in pool.speak(text)])
+    made_by = f"{speech.tts}|{speech.voice}|{version('pocket-tts')}|{sys.platform}|{OUT_RATE}|{SOUND_VERSION}"
+    path = folder / f"{hashlib.sha256(f'{made_by}|{text}'.encode()).hexdigest()}.pcm"
+    if path.exists():
+        return await asyncio.to_thread(path.read_bytes)
+    pcm = b"".join([pcm async for pcm in pool.speak(text)])
+    folder.mkdir(parents=True, exist_ok=True)
+    part = path.with_suffix(f".{os.getpid()}")
+    await asyncio.to_thread(part.write_bytes, pcm)
+    os.replace(part, path)
+    return pcm
+
+
+async def _render(pool, script, business, speech, folder) -> dict[str, bytes]:
+    """Every line that never changes. Holds only the business's own words, never a caller's or the LLM's. Lines with fields other than digits are made during the call."""
     texts = {"opening": script.opening, **{k: v for k, v in script.lines.items() if k == "number_check" or "{" not in v}}
     if script.has_desk:
         texts |= {f"answer:{a.id}": a.say for a in business.answers}
@@ -119,9 +136,10 @@ async def _render(pool, script, business) -> dict[str, bytes]:
         before, after = texts.pop("number_check").split("{digits}")
         # Digits are spoken as part of a counting sentence would be, so each is recorded alone with a comma's intonation.
         texts |= {"number_check_before": before.strip(), "number_check_after": after.strip(" ,")} | {f"digit_{i}": f"{w}," for i, w in enumerate(SAY)}
-    return {name: b"".join([pcm async for pcm in pool.speak(text)]) for name, text in texts.items()}
+    return {name: await _spoken(pool, text, speech, folder) for name, text in texts.items()}
 
 
+SOUND_VERSION = 1  # raise it when the voice engine is set up differently
 MAX_VARIABLE = {"web": 0.10, "whatsapp": 0.10, "phone": 0.50}  # rupees a minute, SPEC 6
 
 
@@ -171,7 +189,7 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
         recorder = Recorder(settings.records, metrics.turn, settings.keep_days)
         for s in stores.values():
             await asyncio.to_thread(s.setup)
-        audio = {b: await _render(pool, s, businesses[b]) for b, s in scripts.items()}
+        audio = {b: await _render(pool, s, businesses[b], speech, settings.data.parent / "spoken") for b, s in scripts.items()}
         for name, value in {"pool": pool, "recorder": recorder, "audio": audio, "cfg": cfg, "fake": fake, "calls": calls,
                             "admission": admission, "gate": gate, "metrics": metrics}.items():
             setattr(app.state, name, value)

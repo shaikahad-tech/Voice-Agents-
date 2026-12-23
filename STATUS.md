@@ -6,7 +6,7 @@ What remains, in order:
 
 1. The all-in cost, at the macOS capacity of 9 calls. Linux capacity: NOT RUN to a result. The user dropped it on 2026-12-23 (decision 48).
 2. Latency on the current code, a few real calls.
-3. Acceptor verdicts on P0.2, P0.3, P1.1, P1.2 and P1.3. None given yet.
+3. Acceptor, second review (e92b9c9, by reading): P0.2 and P1.1 ACCEPT; P0.3, P1.2 and P1.3 ACCEPT ON CONDITION. Conditions: the number gate on one new seed, 3 real-speech calls, and a latency file.
 4. Everything with the real LLM: first scenario run, LIVE, prompt v1: 24 of 31 passed, 3 of the 7 failures are safety ones, so v1 is not fit to ship. First word p50 464 ms, p95 814 ms. Live web calls: NOT RUN.
 5. Capacity of the speech models that decision 26 ruled out: NOT RUN. It cannot change the choice.
 
@@ -60,7 +60,7 @@ Smaller corrections: "One moment" was needed in 17 of 100 turns, not 9%; P1.2 ne
 - Safe calls are measured on a laptop. The all-in verdict needs at least 5 on the real server for web, and 8 for WhatsApp and phone. Linux in Docker on this Mac is slower than macOS, and is not a real server either.
 - With real Indian voices joined digit by digit, only 53 to 58% of numbers were right on one hearing, and 12 to 17 of 60 were wrong without being noticed as damaged. Only the caller's "no" stops those. Real callers are NOT RUN.
 - If a caller misses a wrong read-back, a wrong number is confirmed: 3 of 800 in the latest run where callers missed 5% of them, 9 of 800 in an earlier one. Stating each business's order number length reduces this.
-- Latency from outside the server, earlier code: 1.07 s at p50 and 2.4 s at p95 with a 0.3 s stand-in LLM, against 0.9 s and 1.5 s. The slow end is Smart Turn doubting that a finished sentence is finished, in about 9% of turns.
+- Latency from outside the server, earlier code: 1.07 s at p50 and 2.4 s at p95 with a 0.3 s stand-in LLM, against 0.9 s and 1.5 s. The slow end is Smart Turn doubting that a finished sentence is finished, in 17 of 100 turns in the latest run.
 - Redaction depends on wording. Three review rounds found phrases that got through, and each is now a test. A secret split across two turns still gets through.
 - Order and phone numbers said with "double" or "triple" are often misheard by every speech model tested. The agent must read numbers back, ask for one digit at a time after a miss, and offer the keypad (phases 2, 3 and 5). SPEC 12's 95% after readback passes with synthetic callers and is NOT RUN with real ones.
 - Test audio is mostly synthetic Indian English. Accuracy on real callers still needs consented recordings.

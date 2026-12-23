@@ -43,7 +43,7 @@ BARE_PASSWORD = re.compile(r"\bpass ?word\s+(?P<value>(?!(?:is|was|and|but|for|t
 # the digits: in "my order audifi is 4829" the word that names the digits is the unknown one.
 _ORDER = (r"(?:order|od[aeio]\w{0,5}|odd[aeio]\w{0,3}|otto|odd a|p?od?der|odor|theodor\w*|ticket|invoice|booking|bill|complaint|customer|consumer|account|reference|docket|registration|tracking"
           r"|model|serial|flat|house|door|room|plot|floor|building|error|part|vehicle|car|bike|toll|version|warranty|policy|licen[cs]e)")
-_LINK = r"(?:\W+(?:is|was|it's|its|are|as|sir|madam|actually|here|the|a|and|number|no|id|iv|code|[a-z]{1,2}))*\W*$"
+_LINK = r"(?:\W+(?:is|was|it's|its|are|as|sir|madam|actually|here|the|a|and|number|no|id|iv|code|(?!t?p\b)[a-z]{1,2}))*\W*$"
 NAMED = re.compile(
     rf"(?:\b(?:{_ORDER}\W+(?:id\w*|iv|no|number|a number)|\w{{0,3}}doid|odid|(?:the|my|our|this|three|c) ?id|(?:my|the) number)"
     rf"|(?<!for )(?<!for my )(?<!for the )(?<!for your )(?<!for this )(?<!on my )(?<!of my )(?<!about my )\b{_ORDER}"
@@ -77,7 +77,7 @@ def _harmless(text, h, risky) -> bool:
     if IS_SECRET.match(after) or FOR_ORDER.search(before) or risky and SECRET.search(" ".join(before.split()[-3:])):
         return False
     named = n < 12 and not ABOUT_ORDER.search(before) and (ORDER_NAME.search(before) or MENTION.search(before) and not SECRET.search(before))
-    return bool(named or n == 6 and POSTAL.search(before) and not PAYING.search(text) or not risky and DATE.fullmatch(h.digits)  # an OTP can look like a date: 871909 is 8 7 1909
+    return bool(named or n == 6 and POSTAL.search(before) and not PAYING.search(text) or not risky and spelled(text[h.start : h.end]) < 3 and DATE.fullmatch(h.digits)  # an OTP can look like a date: 871909 is 8 7 1909
                 or (RUPEES if risky else MONEY).match(after))
 
 

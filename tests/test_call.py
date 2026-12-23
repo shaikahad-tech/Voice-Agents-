@@ -390,6 +390,18 @@ def test_a_pause_inside_a_number_does_not_end_it(tmp_path):
     serve(tmp_path, t, [[half, half, half + " seven seven one two"]])
 
 
+def test_a_named_phone_number_is_not_complete_at_the_order_length():
+    from types import SimpleNamespace
+
+    from voice_agent.call import Call
+
+    c = SimpleNamespace(_capture=None, business=SimpleNamespace(order_digits=(6, 6)))
+    half = "my phone number is nine eight four five zero one"
+    assert not Call._whole_number(c, half) and Call._too_short(c, half)
+    assert Call._whole_number(c, half + " two three four five") and not Call._too_short(c, half + " two three four five")
+    assert Call._whole_number(c, "my order number is four five seven seven one two")
+
+
 def test_a_lost_word_beside_the_number_never_confirms_it(tmp_path):
     from voice_agent.speech.pool import TurnText
 

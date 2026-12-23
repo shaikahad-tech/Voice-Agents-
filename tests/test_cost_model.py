@@ -153,4 +153,5 @@ def test_no_all_in_verdict_for_a_server_that_was_never_measured():
     prices, a = model.load_prices(model.ROOT / "cost/prices.toml"), tomllib.loads((model.ROOT / "cost/assumptions.toml").read_text())
     laptop, server = (model.render(prices, a, 9, "", on_server=s)[0] for s in (False, True))
     assert laptop.count("**UNKNOWN**; PASS if the server holds 9 calls") == 3 and "is not known" in laptop
+    assert "(PASS)" not in laptop.split("all-in ₹")[-1][:200]
     assert "UNKNOWN" not in server

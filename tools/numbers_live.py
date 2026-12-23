@@ -54,10 +54,15 @@ async def dialogue(base, records, business, kind, truth, voice, cond, sounds, ba
             seen += 1
             agent = r["agent"]
             steps.append({"said": what, "heard": r["caller"], "agent": agent, "wait_s": round(float(wait), 2)})
-            if r["kind"] == "reply":  # the LLM answered: capture is over, or never started
-                captures = [q for q in map(json.loads, records.read_text().splitlines()) if q["call_id"] == c.call_id and q["kind"] == "capture"]
-                row["by"] = "voice" if captures else "not captured"
-                row["accepted"] = value if captures and value in r["caller"] else None
+            rows = [q for q in map(json.loads, records.read_text().splitlines()) if q["call_id"] == c.call_id]
+            captures = [q["capture"] for q in rows if q["kind"] == "capture"]
+            if captures:  # the server says how it ended; the number is the last one read back
+                row["heard"] = captures[0].get("heard")
+                confirmed = captures[0]["result"] == "confirmed" and captures[0]["by"] == "voice"
+                row["by"], row["accepted"] = ("voice", value) if confirmed else (agent, None)
+                break
+            if r["kind"] == "reply":
+                row["by"] = "not captured"
                 break
             if "is that right?" in agent:
                 value = find(agent.split("I heard")[1].split("is that right")[0])[0].digits
