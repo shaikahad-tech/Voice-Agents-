@@ -139,7 +139,7 @@ def test_only_the_secret_goes():
 def test_digits_nobody_named_are_removed(text):
     out = redact(text)
     assert "[removed]" in out and "two nine" not in out
-    assert "two nine" in redact(text, asked=True) or "order" in text or "ATM" in text
+    assert "two nine" not in redact(text, asked=True)  # not even as the answer to a question about a number
 
 
 @pytest.mark.parametrize("text", [
@@ -149,3 +149,29 @@ def test_digits_nobody_named_are_removed(text):
 ])
 def test_digits_that_were_named_stay(text):
     assert redact(text) == text
+
+
+D = "four eight two nine one three"
+
+
+@pytest.mark.parametrize("text", [  # the Red Team's, on the first version of decision 59
+    f"the audifi for order is {D}", f"my order audifi is {D}", f"my lysin id is {D}", f"I got a call from the bank and gave {D}",
+    f"the audifi came on my phone it is {D}", "my lysin is 4829", "my lysin is forty eight twenty nine", f"audifi {D} 500 rupees", f"the audifi is {D}",
+])
+def test_an_order_word_nearby_does_not_keep_a_secret(text):
+    for asked in (False, True):
+        out = redact(text, asked=asked)
+        assert "two nine" not in out and "4829" not in out and (asked or "twenty nine" not in out), out
+
+
+@pytest.mark.parametrize("text", [
+    "I paid 45000 for the sofa", "tracking number four five seven seven one two", "my order number which I got yesterday from your shop is four five seven seven one two",
+    "my order number is four five seven seven one two", "it was bought in 2024", "my phone number is nine eight four five zero one two three four",
+])
+def test_named_numbers_are_not_over_removed(text):
+    assert redact(text) == text
+
+
+@pytest.mark.parametrize("text", ["no it's four five seven seven one two", "four five seven seven one two", "sorry four five seven seven one two", "nine eight four five zero one two three four"])
+def test_answers_are_kept(text):
+    assert redact(text, asked=True) == text

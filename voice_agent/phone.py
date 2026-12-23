@@ -92,7 +92,7 @@ class Serializer(PlivoFrameSerializer):
             if m.get("event") not in KNOWN or m["event"] == "dtmf" and m["dtmf"]["digit"] not in set("0123456789*#"):
                 return []
             return await super().deserialize(data)
-        except (ValueError, KeyError, TypeError, AttributeError):
+        except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
             return []
 
 
@@ -164,7 +164,7 @@ def add(app, host: Host, account: Account):
             stream_id = first["start"]["streamId"]
             if first["start"]["callId"] != call_uuid:
                 raise ValueError("another call's stream")
-        except (TimeoutError, ValueError, KeyError, TypeError, AttributeError, WebSocketDisconnect):
+        except (TimeoutError, ValueError, KeyError, TypeError, AttributeError, RecursionError, RuntimeError, WebSocketDisconnect):
             await _close(ws)
             await end()
             return

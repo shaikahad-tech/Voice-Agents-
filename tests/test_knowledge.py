@@ -66,3 +66,9 @@ def test_made_up_figures_are_caught():
     assert invented("It is five hundred and ninety nine rupees a month.", source) == set()
     assert invented("It is 499 rupees, and we close at 9 pm on Sunday.", source) == {"499", "9", "sunday"}
     assert invented("One moment, a person can help.", source) == set()
+
+
+def test_a_figure_counts_only_for_what_it_measures():
+    source = "Repairs have a 90 day warranty. A visit costs 350 rupees."
+    assert invented("A visit costs 90 rupees.", source) == {"90"} and invented("The warranty is one year.", source) == {"1"}
+    assert invented("The warranty is ninety days, and a visit is three hundred and fifty rupees.", source) == set()

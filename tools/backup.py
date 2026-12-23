@@ -17,8 +17,9 @@ import time
 from pathlib import Path
 
 from cryptography.fernet import Fernet, InvalidToken
+from dotenv import load_dotenv
 
-from voice_agent.config import ROOT
+from voice_agent.config import ROOT, Settings
 
 KEEP = 14
 
@@ -28,7 +29,9 @@ def new_key(path: Path):
         f.write(Fernet.generate_key())
 
 
-def make(folder: Path, key: bytes, data: Path = ROOT / "data", businesses: Path = ROOT / "businesses") -> Path:
+def make(folder: Path, key: bytes, data: Path = ROOT / "data", records: Path | None = None, businesses: Path = ROOT / "businesses") -> Path:
+    if not list((data / "business").glob("*.db")):
+        raise SystemExit(f"no databases in {data / 'business'}: nothing was backed up, and older backups were kept")
     out = io.BytesIO()
     with tempfile.TemporaryDirectory() as tmp, tarfile.open(fileobj=out, mode="w:gz") as tar:
         for db in sorted((data / "business").glob("*.db")):
@@ -39,8 +42,8 @@ def make(folder: Path, key: bytes, data: Path = ROOT / "data", businesses: Path 
             source.close()
             target.close()
             tar.add(copy, f"business/{db.name}")
-        if (data / "turns.jsonl").exists():
-            tar.add(data / "turns.jsonl", "turns.jsonl")
+        if (turns := records or data / "turns.jsonl").exists():
+            tar.add(turns, "turns.jsonl")
         for f in sorted(businesses.glob("*.toml")):
             tar.add(f, f"businesses/{f.name}")
     folder.mkdir(parents=True, exist_ok=True)
@@ -71,6 +74,8 @@ def restore(path: Path, folder: Path, key: bytes) -> dict[str, int]:
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
     with _open(path, key) as tar:
         tar.extractall(folder, filter="data")
+    for p in [folder, *folder.rglob("*")]:
+        p.chmod(0o700 if p.is_dir() else 0o600)
     return count(folder)
 
 
@@ -112,7 +117,9 @@ def main():
     if a.what == "make":
         if a.key.resolve().is_relative_to(a.folder.resolve()):
             sys.exit("keep the key out of the backup folder")
-        path = make(a.folder, key)
+        load_dotenv(ROOT / ".env")
+        s = Settings.from_env({**os.environ, "VOICE_LLM": "fake"})  # the server's own folders, if they were moved
+        path = make(a.folder, key, s.data.parent if s.data.name == "business" else sys.exit("VOICE_DATA must end in /business"), s.records)
         print(f"wrote {path}, and restored it once as a test")
     else:
         print("\n".join(f"{n:6} {k}" for k, n in restore(a.backup, a.folder, key).items()))

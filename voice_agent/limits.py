@@ -104,13 +104,15 @@ class LlmGate:
                     return True
         return False
 
-    def allow(self) -> bool:
-        """May a request go out now? After a pause exactly one goes, as a trial."""
-        if self.state == "open" or self._trial or self._spent():
+    def allow(self, call="") -> bool:
+        """One call may use half of a minute's requests. May a request go out now? After a pause exactly one goes, as a trial."""
+        t, per_minute = self._clock(), self._limits[0][1]
+        greedy = call and per_minute and sum(s[2] == call and s[0] > t - 60 for s in self._sent) >= max(1, per_minute // 2)
+        if self.state == "open" or self._trial or greedy or self._spent():
             self.turned_away += 1
             return False
         self._trial = self.state == "half open"
-        self._sent.append([self._clock(), 0])
+        self._sent.append([t, 0, call])
         return True
 
     def worked(self, tokens=0):

@@ -8,6 +8,7 @@ import asyncio
 import hashlib
 import hmac
 import json
+import math
 import os
 import re
 import time
@@ -149,21 +150,24 @@ def add(app, host: Host, account: Account):
 
 
 def _calls(raw: bytes) -> list[tuple[str, dict]]:
-    """(phone number ID, call) for every well-formed call event. Anything else is skipped: other webhooks use the same address."""
+    """(phone number ID, call) for every well-formed call event. Others are skipped one by one: a webhook may hold several calls."""
     out = []
     try:
-        for entry in json.loads(raw)["entry"]:
-            for change in entry["changes"]:
-                if change["field"] != "calls":
-                    continue
-                number_id = str(change["value"]["metadata"]["phone_number_id"])
-                for c in change["value"].get("calls", []):
-                    if not isinstance(c["id"], str) or not re.fullmatch(r"\S{1,300}", c["id"]) or not isinstance(c["event"], str):
-                        continue
-                    sdp = (c.get("session") or {}).get("sdp", "")
-                    if c["event"] == "connect" and not (isinstance(sdp, str) and "m=audio" in sdp):
-                        continue
-                    out.append((number_id, {**c, "sdp": sdp, "at": float(c.get("timestamp") or 0)}))
-    except (ValueError, KeyError, TypeError, AttributeError):
+        changes = [c for e in json.loads(raw)["entry"] for c in e["changes"] if c["field"] == "calls"]
+    except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
         logger.warning("a WhatsApp webhook could not be read")
+        return out
+    for change in changes:
+        try:
+            number_id, calls = str(change["value"]["metadata"]["phone_number_id"]), list(change["value"].get("calls", []))
+        except (KeyError, TypeError, AttributeError):
+            continue
+        for c in calls:
+            try:
+                sdp, at = (c.get("session") or {}).get("sdp", ""), float(c.get("timestamp") or 0)
+                good = re.fullmatch(r"\S{1,300}", c["id"]) and isinstance(c["event"], str) and math.isfinite(at)
+                if good and (c["event"] != "connect" or "m=audio" in sdp):
+                    out.append((number_id, {**c, "sdp": sdp, "at": at}))
+            except (ValueError, KeyError, TypeError, AttributeError):
+                logger.warning("a WhatsApp call notice could not be read")
     return out

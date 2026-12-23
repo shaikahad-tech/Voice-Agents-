@@ -53,3 +53,13 @@ def test_old_turns_are_deleted(tmp_path):
     f.write_text(json.dumps({"at": time.time() - 40 * 86400, "caller": "OLD"}) + "\nbroken\n"
                  + json.dumps({"at": time.time(), "caller": "NEW"}) + "\n")
     assert forget(f, 30) == 2 and "OLD" not in f.read_text() and "NEW" in f.read_text() and f.stat().st_mode & 0o777 == 0o600
+
+
+def test_an_empty_backup_never_replaces_a_good_one(tmp_path, data):
+    out, key = tmp_path / "out", Fernet.generate_key()
+    good = make(out, key, data)
+    with pytest.raises(SystemExit, match="nothing was backed up"):
+        make(out, key, tmp_path / "missing")
+    assert list(out.iterdir()) == [good]
+    restore(good, tmp_path / "new", key)
+    assert all(p.stat().st_mode & 0o077 == 0 for p in (tmp_path / "new").rglob("*"))

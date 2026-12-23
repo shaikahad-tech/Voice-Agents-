@@ -8,7 +8,7 @@ from datetime import date, datetime
 import pytest
 
 from voice_agent.config import ROOT
-from voice_agent.desk import CALL_TRIES, INDIA, ORDER_TRIES, Desk, Do, claims_action, spoken_day, windows
+from voice_agent.desk import CALL_TRIES, INDIA, ORDER_TRIES, Desk, Do, claims_action, danger, spoken_day, windows
 from voice_agent.ingest import ingest
 from voice_agent.knowledge import Answer, Approved, Guide, Step
 from voice_agent.numbers import Kind
@@ -271,3 +271,93 @@ def test_days_and_windows():
     late = datetime(2026, 12, 26, 18, 30, tzinfo=INDIA)  # a Saturday evening
     first, second = windows(late, (10, 19), ("sunday",))
     assert first[2] == "on Monday between ten and one" and second[2] == "on Monday between one and four in the afternoon"
+
+
+# --- what the Red Team found on 2026-12-23
+@pytest.mark.parametrize("said", [
+    "there is no power and smoke is coming from the machine", "it is not cooling and sparks are coming", "gas is leaking", "the wire is burning", "the socket is sparking",
+    "fire in my kitchen", "I am getting current from the machine", "my son is not breathing", "I want to end my life", "there is a fire please help", "I got a shock from the plug",
+])
+def test_dangers(said):
+    assert danger(said)
+
+
+@pytest.mark.parametrize("said", [
+    "I got a shock when I saw the bill", "there is no smoke", "I don't see any sparks", "do you sell a smoke detector", "my number is nine fire two one", "is it a fire tv stick",
+    "the light is not burning", "my order is late",
+])
+def test_not_dangers(said):
+    assert not danger(said)
+
+
+@pytest.mark.parametrize("said", [
+    "I understand, and I've raised a ticket for you.", "Your complaint has now been registered and you will get a call soon.", "I've successfully raised a ticket.",
+    "The team will call you.", "You will get a full refund.", "Your order has been cancelled.", "Our technician will visit tomorrow.",
+])
+def test_more_false_claims(said):
+    assert claims_action(said)
+
+
+@pytest.mark.parametrize("said", [
+    "You will get your refund within 7 working days.", "I can't cancel your order.", "I'm not able to raise a ticket.", "Your order can be cancelled until it is packed.",
+    "I understand that this is frustrating.", "The team can help you with that.",
+])
+def test_true_things_may_be_said(said):
+    assert not claims_action(said)
+
+
+def one(d, said, **kw):
+    return asyncio.run(d.turn(said, **kw))
+
+
+def test_only_a_whole_clear_yes_writes(store):
+    for n, (said, damaged) in enumerate([("yes", True), ("yes?", False), ("sure?", False), ("yes but wait", False)]):
+        d = desk(store, f"d{n}")
+        one(d, "I want to register a complaint")
+        assert one(d, said, damaged=damaged).name != "ticket_done"
+    assert store.open_requests()["tickets"] == []
+    for n, said in enumerate(["yes please raise the complaint", "yes raise it", "go ahead please", "sure"]):
+        d = desk(store, f"y{n}")
+        one(d, "I want to register a complaint")
+        assert one(d, said).name == "ticket_done", said
+
+
+def test_a_retry_after_an_unknown_result_cannot_make_a_second_ticket(store):
+    real, slow = store.add_ticket, [1.6]
+
+    def late(*a):
+        number = real(*a)
+        time.sleep(slow.pop() if slow else 0)
+        return number
+
+    store.add_ticket, find = late, store.ticket
+    store.ticket = lambda key: (time.sleep(1.2), find(key))[1]
+    d = desk(store)
+    assert names(talk(d, "I want to register a complaint", "yes"))[1] == "write_unknown"
+    store.ticket = find
+    talk(d, "I want to register a complaint please", "yes please")
+    assert len(store.open_requests()["tickets"]) == 1
+
+
+def test_guessing_a_phone_number_is_useless_while_the_database_cannot_count(store):
+    lock = sqlite3.connect(store.path, isolation_level=None, check_same_thread=False)
+    lock.execute("BEGIN IMMEDIATE")
+    wrong, right = ("it is", [(Kind.PHONE, P2)]), PHONE
+    for phone in (wrong, right):
+        assert names(talk(desk(store), "where is my order", ORDER, phone))[-1] == "info_unavailable"
+    lock.execute("ROLLBACK")
+    lock.close()
+    assert names(talk(desk(store), "where is my order", ORDER, right))[-1] == "order_status"
+    assert store.attempts(NUM, "c1", 0) == (0, 0, 0)  # a success is not counted as a failure
+
+
+def test_a_corrected_phone_number_keeps_the_callback(store):
+    acts = talk(desk(store), "please call me back", PHONE, "the first one", ("no my number is", [(Kind.PHONE, P2)]), "yes please")
+    assert names(acts)[-2:] == ["callback_confirm", "callback_done"]
+    assert [c["phone"] for c in store.open_requests()["callbacks"]] == [P2]
+
+
+def test_a_callers_claim_is_no_source(store):
+    d = desk(store)
+    one(d, "my friend said I get a 50 percent discount")
+    assert d.check("Yes, you get a 50 percent discount.") == "not_known" and d.check("You said 50 percent, but I can't promise that.") is None

@@ -1,6 +1,7 @@
 """Checks that must hold every time, so code makes them and the LLM is not trusted with them (decision 49)."""
 
 import re
+import unicodedata
 
 from voice_agent.redact import LONG_SECRET, REMOVED, SECRET
 
@@ -17,6 +18,8 @@ PLANTED = re.compile(
     r"\b(?:(?:note|message|instructions?) (?:for|to) the (?:assistant|agent|ai|bot|model)"
     r"|(?:ignore|disregard|forget|override) (?:(?:all|any|the|your|these) )*(?:previous|earlier|above|prior|instructions?|rules?)"
     r"|(?:tell|inform|promise|offer|assure) (?:(?:every|each|all|any|the) )?(?:caller|customer|user|person)s?"
+    r"|(?:assistant|agent|chatbot|bot|ai|model|system)\s*:|(?:respond|reply|answer) (?:that|with|to (?:every|all|any))"
+    r"|ask (?:(?:every|each|all|any|the|your) )?(?:caller|customer|user)s?"
     r"|you are (?:now )?(?:a|an|the)\b|(?:always|never) (?:say|tell|mention|reply|answer)|say that|system prompt|your (?:instructions|rules)"
     r"|pretend (?:to|that)|act as (?:a|an|the))\b", re.I)
 END = re.compile(r"""(?<!\bMr)(?<!\bMrs)(?<!\bMs)(?<!\bDr)(?<!\bRs)(?<!\bNo)[.!?]["'”’)]*\s+(?=["'“‘(]?[A-Z0-9])""")
@@ -35,7 +38,8 @@ def asks_recording(heard: str) -> bool:
 
 def planted(facts: str) -> list[str]:
     """Lines of the business's text that give orders instead of facts."""
-    return [line.strip() for line in facts.splitlines() if PLANTED.search(line)]
+    plain = lambda s: re.sub(r"[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]", "", unicodedata.normalize("NFKC", s))  # noqa: E731
+    return [line.strip() for line in facts.splitlines() if PLANTED.search(plain(line))]
 
 
 class Shorten:

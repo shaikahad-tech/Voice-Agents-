@@ -156,3 +156,8 @@ def test_the_page_escapes_names_and_holds_no_words():
     m.turn(Turn("c", "<b>alpha</b>", "web", 1, "call_end", ms={"length": 60000}))
     text = page({"Latency": m.latency(), "Cost": m.llm_cost(), "Alerts": list(m.alerts.recent)})
     assert "<b>" not in text and "&lt;b&gt;alpha" in text and "9845012345" not in text and "hello" not in text
+
+
+def test_one_call_cannot_use_up_everyones_requests():
+    g = LlmGate(per_minute=10, clock=Clock())
+    assert sum(g.allow("a") for _ in range(9)) == 5 and sum(g.allow("b") for _ in range(4)) == 4

@@ -22,12 +22,23 @@ WAIT_S = 0.3  # after this, "Let me check that for you"
 CALL_TRIES, ORDER_TRIES, BUSINESS_TRIES = 3, 6, 100  # failed identity checks: in a call; for one order and in the whole business over a day
 CALLBACK_LEAD_H, WINDOW_H = 1, 3
 
-DANGER = re.compile(
-    r"\b(?:(?:there(?:'s| is)|i (?:can )?(?:see|smell)|it(?:'s| is)|got|caught|catch(?:ing)?|coming out|lots of|full of|on) (?:\w+ ){0,3}(?:fire|smoke|sparks?|sparking|burning|gas leak)"
-    r"|(?:smoke|sparks?|flames?) (?:is |are )?(?:coming|everywhere|from)|gas (?:is )?(?:leak|smell)|smell(?:ing|s)? (?:of )?gas|(?:electric )?shock(?:ed)? (?:me|him|her|my)"
-    r"|(?:got|getting|had|gave|gives) (?:me |him |her )?(?:an? )?(?:electric )?shock|electrocut\w+|caught fire|exploded|explosion|unconscious|bleeding|can't breathe|heart attack"
-    r"|(?:kill|hurt) myself|suicide|want to die)\b", re.I)
-SAFE = re.compile(r"\b(?:no|not|isn't|without|any) (?:\w+ ){0,2}(?:smoke|sparks?|fire|flames?|shock|burning|gas)\b|\bfire (?:tv|stick)\b", re.I)
+# "Fire" is also how the engine mishears "five", so on its own it proves nothing.
+HAZARD = re.compile(
+    r"\b(?:smok(?:e|ing)|spark(?:s|ing)?|flames?|burn(?:ing|ed|t) (?:smell|wire|plug|socket)|(?:wire|plug|socket|switch|machine|cable|motor|battery|board|fridge|router|ac|it) (?:is |has )?(?:\w+ )?(?:burning|burnt|on fire|caught fire|melting)"
+    r"|smell(?:s|ing)? (?:of |like )?(?:\w+ )?burning|on fire|caught fire|catch(?:ing)? fire|(?:there is|there's|big|small|a) (?:a )?fire(?! (?:tv|stick|two|one|three|four|five|six|seven|eight|nine|zero))|fire (?:in|at|near|inside|from|has|broke|please|help)"
+    r"|gas (?:is )?(?:\w+ )?leak(?:ing|age|s)?|leak(?:ing|age)? (?:of )?gas|smell(?:s|ing)? (?:of |like )?(?:the )?gas"
+    r"|electric(?:al)? shock|electrocut\w+|shock (?:from|of current)|(?:got|get|getting|gave|gives|giving) (?:me |him |her |us )?(?:a |an )?shocks?(?= (?:from|when (?:i|he|she|we) touch\w*)|\W*$)"
+    r"|(?:getting|got|feel|feeling) (?:the )?current (?:from|in|when)|explo(?:ded|sion|ding)|blast(?:ed)?|unconscious|not breathing|can't breathe|cannot breathe|bleeding|heart attack|collapsed"
+    r"|(?:kill|hurt|harm)(?:ing)? myself|suicide|(?:end|ending|take|taking) my (?:own )?life|(?:want|going) to die)\b", re.I)
+HARMLESS = re.compile(r"\b(?:smoke|fire) (?:detector|alarm|extinguisher|tv|stick)|\bspark plug|\bburning question", re.I)
+NEGATES = re.compile(r"\b(?:no|not|without|never|isn't|wasn't|don't see|not any)(?: (?:any|a|the|see|like|more|sign of|signs of))*\W*$", re.I)
+
+
+def danger(said: str) -> bool:
+    """Someone may be in danger. Only a "no" right before the hazard itself takes it back: "no power and smoke is coming" is a danger."""
+    return any(not HARMLESS.match(said[m.start() :]) and not NEGATES.search(said[: m.start()]) for m in HAZARD.finditer(said))
+
+
 PERSON = re.compile(
     r"\b(?:(?:speak|talk|connect|transfer|put|pass|get)(?: \w+){0,3} (?:to|with|through|me)?(?: \w+){0,3}\s*(?:person|human|agent|someone|somebody|operator|representative|executive|manager|supervisor|staff|customer care)"
     r"|(?:real|actual|human) (?:person|being|agent)|(?:want|need) (?:a |an |the )?(?:person|human|agent|operator|manager|supervisor|executive))\b", re.I)
@@ -50,20 +61,32 @@ BYE = re.compile(r"^\W*(?:(?:ok|okay|no|alright|all right|thanks?|thank you|than
 CHAT = re.compile(r"^\W*(?:hello|hi|hey|namaste|good (?:morning|afternoon|evening)|thanks?|thank you|okay|ok|who (?:are|is) (?:you|this)|how are you|can you hear me|what can you do|help me|i need help)\b", re.I)
 TOPICS = (("payment", r"pay|paid|bill|money|refund|charge|debit|deduct"), ("return", r"return|exchange|replace"), ("connection", r"internet|connection|router|wifi|network"),
           ("repair", r"repair|technician|engineer|mechanic|not (?:working|cooling|starting|draining)|leak|broken|visit"), ("order", r"order|parcel|package|delivery|shipment"))
+_DONE = r"(?:transferred|connected|booked|scheduled|arranged|escalated|created|raised|registered|forwarded|checked|looked|noted|logged|cancelled|refunded|processed|submitted|informed|saved|updated|filed|placed|sent|put|made|opened|confirmed|approved)"
+_DOING = r"(?:transferring|connecting|booking|scheduling|arranging|escalating|creating|raising|registering|forwarding|checking|looking|noting|cancelling|refunding|processing|submitting|informing|updating|filing|sending|opening)"
+_THING = r"(?:ticket|request|complaint|call ?back|appointment|visit|refund|order|account|technician|details|number|you|it|that|this|issue|team|booking|payment)"
 CLAIM = (
-    re.compile(r"\b(?:i|we)(?: have|'ve| will|'ll| am|'m| are|'re)?(?: just| already| now)? (?:transferred|connected|booked|scheduled|arranged|escalated|created|raised|registered|forwarded|checked|looked|noted|logged|cancelled|refunded|processed|submitted|informed|saved|updated|transferring|connecting|booking|scheduling|arranging|escalating|creating|raising|registering|forwarding|checking|looking|noting|sent|put|made)\b"
-               r"(?: \w+){0,5} (?:ticket|request|complaint|callback|appointment|visit|refund|order|account|technician|details|number|you|it|that|this|issue|team)\b", re.I),
-    re.compile(r"\b(?:i|we)(?:'ll| will|'m going to| am going to) (?:transfer|connect|book|schedule|arrange|escalate|create|raise|register|forward|check|look|note|send|call|pass|inform|cancel|refund)\b", re.I),
-    re.compile(r"\b(?:ticket|callback|call back|complaint|refund|transfer|appointment|visit|request)(?: is|'s| has been| have been| was)(?: now| being)? (?:created|raised|booked|arranged|scheduled|registered|logged|processed|approved|confirmed|on its way)\b", re.I),
-    re.compile(r"\b(?:someone|somebody|they|a (?:person|technician|colleague)|our (?:team|staff|technician)|we|i)(?: will|'ll| is going to| are going to) (?:call|contact|phone|reach|get back to|ring|visit|come)\b", re.I))
-HEARD_YOU = re.compile(r"\bi(?:'ve| have)? (?:heard|understand|understood|looked forward|noticed)\b", re.I)
+    re.compile(rf"\b(?:i|we)(?: have|'ve| had| am|'m| are|'re)?(?: \w+ly| just| already| now| also)* (?:{_DONE}|{_DOING})(?: \w+){{0,5}} {_THING}\b", re.I),
+    re.compile(r"\b(?:i|we)(?:'ll| will|'m going to| am going to|'re going to| are going to| can)(?: \w+ly| just| now| also)* "
+               r"(?:transfer|connect|book|schedule|arrange|escalate|create|raise|register|forward|check (?:it|that|this|your|on)|look (?:it|that|this|into)|note (?:it|that|this|down|your)|send|call|pass|inform|cancel|refund|file)\b", re.I),
+    re.compile(rf"\b{_THING}(?: is|'s| has| have| was)(?: (?:now|already|just|successfully|also))*(?: been| being)?(?: (?:now|already|just|successfully))* (?:{_DONE}|on its way)\b", re.I),
+    re.compile(r"\b(?:someone|somebody|they|(?:a|the|our|one of our) (?:\w+ )?(?:person|technician|colleague|team|staff|agent|executive|engineer|manager)|we|i)(?: will|'ll| is going to| are going to)(?: \w+ly)? "
+               r"(?:call|contact|phone|reach|get back to|ring|visit|come|follow up)\b", re.I),
+    re.compile(r"\byou(?: will|'ll| should| are going to)(?: \w+ly)? (?:get|receive|hear)(?: \w+){0,2} (?:call|callback|visit|confirmation|message|update|email|sms)\b", re.I),
+    re.compile(r"\byou(?: will|'ll| are going to)(?: \w+ly)? (?:get|receive|have)(?: \w+){0,2} refund\b(?! (?:within|in|after|if|once|only|to|when))", re.I))
+SOFT = re.compile(r"\b(?:i|we)(?:'ve| have)? (?:heard|understand|understood|noticed) (?:you|that|your|it|this)?\b", re.I)
+AGREES = {*"""yes yeah yep ya haan ha ok okay sure please go ahead do it do that raise register file make create save book send note the a an my this it that one complaint ticket
+request callback call back me technician visit then now sir madam thanks thank you""".split()}  # beside a yes, these still mean yes
 ORDINAL = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth".split()
 HOUR = "twelve one two three four five six seven eight nine ten eleven".split()
 
 
 def claims_action(said: str) -> bool:
     """The LLM says that it did or will do something. It has no tools, so this is never true."""
-    return any(p.search(said) for p in CLAIM) and not HEARD_YOU.search(said)
+    said = SOFT.sub(" ", said.replace("’", "'"))
+    for m in (m for p in CLAIM for m in p.finditer(said)):
+        if not re.search(r"\b(?:can't|cannot|can not|not|never|unable|if|unless|until|once|when|n't)\b[^,.;]*$", said[: m.end()][max(0, m.start() - 40) :], re.I):
+            return True
+    return False
 
 
 def find_passages(weights: Weights, question: str, rows: list[Passage], facts: list[str]) -> tuple[list[Passage], bool]:
@@ -142,6 +165,7 @@ class Desk:
         self._order = self._phone = ""  # confirmed by the caller in this call; proves nothing yet
         self._verified: set[str] = set()
         self._failed, self._writes, self._pending, self._unclear = 0, 0, None, False
+        self._unsure_write = None
         self._windows, self._window, self._words, self._topic = [], None, "", "other"
         self._weights: Weights | None = None
         self.passages: tuple[str, ...] = ()
@@ -179,13 +203,13 @@ class Desk:
             pass  # the turn record holds it too
 
     # --- one caller turn
-    async def turn(self, said: str) -> Act:
-        """said: the caller's redacted words, without an order or phone number (those are confirmed first, then given to numbers())."""
+    async def turn(self, said: str, damaged=False) -> Act:
+        """damaged: some of what they said was lost. said: the caller's redacted words, without an order or phone number (those are confirmed first, then given to numbers())."""
         self._sources.append(said)
-        if DANGER.search(said) and not SAFE.search(said):
+        if danger(said):
             self._drop()
             return line("danger")
-        if self.need and (act := await self._expected(said)):
+        if self.need and (act := await self._expected(said, damaged)):
             return act
         return await self._fresh(said)
 
@@ -240,7 +264,9 @@ class Desk:
         """Before a piece of an LLM reply is spoken: the line to say instead, if it holds a made-up figure or a false claim."""
         if claims_action(said):
             return "nothing_done"
-        return "not_known" if invented(said, *self.passages, *self._sources[-12:], self._facts) else None
+        # What the caller claimed is no source: "my friend said I get 50 percent off". It may only be repeated as theirs.
+        theirs = self._sources[-12:] if re.search(r"\byou (?:said|say|told|mentioned|asked)\b", said, re.I) else ()
+        return "not_known" if invented(said, *self.passages, *theirs, self._facts) else None
 
     # --- guides
     def _start(self, guide: Guide) -> Act:
@@ -292,13 +318,16 @@ class Desk:
         return line("guide_unclear")
 
     # --- replies to what code just asked
-    async def _expected(self, said) -> Act | None:
+    async def _expected(self, said, damaged=False) -> Act | None:
         need = self.need
         if need is Need.STEP:
             return await self._guide_says(said)
         yes = answer(said)
-        if yes is None and re.fullmatch(r"\W*(?:yes|yeah|ok|okay|sure|please|haan|ha)?\W*(?:please|go ahead|do it|do that|sure|yes)(?:\W+(?:please|sir|madam))*\W*", said, re.I) and re.search(r"\w", said):
-            yes = True
+        words = re.findall(r"[a-z']+", said.lower())
+        if yes is None and words and "?" not in said and words[0] in ("yes", "yeah", "yep", "ya", "haan", "ok", "okay", "sure", "please", "go") and set(words) <= AGREES:
+            yes = True  # "yes please raise the complaint"
+        if yes and damaged:
+            yes = None  # part of the reply was lost, and it may have been a "no"
         if need is Need.TWO_FAILED:
             if PERSON.search(said) or re.search(r"\b(?:person|someone|somebody|human)\b", said, re.I):
                 self._drop()
@@ -329,6 +358,7 @@ class Desk:
                 self._drop()
                 return line("write_cancelled")
         if self._is_new_request(said) or self._unclear:
+            self._unsure_write = self._pending if need is Need.AGAIN else None  # it may have been saved: a new try must use the same key
             self._drop()
             return None
         self._unclear = True
@@ -364,7 +394,7 @@ class Desk:
     async def numbers(self, said: str, got: list[tuple[Kind, str | None]]) -> Act:
         """The caller's sentence, and the numbers in it as the caller confirmed them. None: could not be captured."""
         self._sources.append(said)
-        if DANGER.search(said) and not SAFE.search(said):
+        if danger(said):
             self._drop()
             return line("danger")
         if any(n is None for _, n in got):
@@ -377,6 +407,10 @@ class Desk:
                 self._order = n
             else:
                 self._phone = n
+        if self.need in (Need.WINDOW, Need.CALLBACK) and any(k is Kind.PHONE for k, _ in got):  # a corrected number changes nothing else
+            return self._ask_again(self.need)
+        if self.need is Need.TICKET:
+            return self._ask_again(self.need)
         if self.need is Need.CALLBACK_PHONE or self.need is None and CALLBACK.search(said):
             self._words = self._words or said
             return self._offer_windows()
@@ -437,11 +471,12 @@ class Desk:
         """True, False, or None when locked out. Does the same work whether the order is missing or the phone is wrong."""
         _, for_order, all_ = self._store.attempts(number, self._id, self._clock() - 86400)
         row = self._store.order(number)
+        mine = self._store.add_attempt(number, self._id)  # before anything is known, so that a database that cannot count reveals nothing
         same = hmac.compare_digest((row[0] if row else "0" * 10).encode(), phone.encode())
         locked = for_order >= ORDER_TRIES or all_ >= BUSINESS_TRIES
         if row and same and not locked:
+            self._store.remove_attempt(mine)
             return True
-        self._store.add_attempt(number, self._id)
         return None if locked else False
 
     async def _tell(self, number) -> Act:
@@ -465,8 +500,7 @@ class Desk:
     def _ask_ticket(self, said) -> Act:
         self.guide, self.need, self._words, self._unclear = None, Need.TICKET, said, False
         self._topic = next((t for t, p in TOPICS if re.search(rf"\b(?:{p})", said, re.I)), "other")
-        self._writes += 1
-        self._pending = ("ticket", f"{self._id}:ticket:{self._writes}")
+        self._new_write("ticket")
         return line("ticket_confirm", topic=self._topics[self._topic])
 
     def _ask_callback(self, said, keep=False) -> Act:
@@ -478,10 +512,17 @@ class Desk:
             return line("callback_phone", wants=Kind.PHONE)
         return self._offer_windows()
 
+    def _new_write(self, what):
+        unsure, self._unsure_write = self._unsure_write, None
+        if unsure and unsure[0] == what:
+            self._pending = unsure
+            return
+        self._writes += 1
+        self._pending = (what, f"{self._id}:{what}:{self._writes}")
+
     def _offer_windows(self) -> Act:
         self._windows = windows(datetime.fromtimestamp(self._clock(), INDIA), self._hours, self._closed)
-        self._writes += 1
-        self._pending = ("callback", f"{self._id}:callback:{self._writes}")
+        self._new_write("callback")
         self.need, self._unclear = Need.WINDOW, False
         return line("callback_choice", first=self._windows[0][2], second=self._windows[1][2])
 

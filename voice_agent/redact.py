@@ -13,7 +13,7 @@ but nobody can take back a leaked OTP.
 
 import re
 
-from voice_agent.numbers import DATE, IS_MY_PHONE, MONEY, OTHER_ID, WITH_NUMBER, Format, Heard, Kind, find, spelled, words_in
+from voice_agent.numbers import DATE, IS_MY_PHONE, MONEY, WITH_NUMBER, Format, Heard, Kind, find, spelled, words_in
 
 REMOVED = "[removed]"
 SECRET = re.compile(
@@ -30,7 +30,7 @@ MENTION = re.compile(r"\b(?:order|ticket|invoice|booking|bill|complaint|account)
 IS_SECRET = re.compile(rf"^\W*(?:(?:that|this|it|which)\b(?:'s| is| was)?|is|was|came|as)\b[^.]{{0,20}}?(?:{SECRET.pattern})", re.I)
 # "the OTP for my order number is 482913", but not "the OTP did not come for order number 45771"
 FOR_ORDER = re.compile(rf"(?:{SECRET.pattern})\s+(?:for|of|on|from|to)\b(?:(?!\bnot\b|n't)[^.,]){{0,40}}\bis\W*$", re.I)
-ABOUT_ORDER = re.compile(r"\b(?:for|of|on|about) (?:my|the|your|this|that) (?:order|ticket|booking|bill|complaint|account)(?: is| was)?\W*$", re.I)
+ABOUT_ORDER = re.compile(r"\b(?:for|of|on|about) (?:(?:my|the|your|this|that) )?(?:order|ticket|booking|bill|complaint|account)(?: is| was)?\W*$", re.I)
 PAYING = re.compile(r"\b(?:upi|g ?pay|google ?pay|phone ?pe|paytm|bhim|net ?banking|banking|bank|atm|card|wallet|log ?in)\b", re.I)  # here a "pin code" is a PIN
 PIN_CODE = re.compile(r"\bpin ?code\b", re.I)
 MIXED = re.compile(r"\b(?=\w*\d)(?=\w*[a-z])\w{4,}\b", re.I)  # tiger22
@@ -39,11 +39,22 @@ PASSWORD = re.compile(
     r"\bpass ?word\b(?:\s+(?!(?:is|was|and|but|order|phone|number)\b)[\w']+){0,5}?\s*(?:is|was|:|=|-)\s*+"
     r"(?!(?:not|wrong|incorrect|expired|invalid|showing|being|still|also|the problem|now (?:not|working))\b)(?P<value>[^.!?\n]+)", re.I)
 BARE_PASSWORD = re.compile(r"\bpass ?word\s+(?P<value>(?!(?:is|was|and|but|for|to|reset|not)\b)(?:[a-z]+ ?)?\d[^.!?\n]*)", re.I)
-# What an order number is called, with the ways the engine mishears "order" (seen in the number gates). Not "the code for my order is 4829".
+# What an order or phone number is called, with the ways the engine mishears "order" (seen in the number gates). It counts only right before
+# the digits: in "my order audifi is 4829" the word that names the digits is the unknown one.
+_ORDER = (r"(?:order|od[aeio]\w{0,5}|odd a|p?od?der|odor|theodor\w*|ticket|invoice|booking|bill|complaint|customer|consumer|account|reference|docket|registration|tracking"
+          r"|model|serial|flat|house|door|room|plot|floor|building|error|part|vehicle|car|bike|toll|version|warranty|policy|licen[cs]e)")
+_LINK = r"(?:\W+(?:is|was|it's|its|are|as|sir|madam|actually|here|the|a|and|number|no|id|iv|code|[a-z]{1,2}))*\W*$"
 NAMED = re.compile(
-    r"\b(?:(?<!for my )(?<!for the )(?<!for your )(?<!for this )(?<!on my )(?<!of my )order|(?:order|od[aeio]\w{0,5}|odd a|p?od?der|odor|theodor\w*|ticket|invoice|booking|bill"
-    r"|complaint|customer|consumer|account|reference|docket|registration)\W+(?:id\w*|iv|no|number|a number)|odoid|odid|id"
-    r"|phone|mobile|whats ?app|landline|contact|call(?:ing)? me|call|reach me|pin ?code|postal code|zip code|area pin)\b", re.I)
+    rf"(?:\b(?:{_ORDER}\W+(?:id\w*|iv|no|number|a number)|odoid|odid|(?:the|my|our|this|three|c) ?id|(?:my|the) number)"
+    rf"|(?<!for )(?<!for my )(?<!for the )(?<!for your )(?<!for this )(?<!on my )(?<!of my )(?<!about my )\b{_ORDER}"
+    r"|(?<!on my )(?<!on the )(?<!to my )(?<!in my )(?<!from my )\b(?:phone|mobile|whats ?app|landline|contact)|\b(?:call(?:ing)?|reach|contact) me(?: on| at)?|\bcall(?: on)?"
+    rf"|\b(?:pin ?code|postal code|zip code|area pin)|\bcard ending(?: in| with)?|\btesting){_LINK}", re.I)
+# "my order number which I got yesterday from your shop is 4829"
+NAMED_FAR = re.compile(rf"\b{_ORDER} (?:number|id|no)\b,? (?:which|that|from|for|on|given|written|printed|you)\b(?:\W+[\w']+){{0,10}}\W*$", re.I)
+SPENT = re.compile(r"\b(?:paid|pay|paying|cost|costs|price|worth|spent|charged|bought (?:it |this )?for|bill of|amount(?: of| is)?)(?: (?:is|was|me|about|around|only|rupees|rs))*\W*$", re.I)
+BESIDE = WITH_NUMBER | set("no not actually sorry correct right wrong its it's full whole again then said say saying number numbers digits digit i have got mean meant but and or".split())
+_TENS = r"(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[ -](?:one|two|three|four|five|six|seven|eight|nine))?"
+PAIRS = re.compile(rf"\b{_TENS}(?:\W+(?:{_TENS}|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen))+\b", re.I)  # 48 29
 NEAR = 5  # words between two pieces that may still be one number
 
 
@@ -61,6 +72,8 @@ def _harmless(text, h, risky) -> bool:
     if clean(h.digits):
         # "91" and ten digits can also be an Aadhaar number, so it must be named as a phone number, and the turn must mention no secret.
         return PHONE_NAME.search(before) is not None and not risky if n == 12 else not risky or PHONE_NAME.search(before) is not None
+    if spelled(text[h.start : h.end]) >= 4 and MONEY.match(after) and not (ORDER_NAME.search(before) or MENTION.search(before)):
+        return False  # nobody says a price digit by digit: "four eight two nine one three 500 rupees"
     if IS_SECRET.match(after) or FOR_ORDER.search(before) or risky and SECRET.search(" ".join(before.split()[-3:])):
         return False
     named = n < 12 and not ABOUT_ORDER.search(before) and (ORDER_NAME.search(before) or MENTION.search(before) and not SECRET.search(before))
@@ -79,14 +92,18 @@ def _together(text, runs) -> list[list[Heard]]:
     return out
 
 
-def _unnamed(text, h) -> bool:
-    """Digits said one at a time, with other words around them that do not say what they are."""
-    if not (spelled(text[h.start : h.end]) >= 3 or len(h.digits) >= 5) or not 3 <= len(h.digits) <= 11:
+def _unnamed(text, start, end, digits, beside=WITH_NUMBER) -> bool:
+    """Digits with other words around them that do not say what they are."""
+    piece, n = text[start:end], len(digits)
+    apart = spelled(piece) >= 3
+    if not 3 <= n <= 11 or not apart and (n < 4 or DATE.fullmatch(digits) or n == 4 and digits[:2] in ("19", "20")):
         return False
-    before, after = " ".join(text[: h.start].split()[-7:]), text[h.end :]
-    if NAMED.search(before) or OTHER_ID.search(before) or IS_MY_PHONE.match(after) or re.match(r"\W*(?:is|that's|that is) my (?:order|ticket|bill|complaint)", after, re.I):
+    before, after = text[:start], text[end:]
+    if NAMED.search(before) or NAMED_FAR.search(before) or IS_MY_PHONE.match(after) or re.match(r"\W*(?:is|that's|that is) my (?:order|ticket|bill|complaint)", after, re.I):
         return False
-    return not set(words_in(text[: h.start] + " " + after)) <= WITH_NUMBER
+    if not apart and (SPENT.search(before) or re.match(r"\W*(?:rupees?|rs|percent|mbps|days?|years?|months?|hours?|minutes?|pieces?|degrees?|kg|km|litres?)\b", after, re.I)):
+        return False
+    return not set(words_in(before + " " + after)) <= beside
 
 
 def redact(text: str, asked=False) -> str:
@@ -108,9 +125,11 @@ def redact(text: str, asked=False) -> str:
         gone = runs
     else:
         gone = [h for g in _together(text, runs) if sum(len(x.digits) for x in g) >= 12 for h in g]
-        if not asked:
-            gone += [h for h in runs if h not in gone and _unnamed(text, h)]
+        beside = BESIDE if asked else WITH_NUMBER  # asked: "no, it's 4 5 7" is an answer, but "the audifi is 4 5 7" still is not
+        gone += [h for h in runs if h not in gone and _unnamed(text, h.start, h.end, h.digits, beside)]
     for h in sorted(gone, key=lambda h: -h.start):
         text = text[: h.start] + REMOVED + text[h.end :]
+    if not asked:
+        text = PAIRS.sub(lambda m: REMOVED if _unnamed(text, m.start(), m.end(), "0" * 2 * len(re.findall(r"(?:^|\W)(?:\w+(?:ty|teen)|ten|eleven|twelve)", m[0]))) else m[0], text)
     text = re.sub(r"\[removed\](?:\W+\[removed\])+", REMOVED, text)
     return re.sub("\ue200", lambda _: kept.pop(), text)

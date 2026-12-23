@@ -70,6 +70,7 @@ class Settings:
     opening_version: str = "v8"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
     llm_limits: str = "10,100,8000,200000"  # Groq's free tier: requests a minute and a day, tokens a minute and a day. 0 means no limit
     safe_calls: int = 0  # for tests: overrides the measured capacity
+    open_sessions: bool = False  # for tests: web calls beside a phone or WhatsApp channel
     operator_key: str = field(default="", repr=False)  # opens /metrics from another machine
     phone: bool = False  # Plivo. UNVERIFIED: see docs/channels.md
     whatsapp: bool = False  # WhatsApp Business Calling. UNVERIFIED: see docs/channels.md

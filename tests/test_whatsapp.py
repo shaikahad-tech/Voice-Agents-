@@ -130,3 +130,12 @@ def test_it_does_not_start_unchecked():
         with pytest.raises(ConfigError, match=why):
             whatsapp.Account.from_env(b, given)
     assert "secret" not in repr(whatsapp.Account("secret", "secret", "secret", "g", {}))
+
+
+def test_one_bad_call_notice_does_not_hide_a_good_one():
+    import json
+
+    good = {"id": "wacid.1", "event": "terminate", "timestamp": "5"}
+    bad = [{"id": 7, "event": "connect"}, "text", {"id": "wacid.2", "event": "connect", "timestamp": "nan", "session": {"sdp": "m=audio"}}, {"event": "x"}]
+    raw = json.dumps({"entry": [{"changes": [{"field": "calls", "value": {"metadata": {"phone_number_id": "1"}, "calls": [*bad, good]}}, {"field": "calls", "value": {}}]}]})
+    assert [c["id"] for _, c in whatsapp._calls(raw.encode())] == ["wacid.1"] and whatsapp._calls(b"[" * 100000) == []

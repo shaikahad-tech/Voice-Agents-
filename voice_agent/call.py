@@ -46,7 +46,7 @@ from pipecat.turns.user_turn_strategies import UserTurnStrategies
 from pipecat.workers.runner import WorkerRunner
 
 from voice_agent.config import NUMBER_LINES, Business, Script, Settings, fill
-from voice_agent.desk import DANGER, SAFE, Act, Desk, Do
+from voice_agent.desk import Act, Desk, Do, danger
 from voice_agent.guards import Shorten, asks_recording, offers_secret
 from voice_agent.limits import LlmGate
 from voice_agent.llm import make_llm
@@ -385,6 +385,10 @@ class Call:
         # Bare digits are an answer only if we had just asked for a number.
         asked = self._capture is not None or self._desk is not None and self._desk.wants is not None
         self.heard = redact(" ".join((text or "").split()), asked=asked)
+        if self._desk and danger(self.heard):  # before anything else, also in the middle of a number
+            self._capture = None
+            self._close_keypad()
+            return await self._ask_desk()
         if self._capture:
             self._empties = 0
             complete = self._capture.step is Step.RETRY and self._whole_number(text)
@@ -405,8 +409,6 @@ class Call:
             return self._reply_with("secret_offered")
         if "secret_offered" in self.script.lines and REMOVED in self.heard and not found:
             return self._reply_with("which_number" if "which_number" in self.script.lines else "secret_offered")
-        if self._desk and DANGER.search(self.heard) and not SAFE.search(self.heard):
-            return await self._ask_desk()
         if "recording_answer" in self.script.lines and not found and asks_recording(self.heard):
             return self._reply_with("recording_answer")
         if found:
@@ -415,7 +417,7 @@ class Call:
             self._start_capture(found)
             return False
         if self._desk:
-            return await self._ask_desk()
+            return await self._ask_desk(damaged=gap)
         self._answer(self.heard)
         return True
 
@@ -425,17 +427,17 @@ class Call:
             self._filled = True
             await self._mouth.fill("lookup_wait")
 
-    async def _ask_desk(self, got=None) -> bool:
+    async def _ask_desk(self, got=None, damaged=False) -> bool:
         """got: the numbers just confirmed. True sends the turn to the LLM."""
         heard, before, self._at_desk = self.heard, self.phase, True
         try:
-            act: Act = await (self._desk.turn(heard) if got is None else self._desk.numbers(heard, got))
+            act: Act = await (self._desk.turn(heard, damaged) if got is None else self._desk.numbers(heard, got))
         finally:
             self._at_desk = False
         self.marks["turn"] = now()  # the reply's own time limit starts here
         if self.phase is not before:
             return False  # the call ended, or ran out of time, during a lookup
-        if act.do is Do.LLM and not self._llm.allow():
+        if act.do is Do.LLM and not self._llm.allow(self.id):
             self.errors.append("the LLM is unavailable")
             act = self._desk.llm_down(heard)
         elif act.do is Do.LLM:

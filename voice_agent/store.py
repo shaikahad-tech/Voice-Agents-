@@ -130,9 +130,13 @@ class Store:
         with self._open() as db:
             return db.execute("SELECT phone, status, due FROM orders WHERE number = ?", (number,)).fetchone()
 
-    def add_attempt(self, number, call_id):
+    def add_attempt(self, number, call_id) -> int:
         with self._write() as db:
-            db.execute("INSERT INTO attempts (order_number, call_id, at) VALUES (?, ?, ?)", (number, call_id, time.time()))
+            return db.execute("INSERT INTO attempts (order_number, call_id, at) VALUES (?, ?, ?)", (number, call_id, time.time())).lastrowid
+
+    def remove_attempt(self, row):
+        with self._write() as db:
+            db.execute("DELETE FROM attempts WHERE id = ?", (row,))
 
     def attempts(self, number: str, call_id: str, since: float) -> tuple[int, int, int]:
         """Failed attempts in this call, on this order number, and in this business, since a time."""

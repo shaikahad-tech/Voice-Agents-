@@ -231,9 +231,34 @@ def figures(text: str) -> set[str]:
     return out
 
 
+KINDS = {w: k for k, ws in {"money": "rupee rupees rs", "percent": "percent", "minute": "minute minutes", "hour": "hour hours", "day": "day days", "week": "week weeks",
+                            "month": "month months", "year": "year years", "speed": "mbps", "degree": "degree degrees", "visit": "visit visits"}.items() for w in ws.split()}
+
+
+def measures(text: str) -> set[tuple[str, str]]:
+    """(figure, what it counts) for figures that are followed by a unit: "90 day warranty" is ("90", "day")."""
+    out = set()
+    for m in re.finditer(rf"\b({'|'.join(KINDS)})\b", text.lower()):
+        near = text[: m.start()].split()[-7:]
+        for k in range(len(near)):  # the longest run of number words right before the unit
+            piece = " ".join(near[k:])
+            if (n := figures(piece)) and len(n) == 1 and not re.search(r"[a-z]{2,}", re.sub(rf"\b(?:{'|'.join([*UNITS, *TENS, *SCALE])}|and|working|calendar|business)\b", "", piece.lower())):
+                out.add((next(iter(n)), KINDS[m[1]]))
+                break
+    return out
+
+
 def invented(said: str, *sources: str) -> set[str]:
-    """Figures in a reply that none of its sources hold. "One" is left out: it is mostly just a word, as in "one moment"."""
-    return figures(said) - {"1"} - set().union(*(figures(s) for s in sources))
+    """Figures in a reply that none of its sources hold, or hold only for something else: a 90 day warranty is no 90 rupee visit.
+
+    "One" on its own is left out, because it is mostly just a word, as in "one moment". "One year" is not.
+    """
+    known, counted = set().union(*(figures(s) for s in sources)), set().union(*(measures(s) for s in sources))
+    bad = figures(said) - {"1"} - known
+    for n, kind in measures(said):
+        if (n, kind) not in counted and (n == "1" or any(n == c for c, _ in counted)):
+            bad.add(n)
+    return bad
 
 
 UNKNOWN = 0.7  # in a search, how much a word that the business never uses counts against a match

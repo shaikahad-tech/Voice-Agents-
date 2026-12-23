@@ -118,3 +118,14 @@ def test_a_missing_database_does_not_end_the_call(tmp_path):
         assert "I don't know that" in got[0] and got[1].startswith("Delivery is free above 999")
 
     serve(tmp_path, t, ["what does gift wrapping cost", "what are the delivery charges"], **NEW)
+
+
+def test_danger_is_heard_in_the_middle_of_a_number(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await say(c, 2)
+        got = agents(await rig.records("fixed_line", 2))
+        assert "I heard" in got[0] and "one one two" in got[1]
+
+    serve(tmp_path, t, ["my order number is 457712", "there is smoke coming from the machine"], **NEW)

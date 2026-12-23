@@ -23,11 +23,12 @@ from voice_agent.knowledge import terms
 from voice_agent.store import Passage, Store
 
 MAX_BYTES, MAX_PAGES, MAX_REDIRECTS, WAIT_S = 5_000_000, 200, 3, 10
+NAT64 = ipaddress.ip_network("64:ff9b::/96")  # can stand for any IPv4 address, private ones too
 MAX_PASSAGE = 480  # characters: two of these are about 240 tokens
 SKIP = {"script", "style", "noscript", "template", "svg", "head", "nav", "footer", "form", "iframe"}
 BLOCK = {"p", "div", "li", "tr", "br", "section", "article", "table", "ul", "ol", "dd", "dt", "h1", "h2", "h3", "h4", "h5", "h6"}
 VOID = {"br", "img", "input", "hr", "meta", "link", "source", "wbr", "col", "area", "base", "embed", "track", "param"}
-HIDDEN = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?:\.0+)?\s*(?:;|$)|font-size\s*:\s*0|(?:left|top|text-indent)\s*:\s*-\d{3,}", re.I)
+HIDDEN = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?:\.0+)?\s*(?:;|$)|font-size\s*:\s*[01](?:\.\d+)?(?:px|pt|em|%|\s*(?:;|$))|color\s*:\s*(?:#fff(?:fff)?\b|white|transparent|rgba?\(\s*255\s*,\s*255\s*,\s*255)|(?:left|top|text-indent)\s*:\s*-\d{3,}", re.I)
 
 
 class IngestError(Exception):
@@ -35,13 +36,16 @@ class IngestError(Exception):
 
 
 class _Text(HTMLParser):
+    """shortcut: styles in separate files are not read, so text hidden by one is taken in. planted() still checks it."""
+
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.parts, self._open = [], []
+        self.parts, self._open, self._style, self._hidden = [], [], False, set()
 
     def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        hidden = tag in SKIP or "hidden" in a or a.get("aria-hidden") == "true" or HIDDEN.search(a.get("style") or "")
+        a, self._style = dict(attrs), tag == "style"
+        hidden = tag in SKIP or "hidden" in a or a.get("aria-hidden") == "true" or HIDDEN.search(a.get("style") or "") \
+            or self._hidden & {*(a.get("class") or "").split(), f"#{a.get('id')}"}
         if tag not in VOID:
             self._open.append((tag, bool(hidden) or bool(self._open and self._open[-1][1])))
         if tag in BLOCK:
@@ -56,6 +60,10 @@ class _Text(HTMLParser):
             self.parts.append("\n")
 
     def handle_data(self, data):
+        if self._style:
+            for names, rules in re.findall(r"([^{}]+)\{([^{}]*)\}", data):
+                if HIDDEN.search(rules):
+                    self._hidden |= {n if n[0] == "#" else n[1:] for n in re.findall(r"[.#][\w-]+", names)}
         if not (self._open and self._open[-1][1]):
             self.parts.append(re.sub(r"\s+", " ", data))
 
@@ -94,16 +102,20 @@ def public_address(host: str, port: int) -> str:
         raise IngestError(f"{host} cannot be found") from None
     for a in found:
         ip = ipaddress.ip_address(a.split("%")[0])
-        if not ip.is_global or ip.is_multicast or getattr(ip, "ipv4_mapped", None):
+        if not ip.is_global or ip.is_multicast or getattr(ip, "ipv4_mapped", None) or getattr(ip, "is_site_local", False) or (ip.version == 6 and ip in NAT64):
             raise IngestError(f"{host} is a private or local address")
     return sorted(found, key=lambda a: ":" in a)[0]
 
 
 def _connect(url):
     u = urlsplit(url)
+    try:
+        port = u.port
+    except ValueError:
+        raise IngestError("the address has a wrong port") from None
     if u.scheme not in ("http", "https") or not u.hostname or u.username or u.password:
         raise IngestError("only plain http and https addresses can be read")
-    port = u.port or (443 if u.scheme == "https" else 80)
+    port = port or (443 if u.scheme == "https" else 80)
     sock = socket.create_connection((public_address(u.hostname, port), port), WAIT_S)
     if u.scheme == "https":
         sock = ssl.create_default_context().wrap_socket(sock, server_hostname=u.hostname)

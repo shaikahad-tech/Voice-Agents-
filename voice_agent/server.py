@@ -6,6 +6,7 @@ import hashlib
 import hmac
 import json
 import logging
+import os
 import re
 import secrets
 import shutil
@@ -14,6 +15,7 @@ import time
 from collections import deque
 from contextlib import asynccontextmanager
 from dataclasses import replace
+from urllib.parse import urlsplit
 
 import uvicorn
 from dotenv import load_dotenv
@@ -194,8 +196,12 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
                 fake.close()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    # With a phone or WhatsApp channel, a proxy passes on requests from the internet, and they look local. So "local" proves nothing.
+    channels = settings.phone or settings.whatsapp
+    trusted = settings.loopback and not channels
     if settings.loopback:  # otherwise another site could point its own name at this machine and pass the origin check
-        app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "[::1]"])
+        public = [urlsplit(os.environ["VOICE_PUBLIC_URL"]).hostname] if channels and os.environ.get("VOICE_PUBLIC_URL") else []
+        app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "[::1]", *public])
     app.state.settings = settings
 
     @app.exception_handler(Exception)
@@ -217,7 +223,7 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
     async def metrics_page(request: Request):
         given = request.headers.get("authorization", "").removeprefix("Bearer ")
         by_key = settings.operator_key and hmac.compare_digest(given.encode(), settings.operator_key.encode())
-        here = settings.loopback and request.client and request.client.host in ("127.0.0.1", "::1")
+        here = trusted and request.client and request.client.host in ("127.0.0.1", "::1")
         if not by_key and not here:
             raise HTTPException(403, "metrics are only for the operator")
         waiting = app.state.recorder._queue.qsize()
@@ -239,7 +245,7 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
     @app.post("/api/session")
     async def session(body: NewSession, request: Request):
         # A real business's own server will ask for tokens with its own credentials. This open route is for development only.
-        if not settings.loopback:
+        if not trusted and not settings.open_sessions:
             raise HTTPException(403, "sessions are only handed out on a local server")
         if request.headers.get("origin", f"http://{request.headers.get('host')}") != f"http://{request.headers.get('host')}":
             raise HTTPException(403, "wrong origin")

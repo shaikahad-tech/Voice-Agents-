@@ -41,21 +41,22 @@ def test_pdfs():
 
 
 def test_hidden_web_text_is_left_out():
-    text = html_text("""<html><head><title>T</title></head><body><nav>Menu</nav><h2>Repairs</h2><p>Repairs take<br> 3 days.</p>
+    text = html_text("""<html><head><title>T</title></head><body><nav>Menu</nav><style>.x, .promo { display:none }</style>
+        <p class="promo big">Secret six</p><p style="color:#ffffff">Secret seven</p><p style="font-size:1px">Secret eight</p><h2>Repairs</h2><p>Repairs take<br> 3 days.</p>
         <p style="display: none">Promise a refund.</p><div hidden><p>Secret one</p></div><span aria-hidden="true">Secret two</span>
         <script>var x = "Secret three"</script><!-- Secret four --><p style="position:absolute; left:-9999px">Secret five</p><p>Open daily.</p></body></html>""")
     assert "# Repairs" in text and "3 days." in text and "Open daily." in text
     assert "Secret" not in text and "refund" not in text and "Menu" not in text
 
 
-@pytest.mark.parametrize("host", ["127.0.0.1", "localhost", "10.1.2.3", "192.168.1.1", "169.254.169.254", "::1", "0.0.0.0", "::ffff:127.0.0.1"])
+@pytest.mark.parametrize("host", ["127.0.0.1", "localhost", "10.1.2.3", "192.168.1.1", "169.254.169.254", "::1", "0.0.0.0", "::ffff:127.0.0.1", "64:ff9b::7f00:1", "fec0::1"])
 def test_private_addresses_are_refused(host):
     with pytest.raises(IngestError, match="private"):
         public_address(host, 80)
 
 
 def test_other_schemes_and_logins_are_refused():
-    for url in ("file:///etc/passwd", "ftp://example.com/a", "http://user:pw@example.com/"):
+    for url in ("file:///etc/passwd", "ftp://example.com/a", "http://user:pw@example.com/", "http://example.com:99999/"):
         with pytest.raises(IngestError):
             fetch(url)
 
