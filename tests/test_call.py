@@ -178,7 +178,7 @@ def test_secrets_reach_neither_the_llm_nor_the_records(tmp_path, capfd):
     assert "482913" not in logs and "45771" not in logs and "How else can I help" not in logs
 
 
-def test_the_opening_cannot_be_talked_over_and_neither_can_a_reply(tmp_path):
+def test_without_interruptions_nothing_can_be_talked_over(tmp_path):
     async def t(rig):
         await rig.llm(reply="This is a long reply that goes on for a good while so that the caller can talk over all of it. " * 2)
         async with Caller(rig.base, "tarangini") as c:
@@ -195,7 +195,7 @@ def test_the_opening_cannot_be_talked_over_and_neither_can_a_reply(tmp_path):
         assert len(await rig.seen()) == 1
         assert [r["caller"] for r in await rig.records("reply")] == ["first"]
 
-    serve(tmp_path, t, ["first", "second"])
+    serve(tmp_path, t, ["first", "second"], interruptions=False)
 
 
 def test_hanging_up_during_the_opening_is_recorded_as_incomplete(tmp_path):
@@ -386,7 +386,8 @@ def test_a_pause_inside_a_number_does_not_end_it(tmp_path):
         rows = await rig.records("fixed_line")
         assert len(rows) == 1 and rows[0]["caller"].endswith("seven seven one two") and "four five seven" in rows[0]["agent"]
 
-    serve(tmp_path, t, [["my order number is four five", "my order number is four five seven seven one two"]])
+    half = "my order number is four five"  # the engine hears the rest only once it has been said
+    serve(tmp_path, t, [[half, half, half + " seven seven one two"]])
 
 
 def test_a_lost_word_beside_the_number_never_confirms_it(tmp_path):
@@ -416,7 +417,7 @@ def test_sound_from_before_the_agent_stopped_is_not_an_answer():
         dropped = []
         turn = TurnText()
         turn.add("")
-        c = SimpleNamespace(phase=Phase.LISTENING, speech_ended_at=10.0, _listening_since=10.1,
+        c = SimpleNamespace(phase=Phase.LISTENING, _stopping=None, _carry="", speech_ended_at=10.0, _listening_since=10.1,
                             _stt=SimpleNamespace(turn=turn, next_turn=lambda: dropped.append(1)))
         context = SimpleNamespace(get_messages=lambda: [], set_messages=lambda m: None)
         assert await Call.take_turn(c, context) is False and dropped == [1]  # it would fail on _begin() if it went any further

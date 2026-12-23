@@ -74,6 +74,7 @@ class Settings:
     operator_key: str = field(default="", repr=False)  # opens /metrics from another machine
     phone: bool = False  # Plivo. UNVERIFIED: see docs/channels.md
     whatsapp: bool = False  # WhatsApp Business Calling. UNVERIFIED: see docs/channels.md
+    interruptions: bool = True  # off: the caller is not heard while the agent speaks, as in phase 1
     record_audio: bool = False
     max_call_s: int = 600
     warn_before_s: int = 60
@@ -90,7 +91,7 @@ class Settings:
                            ("PROMPT_VERSION", str), ("OPENING_VERSION", str), ("MAX_CALL_S", int), ("WARN_BEFORE_S", int),
                            ("DRAIN_S", int), ("KEEP_DAYS", int),
                            ("TOKENS_PER_MINUTE", int), ("RECORDS", Path), ("DATA", Path),
-                           ("LLM_LIMITS", str), ("SAFE_CALLS", int), ("PHONE", _on), ("WHATSAPP", _on)):
+                           ("LLM_LIMITS", str), ("SAFE_CALLS", int), ("PHONE", _on), ("WHATSAPP", _on), ("INTERRUPTIONS", _on)):
             if raw := env.get(f"VOICE_{name}"):
                 try:
                     kw[name.lower()] = cast(raw)

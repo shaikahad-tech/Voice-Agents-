@@ -216,6 +216,10 @@ class Desk:
     def _drop(self):
         self.need, self.guide, self._pending, self._unclear = None, None, None, False
 
+    def again(self) -> Act | None:
+        """The question that is waiting for an answer, to be asked once more."""
+        return self._ask_again(self.need) if self.need and self.need is not Need.STEP else None
+
     def gave_up(self):
         """A number could not be captured. The caller has just been told that a person can help."""
         self._drop()
