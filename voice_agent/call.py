@@ -18,6 +18,7 @@ from pipecat.frames.frames import (
     ErrorFrame,
     Frame,
     InputAudioRawFrame,
+    InputDTMFFrame,
     InterruptionFrame,
     LLMContextFrame,
     LLMFullResponseEndFrame,
@@ -69,10 +70,12 @@ DIGITS_S = 20.0  # the longest wait for a number to be finished, if the line nev
 OVERTIME_S = 15.0  # past the time limit, a call that never pauses is cut off
 GROUP_PAUSE_S = 0.25  # between groups of digits, so a caller can follow them
 # Lines the LLM never sees.
-PRIVATE = {"order_status", "order_status_no_day", "ticket_done", "callback_phone", "callback_choice", "callback_confirm", "callback_done"}
+PRIVATE = {"order_status", "order_status_no_day", "ticket_done", "callback_phone", "callback_choice", "callback_confirm", "callback_done",
+           "keypad_open_phone", "keypad_wrong_phone"}
 REFERENCE = "<reference>"
 KEYPAD_SHOWN_S = 1.2  # the page must confirm the keypad is on screen; the line that announces it waits for that
 KEYPAD_S = 60.0  # finding a bill and typing ten digits
+KEY_GAP_S = 5.0  # this long after the last phone key, the number counts as finished without a hash
 KEYPAD_TRIES = 3  # entries of the wrong length before giving up
 SPEECH_GONE_S = 6.0  # no worker of a kind for this long: stop trying to talk
 OPENING_S = 5.0  # an opening that has not started by now cannot be played
@@ -175,6 +178,9 @@ class Gate(FrameProcessor):
                 return
         elif isinstance(frame, ErrorFrame) and direction is FrameDirection.UPSTREAM:
             call.failed(frame.error)
+        elif isinstance(frame, InputDTMFFrame):
+            call.key(frame.button.value)
+            return  # goes no further, so that no key is ever logged or read as text
         elif isinstance(frame, VADUserStoppedSpeakingFrame):
             call.speech_ended_at = now() - frame.stop_secs
             call.caller_speaking = False
@@ -260,8 +266,11 @@ class ReplyText(FrameProcessor):
 class Call:
     def __init__(self, call_id: str, channel: str, business: Business, script: Script, audio: dict[str, bytes],
                  settings: Settings, pool: SpeechPool, recorder: Recorder, costs: Costs, show=None, desk: Desk | None = None,
-                 gate: LlmGate | None = None, busy=False):
-        """show(message) sends a small message to the caller's screen, and says whether it could. Without it there is no keypad."""
+                 gate: LlmGate | None = None, busy=False, keys=False):
+        """show(message) sends a small message to the caller's screen, and says whether it could. Without it there is no keypad.
+
+        busy: plays recorded lines and takes keys, nothing else. keys: the caller has phone keys, which arrive as InputDTMFFrame, and no screen."""
+        self._phone_keys, self._typed, self._typed_at = keys, "", 0.0
         self._busy, self._keys_only, self._llm, self._asked_llm, self._speech_seen = busy, False, gate or LlmGate(), False, now()
         self.id, self.channel, self.business, self.script, self.audio = call_id, channel, business, script, audio
         self.settings, self._recorder, self._costs = settings, recorder, costs
@@ -272,7 +281,7 @@ class Call:
         self._turns, self._empties, self._line, self._line_begun = 0, 0, "", False
         self._tasks: list[asyncio.Task] = []
         self._worker, self._ended_early = None, None
-        self._show, self._capture, self.keypad = show, None, None
+        self._show, self._capture, self.keypad = (lambda _: True) if keys else show, None, None
         self._finishing = False  # waiting for the rest of a number
         self.filling = False  # a filler is on its way or playing
         self._listening_since = 0.0  # when the agent last fell silent
@@ -502,9 +511,12 @@ class Call:
             self.keypad = Keypad(secrets.token_hex(8), now())
             if not self._show({"type": "keypad", "open": True, "id": self.keypad.id, "kind": c.kind.value}):
                 self._keypad_failed("the page cannot be reached")
+            elif self._phone_keys:
+                self.keypad_shown(self.keypad.id)
             # Otherwise the line waits until the page says that the keypad is on screen.
         elif say:
-            self.say(say.value, tuple(groups(c.kind, c.number)) if say is Say.CHECK else ())
+            name = "keypad_open_phone" if say is Say.KEYPAD and self._phone_keys else say.value
+            self.say(name, tuple(groups(c.kind, c.number)) if say is Say.CHECK else ())
 
     def _number_done(self, gave_up=False):
         c, self._capture = self._capture, None
@@ -565,7 +577,9 @@ class Call:
         if not self.keypad.shown:
             self.keypad.shown = True
             self._begin()
-            self.say("callback_keys_screen" if self._keys_only else Say.KEYPAD.value)
+            names = ("callback_keys_screen", "callback_keys_phone") if self._keys_only else (Say.KEYPAD.value, "keypad_open_phone")
+            self._typed = ""
+            self.say(names[self._phone_keys])
         return True
 
     def keypad_digits(self, opening: str, digits: str) -> str:
@@ -614,6 +628,27 @@ class Call:
         self.phase = Phase.LISTENING
         if not self._show or not self._show({"type": "keypad", "open": True, "id": self.keypad.id, "kind": "phone"}):
             self._end_keys("callback_no_keys")
+        elif self._phone_keys:
+            self.keypad_shown(self.keypad.id)
+
+    def key(self, button: str):
+        """A phone key. Counts only while the keypad is open: people type card numbers and OTPs by habit."""
+        if not self.keypad or not self.keypad.shown:
+            return
+        self._typed_at = now()
+        if button == "#":
+            self._keys_done()
+        elif button == "*":
+            self._typed = ""
+        elif button.isdigit() and len(self._typed) < 14:
+            self._typed += button
+
+    def _keys_done(self):
+        typed, self._typed = self._typed, ""
+        if typed and self.keypad_digits(self.keypad.id, typed) == "wrong":
+            self.keypad.asked_at = now()
+            self._begin()
+            self.say("callback_keys_wrong" if self._keys_only else "keypad_wrong_phone")
 
     def _end_keys(self, line):
         self._close_keypad()
@@ -672,6 +707,8 @@ class Call:
                     self.say("llm_failed")
             elif self.keypad and not self.keypad.shown and t - self.keypad.asked_at > KEYPAD_SHOWN_S:
                 self._keypad_failed("the page did not show it")
+            elif self._typed and t - self._typed_at > KEY_GAP_S:
+                self._keys_done()
             elif self.keypad and self.phase is Phase.LISTENING and t - self.keypad.asked_at > KEYPAD_S:
                 self._keypad_failed("nothing was entered")
             elif self.phase is Phase.LISTENING and not self.caller_speaking:

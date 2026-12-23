@@ -26,7 +26,9 @@ from pipecat.transports.smallwebrtc.transport import SmallWebRTCTransport
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from voice_agent import phone, whatsapp
 from voice_agent.call import Call
+from voice_agent.channel import Host
 from voice_agent.config import ROOT, ConfigError, Settings, load_businesses, load_script
 from voice_agent.desk import Desk
 from voice_agent.limits import Admission, LlmGate, safe_calls
@@ -282,11 +284,17 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
             return True
 
         transport = SmallWebRTCTransport(webrtc_connection=connection, params=TransportParams(audio_in_enabled=True, audio_out_enabled=True))
+        call = launch(business_id, call_id, "web", transport, place, show=show, after=connection.disconnect)
+        call.connection = connection
+        return {"sdp": answer["sdp"], "type": answer["type"]}
+
+    def launch(business_id, call_id, channel, transport, place, show=None, keys=False, after=None) -> Call:
+        """Start a call that has a place, on any channel. after() runs once it is over. The place is given back however it ends."""
         b, script = businesses[business_id], scripts[business_id]
         desk = script.has_desk and Desk(call_id, stores[b.id], approved[b.id], b.facts, script.lines, script.topics, script.statuses,
                                         b.hours, b.closed)
-        call = Call(call_id, "web", b, script, app.state.audio[business_id], app.state.cfg, app.state.pool,
-                    app.state.recorder, costs, show=show, desk=desk or None, gate=gate, busy=place.busy)
+        call = Call(call_id, channel, b, script, app.state.audio[business_id], app.state.cfg, app.state.pool,
+                    app.state.recorder, costs, show=show, desk=desk or None, gate=gate, busy=place.busy, keys=keys)
 
         async def run():
             try:
@@ -296,11 +304,11 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
             finally:
                 calls.pop(call_id, None)
                 place.release()
-                await connection.disconnect()  # a call hung up before it began never reaches Pipecat's own clean-up
+                if after:
+                    await after()  # a call hung up before it began never reaches Pipecat's own clean-up
 
-        call.connection = connection
         calls[call_id] = call, asyncio.create_task(run(), name=f"call-{call_id}")
-        return {"sdp": answer["sdp"], "type": answer["type"]}
+        return call
 
     @app.post("/api/keypad")
     async def keypad(body: KeypadInput):
@@ -323,6 +331,11 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
             await calls[call_id][0].cancel()
         return {}
 
+    server = Host(launch, admission, businesses, calls, lambda: state["draining"], metrics, app.state)
+    if settings.phone:
+        phone.add(app, server, phone.Account.from_env(businesses))
+    if settings.whatsapp:
+        whatsapp.add(app, server, whatsapp.Account.from_env(businesses))
     return app
 
 

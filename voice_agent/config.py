@@ -39,10 +39,18 @@ class Business:
     guides: tuple[Guide, ...] = ()
     hours: tuple[int, int] = (10, 19)  # for callbacks, India time
     closed: tuple[str, ...] = ()
+    phone: str = ""  # the number customers call, digits with country code
+    whatsapp: str = ""  # WhatsApp's phone number ID
 
     @property
     def approved(self) -> Approved:
         return Approved(self.answers, self.guides, self.facts)
+
+
+def _on(raw: str) -> bool:
+    if raw.lower() not in ("on", "off"):
+        raise ValueError(raw)
+    return raw.lower() == "on"
 
 
 @dataclass(frozen=True)
@@ -63,6 +71,8 @@ class Settings:
     llm_limits: str = "10,100,8000,200000"  # Groq's free tier: requests a minute and a day, tokens a minute and a day. 0 means no limit
     safe_calls: int = 0  # for tests: overrides the measured capacity
     operator_key: str = field(default="", repr=False)  # opens /metrics from another machine
+    phone: bool = False  # Plivo. UNVERIFIED: see docs/channels.md
+    whatsapp: bool = False  # WhatsApp Business Calling. UNVERIFIED: see docs/channels.md
     record_audio: bool = False
     max_call_s: int = 600
     warn_before_s: int = 60
@@ -76,7 +86,8 @@ class Settings:
         kw = {}
         for name, cast in (("HOST", str), ("PORT", int), ("LLM", str), ("LLM_MODEL", str), ("LLM_REASONING", str), ("SPEECH", str),
                            ("PROMPT_VERSION", str), ("OPENING_VERSION", str), ("MAX_CALL_S", int), ("WARN_BEFORE_S", int), ("DRAIN_S", int),
-                           ("TOKENS_PER_MINUTE", int), ("RECORDS", Path), ("DATA", Path), ("LLM_LIMITS", str), ("SAFE_CALLS", int)):
+                           ("TOKENS_PER_MINUTE", int), ("RECORDS", Path), ("DATA", Path),
+                           ("LLM_LIMITS", str), ("SAFE_CALLS", int), ("PHONE", _on), ("WHATSAPP", _on)):
             if raw := env.get(f"VOICE_{name}"):
                 try:
                     kw[name.lower()] = cast(raw)
@@ -132,7 +143,10 @@ def _extras(file, data) -> dict:
     ids = [x.id for x in (*answers, *guides)]
     if len(set(ids)) != len(ids) or not all(x.ask for x in (*answers, *guides)) or not all(g.steps for g in guides):
         raise ConfigError(f"{file}: every answer and guide needs its own id, a way of asking, and guides need steps")
-    return {"answers": answers, "guides": guides, "hours": hours, "closed": closed}
+    phone, whatsapp = str(data.pop("phone", "")), str(data.pop("whatsapp", ""))
+    if not re.fullmatch(r"(?:\d{10,15})?", phone) or not re.fullmatch(r"\d*", whatsapp):
+        raise ConfigError(f"{file}: phone and whatsapp must be digits only, phone with its country code")
+    return {"phone": phone, "whatsapp": whatsapp, "answers": answers, "guides": guides, "hours": hours, "closed": closed}
 
 
 def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
