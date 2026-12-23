@@ -69,6 +69,11 @@ class PoolSTT(STTService):
         self._stream.feed(audio)
         yield None
 
+    async def _handle_vad_user_started_speaking(self, frame):
+        await super()._handle_vad_user_started_speaking(frame)
+        if not self._deaf:
+            self._stream.speech_started()
+
     async def _handle_vad_user_stopped_speaking(self, frame: VADUserStoppedSpeakingFrame):
         await super()._handle_vad_user_stopped_speaking(frame)
         self.ended_at = time.monotonic() - frame.stop_secs

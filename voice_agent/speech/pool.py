@@ -310,6 +310,9 @@ class SttStream:
         self.dropped = 0  # bytes dropped over the whole call
         pool._streams[self._sid] = self
 
+    def speech_started(self) -> None:
+        """Voice detection fired. The local engine hears everything anyway."""
+
     def feed(self, pcm16k: bytes) -> None:
         self._buffer += pcm16k
         while len(self._buffer) >= CHUNK:

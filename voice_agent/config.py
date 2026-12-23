@@ -66,7 +66,9 @@ class Settings:
     llm_reasoning: str = "low"
     llm_url: str = ""  # filled in for the local fake
     llm_key: str = field(default="", repr=False)
-    speech: str = "measured"  # the models chosen in P0.2, or "fake"
+    speech: str = "measured"  # the local models chosen in P0.2, "sarvam" (paid), or "fake"
+    speech_key: str = field(default="", repr=False)
+    speech_daily_rupees: float = 50.0  # Sarvam only: beyond this, new calls are told that the lines are busy
     prompt_version: str = "v4"
     opening_version: str = "v8"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
     llm_limits: str = "10,100,8000,200000"  # Groq's free tier: requests a minute and a day, tokens a minute and a day. 0 means no limit
@@ -92,7 +94,8 @@ class Settings:
                            ("PROMPT_VERSION", str), ("OPENING_VERSION", str), ("MAX_CALL_S", int), ("WARN_BEFORE_S", int),
                            ("DRAIN_S", int), ("KEEP_DAYS", int),
                            ("TOKENS_PER_MINUTE", int), ("RECORDS", Path), ("DATA", Path),
-                           ("LLM_LIMITS", str), ("SAFE_CALLS", int), ("PHONE", _on), ("WHATSAPP", _on), ("INTERRUPTIONS", _on)):
+                           ("LLM_LIMITS", str), ("SAFE_CALLS", int),
+                           ("SPEECH_DAILY_RUPEES", float), ("PHONE", _on), ("WHATSAPP", _on), ("INTERRUPTIONS", _on)):
             if raw := env.get(f"VOICE_{name}"):
                 try:
                     kw[name.lower()] = cast(raw)
@@ -106,15 +109,17 @@ class Settings:
             if len(key) < 24:
                 raise ConfigError("VOICE_OPERATOR_KEY must be at least 24 characters")
             kw["operator_key"] = key
-        s = cls(**kw, llm_key=env.get("GROQ_API_KEY", ""))
+        s = cls(**kw, llm_key=env.get("GROQ_API_KEY", ""), speech_key=env.get("SARVAM_API_KEY", ""))
         if s.llm not in ("fake", "groq"):
             raise ConfigError(f"VOICE_LLM must be fake or groq, not {s.llm!r}")
         if s.llm == "groq" and not s.llm_key:
             raise ConfigError("VOICE_LLM is groq but GROQ_API_KEY is empty")
         if not re.fullmatch(r"\d+,\d+,\d+,\d+", s.llm_limits):
             raise ConfigError("VOICE_LLM_LIMITS must be four whole numbers separated by commas")
-        if s.speech not in ("measured", "fake"):
-            raise ConfigError(f"VOICE_SPEECH must be measured or fake, not {s.speech!r}")
+        if s.speech not in ("measured", "sarvam", "fake"):
+            raise ConfigError(f"VOICE_SPEECH must be measured, sarvam or fake, not {s.speech!r}")
+        if s.speech == "sarvam" and not s.speech_key:
+            raise ConfigError("VOICE_SPEECH is sarvam but SARVAM_API_KEY is empty")
         if s.keep_days < 1:
             raise ConfigError("VOICE_KEEP_DAYS must be at least 1")
         if not 0 < s.warn_before_s < s.max_call_s:

@@ -40,6 +40,7 @@ from voice_agent.metrics import Metrics
 from voice_agent.metrics import page as metrics_html
 from voice_agent.numbers import SAY
 from voice_agent.record import Costs, Recorder
+from voice_agent.speech import sarvam
 from voice_agent.speech.pool import OUT_RATE, SpeechConfig, SpeechPool
 from voice_agent.store import Store, Unavailable
 
@@ -152,7 +153,13 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
     stores = {b: Store(b, settings.data) for b in businesses}
     approved = {b.id: b.approved for b in businesses.values()}
     costs = Costs(ROOT / "cost/prices.toml", settings.llm_model)
-    speech = speech or SpeechConfig() if settings.speech == "fake" else SpeechConfig.from_capacity(ROOT / "bench/results/capacity.json")
+    paid = settings.speech == "sarvam"
+    if paid:
+        speech = SpeechConfig(stt="sarvam", tts=f"sarvam {sarvam.TTS_MODEL}", voice=sarvam.VOICE)
+    elif settings.speech == "fake":
+        speech = speech or SpeechConfig()
+    else:
+        speech = SpeechConfig.from_capacity(ROOT / "bench/results/capacity.json")
     tokens = Tokens(settings.session_secret, settings.token_seconds, settings.tokens_per_minute)
     safe, why = (settings.safe_calls or 100, "") if settings.speech == "fake" else safe_calls(ROOT / "bench/results/capacity.json")
     admission = Admission(settings.safe_calls or safe)
@@ -188,7 +195,8 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
         if settings.llm == "fake":
             fake = await asyncio.to_thread(FakeLlm)
             cfg = replace(settings, llm_url=fake.url)
-        pool = await SpeechPool.start(speech)
+        pool = (await sarvam.SarvamPool.start(settings.speech_key, settings.speech_daily_rupees, ROOT / "cost/prices.toml") if paid
+                else await SpeechPool.start(speech))
         recorder = Recorder(settings.records, metrics.turn, settings.keep_days)
         for s in stores.values():
             await asyncio.to_thread(s.setup)
@@ -253,6 +261,8 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
                     "refused since start": admission.refused, "LLM breaker": gate.state, "LLM breaker opened": gate.trips,
                     "turns answered without the LLM because of limits or failure": gate.turned_away,
                     "speech workers": {k: f"{up} of {of}" for k, (up, of) in app.state.pool.ready().items()}, "records waiting": waiting,
+                    **({"rupees spent on Sarvam today, estimate": f"{app.state.pool.spent:.2f} of {settings.speech_daily_rupees:.0f}"}
+                       if paid else {}),
                     "records dropped": app.state.recorder.dropped, "disk free": f"{shutil.disk_usage(ROOT).free / 1e9:.1f} GB",
                     "figures are": "SIMULATED: stand-in LLM" if settings.llm == "fake" else "from the real LLM"},
             "Alerts now": metrics.alerts.active, "Time to the reply, last 15 minutes": metrics.latency(),
@@ -280,6 +290,9 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
         if state["draining"]:
             raise HTTPException(503, "not ready for calls")
         tokens.use(call_id)
+        if paid and not app.state.pool.may_start:
+            metrics.alerts.once("speech budget", "the daily limit is reached, or the credit is gone")
+            raise HTTPException(503, "all our lines are busy, please try again later")
         place = admission.take(business_id)
         if place and place.busy and not scripts[business_id].takes_keys:
             place.release()
