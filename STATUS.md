@@ -25,20 +25,18 @@ Built ahead of phase 2 at the user's request not to wait. SIMULATED unless marke
 - LIVE, gpt-oss-20b: 10 of 11 document questions right, 7 requests; the miss was search, since improved and not rerun. Full 31-scenario suite with system.v4: NOT RUN. Live web calls: NOT RUN. Groq's 100 free requests for 2026-12-23 are used up.
 - NOT RUN: routing by code against LLM tool calls, real callers, how misheard words affect routing and search, and the Acceptor's and Red Team's checks.
 
-## Resume here (2026-12-23, stopped by the usage limit)
+## Where things stand (2026-12-23)
 
-Newest work: branch `work/phase1-fixes`, which contains `work/safety-guards` (phases 3 to 6). Neither is merged into `build/voice-agent`.
+Everything is on `main`. **Not ready for real callers.**
 
-Acceptor on 3c147ef: P1.1 ACCEPT; P0.2, P0.3, P1.2 and P1.3 REJECT.
-
-1. Misheard OTP stored and read aloud: fixed (decision 59). Still to do: real calls, and the number gate on a new seed.
-2. Slow caller cut off at a 0.95 s pause: fixed with a call test. Still to do: real calls.
-3. Test audio missing from git: fixed.
-4. P0.2: capacity of four speech models NOT RUN. Run them, or log a decision that drops the requirement.
-5. P0.3: the report must say UNKNOWN for a rented server's all-in cost. Not done.
-6. Then: Acceptor again, Red Team on phases 3 to 6 (stopped before it reported), phase 2, soak test, live web calls when Groq's limit resets.
-
-Smaller corrections: "One moment" was needed in 17 of 100 turns, not 9%; P1.2 needs a latency evidence file; recheck one 2.34 s silence.
+- Acceptor, second review by reading: P0.2 and P1.1 ACCEPT. P0.3, P1.2 and P1.3 ACCEPT ON CONDITION. Phases 2 to 6 are not reviewed by the Acceptor.
+- Still needed for phase 1: the number gate on seed 731904 (moving to Kaggle), 3 real-speech calls, and a latency file.
+- Red Team, first attack on phases 3 to 6: 1 critical and 7 high findings, fixed (decision 62), not attacked again.
+- Phase 2: interruptions, silence, "hold on" and "say that again" work with stand-in speech. Preparing replies early is not built, so SPEC 8's latency is still missed.
+- Phone and WhatsApp have met only stand-ins. Live transfer is not built.
+- Full suite: 787 tests passed on e92b9c9. Later commits ran only the affected tests.
+- With callers who miss 5% of wrong read-backs, seed 219403 failed in 3 of 4 cells. That run is a reported risk, not the gate.
+- NOT RUN: soak test, live web calls placed by the team, the 31 LLM scenarios with system.v4, real callers.
 
 ## Work packages
 

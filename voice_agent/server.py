@@ -127,7 +127,9 @@ async def _spoken(pool, text, speech, folder) -> bytes:
 
 
 async def _render(pool, script, business, speech, folder) -> dict[str, bytes]:
-    """Every line that never changes. Holds only the business's own words, never a caller's or the LLM's. Lines with fields other than digits are made during the call."""
+    """Every line that never changes. Holds only the business's own words, never a caller's or the LLM's.
+
+    Lines with fields other than digits are made during the call."""
     texts = {"opening": script.opening, **{k: v for k, v in script.lines.items() if k == "number_check" or "{" not in v}}
     if script.has_desk:
         texts |= {f"answer:{a.id}": a.say for a in business.answers}
