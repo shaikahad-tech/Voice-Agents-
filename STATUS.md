@@ -7,7 +7,7 @@ What remains, in order:
 1. The all-in cost, at the macOS capacity of 9 calls. Linux capacity: NOT RUN to a result. The user dropped it on 2026-12-23 (decision 48).
 2. Latency on the current code, a few real calls.
 3. Acceptor verdicts on P0.2, P0.3, P1.1, P1.2 and P1.3. None given yet.
-4. Everything with the real LLM: the first scenario run is under way. Live web calls: NOT RUN.
+4. Everything with the real LLM: first scenario run, LIVE, prompt v1: 24 of 31 passed, 3 of the 7 failures are safety ones, so v1 is not fit to ship. First word p50 464 ms, p95 814 ms. Live web calls: NOT RUN.
 5. Capacity of the speech models that decision 26 ruled out: NOT RUN. It cannot change the choice.
 
 Tests on real calls are kept to 5 calls each, at the user's request.
@@ -21,7 +21,7 @@ Result labels: LIVE (real services), SIMULATED (synthetic audio, fake providers,
 | P0.0 | Repo, spec, skills check | done | 18/18 skills and 2/2 agents present |
 | P0.1 | Prices, limits, licences | done, not separately accepted | `cost/prices.toml`, `docs/licences.md` |
 | P0.2 | Speech benchmark | speech to text and voice chosen; 9 safe calls on macOS; Linux dropped by the user | nemotron-560ms and pocket-native. `docs/evidence/p0.2-speech-benchmark.md` |
-| P0.3 | Cost model | built | Variable cost within limits on every channel. All-in within limits at the macOS capacity of 9; UNKNOWN on a rented server |
+| P0.3 | Cost model | built | Variable cost within limits on every channel. All-in within limits only if a rented server (the model prices an OVH VPS) handles the 9 calls the Mac does, which is NOT RUN. Hosting on the Mac has no server rent, and is not modelled |
 | P1.1 | Speech workers | built, reviewed by reading, fixes made | Fake-engine tests pass. Real-engine checks by the Acceptor NOT RUN |
 | P1.2 | Web call | built, reviewed by reading, fixes made | Real speech works over WebRTC with the fake LLM. SPEC 8 latency targets missed in an earlier run |
 | P1.3 | Spoken numbers | built, reviewed by reading, fixes made | `docs/evidence/p1.3-spoken-numbers.md`, SIMULATED. Gate passed on new seeds 640281 and 772903, after failing on 905518 and 318264 (decision 46). Real calls with a forced retry: 4 of 5; normal: 5 of 5 |

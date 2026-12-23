@@ -35,7 +35,8 @@ Phone ──WebSocket─┘        │ queues of audio and text
 ```python
 class SttStream(Protocol):                      # one per call
     def feed(self, pcm16k: bytes) -> None: ...  # never blocks; drops and counts when the queue is full
-    async def finish(self) -> str: ...          # final text for the turn; raises SpeechLost if audio was dropped or the worker died
+    async def so_far(self) -> str: ...          # the turn's text up to now, read at each pause, before Smart Turn decides; raises SpeechLost
+    def next_turn(self) -> None: ...            # start a fresh turn; one recogniser stream per turn (decision 31)
     async def close(self) -> None: ...
 
 class Speech(Protocol):                         # one per server
