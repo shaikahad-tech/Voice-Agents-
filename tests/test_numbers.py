@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from voice_agent.numbers import Capture, Format, Kind, Say, Step, answer, find, groups, spoken, wanted, without_numbers
+from voice_agent.numbers import Capture, Format, Kind, Say, Step, answer, counted, find, groups, guessed, spoken, wanted, without_numbers
 
 
 @pytest.mark.parametrize("text,digits", [
@@ -292,3 +292,41 @@ def test_no_sequence_of_replies_accepts_a_number_nobody_confirmed():
             if c.step is Step.DONE:
                 assert r == "4321" and before == "4321"  # only by repeating what had just been read back
                 break
+
+
+# Heard on Kaggle, seed 731904: "order" misheard and one digit of eleven lost, so the rest looks like a phone number.
+def test_an_order_number_that_looked_like_a_phone_number_can_still_be_given():
+    for keyed in (False, True):
+        text = "It is odd a number six six five nine eight nine seven two seven one"
+        ((kind, h),) = wanted(text)
+        c = Capture(kind, Format(), True, guessed=guessed(kind, text))
+        assert c.start(h) is Say.CHECK and c.turn("No, that's wrong") is Say.RETRY
+        if keyed:
+            assert c.turn("mumble") is Say.KEYPAD and c.keys("66659897271")
+        else:
+            assert c.turn("six six six five nine eight nine seven two seven one") is Say.CHECK
+            c.turn("yes")
+        assert (c.step, c.kind, c.number) == (Step.DONE, Kind.ORDER, "66659897271")
+
+
+def test_a_guessed_phone_number_stays_one_unless_it_is_too_long():
+    c = Capture(Kind.PHONE, Format(), True, guessed=True)
+    c.start(find("98450 12345")[0])
+    c.turn("no")
+    assert c.turn("9845 01234") is Say.KEYPAD and c.kind is Kind.PHONE  # a digit short is not an order number
+    assert not c.keys("984501234") and c.keys("9845012345") and c.kind is Kind.PHONE
+    assert not guessed(Kind.PHONE, "my phone number is 98450 12345")
+    c = Capture(Kind.PHONE, Format(7, 7), True, guessed=True)  # this business has no order number that long
+    assert c.start(find("98450123456")[0]) is Say.WRONG_LENGTH and c.kind is Kind.PHONE
+
+
+@pytest.mark.parametrize("name", ["Oder", "odor", "Odder", "Deodor", "Peodor"])
+def test_a_misheard_order_id_is_still_an_order_id(name):
+    assert wanted(f"The {name} ID is 9130706023")[0][0] is Kind.ORDER
+    assert wanted(f"{name} ID is [removed]") == [(Kind.ORDER, None)]
+    assert wanted("there is a bad odor, reach me on 98450 12345")[0][0] is Kind.PHONE
+
+
+def test_records_keep_how_many_digits_were_heard_and_not_which():
+    assert counted("no it's 98450 12346") == "no it's [10 digits]"
+    assert counted("six six five nine") == "[4 digits]" and counted("yes that's right") == "yes that's right"

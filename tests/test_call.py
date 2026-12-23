@@ -6,15 +6,17 @@ import os
 import signal
 import socket
 import time
+from dataclasses import replace
 
 import httpx
 import pytest
 import uvicorn
 
 from tools.caller import Caller, clip, now
-from voice_agent.config import Settings
+from voice_agent.config import Settings, load_businesses
 from voice_agent.server import create_app, quiet_logs
 from voice_agent.speech.pool import SpeechConfig
+from voice_agent.store import Store
 
 SPEECH = clip("tests/data/speech_cc0.wav")
 quiet_logs()
@@ -305,10 +307,33 @@ def test_a_number_is_read_back_and_only_the_confirmed_one_reaches_the_llm(tmp_pa
         line, capture, reply = [r for r in await rig.records(wait=4) if r["kind"] in ("fixed_line", "capture", "reply")]
         assert line["agent"].startswith("I heard four five seven, seven one two, is that right?")
         assert capture["capture"].pop("seconds") < 20
-        assert capture["capture"] == {"type": "order", "result": "confirmed", "by": "voice", "misses": 0, "exchanges": 1}
+        assert capture["capture"] == {
+            "type": "order", "result": "confirmed", "by": "voice", "misses": 0, "exchanges": 1, "heard": ["yes that's right"]}
         assert reply["caller"] == "where is my order number 457712"
 
     serve(tmp_path, t, [ORDER, "yes that's right"])
+
+
+def test_an_order_number_first_taken_for_a_phone_number_is_reported_as_an_order(tmp_path, monkeypatch):
+    from voice_agent import server
+    any_length = {b.id: replace(b, order_digits=(4, 11)) for b in load_businesses().values()}
+    monkeypatch.setattr(server, "load_businesses", lambda: any_length)
+
+    async def t(rig):
+        store = Store("mithila", rig.settings.data)
+        store.setup()
+        store.put_order("66659897271", "9845012345", "shipped", "2027-01-02")
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await says(c, 6)
+        one, two = await rig.records("capture", 2)
+        assert (one["capture"]["type"], one["capture"]["misses"], two["capture"]["type"]) == ("order", 1, "phone")
+        said = [r["agent"] for r in await rig.records()]
+        assert any("order is on its way" in s for s in said), json.dumps(said)
+
+    texts = ["It is odd a number six six five nine eight nine seven two seven one", "no that's wrong",
+             "six six six five nine eight nine seven two seven one", "yes", "9845012345", "yes"]
+    serve(tmp_path, t, texts, opening_version="v9", prompt_version="v5")
 
 
 def test_two_misses_open_the_keypad_and_it_accepts_only_the_right_input(tmp_path):
@@ -338,6 +363,7 @@ def test_two_misses_open_the_keypad_and_it_accepts_only_the_right_input(tmp_path
         assert [r["messages"][-1]["content"] for r in await rig.seen()] == ["where is my order number 457712"]
         (row,) = await rig.records("capture")
         assert row["capture"]["by"] == "keypad" and row["business"] == "mithila" and "4577" not in json.dumps(row)
+        assert row["capture"]["heard"] == ["no that's wrong", "[4 digits]"]
 
     serve(tmp_path, t, ["where is my order number 457711", "no that's wrong", "4577", "hello"])
 

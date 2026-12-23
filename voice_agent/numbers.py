@@ -127,12 +127,24 @@ class Format:
 
 DATE = re.compile(r"(?:0?[1-9]|[12]\d|3[01])(?:0?[1-9]|1[0-2])(?:19|20)\d\d")  # 15 12 2025, said or written without a word between
 NAMES_NUMBER = re.compile(
-    r"\b(?:order|oder|odor|booking|ticket|invoice|complaint|customer|consumer|account|reference|docket|registration|phone|mobile|contact)(?: id| no| number| num)\b", re.I)
+    r"\b(?:order|\w{0,2}odd?[eo]r|booking|ticket|invoice|complaint|customer|consumer|account|reference|docket|registration|phone|mobile|contact)(?: id| no| number| num)\b", re.I)
 
 
 CALL_ME_ON = re.compile(r"\b(?:call|reach|contact) me (?:on|at)\b", re.I)
 GIVES_NUMBER = re.compile(
     rf"(?:{NAMES_NUMBER.pattern}|\b(?:call|reach) me)(?:\W+(?!card|aadha?ar|adhar|otp|pin|password|cvv)[\w']+){{0,3}}\W*\[removed\]", re.I)
+
+
+def counted(text: str) -> str:
+    """For the records: how many digits each number had, not the digits. An attempt that the caller rejected is nobody's number."""
+    for h in reversed(find(text)):
+        text = f"{text[: h.start]}[{len(h.digits)} digits]{text[h.end :]}"
+    return text
+
+
+def guessed(kind: Kind, text: str) -> bool:
+    """Taken for a phone number only by its look. "Order" may have been misheard, and a digit lost."""
+    return kind is Kind.PHONE and not PHONE.search(text)
 
 
 def _something_else(text: str, h: Heard, kind: Kind) -> bool:
@@ -202,7 +214,7 @@ def wanted(text: str, damaged=False) -> list[tuple[Kind, Heard | None]]:
             continue
         # "call me about my order on 98450 12345": the order is only mentioned, and the number is a phone number.
         by_name = phone and (not order or phone.end() > order.end()) or IS_MY_PHONE.match(after)
-        by_look = looks_phone and (not order or phone and not NAMES_NUMBER.search(near))
+        by_look = looks_phone and (phone or not order) and not NAMES_NUMBER.search(near)
         kind = Kind.PHONE if by_name or by_look else Kind.ORDER
         out.append((kind, None if damaged else h))
     if len(out) > 1 and len(ORDER.findall(text)) + len(PHONE.findall(text)) < len(out):
@@ -291,13 +303,21 @@ STOP = re.compile(
 class Capture:
     """One number, from first hearing to confirmed. Each method returns what to say next, or None when there is nothing to say."""
 
-    def __init__(self, kind: Kind, fmt: Format, keypad: bool):
-        self.kind, self.fmt, self._keypad = kind, fmt, keypad
+    def __init__(self, kind: Kind, fmt: Format, keypad: bool, guessed=False):
+        self.kind, self.fmt, self._keypad, self.guessed = kind, fmt, keypad, guessed
         self.step, self.number = Step.CONFIRM, ""
         self.misses, self.exchanges, self._unclear, self._reminded, self.by = 0, 0, False, False, ""
 
+    def _clean(self, digits: str) -> str | None:
+        """Too long for a phone number, a guessed one was an order number. A shorter one is more likely a phone number with a digit missing."""
+        if self.guessed:
+            fits = Kind.PHONE if self.fmt.clean(Kind.PHONE, digits) else Kind.ORDER if len(digits) > 10 else self.kind
+            if self.fmt.clean(fits, digits):
+                self.kind = fits
+        return self.fmt.clean(self.kind, digits)
+
     def _offer(self, heard: Heard | None, damaged: bool) -> Say:
-        number = None if heard is None or heard.damaged or damaged else self.fmt.clean(self.kind, heard.digits)
+        number = None if heard is None or heard.damaged or damaged else self._clean(heard.digits)
         if number is None:
             return self._miss(Say.WRONG_LENGTH if heard and not heard.damaged and not damaged else Say.RETRY)
         self.step, self.number, self._unclear = Step.CONFIRM, number, False
@@ -363,7 +383,7 @@ class Capture:
 
     def keys(self, digits: str) -> bool:
         """Digits typed on the keypad. False means they cannot be right and the keypad stays open."""
-        number = self.fmt.clean(self.kind, digits) if self.step is Step.KEYPAD else None
+        number = self._clean(digits) if self.step is Step.KEYPAD else None
         if number is None:
             return False
         self.number = number

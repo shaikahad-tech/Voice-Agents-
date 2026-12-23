@@ -48,7 +48,23 @@ from voice_agent.desk import Act, Desk, Do, danger
 from voice_agent.guards import Shorten, asks_recording, offers_secret
 from voice_agent.limits import LlmGate
 from voice_agent.llm import make_llm
-from voice_agent.numbers import PHONE, SAY, Capture, Format, Kind, Say, Step, answer, find, groups, may_hold_number, wanted, without_numbers
+from voice_agent.numbers import (
+    PHONE,
+    SAY,
+    Capture,
+    Format,
+    Kind,
+    Say,
+    Step,
+    answer,
+    counted,
+    find,
+    groups,
+    guessed,
+    may_hold_number,
+    wanted,
+    without_numbers,
+)
 from voice_agent.overlap import AGAIN, HOLD, Over, corrects, meaning, sounds_finished
 from voice_agent.player import Player
 from voice_agent.record import Costs, Recorder, Turn
@@ -389,6 +405,8 @@ class Call:
             return any(Format().clean(Kind.PHONE, h.digits) for h in find(text))
         if not self._capture:  # it is not known yet which kind it will be
             return bool(text) and low == high and any(len(h.digits) == low for h in find(text) if low != 10)
+        if self._capture.guessed:  # ten digits may be the start of a longer order number
+            return False
         kind = self._capture.kind
         return bool(text) and (kind is Kind.PHONE or low == high) and any(Format(low, high).clean(kind, h.digits) for h in find(text))
 
@@ -452,7 +470,7 @@ class Call:
             self._empties = 0
             complete = self._capture.step is Step.RETRY and self._whole_number(text)
             damaged = text is None or gap and not complete
-            self._replies.append(f"{self.heard}{' (damaged)' if damaged else ''}")
+            self._replies.append(f"{counted(self.heard)}{' (damaged)' if damaged else ''}")
             self._capture_says(self._capture.turn(self.heard, damaged=damaged))
             return False
         if text is None:
@@ -581,12 +599,14 @@ class Call:
     # --- order and phone numbers
     def _start_capture(self, found):
         self._asked_with, self._found, self._got = self.heard, list(found), []
+        self._kind_asked = bool(self._desk and self._desk.wants and len(found) == 1)
         self._next_number()
 
     def _next_number(self):
         kind, heard = self._found[len(self._got)]
-        self._capture, self._capture_began = Capture(kind, Format(*self.business.order_digits), keypad=self._show is not None), now()
-        self._replies = []  # what the caller said to each question about this number, redacted
+        self._capture, self._capture_began = Capture(kind, Format(*self.business.order_digits), keypad=self._show is not None,
+                                                         guessed=not self._kind_asked and guessed(kind, self._asked_with)), now()
+        self._replies = []  # what the caller said to each question about this number, without its digits
         self._capture_says(self._capture.start(heard))
 
     def _capture_says(self, say: Say | None):
@@ -608,6 +628,7 @@ class Call:
 
     def _number_done(self, gave_up=False):
         c, self._capture = self._capture, None
+        self._found[len(self._got)] = c.kind, self._found[len(self._got)][1]  # a guess may have changed
         self._close_keypad()
         self._recorder.add(Turn(self.id, self.business.id, self.channel, self._turns, "capture", simulated=self.settings.llm == "fake", capture={
             "type": c.kind.value, "result": "gave_up" if gave_up else "confirmed", "by": c.by, "misses": c.misses, "exchanges": c.exchanges,

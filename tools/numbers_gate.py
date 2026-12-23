@@ -27,7 +27,7 @@ from bench.pins import SRC
 from bench.score import errors, exact, normalise
 from bench.texts import DIGITS, speak_digits
 from voice_agent.config import ROOT
-from voice_agent.numbers import Capture, Format, Kind, Say, Step, find, may_hold_number, wanted
+from voice_agent.numbers import Capture, Format, Kind, Say, Step, find, guessed, may_hold_number, wanted
 from voice_agent.redact import redact
 from voice_agent.speech.pool import SpeechConfig, SpeechLost, SpeechPool, TurnText
 
@@ -158,7 +158,7 @@ async def dialogue(ear, kind, truth, voice, cond, sounds, noise, seed, first, mi
     found = wanted(heard, damaged)
     if not found:
         return row | {"after": "not captured"}
-    c = Capture(found[0][0], Format(), keypad=True)
+    c = Capture(found[0][0], Format(), keypad=True, guessed=guessed(found[0][0], heard))
     say = c.start(found[0][1])
     while c.step in (Step.CONFIRM, Step.RETRY):
         row["steps"][-1]["then"] = say.value + (f" {c.number}" if say is Say.CHECK else "")
