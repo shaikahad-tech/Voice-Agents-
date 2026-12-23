@@ -5,10 +5,12 @@ import re
 import secrets
 import tomllib
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
 
 from voice_agent.guards import MAX_CHARS, planted
 from voice_agent.knowledge import Answer, Approved, Guide, Step
+from voice_agent.understand import Intents
 
 ROOT = Path(__file__).resolve().parent.parent
 FIELD = re.compile(r"\{([a-z_]+)\}")
@@ -29,6 +31,13 @@ def fill(template: str, **values) -> str:
     return FIELD.sub(one, template)
 
 
+@cache
+def _intents(business: str) -> Intents | None:
+    """The model trained for this business (tools/train_intents.py), if it has one."""
+    path = ROOT / "businesses" / f"{business}.intents.npz"
+    return Intents(path) if re.fullmatch(r"[a-z0-9_-]{1,40}", business) and path.exists() else None
+
+
 @dataclass(frozen=True)
 class Business:
     id: str
@@ -42,11 +51,12 @@ class Business:
     about: str = ""  # what the business does and what can be asked, spoken when a caller asks
     phone: str = ""  # the number customers call, digits with country code
     whatsapp: str = ""  # WhatsApp's phone number ID
+    asks_area: bool = False  # it visits homes, so a ticket for a visit needs the area
     keep_days: dict = field(default_factory=dict)  # how long tickets and callbacks are kept, if not the usual time
 
     @property
     def approved(self) -> Approved:
-        return Approved(self.answers, self.guides, self.facts)
+        return Approved(self.answers, self.guides, self.facts, _intents(self.id))
 
 
 def _on(raw: str) -> bool:
@@ -71,7 +81,7 @@ class Settings:
     speech_key: str = field(default="", repr=False)
     speech_daily_rupees: float = 50.0  # Sarvam only: beyond this, new calls are told that the lines are busy
     prompt_version: str = "v5"
-    opening_version: str = "v12"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
+    opening_version: str = "v13"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
     llm_limits: str = "10,100,8000,200000"  # Groq's free tier: requests a minute and a day, tokens a minute and a day. 0 means no limit
     safe_calls: int = 0  # for tests: overrides the measured capacity
     open_sessions: bool = False  # for tests: web calls beside a phone or WhatsApp channel
@@ -136,6 +146,12 @@ class Settings:
         return self.host in ("127.0.0.1", "::1", "localhost")
 
 
+def _machine(file, entry) -> str:
+    if (name := entry.get("machine", "")) not in ("", "washer", "fridge", "ac"):
+        raise ConfigError(f"{file}: {entry['id']}: machine must be washer, fridge or ac")
+    return name
+
+
 def _extras(file, data) -> dict:
     """The optional parts of a business file, checked. Takes them out of data."""
     def text(v, longest=MAX_CHARS):
@@ -150,10 +166,14 @@ def _extras(file, data) -> dict:
         raise ConfigError(f"{file}: hours must be two whole hours at least six apart, such as [10, 19]")
     if not set(closed) < {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}:
         raise ConfigError(f"{file}: closed must list weekdays, and leave one open")
+    holidays = tuple(data.pop("holidays", ()))
+    if not all(isinstance(d, str) and re.fullmatch(r"20\d\d-[01]\d-[0-3]\d", d) for d in holidays):
+        raise ConfigError(f"{file}: holidays must be days such as 2027-01-15")
+    closed += holidays
     try:
-        answers = tuple(Answer(a["id"], tuple(text(q) for q in a["ask"]), text(a["say"])) for a in data.pop("answers", ()))
-        guides = tuple(Guide(g["id"], tuple(text(q) for q in g["ask"]), tuple(Step(text(s["say"]), text(s["check"], 60))
-                                                                             for s in g["steps"]))
+        answers = tuple(Answer(a["id"], tuple(text(q) for q in a["ask"]), text(a["say"]), _machine(file, a)) for a in data.pop("answers", ()))
+        guides = tuple(Guide(g["id"], tuple(text(q) for q in g["ask"]), tuple(
+            Step(text(s["say"]), text(s["check"], 60), s.get("later") is True, s.get("go_on") is True) for s in g["steps"]), _machine(file, g))
                        for g in data.pop("guides", ()))
     except (KeyError, TypeError) as e:
         raise ConfigError(f"{file}: an answer needs id, ask and say; a guide needs id, ask and steps, each with say and check ({e})") from None
@@ -168,7 +188,7 @@ def _extras(file, data) -> dict:
     if not isinstance(keep, dict) or not set(keep) <= {"tickets", "callbacks"} or not all(
             isinstance(n, int) and 1 <= n <= 1100 for n in keep.values()):
         raise ConfigError(f"{file}: keep_days may set tickets and callbacks to whole numbers of days, such as {{ tickets = 90 }}")
-    return {"keep_days": keep,
+    return {"asks_area": data.pop("asks_area", False) is True, "keep_days": keep,
             "about": about, "phone": phone, "whatsapp": whatsapp, "answers": answers, "guides": guides, "hours": hours, "closed": closed}
 
 
@@ -183,7 +203,7 @@ def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
         more = _extras(path.name, data)
         if set(data) != {"id", "name", "facts"} or not all(isinstance(v, str) and v.strip() for v in data.values()):
             raise ConfigError(f"{path.name} must have id, name and facts, all non-empty text, "
-                              "and may have order_digits, about, answers, guides, hours, closed, keep_days and sources")
+                              "and may have order_digits, about, answers, guides, hours, closed, holidays, asks_area, keep_days and sources")
         if not re.fullmatch(r"[a-z0-9_-]{1,40}", data["id"]) or data["id"] in found:
             raise ConfigError(f"{path.name}: id must be unique and use only a-z, 0-9, - and _")
         if bad := planted(data["facts"]):

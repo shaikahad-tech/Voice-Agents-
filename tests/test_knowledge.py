@@ -1,7 +1,7 @@
 import pytest
 
 from voice_agent.config import load_businesses
-from voice_agent.knowledge import Answer, Approved, Guide, GuideRun, Heard, Step, figures, invented, reads
+from voice_agent.knowledge import Answer, Approved, Guide, GuideRun, Heard, Step, another_machine, figures, invented, reads
 
 A = Approved(
     (Answer("hours", ("what are your timings", "when are you open", "are you open on sunday"), "We are open from 8 am to 10 pm, every day."),
@@ -89,3 +89,28 @@ def test_a_figure_moved_to_another_subject_is_stopped(business, wrong, right):
     assert invented(wrong, *sources) and not invented(right, *sources)
     for line in [x for s in sources for x in s.splitlines()]:
         assert not invented(line, *sources), line
+
+
+@pytest.mark.parametrize("said,what", [
+    ("it is quieter now", Heard.FIXED), ("the smell has gone", Heard.FIXED), ("the leak has stopped", Heard.FIXED), ("no water is dripping now", Heard.FIXED),
+    ("it is not leaking any more", Heard.FIXED), ("the ice has melted", Heard.FIXED), ("it is still leaking", Heard.FAILED), ("still noise is there", Heard.FAILED),
+    ("the smell is not gone", Heard.FAILED), ("a little better but still smelling", Heard.FAILED), ("no water is coming", Heard.FAILED), ("not better", Heard.FAILED),
+    ("now it is not on", Heard.FAILED), ("I am still wiping it", Heard.WAIT)])
+def test_replies_about_noise_smell_water_and_ice(said, what):
+    assert reads(said) is what
+
+
+@pytest.mark.parametrize("said,question,what", [
+    ("no water", "Is water coming into the machine now?", Heard.FAILED), ("water has stopped coming into the machine", "Is water coming into the machine now?", Heard.FAILED),
+    ("there is no cold air", "Is it cooling now?", Heard.FAILED), ("no water now", "Has the leak stopped?", Heard.FIXED), ("no more dripping", "Has the dripping stopped?", Heard.FIXED),
+    ("the light is on", "Is it cooling now?", Heard.UNCLEAR), ("fan is on", "Is it cooling now?", Heard.UNCLEAR), ("it's clean but smells", "Has the smell gone?", Heard.UNCLEAR),
+    ("it is better but it smells", "Has the smell gone?", Heard.UNCLEAR), ("nothing", "Is it starting now?", Heard.FAILED), ("yes", "Is it cooling now?", Heard.FIXED),
+    ("no water", "Did that help?", Heard.UNCLEAR)])
+def test_a_reply_is_read_against_the_question(said, question, what):
+    assert reads(said, question) is what
+
+
+def test_another_machine_never_gets_these_steps():
+    assert another_machine("there is a rotten smell from the fridge", "ac") and another_machine("how much for a fridge gas refill", "ac")
+    assert not another_machine("there is a rotten smell from the a c", "ac") and not another_machine("it smells bad", "ac")
+    assert not another_machine("my fridge and the washing machine both make noise", "fridge") and not another_machine("the microwave is broken", "")

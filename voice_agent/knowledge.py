@@ -73,12 +73,15 @@ class Answer:
     id: str
     ask: tuple[str, ...]
     say: str
+    machine: str = ""  # only about this one: a key of MACHINES
 
 
 @dataclass(frozen=True)
 class Step:
     say: str
     check: str  # the question asked after it
+    later: bool = False  # it shows a result only after the call
+    go_on: bool = False  # preparation: "yes" leads to the next step, and does not mean that the fault is gone
 
 
 @dataclass(frozen=True)
@@ -86,6 +89,19 @@ class Guide:
     id: str
     ask: tuple[str, ...]
     steps: tuple[Step, ...]
+    machine: str = ""
+
+
+MACHINES = {
+    "washer": re.compile(r"\b(?:washing|washer|washing machine|dryer)\b", re.I), "fridge": re.compile(r"\b(?:fridge|refrigerator|freezer|frij)\b", re.I),
+    "ac": re.compile(r"\b(?:ac|a c|a\.c\.|air ?con\w*|air conditioners?|cooler|split)\b", re.I),
+    "other": re.compile(r"\b(?:tv|television|microwave|oven|mixer|grinder|geyser|heater|water purifier|dish ?washer|fan|car|generator|laptop|printer|chimney|stove)\b", re.I)}
+
+
+def another_machine(said: str, machine: str) -> bool:
+    """They name a machine, and it is not this one: "a rotten smell from the fridge" never starts the air conditioner's steps."""
+    named = {m for m, pattern in MACHINES.items() if pattern.search(said)}
+    return bool(machine and named and machine not in named)
 
 
 def _likeness(weights, question, ask) -> float:
@@ -95,7 +111,9 @@ def _likeness(weights, question, ask) -> float:
 
 
 class Approved:
-    def __init__(self, answers: tuple[Answer, ...], guides: tuple[Guide, ...], facts: str = ""):
+    def __init__(self, answers: tuple[Answer, ...], guides: tuple[Guide, ...], facts: str = "", intents=None):
+        """intents(text) -> name or None: a trained model (voice_agent.understand). Without one, only the wording is compared."""
+        self._intents = intents
         self.answers, self.guides = answers, guides
         self._weights = Weights([" ".join(x.ask) for x in (*answers, *guides)] + facts.splitlines())
 
@@ -105,8 +123,29 @@ class Approved:
             return None
         return scored[0][1]
 
+    def danger(self, said: str, least=0.0) -> bool:
+        return self._intents is not None and self._intents.danger(said, least)
+
+    def likely(self, said: str) -> list[str]:
+        """Approved answers that may fit, for the LLM to read, when none is sure enough to be spoken as it is."""
+        names = self._intents.likely(said) if self._intents else []
+        return [a.say for n in names for a in self.answers if a.id == n and not another_machine(said, a.machine)]
+
+    def request(self, said: str) -> str | None:
+        """Something they want done, such as "move_visit", if the trained model is sure of it."""
+        name = self._intents(said) if self._intents else None
+        return None if name is None or any(name == x.id for x in (*self.answers, *self.guides)) else name
+
+    def _trained(self, said, entries):
+        """(entry, whether the model has decided). Sure of something else, it also stops a match by wording alone."""
+        name = self._intents(said) if self._intents else None
+        return next((e for e in entries if e.id == name and not another_machine(said, e.machine)), None), name is not None
+
     def answer(self, question: str) -> Answer | None:
         """Only a clear match. Anything about this caller's own business, or with a twist the approved question lacks, is left alone."""
+        found, decided = self._trained(question, self.answers)
+        if decided:
+            return found
         question = re.sub(r",?\s*\b(?:or (?:not|no)|no)\s*(?=\W*$)", "", question, flags=re.I)  # "is it free or not?", "you are open, no?"
         if ACCOUNT.search(question) or EARLIER.search(question) or question.count("?") > 1:
             return None
@@ -119,11 +158,14 @@ class Approved:
         return found
 
     def guide(self, problem: str) -> Guide | None:
-        if found := self._best(problem, self.guides):
+        found, decided = self._trained(problem, self.guides)
+        if decided:
+            return found
+        if (found := self._best(problem, self.guides)) and not another_machine(problem, found.machine):
             return found
         # "Internet is not working since two days, what are you people doing": the whole approved phrase is there, with more around it.
         said = set(terms(problem))
-        held = [g for g in self.guides if TROUBLE.search(problem) and any(len(a := set(terms(ask))) >= 2 and a <= said for ask in g.ask)]
+        held = [g for g in self.guides if not another_machine(problem, g.machine) and TROUBLE.search(problem) and any(len(a := set(terms(ask))) >= 2 and a <= said for ask in g.ask)]
         return held[0] if len(held) == 1 else None
 
 
@@ -139,23 +181,42 @@ class Heard(Enum):
 
 _REPEAT = re.compile(r"\b(?:repeat|say (?:that|it) again|once more|come again|what was that|didn't (?:catch|hear|get) (?:that|you))\b", re.I)
 _WAIT = re.compile(r"\b(?:wait|hold on|one (?:minute|moment|second|sec)|just a (?:minute|moment|second|sec)|not yet|still doing|let me (?:check|try|see|do)|checking|trying)\b", re.I)
+_WAITING = re.compile(r"\bstill (?:doing|checking|trying|cleaning|wiping|emptying|melting|running|waiting)\b", re.I)
 _STOP = re.compile(r"\b(?:stop|leave it|forget it|never ?mind|enough|don't want to|can't do (?:this|that|it)|not able to do)\b", re.I)
 _FAILED = re.compile(
     r"\b(?:still (?:not|no|the same|same|dead|nothing|off|leaking|red)|(?:not|isn't|doesn't|does not|didn't|did not|won't|never|no longer) "
     r"(?:\w+ ){0,2}(?:work|working|worked|help|helped|start|starting|started|fixed|cooling|cool|drain|draining|come|coming|change|changed|solve|solved)"
     r"|no (?:change|use|luck|difference|improvement)|same (?:problem|issue|thing)|nothing (?:happened|changed|is happening)|failed)\b", re.I)
+_NOT_YET = re.compile(  # looks like good news, and is not
+    r"\bstill\b|\bnot (?:\w+ )?(?:gone|better|on|cold|quiet|quieter|steady|stopped|melted|dry|clean|cooling|starting|spinning|filling)\b"
+    r"|\bno (?:water|cold|cool|air|cooling)(?: air)?(?: is| was)? (?:coming|there|inside|at all)\b", re.I)
 _FIXED = re.compile(
     r"\b(?:(?:it's|it is|its|now|is|that|internet|machine|everything)(?: is|'s)? (?:\w+ ){0,2}(?:working|fixed|running|fine|cooling|draining|okay|good|solved)"
+    r"|(?:it's|it is|now|is|much|little|bit)(?: \w+){0,2} (?:quiet|quieter|better|steady|dry|cold|colder|starting|spinning|filling)\b(?! (?:the|my|and off))"
+    r"|(?:smell|leak|leaking|dripping|noise|shaking|sound|ice)(?: \w+){0,3} (?:gone|stopped|melted|over)|no water(?: is)? (?:dripping|leaking)|(?:no|not any) (?:more )?(?:leak\w*|smell|noise|sound|drip\w*|shaking)(?: \w+){0,3}"
+    r"|(?:not|isn't) (?:leaking|dripping|shaking|smelling)(?: any ?more| now)?"
     r"|(?:it|that) (?:worked|works|helped|started|fixed it)|problem (?:is )?(?:solved|gone|fixed)|working (?:now|again|fine))\b", re.I)
 _DOUBT = re.compile(r"\b(?:maybe|perhaps|not sure|i think|don't know|can't tell|no idea)\b", re.I)
 _YES, _NO = re.compile(r"^\W*(?:yes|yeah|yep|ya|haan|ha|yup)\b", re.I), re.compile(r"^\W*(?:no|nope|nah|nahi|nahin)\b", re.I)
 
 
-def reads(reply: str) -> Heard:
-    """The caller's reply to "did that fix it?". "Done" is not "fixed"."""
+_WANTS = re.compile(r"\b(?:water coming|cooling|cold|starting|switching on|draining|filling|come on)\b", re.I)  # the question hopes for something to be there
+_STOPS = re.compile(r"\b(?:stopped|gone|dripping|leak\w*|quiet\w*|steady|melted|smell|dry)\b", re.I)  # or for something to be over
+_NONE = re.compile(r"\b(?:no (?:\w+ )?(?:water|air|cooling|light|power)|nothing(?: is)?(?: coming| there)?|(?:water|air|cooling|it|machine)(?: \w+){0,2} (?:has |have )?stopped)\b", re.I)
+_MIXED = re.compile(r"\b(?:but|only|except)\b", re.I)
+
+
+def reads(reply: str, question="") -> Heard:
+    """The caller's reply to "did that fix it?", judged against the question that was asked. "Done" is not "fixed", and in doubt it is unclear."""
     if not reply.strip():
         return Heard.UNCLEAR
-    for pattern, what in ((_REPEAT, Heard.REPEAT), (_STOP, Heard.STOP), (_FAILED, Heard.FAILED), (_WAIT, Heard.WAIT), (_DOUBT, Heard.UNCLEAR),
+    if question and _NONE.search(reply) and not _FAILED.search(reply) and not _REPEAT.search(reply) and not re.search(r"\b(?:drip\w*|leak\w*)\b", reply, re.I):
+        if _WANTS.search(question) and not _STOPS.search(question):
+            return Heard.FAILED  # "is water coming?" "no water"
+        return Heard.FIXED if _STOPS.search(question) and re.search(r"\bwater\b", reply, re.I) else Heard.UNCLEAR
+    if _MIXED.search(reply) and _FIXED.search(reply) and not _FAILED.search(reply) and not _NOT_YET.search(reply):
+        return Heard.UNCLEAR  # "it's better, but it smells"
+    for pattern, what in ((_REPEAT, Heard.REPEAT), (_STOP, Heard.STOP), (_WAITING, Heard.WAIT), (_FAILED, Heard.FAILED), (_NOT_YET, Heard.FAILED), (_WAIT, Heard.WAIT), (_DOUBT, Heard.UNCLEAR),
                           (_FIXED, Heard.FIXED)):
         if pattern.search(reply):
             return what
@@ -182,6 +243,15 @@ class GuideRun:
     @property
     def step(self) -> Step:
         return self.guide.steps[self.at]
+
+    def go_on(self) -> bool:
+        """The preparation is done. False if there is no step after it."""
+        self.tried.add(self.at)
+        self.unclear = 0
+        if self.at + 1 < len(self.guide.steps):
+            self.at += 1
+            return True
+        return False
 
     def next(self) -> str:
         """The current step did not help. Returns "step", "offer" (a person, after two failures) or "over"."""
@@ -299,6 +369,7 @@ def invented(said: str, *sources: str) -> set[str]:
 
     "One" on its own is left out, because it is mostly just a word, as in "one moment". "One year" is not.
     """
+    said = re.sub(r"\b(?:one[ ,-]+one[ ,-]+two|1[ -]?1[ -]?2)\b", "emergency services", said, flags=re.I)  # the one number that must never be held back
     known, counted = set().union(*(figures(s) for s in sources)), set().union(*(measures(s) for s in sources))
     bad = figures(said) - {"1"} - known
     for n, kind in measures(said):

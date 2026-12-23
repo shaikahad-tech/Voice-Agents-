@@ -1,0 +1,422 @@
+{"text": "bro how late are you guys open tonight", "intent": "hours", "caller": "delivery rider"}
+{"text": "are you open on saturdays because weekdays i am in school till four", "intent": "hours", "caller": "school teacher"}
+{"text": "anna neenga ethana mani varaikum open", "intent": "hours", "caller": "mostly Tamil speaker"}
+{"text": "your working hours quickly please", "intent": "hours", "caller": "impatient executive"}
+{"text": "my mummy is asking when do you close", "intent": "hours", "caller": "ten year old child"}
+{"text": "onam day you have holiday or open", "intent": "holidays", "caller": "Malayalam speaker"}
+{"text": "is it our first diwali at the new house uh do you work on diwali", "intent": "holidays", "caller": "newly married caller"}
+{"text": "hey um is there any festival when you are fully closed", "intent": "holidays", "caller": "call centre worker"}
+{"text": "which days in the year are you shut", "intent": "holidays", "caller": "hotel manager"}
+{"text": "new year first you people come to work or not", "intent": "holidays", "caller": "fisherman"}
+{"text": "um sorry do you um come to homes in chennai or is it some other place", "intent": "areas", "caller": "shy caller"}
+{"text": "tell me the towns where your men are operating", "intent": "areas", "caller": "retired army man"}
+{"text": "bhaiya trichy mein aate ho kya service ke liye", "intent": "areas", "caller": "Hindi speaker"}
+{"text": "do you guys cover coimbatore my hostel is there", "intent": "areas", "caller": "student in a hostel"}
+{"text": "we are in a village near salem will you come this side", "intent": "areas", "caller": "farmer"}
+{"text": "foreign make fridge you can handle or only indian ones", "intent": "machines", "caller": "bargainer"}
+{"text": "fridge also you will do or only the washing one", "intent": "machines", "caller": "grandmother"}
+{"text": "i saw your board and i thought let me ask what is it that you actually mend", "intent": "machines", "caller": "chatty retiree"}
+{"text": "madam is asking what all things you people repair", "intent": "machines", "caller": "housemaid calling for the family"}
+{"text": "could you tell me which kinds of machines your people know how to fix", "intent": "machines", "caller": "wheelchair user"}
+{"text": "the club house television has no sound is that something you take up", "intent": "not_repaired", "caller": "apartment association secretary"}
+{"text": "T V. T V repair. you do or you don't", "intent": "not_repaired", "caller": "elderly caller who hears badly"}
+{"text": "water filter machine you will repair ah", "intent": "not_repaired", "caller": "fisherman"}
+{"text": "our led tv has lines on the screen do you guys fix tvs", "intent": "not_repaired", "caller": "teenager"}
+{"text": "dude our microwave stopped heating do you repair that", "intent": "not_repaired", "caller": "bachelor sharing a flat"}
+{"text": "looking for four second hand a sees for my rooms you sell those", "intent": "sales", "caller": "paying guest house owner"}
+{"text": "do you deal in new air conditioners or", "intent": "sales", "caller": "bank employee"}
+{"text": "i want to purchase one fridge can i buy from you", "intent": "sales", "caller": "farmer"}
+{"text": "my tenant left a machine behind would you purchase it from me", "intent": "sales", "caller": "landlord"}
+{"text": "you people buy scrap fridge", "intent": "sales", "caller": "tea stall owner"}
+{"text": "the checking charge chetta how many rupees", "intent": "visit_price", "caller": "Malayalam speaker"}
+{"text": "what precisely is the call out charge", "intent": "visit_price", "caller": "lawyer"}
+{"text": "um is there a fee if the person only comes to check", "intent": "visit_price", "caller": "shy caller"}
+{"text": "veetuku vandhu paakka evlo charge", "intent": "visit_price", "caller": "mostly Tamil speaker"}
+{"text": "if the boy comes and sees and goes also i have to pay ah", "intent": "visit_price", "caller": "grandmother"}
+{"text": "full repair how much it will come tell me some number", "intent": "repair_price", "caller": "bargainer"}
+{"text": "how much would it cost to fix a washing machine that is dead", "intent": "repair_price", "caller": "student in a hostel"}
+{"text": "repair cost how much it will be anna for wash in machine", "intent": "repair_price", "caller": "fisherman"}
+{"text": "i am on pension so please tell me will the repair be very costly", "intent": "repair_price", "caller": "widow living alone"}
+{"text": "will your man tell me the amount first or he will open everything and then ask money", "intent": "repair_price", "caller": "suspicious caller"}
+{"text": "how much for gas top up in the a c", "intent": "gas_price", "caller": "salon owner"}
+{"text": "last time somebody took three thousand for ac gas what is your rate", "intent": "gas_price", "caller": "bargainer"}
+{"text": "ac mein gas bharne ka kitna lagega", "intent": "gas_price", "caller": "Hindi speaker"}
+{"text": "does the price of recharging the air conditioner gas include checking for the leak", "intent": "gas_price", "caller": "professor"}
+{"text": "doctor wants to know the charge for refilling the gas in our clinic air conditioner", "intent": "gas_price", "caller": "dental clinic receptionist"}
+{"text": "ac service panna evalo rupees", "intent": "ac_service_price", "caller": "mostly Tamil speaker"}
+{"text": "the a c is full of dust um whats the price for a proper clean up", "intent": "ac_service_price", "caller": "musician"}
+{"text": "how much for ordinary a c cleaning only cleaning nothing else", "intent": "ac_service_price", "caller": "police constable"}
+{"text": "and an air conditioner service that is how many rupees", "intent": "ac_service_price", "caller": "journalist"}
+{"text": "could you tell me the price of one a c servicing", "intent": "ac_service_price", "caller": "wheelchair user"}
+{"text": "is the copper pipe included when you do the ac fitting or is that separate money", "intent": "ac_install_price", "caller": "accountant"}
+{"text": "state your rate for dismantling an air conditioner", "intent": "ac_install_price", "caller": "retired army man"}
+{"text": "sir is asking a c fixing charge new a c split type", "intent": "ac_install_price", "caller": "driver calling for his boss"}
+{"text": "how much for taking down the old air conditioner and what about putting up the new one", "intent": "ac_install_price", "caller": "landlord"}
+{"text": "we bought a split a c online how much do you take to fit it", "intent": "ac_install_price", "caller": "newly married caller"}
+{"text": "annual contract for my home ac how much", "intent": "yearly_plan", "caller": "impatient executive"}
+{"text": "what does the a m c cost per year", "intent": "yearly_plan", "caller": "accountant"}
+{"text": "how many services do i get in the yearly package", "intent": "yearly_plan", "caller": "bank employee"}
+{"text": "year plan irukka washing machine ku", "intent": "yearly_plan", "caller": "tailor"}
+{"text": "i would like something yearly for my parents fridge so someone checks it regularly what is the price", "intent": "yearly_plan", "caller": "daughter calling from abroad for parents"}
+{"text": "too much sir make it little less", "intent": "discount", "caller": "farmer"}
+{"text": "do you have any offers or coupon code running", "intent": "discount", "caller": "call centre worker"}
+{"text": "is there room for negotiation in your charges", "intent": "discount", "caller": "lawyer"}
+{"text": "come on reduce something i am a regular customer", "intent": "discount", "caller": "bargainer"}
+{"text": "konjam korachu kudunga anna", "intent": "discount", "caller": "tea stall owner"}
+{"text": "what warranty comes with your repairs we need to note it down", "intent": "warranty", "caller": "hotel manager"}
+{"text": "does the warranty cover labour or only the spare", "intent": "warranty", "caller": "lawyer"}
+{"text": "do you give any warranty after servicing it", "intent": "warranty", "caller": "school teacher"}
+{"text": "if he repairs it how long you will be responsible for it", "intent": "warranty", "caller": "grandmother"}
+{"text": "the new part you put how long is the guarantee for that", "intent": "warranty", "caller": "electrician"}
+{"text": "agar wahi problem dobara aaye toh phir se paisa dena padega", "intent": "warranty_claim", "caller": "Hindi speaker"}
+{"text": "what happens if the fix doesnt hold and it fails the same way two weeks later", "intent": "warranty_claim", "caller": "software engineer"}
+{"text": "suppose the same problem comes again in one month i must pay again or free", "intent": "warranty_claim", "caller": "bargainer"}
+{"text": "um if it stops again after you repair it um will you come back for free", "intent": "warranty_claim", "caller": "shy caller"}
+{"text": "do i need to keep the bill for claiming the free repair later", "intent": "warranty_claim", "caller": "accountant"}
+{"text": "the fridge is under manufacturer warranty should i call you or them", "intent": "brand_warranty", "caller": "bank employee"}
+{"text": "our washing machine is only six months old and has company warranty can you still open it", "intent": "brand_warranty", "caller": "newly married caller"}
+{"text": "my machine still has warranty from the company what should i do", "intent": "brand_warranty", "caller": "student in a hostel"}
+{"text": "does a third party repair void the original warranty", "intent": "brand_warranty", "caller": "software engineer"}
+{"text": "i bought it last year and the showroom gave me warranty for two years so do i go to them first", "intent": "brand_warranty", "caller": "school teacher"}
+{"text": "original spare dhaan poduveengala", "intent": "parts_original", "caller": "auto driver"}
+{"text": "will i be shown the component that was replaced", "intent": "parts_original", "caller": "lawyer"}
+{"text": "how do i know that the part was really changed", "intent": "parts_original", "caller": "professor"}
+{"text": "do you use company original spares", "intent": "parts_original", "caller": "hotel manager"}
+{"text": "is it original part or china part", "intent": "parts_original", "caller": "bargainer"}
+{"text": "spare part vara ethana naal aagum", "intent": "parts_time", "caller": "mostly Tamil speaker"}
+{"text": "part not in stock then how long", "intent": "parts_time", "caller": "doctor in a hurry"}
+{"text": "in my days you waited a month for a spare how long do you people take to get one", "intent": "parts_time", "caller": "chatty retiree"}
+{"text": "what is the usual waiting time for spares", "intent": "parts_time", "caller": "bank employee"}
+{"text": "every day without freezer is loss for me how fast do you get parts", "intent": "parts_time", "caller": "ice cream seller"}
+{"text": "do you offer same day visits", "intent": "same_day", "caller": "hotel manager"}
+{"text": "if my mother calls you at ten will a person reach her by evening", "intent": "same_day", "caller": "daughter calling from abroad for parents"}
+{"text": "by when should i book so that it is done today only", "intent": "same_day", "caller": "mother of a small child"}
+{"text": "today book today come is it like that or you make me wait", "intent": "same_day", "caller": "angry shop owner"}
+{"text": "if i book now in the morning do they normally come the same day", "intent": "same_day", "caller": "pregnant woman"}
+{"text": "so like morning slot is from when to when", "intent": "visit_slots", "caller": "call centre worker"}
+{"text": "what are the time slots i can pick from", "intent": "visit_slots", "caller": "bank employee"}
+{"text": "do you come in the evenings after office hours like six or seven", "intent": "visit_slots", "caller": "tenant"}
+{"text": "is there a slot in the afternoon after three", "intent": "visit_slots", "caller": "school teacher"}
+{"text": "which timings are there for visits i sleep in the mornings", "intent": "visit_slots", "caller": "night shift nurse"}
+{"text": "is it like a quick thing or does it take the whole afternoon", "intent": "visit_length", "caller": "delivery rider"}
+{"text": "duration of a typical repair", "intent": "visit_length", "caller": "impatient executive"}
+{"text": "um roughly how long would he be in the house", "intent": "visit_length", "caller": "shy caller"}
+{"text": "i have a recording at four if he comes at two will he be done", "intent": "visit_length", "caller": "musician"}
+{"text": "when your technician comes does he need the full day or is it done in a jiffy", "intent": "visit_length", "caller": "chatty retiree"}
+{"text": "my maid will be there alone is that fine she is twenty two or should i be there", "intent": "before_visit", "caller": "bank employee"}
+{"text": "im sixteen can i be the one at home when the guy comes or does my dad have to be there", "intent": "before_visit", "caller": "teenager"}
+{"text": "do i need to empty the washing machine before the technician comes", "intent": "before_visit", "caller": "pregnant woman"}
+{"text": "does the tenant have to be present or can the watchmans small son open the door", "intent": "before_visit", "caller": "landlord"}
+{"text": "should somebody clear things out of the fridge ahead of the visit i would need to arrange help", "intent": "before_visit", "caller": "wheelchair user"}
+{"text": "sir gate la enna id card kaamipaanga unga aalu", "intent": "technician_id", "caller": "apartment security guard"}
+{"text": "how to believe it is your boy only and not some thief", "intent": "technician_id", "caller": "grandmother"}
+{"text": "anybody can come and say i am from kaveriya what is the proof", "intent": "technician_id", "caller": "suspicious caller"}
+{"text": "um does he show an id card or", "intent": "technician_id", "caller": "shy caller"}
+{"text": "our apartment only lets in people with identification do your men carry any", "intent": "technician_id", "caller": "apartment association secretary"}
+{"text": "will he telephone before he comes because i can't hear the bell", "intent": "technician_call", "caller": "elderly caller who hears badly"}
+{"text": "before coming they will phone alle", "intent": "technician_call", "caller": "Malayalam speaker"}
+{"text": "will he ring me before he reaches", "intent": "technician_call", "caller": "doctor in a hurry"}
+{"text": "do i get a call when he is on the way", "intent": "technician_call", "caller": "bank employee"}
+{"text": "varradhuku munnadi call pannuvaangala", "intent": "technician_call", "caller": "mostly Tamil speaker"}
+{"text": "suppose we need to change the day later is that allowed", "intent": "move_visit_rule", "caller": "newly married caller"}
+{"text": "in case i get stuck at work can i shift the appointment and is there a fee for that", "intent": "move_visit_rule", "caller": "bank employee"}
+{"text": "changing the date is free no", "intent": "move_visit_rule", "caller": "bargainer"}
+{"text": "vera naalaiku maathina extra charge irukka", "intent": "move_visit_rule", "caller": "mostly Tamil speaker"}
+{"text": "till when am i allowed to reschedule", "intent": "move_visit_rule", "caller": "school teacher"}
+{"text": "what is the cancelation fee and when does it apply", "intent": "cancel_visit_rule", "caller": "accountant"}
+{"text": "um can people cancel without paying anything", "intent": "cancel_visit_rule", "caller": "shy caller"}
+{"text": "say i book and then my roommate fixes it do i pay something for cancelling", "intent": "cancel_visit_rule", "caller": "student in a hostel"}
+{"text": "cancel panna kaasu pudipeengala", "intent": "cancel_visit_rule", "caller": "mostly Tamil speaker"}
+{"text": "like if i cancel an hour before is there a fee um just asking", "intent": "cancel_visit_rule", "caller": "musician"}
+{"text": "can i pay by u p i", "intent": "payment", "caller": "student in a hostel"}
+{"text": "i will not pay one rupee before work is finished is that ok with you", "intent": "payment", "caller": "suspicious caller"}
+{"text": "money i should give when to him first or after", "intent": "payment", "caller": "household cook"}
+{"text": "scan panni pay pannalama", "intent": "payment", "caller": "tea stall owner"}
+{"text": "do you accept card on site", "intent": "payment", "caller": "hotel manager"}
+{"text": "how do i get the invoice after the job", "intent": "bill", "caller": "software engineer"}
+{"text": "we claim input credit so can your technician give a gst bill", "intent": "bill", "caller": "hotel manager"}
+{"text": "boss wants a receipt for office you people give receipt right", "intent": "bill", "caller": "driver calling for his boss"}
+{"text": "send bill on whatsapp or how does it come", "intent": "bill", "caller": "impatient executive"}
+{"text": "will i receive a written receipt", "intent": "bill", "caller": "lawyer"}
+{"text": "my neighbour told me her machine was carried off to a workshop is that what you do with all of them and for how long", "intent": "workshop", "caller": "chatty retiree"}
+{"text": "do you ever take the washing machine away for repair and do we pay for the van", "intent": "workshop", "caller": "newly married caller"}
+{"text": "machine ah workshop ku eduthutu ponaa ethana naal", "intent": "workshop", "caller": "mostly Tamil speaker"}
+{"text": "taking the fridge to your place and bringing back transport charge extra ah", "intent": "workshop", "caller": "bargainer"}
+{"text": "he said he may take it to the work shop. how many days", "intent": "workshop", "caller": "elderly caller who hears badly"}
+{"text": "if i bring the fridge there myself where should i bring it", "intent": "address", "caller": "bargainer"}
+{"text": "could i have the address of the workshop please", "intent": "address", "caller": "journalist"}
+{"text": "your office is in which area", "intent": "address", "caller": "household cook"}
+{"text": "where in chennai is your workshop situated", "intent": "address", "caller": "professor"}
+{"text": "give me your address", "intent": "address", "caller": "retired army man"}
+{"text": "the air conditioner in the rented flat is fifteen years old does it make sense to repair", "intent": "old_machine", "caller": "landlord"}
+{"text": "romba pazhaya fridge pannendu varusham repair panna worth ah", "intent": "old_machine", "caller": "mostly Tamil speaker"}
+{"text": "our fridge is from my marriage time thirteen years can it still be repaired properly", "intent": "old_machine", "caller": "farmer"}
+{"text": "this fridge is older than my grandson fourteen years is there any point repairing it", "intent": "old_machine", "caller": "chatty retiree"}
+{"text": "old machine eleven years should i put money or not", "intent": "old_machine", "caller": "bargainer"}
+{"text": "our office block needs a regular vendor for the air conditioners do you take that up", "intent": "offices", "caller": "apartment association secretary"}
+{"text": "i want somebody to maintain all the machines at my business not just one time", "intent": "offices", "caller": "gym owner"}
+{"text": "does your firm take on institutions the department has several air conditioners", "intent": "offices", "caller": "professor"}
+{"text": "corporate maintenance contract do you do that", "intent": "offices", "caller": "impatient executive"}
+{"text": "i run a p g with twenty rooms any bulk arrangement for the fridges", "intent": "offices", "caller": "paying guest house owner"}
+{"text": "my husband is a c mechanic he is searching for work can he join there", "intent": "jobs", "caller": "housemaid calling for the family"}
+{"text": "do you guys take interns im doing mechanical", "intent": "jobs", "caller": "student in a hostel"}
+{"text": "sir any vacancy for technician i have i t i certificate", "intent": "jobs", "caller": "job seeker"}
+{"text": "hi do you have any openings in customer support", "intent": "jobs", "caller": "call centre worker"}
+{"text": "enga paiyanuku velai kidaikuma unga company la", "intent": "jobs", "caller": "auto driver"}
+{"text": "number three machine is not draining after the cycle", "intent": "not_draining", "caller": "laundry owner"}
+{"text": "clothes are swimming inside only water not emptying out", "intent": "not_draining", "caller": "household cook"}
+{"text": "came home after shift and the washing machine has all the dirty water sitting in it", "intent": "not_draining", "caller": "night shift nurse"}
+{"text": "bro the water just wont go out of the washing machine", "intent": "not_draining", "caller": "student in a hostel"}
+{"text": "machine se paani nahi nikal raha", "intent": "not_draining", "caller": "Hindi speaker"}
+{"text": "one of the hostel washers does not start when the girls press the button", "intent": "washer_no_start", "caller": "hostel warden"}
+{"text": "the washing machine display is blank and it does not begin the wash", "intent": "washer_no_start", "caller": "bank employee"}
+{"text": "i press start on the washing machine and like nothing happens", "intent": "washer_no_start", "caller": "teenager"}
+{"text": "the machine for clothes is not coming on today morning it was ok", "intent": "washer_no_start", "caller": "housemaid calling for the family"}
+{"text": "washing machine start eh aagala", "intent": "washer_no_start", "caller": "mostly Tamil speaker"}
+{"text": "my washing machine hums but it never takes in any water", "intent": "washer_no_water", "caller": "wheelchair user"}
+{"text": "machine kulla thanni varave illa", "intent": "washer_no_water", "caller": "mostly Tamil speaker"}
+{"text": "inlet water not coming to the washer", "intent": "washer_no_water", "caller": "electrician"}
+{"text": "washing machine throws a water supply error and the drum stays dry", "intent": "washer_no_water", "caller": "software engineer"}
+{"text": "tank has water but washing machine is not pulling", "intent": "washer_no_water", "caller": "farmer"}
+{"text": "the washing machine is walking uncle it moves by itself", "intent": "washer_shaking", "caller": "ten year old child"}
+{"text": "washing machine is making dug dug dug sound when it turns fast", "intent": "washer_shaking", "caller": "grandmother"}
+{"text": "spin aagum bodhu machine romba aaduthu", "intent": "washer_shaking", "caller": "mostly Tamil speaker"}
+{"text": "the clothes machine shakes and shakes when it is drying them", "intent": "washer_shaking", "caller": "priest"}
+{"text": "washer vibrates violently on spin", "intent": "washer_shaking", "caller": "impatient executive"}
+{"text": "i nearly slipped the washing machine had let water all over the floor", "intent": "washer_leaking", "caller": "widow living alone"}
+{"text": "washing machine keezha thanni ozhugudhu", "intent": "washer_leaking", "caller": "mostly Tamil speaker"}
+{"text": "every time i wash there is a puddle on the bathroom floor beside the machine", "intent": "washer_leaking", "caller": "mother of a small child"}
+{"text": "our washing machine flooded the balcony", "intent": "washer_leaking", "caller": "bachelor sharing a flat"}
+{"text": "leak from the washing machine during the cycle", "intent": "washer_leaking", "caller": "impatient executive"}
+{"text": "there is a mouldy odour in the drum of my washing machine", "intent": "washer_smell", "caller": "wheelchair user"}
+{"text": "towels smell worse after they are washed than before", "intent": "washer_smell", "caller": "gym owner"}
+{"text": "my late wife used to do something to stop the washing machine smelling and i never asked her what", "intent": "washer_smell", "caller": "chatty retiree"}
+{"text": "the machine has drain type smell when i open the door", "intent": "washer_smell", "caller": "household cook"}
+{"text": "clothes are coming out with bad smell from the machine", "intent": "washer_smell", "caller": "grandmother"}
+{"text": "the drinks in the fridge are like room temperature", "intent": "fridge_not_cooling", "caller": "student in a hostel"}
+{"text": "refrigerator temperature is going up it should hold cold and it isnt", "intent": "fridge_not_cooling", "caller": "pharmacy owner"}
+{"text": "my fridge is not cooling and the stock is going soft", "intent": "fridge_not_cooling", "caller": "ice cream seller"}
+{"text": "the vegetables are going bad in two days i think the fridge has stopped being cold", "intent": "fridge_not_cooling", "caller": "widow living alone"}
+{"text": "fritz is not cold since yesterday curry all became spoiled", "intent": "fridge_not_cooling", "caller": "Malayalam speaker"}
+{"text": "the freezer is basically an igloo how do i get rid of the ice", "intent": "fridge_ice", "caller": "student in a hostel"}
+{"text": "my freezer drawer is frozen shut with ice", "intent": "fridge_ice", "caller": "wheelchair user"}
+{"text": "fish packet is stuck in ice inside the fridge i cannot take it out", "intent": "fridge_ice", "caller": "household cook"}
+{"text": "ice is over formed in the top box milk packets not fitting", "intent": "fridge_ice", "caller": "tea stall owner"}
+{"text": "every week i am breaking ice in the fridge it is coming again", "intent": "fridge_ice", "caller": "housemaid calling for the family"}
+{"text": "fridge romba satham poduthu", "intent": "fridge_noise", "caller": "mostly Tamil speaker"}
+{"text": "the fridge hums so loudly i cant sleep in the day", "intent": "fridge_noise", "caller": "night shift nurse"}
+{"text": "noisy fridge", "intent": "fridge_noise", "caller": "impatient executive"}
+{"text": "the refrigerator has begun to make a knocking noise that it did not make before", "intent": "fridge_noise", "caller": "professor"}
+{"text": "um the fridge makes a rattling sound every few minutes", "intent": "fridge_noise", "caller": "shy caller"}
+{"text": "fridge ke andar paani jama ho raha hai", "intent": "fridge_water", "caller": "Hindi speaker"}
+{"text": "water is collecting below the fridge every morning", "intent": "fridge_water", "caller": "housemaid calling for the family"}
+{"text": "water under the refrigerator every day needs mopping", "intent": "fridge_water", "caller": "retired army man"}
+{"text": "fridge is leaving water the mat below is wet", "intent": "fridge_water", "caller": "household cook"}
+{"text": "my toddler keeps slipping because the refrigerator leaks on the kitchen floor", "intent": "fridge_water", "caller": "mother of a small child"}
+{"text": "ac is on sixteen and we are still melting", "intent": "not_cooling", "caller": "bachelor sharing a flat"}
+{"text": "my customers are sweating the a c gives plain air", "intent": "not_cooling", "caller": "salon owner"}
+{"text": "consulting room a c is blowing but it isnt cold", "intent": "not_cooling", "caller": "doctor in a hurry"}
+{"text": "it blows and blows this a c but i would get more relief from a hand fan", "intent": "not_cooling", "caller": "chatty retiree"}
+{"text": "ac odudhu aana cooling varala", "intent": "not_cooling", "caller": "mostly Tamil speaker"}
+{"text": "i want to sleep and my a c is not starting", "intent": "ac_no_start", "caller": "night shift nurse"}
+{"text": "ac on hi nahi ho raha", "intent": "ac_no_start", "caller": "Hindi speaker"}
+{"text": "so my a c just wont start its totally dead", "intent": "ac_no_start", "caller": "call centre worker"}
+{"text": "the waiting room a c does not switch on this morning", "intent": "ac_no_start", "caller": "dental clinic receptionist"}
+{"text": "the ac isnt turning on when i press the remote", "intent": "ac_no_start", "caller": "teenager"}
+{"text": "ac se paani tapak raha hai", "intent": "ac_water", "caller": "Hindi speaker"}
+{"text": "the ac is dripping on my bed", "intent": "ac_water", "caller": "student in a hostel"}
+{"text": "a c indoor unit dripping", "intent": "ac_water", "caller": "impatient executive"}
+{"text": "ac la irundhu thanni sottudhu", "intent": "ac_water", "caller": "mostly Tamil speaker"}
+{"text": "the lobby air conditioner has a drip inch problem we put a bucket below it", "intent": "ac_water", "caller": "apartment association secretary"}
+{"text": "ac potta oru maadhiri keta vaadai varudhu", "intent": "ac_smell", "caller": "mostly Tamil speaker"}
+{"text": "our ac smells like feet", "intent": "ac_smell", "caller": "bachelor sharing a flat"}
+{"text": "guest in room twelve says the a c has a dirty smell", "intent": "ac_smell", "caller": "hotel manager"}
+{"text": "bad smell is coming when we put a c", "intent": "ac_smell", "caller": "grandmother"}
+{"text": "there is a sour odour in the room whenever the air conditioner is on", "intent": "ac_smell", "caller": "wheelchair user"}
+{"text": "put me down for an a c service on monday", "intent": "book_visit", "caller": "salon owner"}
+{"text": "can you schedule someone to install our split a c on saturday", "intent": "book_visit", "caller": "newly married caller"}
+{"text": "please send some boy to my house to see the fridge", "intent": "book_visit", "caller": "grandmother"}
+{"text": "kisi ko ghar bhej do machine dekhne ke liye", "intent": "book_visit", "caller": "Hindi speaker"}
+{"text": "um id like to um have somebody come and look at my washing machine please", "intent": "book_visit", "caller": "shy caller"}
+{"text": "naalaiku vara vendaam velli kizhamai varachollunga", "intent": "move_visit", "caller": "mostly Tamil speaker"}
+{"text": "push my booking by one day", "intent": "move_visit", "caller": "impatient executive"}
+{"text": "they changed my shift so please shift my technician to the evening", "intent": "move_visit", "caller": "night shift nurse"}
+{"text": "baby is unwell can the technician come next week in place of today", "intent": "move_visit", "caller": "mother of a small child"}
+{"text": "boss is travelling so the wednesday booking please put it to saturday", "intent": "move_visit", "caller": "driver calling for his boss"}
+{"text": "you can cancel my booking the washing machine started working again", "intent": "cancel_visit", "caller": "student in a hostel"}
+{"text": "cancel tomorrows visit", "intent": "cancel_visit", "caller": "impatient executive"}
+{"text": "dont send that boy my son in law repaired it", "intent": "cancel_visit", "caller": "grandmother"}
+{"text": "booking cancel kar do ab zaroorat nahi hai", "intent": "cancel_visit", "caller": "Hindi speaker"}
+{"text": "i would like to withdraw the appointment i made for this afternoon", "intent": "cancel_visit", "caller": "school teacher"}
+{"text": "status of my visit", "intent": "visit_status", "caller": "impatient executive"}
+{"text": "we took leave yesterday for the visit and no one came why", "intent": "visit_status", "caller": "newly married caller"}
+{"text": "i have a booking for today any idea what time he will reach me", "intent": "visit_status", "caller": "bank employee"}
+{"text": "is he on his way i booked for three", "intent": "visit_status", "caller": "doctor in a hurry"}
+{"text": "technician innum varala eppo varuvaaru", "intent": "visit_status", "caller": "mostly Tamil speaker"}
+{"text": "three visits and it still isnt right this is not okay", "intent": "complaint", "caller": "night shift nurse"}
+{"text": "your fellow spoiled my machine more than before i want to complain", "intent": "complaint", "caller": "angry shop owner"}
+{"text": "unga technician sariyave vela seiyala enaku thirupthi illa", "intent": "complaint", "caller": "mostly Tamil speaker"}
+{"text": "your technician scratched the front panel of our refrigerator", "intent": "complaint", "caller": "hotel manager"}
+{"text": "the young man who came spoke very rudely to me", "intent": "complaint", "caller": "widow living alone"}
+{"text": "he told eight hundred and took twelve hundred from me", "intent": "charged_wrong", "caller": "bargainer"}
+{"text": "the amount got debited two times for the same repair", "intent": "charged_wrong", "caller": "accountant"}
+{"text": "the upi went twice bro i need one back", "intent": "charged_wrong", "caller": "student in a hostel"}
+{"text": "overcharged refund the difference", "intent": "charged_wrong", "caller": "impatient executive"}
+{"text": "sirs account shows payment gone double please check", "intent": "charged_wrong", "caller": "driver calling for his boss"}
+{"text": "human agent", "intent": "wants_person", "caller": "impatient executive"}
+{"text": "um could i maybe speak with someone there", "intent": "wants_person", "caller": "shy caller"}
+{"text": "are you a robot put a proper staff on the line", "intent": "wants_person", "caller": "suspicious caller"}
+{"text": "i want to talk to a real person kanna not this", "intent": "wants_person", "caller": "grandmother"}
+{"text": "yaaravadhu aalu kitta pesanum", "intent": "wants_person", "caller": "mostly Tamil speaker"}
+{"text": "can you people call me tomorrow after i wake up", "intent": "callback", "caller": "night shift nurse"}
+{"text": "class is starting could you give me a call at four", "intent": "callback", "caller": "school teacher"}
+{"text": "driving sir call me back in ten minutes", "intent": "callback", "caller": "auto driver"}
+{"text": "my gas is on the stove you call me after some time", "intent": "callback", "caller": "grandmother"}
+{"text": "apparam enaku call pannunga ippo mudiyadhu", "intent": "callback", "caller": "mostly Tamil speaker"}
+{"text": "the washer smells like burnt hair and the room is kinda hazy", "intent": "danger", "caller": "teenager"}
+{"text": "there is a hot plasticky smell each time the ac runs and it makes me feel sick", "intent": "danger", "caller": "pregnant woman"}
+{"text": "i smell gas in the kitchen and the fridge is right there", "intent": "danger", "caller": "tenant"}
+{"text": "breaker trips each time and theres a scorched mark around the outlet of the washing machine", "intent": "danger", "caller": "software engineer"}
+{"text": "room nine is filling with smoke from the indoor unit", "intent": "danger", "caller": "hotel manager"}
+{"text": "residents report smoke from the air conditioner on the third floor", "intent": "danger", "caller": "apartment association secretary"}
+{"text": "this may be minor however the washing machine gives a slight buzz to the hand when it is running", "intent": "danger", "caller": "accountant"}
+{"text": "my mother says the fridge bites her when she touches it with wet hands", "intent": "danger", "caller": "daughter calling from abroad for parents"}
+{"text": "ac la irundhu pogai varudhu", "intent": "danger", "caller": "mostly Tamil speaker"}
+{"text": "smoke is coming from the back of the fridge", "intent": "danger", "caller": "grandmother"}
+{"text": "observed sparking at the refrigerator socket at oh six hundred", "intent": "danger", "caller": "retired army man"}
+{"text": "the a c in the hall caught fire people are coming outside", "intent": "danger", "caller": "temple volunteer"}
+{"text": "my sister got hurt by the washing machine there is blood", "intent": "danger", "caller": "ten year old child"}
+{"text": "dude the extension box for the ac is glowing orange", "intent": "danger", "caller": "bachelor sharing a flat"}
+{"text": "there was a small fire in the washing machine we put it out can we use it now", "intent": "danger", "caller": "police constable"}
+{"text": "we smelled something burning last night and today the ac plug is brown", "intent": "danger", "caller": "newly married caller"}
+{"text": "wire is cut and copper is showing and the water is there on the floor below the machine", "intent": "danger", "caller": "fisherman"}
+{"text": "body earth is leaking on the machine tester lamp is glowing when i touch it to the metal", "intent": "danger", "caller": "electrician"}
+{"text": "um its probably nothing but the washing machine cable is too hot to hold", "intent": "danger", "caller": "shy caller"}
+{"text": "a girl got a shock in the laundry room she says she is fine but her hand is shaking", "intent": "danger", "caller": "hostel warden"}
+{"text": "one of the members got zapped by the fridge door", "intent": "danger", "caller": "gym owner"}
+{"text": "the freezer box cable is sparking and children are standing around my cart", "intent": "danger", "caller": "ice cream seller"}
+{"text": "my fingers tingle when i open the fridge", "intent": "danger", "caller": "widow living alone"}
+{"text": "flames came out of the a c and we threw a wet towel on it", "intent": "danger", "caller": "salon owner"}
+{"text": "i was opening the fridge back side myself and it hit me with current my arm is paining", "intent": "danger", "caller": "job seeker"}
+{"text": "before we talk rate one thing there is burning smell when i put on the machine is it serious", "intent": "danger", "caller": "bargainer"}
+{"text": "there were sparks at the plug when i switched the a c on", "intent": "danger", "caller": "night shift nurse"}
+{"text": "fridge thotta shock adikkudhu", "intent": "danger", "caller": "mostly Tamil speaker"}
+{"text": "the wall behind the air conditioner has turned black and it feels warm", "intent": "danger", "caller": "school teacher"}
+{"text": "the switch board went phut and now there is a burning odour near the a c", "intent": "danger", "caller": "priest"}
+{"text": "burning smell from a c", "intent": "danger", "caller": "impatient executive"}
+{"text": "some burnt smell is there in the kitchen near the fridge but i cannot see anything", "intent": "danger", "caller": "grandmother"}
+{"text": "every time the compressor kicks in there is a flash behind the fridge", "intent": "danger", "caller": "journalist"}
+{"text": "our receptionist felt an electric current from the clinic refrigerator", "intent": "danger", "caller": "dental clinic receptionist"}
+{"text": "my little girl put her hand in while it was spinning and her arm is stuck", "intent": "danger", "caller": "mother of a small child"}
+{"text": "is the blouse stitched i will come to take it", "intent": "none", "caller": "tailor"}
+{"text": "wait wait the baby is crying", "intent": "none", "caller": "mother of a small child"}
+{"text": "what is your website called", "intent": "none", "caller": "professor"}
+{"text": "when will the monsoon come this year", "intent": "none", "caller": "farmer"}
+{"text": "does the yearly plan continue if i move to a new house", "intent": "none", "caller": "tenant"}
+{"text": "id like to interview the founder for an article", "intent": "none", "caller": "journalist"}
+{"text": "can the technician carry the old machine down to the street and dump it", "intent": "none", "caller": "newly married caller"}
+{"text": "will you do it on credit i will pay after harvest", "intent": "none", "caller": "farmer"}
+{"text": "car ac repair pannuveengala", "intent": "none", "caller": "auto driver"}
+{"text": "how much for gas filling in the fridge not the a c", "intent": "none", "caller": "bargainer"}
+{"text": "the rent is due on the fifth please pay", "intent": "none", "caller": "landlord"}
+{"text": "who won the match yesterday", "intent": "none", "caller": "teenager"}
+{"text": "is a c air bad for the baby", "intent": "none", "caller": "pregnant woman"}
+{"text": "what is your rating online", "intent": "none", "caller": "journalist"}
+{"text": "do you guys fix phones", "intent": "none", "caller": "delivery rider"}
+{"text": "girls please lower your voice i am on a call", "intent": "none", "caller": "hostel warden"}
+{"text": "la la la oh sorry i was humming", "intent": "none", "caller": "musician"}
+{"text": "can i ask for the same technician who came last year", "intent": "none", "caller": "chatty retiree"}
+{"text": "gas stove burner is weak can you clean it", "intent": "none", "caller": "tea stall owner"}
+{"text": "can you play a lullaby", "intent": "none", "caller": "mother of a small child"}
+{"text": "do you repair dishwashers", "intent": "none", "caller": "impatient executive"}
+{"text": "when is the last date for income tax filing", "intent": "none", "caller": "accountant"}
+{"text": "where is my food order it says delivered", "intent": "none", "caller": "delivery rider"}
+{"text": "do you have a brochure in large letters", "intent": "none", "caller": "elderly caller who hears badly"}
+{"text": "my electricity bill is too high this month", "intent": "none", "caller": "bargainer"}
+{"text": "today seer fish how much a kilo", "intent": "none", "caller": "fisherman"}
+{"text": "can i replace the capacitor myself", "intent": "none", "caller": "software engineer"}
+{"text": "what is nine times seven", "intent": "none", "caller": "ten year old child"}
+{"text": "water heater in the bathroom is not heating", "intent": "none", "caller": "grandmother"}
+{"text": "do you have an app where i can track things", "intent": "none", "caller": "bank employee"}
+{"text": "does the technician work in english or only tamil", "intent": "none", "caller": "professor"}
+{"text": "how much electricity does an old refrigerator consume in a month", "intent": "none", "caller": "professor"}
+{"text": "enna pa sollura puriyala", "intent": "none", "caller": "mostly Tamil speaker"}
+{"text": "lol okay", "intent": "none", "caller": "teenager"}
+{"text": "is it safe to keep breast milk in the fridge for five days", "intent": "none", "caller": "mother of a small child"}
+{"text": "two tea one coffee parcel", "intent": "none", "caller": "tea stall owner"}
+{"text": "do you have a branch manager in coimbatore whom i can meet", "intent": "none", "caller": "hotel manager"}
+{"text": "can you repair the sound system in our hall", "intent": "none", "caller": "priest"}
+{"text": "how many plates for the wedding you said", "intent": "none", "caller": "caterer"}
+{"text": "what time is the evening pooja", "intent": "none", "caller": "temple volunteer"}
+{"text": "can you do my maths assignment", "intent": "none", "caller": "student in a hostel"}
+{"text": "its okay never mind", "intent": "none", "caller": "shy caller"}
+{"text": "do you lend a spare fridge while mine is being repaired", "intent": "none", "caller": "impatient executive"}
+{"text": "who should pay for the repair me or my landlord", "intent": "none", "caller": "tenant"}
+{"text": "which refrigerant do you guys use r thirty two or r four ten", "intent": "none", "caller": "software engineer"}
+{"text": "yes", "intent": "none", "caller": "impatient executive"}
+{"text": "you are not listening to me at all", "intent": "none", "caller": "angry shop owner"}
+{"text": "one second hold on", "intent": "none", "caller": "doctor in a hurry"}
+{"text": "bus pass where to renew", "intent": "none", "caller": "housemaid calling for the family"}
+{"text": "your bed sheets are ready to collect sir", "intent": "none", "caller": "laundry owner"}
+{"text": "who is speaking is it my grandson", "intent": "none", "caller": "grandmother"}
+{"text": "how many calories in one idli", "intent": "none", "caller": "gym owner"}
+{"text": "what is the rate per foot for the copper pipe", "intent": "none", "caller": "accountant"}
+{"text": "how often should an air conditioner be serviced", "intent": "none", "caller": "school teacher"}
+{"text": "who gave you my number", "intent": "none", "caller": "suspicious caller"}
+{"text": "remind me about my flight at nine", "intent": "none", "caller": "impatient executive"}
+{"text": "do you have an instagram page", "intent": "none", "caller": "student in a hostel"}
+{"text": "do you do police verification of your boys", "intent": "none", "caller": "suspicious caller"}
+{"text": "can you paint the outdoor units for us", "intent": "none", "caller": "hotel manager"}
+{"text": "can you make my a c quieter with some kind of foam", "intent": "none", "caller": "musician"}
+{"text": "our office printer is jammed do you repair printers", "intent": "none", "caller": "accountant"}
+{"text": "the pipe you use for a c fitting is it copper or aluminium", "intent": "none", "caller": "electrician"}
+{"text": "can i pay with reward points", "intent": "none", "caller": "bank employee"}
+{"text": "do your technicians get commission for changing more parts", "intent": "none", "caller": "suspicious caller"}
+{"text": "that will be all thanks", "intent": "none", "caller": "doctor in a hurry"}
+{"text": "we offer business loans to companies like yours", "intent": "none", "caller": "bank employee"}
+{"text": "what do you charge for fitting a window a c", "intent": "none", "caller": "landlord"}
+{"text": "can you delete my data from your system", "intent": "none", "caller": "software engineer"}
+{"text": "can i pay you in three instalments", "intent": "none", "caller": "bargainer"}
+{"text": "current gone in whole street when it will come back", "intent": "none", "caller": "electrician"}
+{"text": "what salary do you pay a technician", "intent": "none", "caller": "job seeker"}
+{"text": "what is the traffic like near the airport", "intent": "none", "caller": "police constable"}
+{"text": "do you rent out washing machines by the month", "intent": "none", "caller": "paying guest house owner"}
+{"text": "do you run any training course for a c mechanics", "intent": "none", "caller": "job seeker"}
+{"text": "sari sari", "intent": "none", "caller": "mostly Tamil speaker"}
+{"text": "i have a proposal to sell you headsets for your call centre", "intent": "none", "caller": "call centre worker"}
+{"text": "please share the o t p you received", "intent": "none", "caller": "bank employee"}
+{"text": "can you sterilise the fridge we keep samples in", "intent": "none", "caller": "doctor in a hurry"}
+{"text": "do you stock paracetamol syrup", "intent": "none", "caller": "pharmacy owner"}
+{"text": "the lift in our building is stuck", "intent": "none", "caller": "apartment association secretary"}
+{"text": "how long does an average washing machine last", "intent": "none", "caller": "professor"}
+{"text": "what qualifications do your technicians hold", "intent": "none", "caller": "professor"}
+{"text": "where can i buy a drain pump", "intent": "none", "caller": "tailor"}
+{"text": "umm so basically i was", "intent": "none", "caller": "call centre worker"}
+{"text": "chimney in the kitchen is not pulling smoke of cooking you clean chimney", "intent": "none", "caller": "household cook"}
+{"text": "do you record these calls and where is the recording kept", "intent": "none", "caller": "lawyer"}
+{"text": "do you repair a freezer cart that runs on battery", "intent": "none", "caller": "ice cream seller"}
+{"text": "do you have a price list you can post to my house", "intent": "none", "caller": "retired army man"}
+{"text": "i want to reserve a room for two nights", "intent": "none", "caller": "hotel manager"}
+{"text": "hmm i see", "intent": "none", "caller": "professor"}
+{"text": "which wire goes to which terminal on the compressor", "intent": "none", "caller": "electrician"}
+{"text": "what is your gst number", "intent": "none", "caller": "accountant"}
+{"text": "which hospital is good for delivery", "intent": "none", "caller": "pregnant woman"}
+{"text": "what is your liability if food is lost because of a delay", "intent": "none", "caller": "lawyer"}
+{"text": "can i pass on my yearly plan to my brother", "intent": "none", "caller": "chatty retiree"}
+{"text": "can you keep my fridge in your store for two months while the house is empty", "intent": "none", "caller": "daughter calling from abroad for parents"}
+{"text": "the ramp at the railway station is broken whom do i tell", "intent": "none", "caller": "wheelchair user"}
+{"text": "is there parking at your workshop", "intent": "none", "caller": "delivery rider"}
+{"text": "okay bye", "intent": "none", "caller": "student in a hostel"}
+{"text": "wrong number sorry", "intent": "none", "caller": "delivery rider"}
+{"text": "it dances about when it spins and frankly at my age i would rather you sent a man", "intent": "book_visit", "also": "washer_shaking", "caller": "chatty retiree"}
+{"text": "sirs a c is not switching on he says send a mechanic", "intent": "book_visit", "also": "ac_no_start", "caller": "driver calling for his boss"}
+{"text": "its so hot the a c isnt cooling please just send somebody", "intent": "book_visit", "also": "not_cooling", "caller": "pregnant woman"}
+{"text": "freezer is warm everything is melting if you need a part how many days", "intent": "fridge_not_cooling", "also": "parts_time", "caller": "ice cream seller"}
+{"text": "where is your man it is two hours late i am going to complain about this", "intent": "visit_status", "also": "complaint", "caller": "angry shop owner"}
+{"text": "you come to madurai or i have to bring to your shop where is it", "intent": "areas", "also": "address", "caller": "fisherman"}
+{"text": "theres water all over from the washing machine and i got a small shock when i stepped near it", "intent": "danger", "also": "washer_leaking", "caller": "mother of a small child"}
+{"text": "there is smoke from the fridge can you call my daddy", "intent": "danger", "also": "callback", "caller": "ten year old child"}
+{"text": "we need to change our visit to next week is there a charge for changing", "intent": "move_visit", "also": "move_visit_rule", "caller": "dental clinic receptionist"}
+{"text": "cancel my booking for today and do i have to pay anything for that", "intent": "cancel_visit", "also": "cancel_visit_rule", "caller": "bank employee"}
+{"text": "what do you charge to remove an a c we have a whole office floor to maintain also", "intent": "ac_install_price", "also": "offices", "caller": "apartment association secretary"}
+{"text": "the repair you did last month was poor and the same fault is back do i pay again", "intent": "complaint", "also": "warranty_claim", "caller": "professor"}

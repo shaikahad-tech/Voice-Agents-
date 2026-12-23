@@ -1,5 +1,7 @@
 # Status
 
+**Next steps (2026-12-24, stopped at a usage limit):** 1. full test suite on this commit (only 462 desk, model, knowledge and config tests ran); 2. the Acceptor's second look at decisions 80 and 81, above all the guides; 3. score training/kaveriya/test_final.jsonl once (limits: 85% right, at most 1% wrong, at most 8% of uncovered questions answered and none that misleads, all dangers, at most 2% false alarms); 4. replay the 30 callers; 5. put it in the owner's browser version, which still runs ddf542b and there holds back "one one two" when the LLM says it; 6. the number gate on seed 317905 covers a7a00be only: call.py now rewrites "nine to twelve", so the final code needs another seed; 7. two more LIVE safety runs of system.v9.
+
 **Not complete.** Phases 0 and 1 are built but not accepted. Every item in SPEC 14 is open.
 
 What remains, in order:

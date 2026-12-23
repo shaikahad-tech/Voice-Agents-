@@ -1,0 +1,1710 @@
+{"text": "water is not going out", "intent": "not_draining"}
+{"text": "Not draining, sir.", "intent": "not_draining"}
+{"text": "it finished washing but all the water is still standing inside with the clothes", "intent": "not_draining"}
+{"text": "The drum is full of dirty water and it just won't empty.", "intent": "not_draining"}
+{"text": "my watching machine is not training the water", "intent": "not_draining"}
+{"text": "since yesterday night the clothes are socking only, water not leaving the tub", "intent": "not_draining"}
+{"text": "Uh, I open the lid and see the water up to half, the cycle is over long back.", "intent": "not_draining"}
+{"text": "wash is done but water stays", "intent": "not_draining"}
+{"text": "tub full of water", "intent": "not_draining"}
+{"text": "It stops before the spin because the water inside is not getting pumped out.", "intent": "not_draining"}
+{"text": "no water is coming out of the outlet pie at the back, everything is stuck inside the drum", "intent": "not_draining"}
+{"text": "I had to take the water out with a mug, can you imagine, it will not drain by itself.", "intent": "not_draining"}
+{"text": "drain not working in washing machine", "intent": "not_draining"}
+{"text": "paani bahar nahi ja raha machine se", "intent": "not_draining"}
+{"text": "The soap water is just sitting there after the rinse.", "intent": "not_draining"}
+{"text": "machine is making humming sound at the end but water does not go down at all", "intent": "not_draining"}
+{"text": "sir the train is blocked i think the water is not going out of the tub", "intent": "not_draining"}
+{"text": "Close are swimming in water even after one full cycle, what to do?", "intent": "not_draining"}
+{"text": "thanni veliya pogala, washing machine full of water", "intent": "not_draining"}
+{"text": "I can't open the door because water is still inside the drum", "intent": "not_draining"}
+{"text": "it is not throwing out the used water", "intent": "not_draining"}
+{"text": "Every time at the drain step it gets stuck and the water remains.", "intent": "not_draining"}
+{"text": "Actually the front door is locked, and through the glass I can see water filled up to the middle.", "intent": "not_draining"}
+{"text": "Still full of water, no?", "intent": "not_draining"}
+{"text": "it drains very very slowly, after one hour also half the water is there", "intent": "not_draining"}
+{"text": "the washer has old water inside from two days and it is starting to look bad", "intent": "not_draining"}
+{"text": "The outlet hose is dry, nothing comes out from it, and the tub is full.", "intent": "not_draining"}
+{"text": "my kid's uniform is stuck in there with all that water, the machine is not emptying", "intent": "not_draining"}
+{"text": "I tried spin only mowed also, but the water is not going out from the machine.", "intent": "not_draining"}
+{"text": "drum is not getting empty", "intent": "not_draining"}
+{"text": "Washing is happening properly, rinse is also happening, but at last the water does not go out to the bathroom.", "intent": "not_draining"}
+{"text": "the water inside is not trained since morning", "intent": "not_draining"}
+{"text": "what should i do if the washing machine does not drain", "intent": "not_draining"}
+{"text": "It shows drain error and the water stays inside.", "intent": "not_draining"}
+{"text": "used water stays in tub, i already switched it off and on two times", "intent": "not_draining"}
+{"text": "Madam, the machine stops with the water, then beeps and beeps.", "intent": "not_draining"}
+{"text": "clothes are coming out dripping because the water never leaves the drum", "intent": "not_draining"}
+{"text": "Some coin or something must be blocking, water is not getting pumped out.", "intent": "not_draining"}
+{"text": "top load machine, tub is filled, thirty water not going down the pipe", "intent": "not_draining"}
+{"text": "It pulled the water in nicely, it washed, but now it refuses to let it out.", "intent": "not_draining"}
+{"text": "not emptying", "intent": "not_draining"}
+{"text": "The water does not leave after washing, this is the third time this week, I am fed up of removing it with a bucket.", "intent": "not_draining"}
+{"text": "the pump sound comes but water level inside is same same only", "intent": "not_draining"}
+{"text": "How do I get this water out of my washing machine?", "intent": "not_draining"}
+{"text": "drainage problem in my front load", "intent": "not_draining"}
+{"text": "washing machine stopped with water in it and the clothes also in it", "intent": "not_draining"}
+{"text": "Water went out only a little and then stopped, the rest is standing in the drama.", "intent": "not_draining"}
+{"text": "hello the washer is full and it is not draining out", "intent": "not_draining"}
+{"text": "rinse water is not leaving, so the spin never starts", "intent": "not_draining"}
+{"text": "I pressed drain button so many times, but no use, water is as it is.", "intent": "not_draining"}
+{"text": "the washing machine drained fine last week, now it holds all the water", "intent": "not_draining"}
+{"text": "it is stuck with water inside", "intent": "not_draining"}
+{"text": "My mother put a wash in the morning and it is still sitting full of black water.", "intent": "not_draining"}
+{"text": "water not drain in machine what is the raisin", "intent": "not_draining"}
+{"text": "Dirty water stays inside after wash.", "intent": "not_draining"}
+{"text": "washing machine is not starting", "intent": "washer_no_start"}
+{"text": "It won't start.", "intent": "washer_no_start"}
+{"text": "i press the start button and nothing happens in the washing machine", "intent": "washer_no_start"}
+{"text": "No lights on the washer at all, it is totally dead since morning.", "intent": "washer_no_start"}
+{"text": "machine is dead sir no light nothing the clothes are inside", "intent": "washer_no_start"}
+{"text": "The washing machine doesn't turn on after the power cat yesterday.", "intent": "washer_no_start"}
+{"text": "watching machine not on", "intent": "washer_no_start"}
+{"text": "I loaded the clothes, put the powder, pressed start, and it is just sitting there quietly.", "intent": "washer_no_start"}
+{"text": "washer on nahi ho raha hai", "intent": "washer_no_start"}
+{"text": "My washing machine shows the likes but the wash does not begin.", "intent": "washer_no_start"}
+{"text": "start button is blinking only, the wash is not beginning", "intent": "washer_no_start"}
+{"text": "Uh, the display on my washing machine is blank.", "intent": "washer_no_start"}
+{"text": "washing machine start aagala", "intent": "washer_no_start"}
+{"text": "I changed the plug point also, still the washing machine is not coming on.", "intent": "washer_no_start"}
+{"text": "it does not even beep when i press the power button on the washer", "intent": "washer_no_start"}
+{"text": "Washer not switching on", "intent": "washer_no_start"}
+{"text": "Sir, the front load is not responding to any button.", "intent": "washer_no_start"}
+{"text": "the drum is not moving at all when i press start it stays silent", "intent": "washer_no_start"}
+{"text": "Nothing happens when I turn the knob of my washing machine.", "intent": "washer_no_start"}
+{"text": "from two days we are washing by hand because the machine will not switch on", "intent": "washer_no_start"}
+{"text": "Machine has power, the red light is there, but it is not starting the cycle.", "intent": "washer_no_start"}
+{"text": "the washing machine is not stating", "intent": "washer_no_start"}
+{"text": "I close the door, select quick wash, press start, no response.", "intent": "washer_no_start"}
+{"text": "washing machine power is not coming", "intent": "washer_no_start"}
+{"text": "It was working till last night and today morning the washing machine is simply not getting on.", "intent": "washer_no_start"}
+{"text": "top lord is not getting on, the switch is fine because my iron works there", "intent": "washer_no_start"}
+{"text": "Why is my washer not starring up?", "intent": "washer_no_start"}
+{"text": "i press start it clicks once and then nothing", "intent": "washer_no_start"}
+{"text": "The washing machine panel lights up for one second and goes off, no wash happens.", "intent": "washer_no_start"}
+{"text": "washing machine no power", "intent": "washer_no_start"}
+{"text": "Actually we shifted house, and after connecting it here, the washing machine is not turning on.", "intent": "washer_no_start"}
+{"text": "my semi automatic is not running when i turn the timer", "intent": "washer_no_start"}
+{"text": "Start is not working, I pressed it ten times already!", "intent": "washer_no_start"}
+{"text": "no response from the washing machine buttons", "intent": "washer_no_start"}
+{"text": "The washing machine refuses to begin, it says ready but it does nothing.", "intent": "washer_no_start"}
+{"text": "clothes loaded and door shut but wash is not starting", "intent": "washer_no_start"}
+{"text": "Can you tell me why the washing machine won't switch on?", "intent": "washer_no_start"}
+{"text": "hello washing mission is not working it is not turning on only", "intent": "washer_no_start"}
+{"text": "My maid says the washing machine is not getting on since afternoon, I checked, there is no display.", "intent": "washer_no_start"}
+{"text": "the washing machine went off suddenly and now it is not coming back on", "intent": "washer_no_start"}
+{"text": "Not starting, my washa.", "intent": "washer_no_start"}
+{"text": "i kept child lock off also but the washing machine does not start", "intent": "washer_no_start"}
+{"text": "We came back from vacation, and the washing machine doesn't power up.", "intent": "washer_no_start"}
+{"text": "machine not at all starting to wash", "intent": "washer_no_start"}
+{"text": "There is current in the socket but no current in the washing machine, it looks like.", "intent": "washer_no_start"}
+{"text": "washing machine door is closed properly still it is not taking start", "intent": "washer_no_start"}
+{"text": "Washer is completely that.", "intent": "washer_no_start"}
+{"text": "the wash in machine is not turning on what should i check", "intent": "washer_no_start"}
+{"text": "It gives one beep, and then the wash never begins.", "intent": "washer_no_start"}
+{"text": "the washing machine is quiet no light no sound no nothing", "intent": "washer_no_start"}
+{"text": "I am pressing the on button for a long time, but the washer stays off.", "intent": "washer_no_start"}
+{"text": "washing machine won't come on", "intent": "washer_no_start"}
+{"text": "Even after changing the fuse the washing machine isn't starting.", "intent": "washer_no_start"}
+{"text": "after the lightning last night washing machine not getting on, no smell or anything, just not on", "intent": "washer_no_start"}
+{"text": "Please help, washing machine won't start and I have school uniforms to wash today only.", "intent": "washer_no_start"}
+{"text": "no water is coming into the washing machine", "intent": "washer_no_water"}
+{"text": "Water not filling, sir.", "intent": "washer_no_water"}
+{"text": "it is just going round and round, no water inside", "intent": "washer_no_water"}
+{"text": "The clothes are still dry after twenty minutes because no water came in.", "intent": "washer_no_water"}
+{"text": "machine starts but water is not entering the trum", "intent": "washer_no_water"}
+{"text": "washing machine is not taking water", "intent": "washer_no_water"}
+{"text": "It makes a buzzing sound as if it wants water, but nothing comes in.", "intent": "washer_no_water"}
+{"text": "thanni varala machine kulla", "intent": "washer_no_water"}
+{"text": "the powder is still dry in the box, no water touched it", "intent": "washer_no_water"}
+{"text": "My washer is waiting and waiting for water, it never feels.", "intent": "washer_no_water"}
+{"text": "wash starts but no water", "intent": "washer_no_water"}
+{"text": "Water is coming very slowly inside, it takes one hour to fill the tub.", "intent": "washer_no_water"}
+{"text": "paani nahi bhar raha hai washing machine mein", "intent": "washer_no_water"}
+{"text": "i opened the lid after some time and the clothes were fully dry", "intent": "washer_no_water"}
+{"text": "It shows a water supply error on the display.", "intent": "washer_no_water"}
+{"text": "inlet not walking", "intent": "washer_no_water"}
+{"text": "The tap is open and I can hear it, but the drum stays empty.", "intent": "washer_no_water"}
+{"text": "washing machine not feeling water", "intent": "washer_no_water"}
+{"text": "the tub is not getting filled up", "intent": "washer_no_water"}
+{"text": "Sir, I checked the tank, there is water in the house, only the machine isn't pulling it.", "intent": "washer_no_water"}
+{"text": "no water intake in the washer", "intent": "washer_no_water"}
+{"text": "Since the plumber changed the tap, the washing machine is not getting water.", "intent": "washer_no_water"}
+{"text": "Drum turns but dry clothes only, no water.", "intent": "washer_no_water"}
+{"text": "it is saying tap error and stops", "intent": "washer_no_water"}
+{"text": "The machine isn't drawing any water from the pipe.", "intent": "washer_no_water"}
+{"text": "it runs without water and that is making me worried will the motor go bad", "intent": "washer_no_water"}
+{"text": "Why does my washing machine not fill?", "intent": "washer_no_water"}
+{"text": "water not coming inside", "intent": "washer_no_water"}
+{"text": "the front load started, door locked, then it is silent, no water falls inside", "intent": "washer_no_water"}
+{"text": "Only the hot water comes in, the cold side gives nothing to the washer.", "intent": "washer_no_water"}
+{"text": "the wash cycle is stuck at filling because water does not enter", "intent": "washer_no_water"}
+{"text": "Detergent is not going down because there's no water flowing in the tray.", "intent": "washer_no_water"}
+{"text": "washing machine is dry inside even after i press start and weight", "intent": "washer_no_water"}
+{"text": "From this morning it won't take in the water, before that it was perfect.", "intent": "washer_no_water"}
+{"text": "machine is empty no water in it but it is spinning", "intent": "washer_no_water"}
+{"text": "I poured water with a bucket and then it washes, but on its own it won't fill.", "intent": "washer_no_water"}
+{"text": "uh the water does not get into my machine", "intent": "washer_no_water"}
+{"text": "Hardly any water goes in, just a few drops, the clothes don't even get wet.", "intent": "washer_no_water"}
+{"text": "the pipe is connected tap is on still machine not taking the water", "intent": "washer_no_water"}
+{"text": "The machine is waiting for water since half an hour, the bucket tap next to it runs fine.", "intent": "washer_no_water"}
+{"text": "low water in the drum only little comes in and it stops", "intent": "washer_no_water"}
+{"text": "Rinse is not happening as fresh water isn't coming in for the second time.", "intent": "washer_no_water"}
+{"text": "no what are coming in the washing machine", "intent": "washer_no_water"}
+{"text": "Actually, the problem is the filling, the washer doesn't get any water at all.", "intent": "washer_no_water"}
+{"text": "tub is empty, water not coming from the top", "intent": "washer_no_water"}
+{"text": "In my washing machine the water inlet seems blocked, nothing is coming through.", "intent": "washer_no_water"}
+{"text": "clothes not getting wet in the machine", "intent": "washer_no_water"}
+{"text": "I hear the motor, I see the drum going around, but there isn't a drop of water.", "intent": "washer_no_water"}
+{"text": "it is trying to fill but no water is there and then it beeps for error", "intent": "washer_no_water"}
+{"text": "We have good pressure in the bathroom, yet the machine takes no water.", "intent": "washer_no_water"}
+{"text": "machine ku thanni pogala, tap open than irukku", "intent": "washer_no_water"}
+{"text": "not filling up", "intent": "washer_no_water"}
+{"text": "The water never comes in, so it stays at the same minute forever.", "intent": "washer_no_water"}
+{"text": "washing machine is asking for water but the tape is already open", "intent": "washer_no_water"}
+{"text": "the washer has stopped pulling water after we cleaned the overhead tang", "intent": "washer_no_water"}
+{"text": "washing machine is shaking too much", "intent": "washer_shaking"}
+{"text": "It jumps when it spins.", "intent": "washer_shaking"}
+{"text": "the whole machine walks across the bathroom floor during spin", "intent": "washer_shaking"}
+{"text": "My washer makes a terrible banging sound while spinning.", "intent": "washer_shaking"}
+{"text": "when it is drying the clothes it sounds like a helicopter", "intent": "washer_shaking"}
+{"text": "Too much liberation, sir, the neighbours downstairs are complaining also.", "intent": "washer_shaking"}
+{"text": "machine dancing", "intent": "washer_shaking"}
+{"text": "spin time it is moving from its place and hitting the wall", "intent": "washer_shaking"}
+{"text": "There's a loud thud thud thud whenever the spin starts.", "intent": "washer_shaking"}
+{"text": "washing machine bahut hil rahi hai", "intent": "washer_shaking"}
+{"text": "the machine is vibrating like anything, my kids get scared", "intent": "washer_shaking"}
+{"text": "Uh, at the last ten minutes, the noise is so much that we can't talk in the next room.", "intent": "washer_shaking"}
+{"text": "loud noise when spinning", "intent": "washer_shaking"}
+{"text": "washing machine is making to much noise", "intent": "washer_shaking"}
+{"text": "It rattles like stones are inside the drum.", "intent": "washer_shaking"}
+{"text": "i put only two bedsheets and it started jumping here and there", "intent": "washer_shaking"}
+{"text": "The drum hits the sides when it goes fast.", "intent": "washer_shaking"}
+{"text": "washer is shaking the whole floor from last week, i am holding it with my hands every time", "intent": "washer_shaking"}
+{"text": "Is it normal for a washing machine to shake this much?", "intent": "washer_shaking"}
+{"text": "very noisy watcher", "intent": "washer_shaking"}
+{"text": "in the spin it goes gada gada gada and the full body is shaking", "intent": "washer_shaking"}
+{"text": "The washing machine doesn't stay in one place, it moves forward one foot.", "intent": "washer_shaking"}
+{"text": "machine romba aaduthu spin pannumbothu", "intent": "washer_shaking"}
+{"text": "the washer is wobbling and i am afraid to go near when it is in full spin", "intent": "washer_shaking"}
+{"text": "Wash is quiet, but the spin is very loud, something is knocking.", "intent": "washer_shaking"}
+{"text": "it is shaking so hard that the pipe came near to falling off", "intent": "washer_shaking"}
+{"text": "Heavy vibration in the washing machine since we moved it too the balcony.", "intent": "washer_shaking"}
+{"text": "my washing machine is checking a lot while spinning", "intent": "washer_shaking"}
+{"text": "Grinding noise comes from the washing machine when the drum turns.", "intent": "washer_shaking"}
+{"text": "i kept a rubber mat below it but still it is jumping", "intent": "washer_shaking"}
+{"text": "Washing machine is banging, can you hear it, sir? This happens every spin.", "intent": "washer_shaking"}
+{"text": "the machine sounds like it will break when it spins fast", "intent": "washer_shaking"}
+{"text": "It vibrates and vibrates until the bottles on top fall down.", "intent": "washer_shaking"}
+{"text": "spin makes big sound", "intent": "washer_shaking"}
+{"text": "Washing machine is unstable, one side goes up and down.", "intent": "washer_shaking"}
+{"text": "tak tak sound from the washing machine drum", "intent": "washer_shaking"}
+{"text": "Actually it is a new machine only, one year, but while spinning it shakes the whole house.", "intent": "washer_shaking"}
+{"text": "at high speed the washer starts screaming, like metal rubbing", "intent": "washer_shaking"}
+{"text": "My old lady neighbour came to ask what is that noise, it was my washing machine spinning.", "intent": "washer_shaking"}
+{"text": "washing machine moose by itself", "intent": "washer_shaking"}
+{"text": "Every time it reaches the spin, it makes a huge noise and shifts out of its corner.", "intent": "washer_shaking"}
+{"text": "the washing machine is wibrating very badly", "intent": "washer_shaking"}
+{"text": "When there are heavy clothes like jeans it bangs left and right.", "intent": "washer_shaking"}
+{"text": "shaking and jumping during the final spin", "intent": "washer_shaking"}
+{"text": "I am afraid it will fall over, it shakes so violently.", "intent": "washer_shaking"}
+{"text": "the washer is noisy since two weeks and getting worse day by day", "intent": "washer_shaking"}
+{"text": "Locking sound while washing machine is rotating", "intent": "washer_shaking"}
+{"text": "i reduced the clothes but the machine still shivers in the spin", "intent": "washer_shaking"}
+{"text": "The tub is swinging and hitting the body, dhad dhad.", "intent": "washer_shaking"}
+{"text": "that machine is so loud in the spin, the baby wakes up every time", "intent": "washer_shaking"}
+{"text": "it goes out of balance and stops, then again the shaking starts", "intent": "washer_shaking"}
+{"text": "Noise is coming from under the washing machine when it goes round fast.", "intent": "washer_shaking"}
+{"text": "I had to sit on the washing machine to stop it from moving, no joke.", "intent": "washer_shaking"}
+{"text": "the spinner side is making very loud sound and shaking", "intent": "washer_shaking"}
+{"text": "washing machine wobbles on the tiles", "intent": "washer_shaking"}
+{"text": "water on the floor near the washing machine", "intent": "washer_leaking"}
+{"text": "Washing machine is leaking.", "intent": "washer_leaking"}
+{"text": "every time i wash there is a big puddle under the machine", "intent": "washer_leaking"}
+{"text": "Water comes out from the bottom of the washer while it is running.", "intent": "washer_leaking"}
+{"text": "my watching machine is licking", "intent": "washer_leaking"}
+{"text": "the bathroom floor gets flooded when the washing machine runs", "intent": "washer_leaking"}
+{"text": "Sir, water is dripping from the door of my front load.", "intent": "washer_leaking"}
+{"text": "washing machine se paani leak ho raha hai", "intent": "washer_leaking"}
+{"text": "leak from washer", "intent": "washer_leaking"}
+{"text": "The pipe behind the washing machine is dripping near the tap.", "intent": "washer_leaking"}
+{"text": "soap water is coming out from the front and running to the hall", "intent": "washer_leaking"}
+{"text": "I keep an old towel below the washing machine because it leaks each time.", "intent": "washer_leaking"}
+{"text": "foam and water is coming out of the washing machine on to the floor", "intent": "washer_leaking"}
+{"text": "machine la irundhu thanni leak aaguthu", "intent": "washer_leaking"}
+{"text": "There is water all around the washing machine after every wash.", "intent": "washer_leaking"}
+{"text": "from the inlet pipe drops are falling, the washer side", "intent": "washer_leaking"}
+{"text": "Uh, we came back and found the chicken full of water, it came from the washing machine.", "intent": "washer_leaking"}
+{"text": "washing machine water linkage", "intent": "washer_leaking"}
+{"text": "it leaks only when it is filling, from the back side", "intent": "washer_leaking"}
+{"text": "The rubber near the washer door lets the water out.", "intent": "washer_leaking"}
+{"text": "small small water drops below the washing machine since sunday", "intent": "washer_leaking"}
+{"text": "Why is water coming out on the floor when I wash clothes?", "intent": "washer_leaking"}
+{"text": "my washer is wetting the whole floor", "intent": "washer_leaking"}
+{"text": "I tightened the hose, but still the machine leaks from under.", "intent": "washer_leaking"}
+{"text": "the washing machine is leaking and the water is going to the neighbour's door", "intent": "washer_leaking"}
+{"text": "Puddle under the washer, sir.", "intent": "washer_leaking"}
+{"text": "what are escaping from the washing machine body", "intent": "washer_leaking"}
+{"text": "When it rinses, half of the water ends up on the balcony floor.", "intent": "washer_leaking"}
+{"text": "the washing machine has a leek at the bottom", "intent": "washer_leaking"}
+{"text": "The washing machine leaked all over the floor and I had to stop my guests from walking there.", "intent": "washer_leaking"}
+{"text": "water spills from the soap tree of the washing machine", "intent": "washer_leaking"}
+{"text": "from two days the washing machine is losing water from below, i kept a bucket there", "intent": "washer_leaking"}
+{"text": "The floor is wet around the washing machine even when it's not running.", "intent": "washer_leaking"}
+{"text": "too much soap bubbles overflowing out of the washing machine", "intent": "washer_leaking"}
+{"text": "Actually the hose at the tap is spraying water when the washer takes water.", "intent": "washer_leaking"}
+{"text": "water is coming out from under the machine when i wash", "intent": "washer_leaking"}
+{"text": "Washing is fine, clothes are clean, only thing is water comes on the floor.", "intent": "washer_leaking"}
+{"text": "top load machine leaking from the side", "intent": "washer_leaking"}
+{"text": "We have a wooden floor, and the washing machine is leaking on it, I'm really worried.", "intent": "washer_leaking"}
+{"text": "washer leaks during spin", "intent": "washer_leaking"}
+{"text": "bottom of the washing machine is tripping continuously", "intent": "washer_leaking"}
+{"text": "The drain pipe of the washer has a hole I think, water comes out on the floor.", "intent": "washer_leaking"}
+{"text": "one mug of water is there on the flower after each wash from the machine", "intent": "washer_leaking"}
+{"text": "The washing machine leaked again today, I mopped the flour two times.", "intent": "washer_leaking"}
+{"text": "water seepage from the washing machine", "intent": "washer_leaking"}
+{"text": "It's overflowing, the washing machine, water is coming out from the top onto the floor!", "intent": "washer_leaking"}
+{"text": "washing machine door leaking", "intent": "washer_leaking"}
+{"text": "please tell what to do the washing machine water is spreading everywhere in the utility", "intent": "washer_leaking"}
+{"text": "I see a line of water going from the washing machine to the drain, it wasn't there before.", "intent": "washer_leaking"}
+{"text": "the washing machine drips from the front corner whenever there is a full load", "intent": "washer_leaking"}
+{"text": "Machine wash panna floor full ah thanni.", "intent": "washer_leaking"}
+{"text": "whenever my maid runs the washer the utility area becomes like a swimming pool", "intent": "washer_leaking"}
+{"text": "the connection pipe of washing machine is leaking water", "intent": "washer_leaking"}
+{"text": "It's leaking from somewhere behind the washer, I can't see where.", "intent": "washer_leaking"}
+{"text": "washing machine is giving out water on the ground", "intent": "washer_leaking"}
+{"text": "my washing machine smells bad", "intent": "washer_smell"}
+{"text": "Clothes come out stinking.", "intent": "washer_smell"}
+{"text": "clothes are not clean after the wash", "intent": "washer_smell"}
+{"text": "There's a rotten smell when I open the washing machine door.", "intent": "washer_smell"}
+{"text": "washing machine mein se badbu aa rahi hai", "intent": "washer_smell"}
+{"text": "the washed clothes smell like a wet dog", "intent": "washer_smell"}
+{"text": "Stains stay as it is even after a full cycle, chains on the collar also.", "intent": "washer_smell"}
+{"text": "white shirts are coming out grey from the machine", "intent": "washer_smell"}
+{"text": "Uh, the drum has a musty smell, like an old cupboard.", "intent": "washer_smell"}
+{"text": "smelly washing machine", "intent": "washer_smell"}
+{"text": "Clothes are washed, but there are small black bits stuck on them.", "intent": "washer_smell"}
+{"text": "the towels smell worse after washing than before, i don't know why", "intent": "washer_smell"}
+{"text": "My washer is smelling like trainage water.", "intent": "washer_smell"}
+{"text": "i use good detergent and softener but still the clothes smell damp", "intent": "washer_smell"}
+{"text": "The rubber of the washing machine door has black fungus, and it stinks.", "intent": "washer_smell"}
+{"text": "dirt is not going from the clothes", "intent": "washer_smell"}
+{"text": "washing machine smell is not going", "intent": "washer_smell"}
+{"text": "Powder marks are left on my dark clothes every time.", "intent": "washer_smell"}
+{"text": "machine is running fully fine but the clothes come out dirty only", "intent": "washer_smell"}
+{"text": "Sir, the kid's uniform still has mud on it after two washes in the machine.", "intent": "washer_smell"}
+{"text": "bad odour from the washer", "intent": "washer_smell"}
+{"text": "wash quality is very poor these days, collars are still black", "intent": "washer_smell"}
+{"text": "There's some slimy thing in the washing machine door and a very bad smell.", "intent": "washer_smell"}
+{"text": "washing machine is swelling very bad", "intent": "washer_smell"}
+{"text": "the clothes are not getting cleaned properly", "intent": "washer_smell"}
+{"text": "How do I remove the smell from my washing machine?", "intent": "washer_smell"}
+{"text": "nathham varuthu washing machine kulla irundhu", "intent": "washer_smell"}
+{"text": "fungus smell inside the trump since the rains started", "intent": "washer_smell"}
+{"text": "I washed the bedsheets and they came out with brown marks, they were cleaner before.", "intent": "washer_smell"}
+{"text": "the machine does not wash well", "intent": "washer_smell"}
+{"text": "When I take out the clothes, they have that sour smell.", "intent": "washer_smell"}
+{"text": "washer stinks", "intent": "washer_smell"}
+{"text": "Actually we were out for one month, and now the washing machine has a horrible smell inside.", "intent": "washer_smell"}
+{"text": "soup is not going out of clothes they feel sticky after the wash", "intent": "washer_smell"}
+{"text": "Oil stains and food stains are not leaving, earlier the same machine was washing very nicely.", "intent": "washer_smell"}
+{"text": "machine smells like rotten vegetables when i open the lid", "intent": "washer_smell"}
+{"text": "The laundry isn't flesh, it smells of mould.", "intent": "washer_smell"}
+{"text": "cloths not clean", "intent": "washer_smell"}
+{"text": "my wife is saying don't use that machine because our clothes are smelling", "intent": "washer_smell"}
+{"text": "Lint and dirt stick on the clothes after washing in the machine.", "intent": "washer_smell"}
+{"text": "close are not getting clean in the washing machine", "intent": "washer_smell"}
+{"text": "I tried adding lemon also, but the bad smell in the washer comes back after two days.", "intent": "washer_smell"}
+{"text": "is there a way to clean the inside of the washing machine, it stinks", "intent": "washer_smell"}
+{"text": "Dirty smell from the washing machine tub", "intent": "washer_smell"}
+{"text": "socks go in dirty and come out dirty", "intent": "washer_smell"}
+{"text": "The washing machine leaves a grey layer on clothes, I'm ashamed to wear them to office.", "intent": "washer_smell"}
+{"text": "after washing also sweat smell stays in the shirts", "intent": "washer_smell"}
+{"text": "Inside of my front load smells like a gutter.", "intent": "washer_smell"}
+{"text": "the washing machine has a bad smell every morning when i open it", "intent": "washer_smell"}
+{"text": "Washer drum is dirty and clothes get that smell.", "intent": "washer_smell"}
+{"text": "i rewash everything by hand because the machine is not removing the dirt", "intent": "washer_smell"}
+{"text": "Everything that I wash smells stale, sir.", "intent": "washer_smell"}
+{"text": "wash happens but clothes no clean no fresh", "intent": "washer_smell"}
+{"text": "There's a sting in my washing machine, maybe because we keep the door shut always.", "intent": "washer_smell"}
+{"text": "kapde saaf nahi ho rahe hain machine mein", "intent": "washer_smell"}
+{"text": "fridge is not cooling", "intent": "fridge_not_cooling"}
+{"text": "The milk got spoiled again today.", "intent": "fridge_not_cooling"}
+{"text": "my bridge is not cooling at all", "intent": "fridge_not_cooling"}
+{"text": "the vegetables are going bad in one day because there is no cold inside", "intent": "fridge_not_cooling"}
+{"text": "Refrigerator is running, light is on, but inside it is warm like outside.", "intent": "fridge_not_cooling"}
+{"text": "fridge thanda nahi kar raha", "intent": "fridge_not_cooling"}
+{"text": "water bottles are not getting cold in the fridge", "intent": "fridge_not_cooling"}
+{"text": "Sir, freezer is okay but the bottom part of the fridge is not cold.", "intent": "fridge_not_cooling"}
+{"text": "fridge not cold", "intent": "fridge_not_cooling"}
+{"text": "the ice cream is melting in the freezer", "intent": "fridge_not_cooling"}
+{"text": "No ice is forming, even after one full night in the freezer.", "intent": "fridge_not_cooling"}
+{"text": "since the power cut yesterday the refrigerator is not getting cool", "intent": "fridge_not_cooling"}
+{"text": "Uh, my insulin is kept in the fridge, and the fridge has become warm, I'm very worried.", "intent": "fridge_not_cooling"}
+{"text": "card is becoming sour overnight, i think the fridge has no cooling", "intent": "fridge_not_cooling"}
+{"text": "The fridge stopped cooling.", "intent": "fridge_not_cooling"}
+{"text": "fridge la cooling illa", "intent": "fridge_not_cooling"}
+{"text": "idli batter overflowed because the fridge isn't cold enough", "intent": "fridge_not_cooling"}
+{"text": "Everything in the fridge is at room temperature.", "intent": "fridge_not_cooling"}
+{"text": "the refrigerator is working but cooling is very less", "intent": "fridge_not_cooling"}
+{"text": "I turned the cooling to maximum, but still the food inside isn't cold.", "intent": "fridge_not_cooling"}
+{"text": "fridge is warm in side", "intent": "fridge_not_cooling"}
+{"text": "Double door fridge, the top is freezing fine and the lower side is hot.", "intent": "fridge_not_cooling"}
+{"text": "my refrigerator lost its cooling from three days, i shifted all the milk to the neighbour's house", "intent": "fridge_not_cooling"}
+{"text": "Why is my fridge not getting cold?", "intent": "fridge_not_cooling"}
+{"text": "freeze is not cooling", "intent": "fridge_not_cooling"}
+{"text": "the ice cube sir not setting anymore", "intent": "fridge_not_cooling"}
+{"text": "Fish and chicken in the freezer have become soft, please tell me quickly what to do.", "intent": "fridge_not_cooling"}
+{"text": "low cooling in refrigerate her", "intent": "fridge_not_cooling"}
+{"text": "The fridge is dead, no light inside, and all the food is getting warm.", "intent": "fridge_not_cooling"}
+{"text": "refrigerator not working the food is spoiling", "intent": "fridge_not_cooling"}
+{"text": "There is no chilliness in the fringe, madam.", "intent": "fridge_not_cooling"}
+{"text": "i opened the fridge in the morning and hot air came to my face", "intent": "fridge_not_cooling"}
+{"text": "Butter is melting in my fridge!", "intent": "fridge_not_cooling"}
+{"text": "fridge takes the whole day to cool one bottle", "intent": "fridge_not_cooling"}
+{"text": "Actually it cools at night, but in the afternoon the refrigerator is not cold at all.", "intent": "fridge_not_cooling"}
+{"text": "fridge switched off by itself and it is not cooling now", "intent": "fridge_not_cooling"}
+{"text": "My refrigerator doesn't chill anything these days.", "intent": "fridge_not_cooling"}
+{"text": "the fridge motor is running continuously but no cooling", "intent": "fridge_not_cooling"}
+{"text": "Food is getting spoiled in the fridge, my mother is shouting at me.", "intent": "fridge_not_cooling"}
+{"text": "the freezer is not freezing", "intent": "fridge_not_cooling"}
+{"text": "We gave a big function yesterday, the fridge was full, and since then it isn't cooling.", "intent": "fridge_not_cooling"}
+{"text": "refrigerator temperature is not coming down, it shows eighteen", "intent": "fridge_not_cooling"}
+{"text": "cooling is gone in the fridge", "intent": "fridge_not_cooling"}
+{"text": "I cleaned it and switched it on again, but the refrigerator hasn't become cold after five hours.", "intent": "fridge_not_cooling"}
+{"text": "single door fridge no cooling since monday", "intent": "fridge_not_cooling"}
+{"text": "Juice kept in the fridge from morning is still warm.", "intent": "fridge_not_cooling"}
+{"text": "the cold is not there in refrigerator only the light is coming", "intent": "fridge_not_cooling"}
+{"text": "All my leftovers have gone bad, the fridge isn't keeping them cold.", "intent": "fridge_not_cooling"}
+{"text": "refrigerator is not calling properly", "intent": "fridge_not_cooling"}
+{"text": "new fridge only two years old and already it does not cool", "intent": "fridge_not_cooling"}
+{"text": "Vegetable tray side of the fridge is hot.", "intent": "fridge_not_cooling"}
+{"text": "bridge cooling problem sir", "intent": "fridge_not_cooling"}
+{"text": "My shop fridge isn't keeping the cool drinks cold.", "intent": "fridge_not_cooling"}
+{"text": "the fridge light comes but it is not shilling", "intent": "fridge_not_cooling"}
+{"text": "milk packets are not staying cold and they burst, fridge is having some problem with cooling", "intent": "fridge_not_cooling"}
+{"text": "too much ice in the freezer", "intent": "fridge_ice"}
+{"text": "Ice is covering everything.", "intent": "fridge_ice"}
+{"text": "the freezer door is not closing because of the ice", "intent": "fridge_ice"}
+{"text": "There's a mountain of ice in my fridge freezer.", "intent": "fridge_ice"}
+{"text": "fridge mein bahut baraf jam gayi hai", "intent": "fridge_ice"}
+{"text": "i can't take out the ice tray, it is stuck in the ice", "intent": "fridge_ice"}
+{"text": "The freezer has become one solid block of ice, sir.", "intent": "fridge_ice"}
+{"text": "ice keeps building up every week even though i remove it with a knife", "intent": "fridge_ice"}
+{"text": "How do I remove the ice from my fridge?", "intent": "fridge_ice"}
+{"text": "excess ice information", "intent": "fridge_ice"}
+{"text": "Uh, the packet of peas is buried under the ice, I can't pull it out.", "intent": "fridge_ice"}
+{"text": "fridge full of ice", "intent": "fridge_ice"}
+{"text": "freezer la romba ice kattuthu", "intent": "fridge_ice"}
+{"text": "The walls of the freezer have thick ice, maybe four inches.", "intent": "fridge_ice"}
+{"text": "my freezer is full of eyes i can't keep anything", "intent": "fridge_ice"}
+{"text": "I the frosted it last Sunday, and again the ice has come fully.", "intent": "fridge_ice"}
+{"text": "there is no like snow like thing all over the freezer", "intent": "fridge_ice"}
+{"text": "Freezer is frozen shut, the small door won't open.", "intent": "fridge_ice"}
+{"text": "ice is forming at the back wall of the refrigerator", "intent": "fridge_ice"}
+{"text": "the ice box is blocked with ice and there is no space left", "intent": "fridge_ice"}
+{"text": "Why does so much ice come in my freezer?", "intent": "fridge_ice"}
+{"text": "heavy forest in refrigerator", "intent": "fridge_ice"}
+{"text": "Even the vegetables are freezing into ice in the lower part of the fridge.", "intent": "fridge_ice"}
+{"text": "refrigerator is making extra ice and the drawer is jammed", "intent": "fridge_ice"}
+{"text": "Actually it is a frost free model, but ice is collecting on the back panel.", "intent": "fridge_ice"}
+{"text": "the defrost button is not working and the ice is piling up", "intent": "fridge_ice"}
+{"text": "Ice has grown so much that the freezer flap broke.", "intent": "fridge_ice"}
+{"text": "ice everywhere in fridge", "intent": "fridge_ice"}
+{"text": "one big ice rock is there in my freezer, it is not going since a month", "intent": "fridge_ice"}
+{"text": "It's over freezing, the whole top section is white with ice.", "intent": "fridge_ice"}
+{"text": "milk is turning into ice in the normal section of the fridge", "intent": "fridge_ice"}
+{"text": "I am scraping the ice daily, sir, daily, and it is back the next morning.", "intent": "fridge_ice"}
+{"text": "the fridge has two much ice", "intent": "fridge_ice"}
+{"text": "Fridge freezer has eyes stop completely", "intent": "fridge_ice"}
+{"text": "i forgot to close the fridge door properly and now it is packed with ice", "intent": "fridge_ice"}
+{"text": "The fan part inside the freezer is covered with ice.", "intent": "fridge_ice"}
+{"text": "freezer icing problem", "intent": "fridge_ice"}
+{"text": "We were away for two weeks, and when we came the freezer was like the Himalayas, only ice.", "intent": "fridge_ice"}
+{"text": "the ice is so thick that the meat packets are stuck to the bottom", "intent": "fridge_ice"}
+{"text": "Need to know how to melt all this ice in the freezer safely.", "intent": "fridge_ice"}
+{"text": "too much frost", "intent": "fridge_ice"}
+{"text": "eggs are cracking because they are freezing in the fridge, ice is on the shelf also", "intent": "fridge_ice"}
+{"text": "My freezer drawer isn't pulling out, ice is holding it.", "intent": "fridge_ice"}
+{"text": "the ice layer is growing day by day in my refrigerator", "intent": "fridge_ice"}
+{"text": "There is ice on the ceiling of the freezer hanging down.", "intent": "fridge_ice"}
+{"text": "ice has formed around the light and the shelves of the fridge", "intent": "fridge_ice"}
+{"text": "I hit the ice with a spoon but it isn't coming out of the freezer.", "intent": "fridge_ice"}
+{"text": "freezer gets frosted in just two three days", "intent": "fridge_ice"}
+{"text": "Fridge is becoming an ice factory, please help.", "intent": "fridge_ice"}
+{"text": "double door refrigerator ice block near the vents", "intent": "fridge_ice"}
+{"text": "Baraf bahut zyada ban raha hai freezer mein.", "intent": "fridge_ice"}
+{"text": "ice not stopping in freezer", "intent": "fridge_ice"}
+{"text": "the freezer compartment door got stuck because ice has formed all around it", "intent": "fridge_ice"}
+{"text": "Card and water bottles are freezing solid in the fridge, everything becomes ice.", "intent": "fridge_ice"}
+{"text": "my freeze her has ice like cement and i am scared to break it", "intent": "fridge_ice"}
+{"text": "fridge is making noise", "intent": "fridge_noise"}
+{"text": "The refrigerator is very loud at night.", "intent": "fridge_noise"}
+{"text": "there is a continuous busing from my fridge", "intent": "fridge_noise"}
+{"text": "My fridge goes tak tak tak every few minutes.", "intent": "fridge_noise"}
+{"text": "fridge se awaaz aa rahi hai", "intent": "fridge_noise"}
+{"text": "kitchen side some humming is coming from the refrigerator, we can't sleep", "intent": "fridge_noise"}
+{"text": "Noisy fridge, sir.", "intent": "fridge_noise"}
+{"text": "the bridge is making a loud sound", "intent": "fridge_noise"}
+{"text": "Uh, whenever the fridge motor starts, it rackles and then it stops with a jerk.", "intent": "fridge_noise"}
+{"text": "rattling fringe", "intent": "fridge_noise"}
+{"text": "It is cooling fine, but the refrigerator sounds like a scooter.", "intent": "fridge_noise"}
+{"text": "from the back of the fridge a grinding noise is coming since two days", "intent": "fridge_noise"}
+{"text": "fridge romba satham poduthu", "intent": "fridge_noise"}
+{"text": "The bottles inside shake and make a sound when the fridge runs.", "intent": "fridge_noise"}
+{"text": "refrigerator vibrating with noise", "intent": "fridge_noise"}
+{"text": "Is it normal that a new fridge makes a gurgling sound the whole night?", "intent": "fridge_noise"}
+{"text": "i can hear the fridge from my bedroom, that much noise", "intent": "fridge_noise"}
+{"text": "There's a whistling sound from the freezer fan.", "intent": "fridge_noise"}
+{"text": "clicking sound from fridge", "intent": "fridge_noise"}
+{"text": "The refrigerator hums so loudly that I have to increase the TV volume.", "intent": "fridge_noise"}
+{"text": "my fridge is shaking and making a dhad dhad sound", "intent": "fridge_noise"}
+{"text": "We moved the fridge to the other wall, and after that it started making noise.", "intent": "fridge_noise"}
+{"text": "strange noise in the refrigerator", "intent": "fridge_noise"}
+{"text": "fridge is roaring like a lorry when it starts", "intent": "fridge_noise"}
+{"text": "Sir, the fridge gives a big thud when it switches off.", "intent": "fridge_noise"}
+{"text": "my refrigerator is making some nice since morning", "intent": "fridge_noise"}
+{"text": "Something is rattling behind the bridge.", "intent": "fridge_noise"}
+{"text": "Why is my refrigerator so noisy?", "intent": "fridge_noise"}
+{"text": "the fridge noise is irritating my father, he is a heart patient and can't sleep", "intent": "fridge_noise"}
+{"text": "Knocking sound comes from the bottom of the fridge.", "intent": "fridge_noise"}
+{"text": "fridge coming loudly with that hmm sound", "intent": "fridge_noise"}
+{"text": "it squeaks like a mouse, the fridge, all the time", "intent": "fridge_noise"}
+{"text": "I put paper under the legs, but the fridge still makes that vibrating noise.", "intent": "fridge_noise"}
+{"text": "refrigerator is buzzing nonstop", "intent": "fridge_noise"}
+{"text": "A cracking sound comes from inside the fridge in the night, cooling is okay.", "intent": "fridge_noise"}
+{"text": "compressor of the fridge is making a loud sound", "intent": "fridge_noise"}
+{"text": "the fridge is ten times louder than before", "intent": "fridge_noise"}
+{"text": "Actually the noise isn't there when I open the fridge door, only when it is closed.", "intent": "fridge_noise"}
+{"text": "allowed refrigerator noise whole night", "intent": "fridge_noise"}
+{"text": "some ticking is going on in the fridge like a clock", "intent": "fridge_noise"}
+{"text": "My tenant says the fridge makes too much sound.", "intent": "fridge_noise"}
+{"text": "the refrigerator motor noise is not shopping", "intent": "fridge_noise"}
+{"text": "It grumbles, the fridge, then becomes quiet, then again it grumbles.", "intent": "fridge_noise"}
+{"text": "fridge has a beating sound from the fan", "intent": "fridge_noise"}
+{"text": "There's a hissing and bubbling noise from the refrigerator, it never used to do that.", "intent": "fridge_noise"}
+{"text": "new noise in my fridge since the shiftings", "intent": "fridge_noise"}
+{"text": "fridge sounds like an aeroplane taking off", "intent": "fridge_noise"}
+{"text": "Can you help, my fridge is vibrating and the vessels on top are jingling.", "intent": "fridge_noise"}
+{"text": "refrigerator is noisy only in the mornings", "intent": "fridge_noise"}
+{"text": "The fridge is too loud for our small house.", "intent": "fridge_noise"}
+{"text": "drrr drrr sound from refrigerator", "intent": "fridge_noise"}
+{"text": "the fridge makes a noise like someone is knocking the door, my kids are frightened", "intent": "fridge_noise"}
+{"text": "i pushed the fridge a little and the sound stopped, then again it came back", "intent": "fridge_noise"}
+{"text": "Humming noise from my double door fridge.", "intent": "fridge_noise"}
+{"text": "every half hour a loud click comes from the fridge", "intent": "fridge_noise"}
+{"text": "water is coming under the fridge", "intent": "fridge_water"}
+{"text": "The fridge is leaking.", "intent": "fridge_water"}
+{"text": "there is water collecting in the vegetable tray", "intent": "fridge_water"}
+{"text": "Every morning I find a puddle in front of the refrigerator.", "intent": "fridge_water"}
+{"text": "fridge ke neeche paani aa raha hai", "intent": "fridge_water"}
+{"text": "my fridge is licking water on the kitchen floor", "intent": "fridge_water"}
+{"text": "Inside the fridge, water is standing at the bottom, all my greens are wet.", "intent": "fridge_water"}
+{"text": "water inside refrigerator", "intent": "fridge_water"}
+{"text": "Uh, some water is dripping from the freezer to the lower shelf of the fridge.", "intent": "fridge_water"}
+{"text": "fridge leaking water since three days i keep putting cloth below it", "intent": "fridge_water"}
+{"text": "Fridge kulla thanni thenguthu.", "intent": "fridge_water"}
+{"text": "the vegetable box is full of what are every day in my fridge", "intent": "fridge_water"}
+{"text": "Sir, the refrigerator is sweating and the water runs down the shelves.", "intent": "fridge_water"}
+{"text": "water from fridge", "intent": "fridge_water"}
+{"text": "The tray at the back of the refrigerator is overflowing on the floor.", "intent": "fridge_water"}
+{"text": "kitchen floor is wet near the refrigerator always", "intent": "fridge_water"}
+{"text": "I wiped it in the night, and again by morning water was there under the fridge.", "intent": "fridge_water"}
+{"text": "fridge door side is dripping water", "intent": "fridge_water"}
+{"text": "Why is there water in the bottom of my fridge?", "intent": "fridge_water"}
+{"text": "refrigerator water leakage", "intent": "fridge_water"}
+{"text": "There's a small pond below my fridge, and I'm scared somebody will slip.", "intent": "fridge_water"}
+{"text": "the water is coming out from the front of the fridge when i open the door", "intent": "fridge_water"}
+{"text": "water drops are falling on the food in the fridge", "intent": "fridge_water"}
+{"text": "The eggs tray is having water, the whole fridge is wet inside.", "intent": "fridge_water"}
+{"text": "the refrigerator is linking water from below", "intent": "fridge_water"}
+{"text": "half a litre of water comes out from the fridge everyday", "intent": "fridge_water"}
+{"text": "My wooden cupboard is getting spoiled due to the water from the fridge.", "intent": "fridge_water"}
+{"text": "wet fridge inside", "intent": "fridge_water"}
+{"text": "double door fridge as water flowing from the upper vent down to the shelves", "intent": "fridge_water"}
+{"text": "Is it okay to use the fridge if water is collecting inside?", "intent": "fridge_water"}
+{"text": "fridge is letting out water after we defrosted it, that was one week back, still coming", "intent": "fridge_water"}
+{"text": "Water pulling under the refrigerator, sir.", "intent": "fridge_water"}
+{"text": "the curry leaves are rotting because water stands in the bottom drawer of the fridge", "intent": "fridge_water"}
+{"text": "From where is this water coming in my fridge?", "intent": "fridge_water"}
+{"text": "fridge bottom full of water", "intent": "fridge_water"}
+{"text": "Refrigerator licks on the floor and the ants are coming.", "intent": "fridge_water"}
+{"text": "i kept a plate under the fridge to catch the water", "intent": "fridge_water"}
+{"text": "Actually the water isn't much, but daily there's some below the fridge.", "intent": "fridge_water"}
+{"text": "water comes down the back wall inside the fridge and fills the crisper", "intent": "fridge_water"}
+{"text": "The fridge is peeing, my son says, there's water on the floor behind it.", "intent": "fridge_water"}
+{"text": "fridge has a leak", "intent": "fridge_water"}
+{"text": "condensed water is dripping in the refrigerator on top of the milk packets", "intent": "fridge_water"}
+{"text": "We moved it and cleaned behind, still water is coming from the refrigerator.", "intent": "fridge_water"}
+{"text": "refrigerator tray gets filled and spills on the tiles", "intent": "fridge_water"}
+{"text": "Water, water everywhere under my fridge.", "intent": "fridge_water"}
+{"text": "from the lower part of the fridge water is seeping out", "intent": "fridge_water"}
+{"text": "My fridge has some blocked hole or something, water isn't going and collects inside.", "intent": "fridge_water"}
+{"text": "the floor below the fridge is always dam", "intent": "fridge_water"}
+{"text": "A stream of water came out when I opened the fridge today.", "intent": "fridge_water"}
+{"text": "water leaking from fridge to hall", "intent": "fridge_water"}
+{"text": "the fridge is putting water on the floor and the tiles have become slippery", "intent": "fridge_water"}
+{"text": "Cold water is dropping from the fridge ceiling onto the vessels.", "intent": "fridge_water"}
+{"text": "poodle near fridge", "intent": "fridge_water"}
+{"text": "i see water below the glass shelf in the fridge, above the vegetables", "intent": "fridge_water"}
+{"text": "It's the refrigerator, it has been leaking since yesterday's cleaning.", "intent": "fridge_water"}
+{"text": "ac is not cooling", "intent": "not_cooling"}
+{"text": "AC is on, but the room is still hot.", "intent": "not_cooling"}
+{"text": "only fan air is coming from the ac no cooling", "intent": "not_cooling"}
+{"text": "The air conditioner is blowing hot air, sir.", "intent": "not_cooling"}
+{"text": "easy is not cooling", "intent": "not_cooling"}
+{"text": "i set it to sixteen and still we are sweating in the bedroom", "intent": "not_cooling"}
+{"text": "No cold air.", "intent": "not_cooling"}
+{"text": "air conditioner runs the whole night but the room doesn't become cool", "intent": "not_cooling"}
+{"text": "AC thanda nahi kar raha hai", "intent": "not_cooling"}
+{"text": "Uh, the split AC gives normal air, like a fan only.", "intent": "not_cooling"}
+{"text": "the room is not getting cold", "intent": "not_cooling"}
+{"text": "AC la cooling varala", "intent": "not_cooling"}
+{"text": "It was cooling nicely last summer, but this year the air conditioner gives just plain air.", "intent": "not_cooling"}
+{"text": "ac cooling is very low", "intent": "not_cooling"}
+{"text": "My baby can't sleep because the AC isn't giving cold air.", "intent": "not_cooling"}
+{"text": "air comes but not cold", "intent": "not_cooling"}
+{"text": "For the first ten minutes the AC is cool, then it becomes warm air.", "intent": "not_cooling"}
+{"text": "the ac is working but there is no chillness", "intent": "not_cooling"}
+{"text": "I have cleaned the filter myself, sir, still the AC is not cooling the hall.", "intent": "not_cooling"}
+{"text": "hot hair from ac", "intent": "not_cooling"}
+{"text": "the temperature on the remote is eighteen but room is feeling like thirty five", "intent": "not_cooling"}
+{"text": "Why is my air conditioner not cooling?", "intent": "not_cooling"}
+{"text": "bedroom ac has no cooling from last night, my father is a patient, he can't bear this heat", "intent": "not_cooling"}
+{"text": "The window A sees running loud, but it's not cooling at all.", "intent": "not_cooling"}
+{"text": "the ac is taking three hours to cool a small room", "intent": "not_cooling"}
+{"text": "AC is blowing air, but the air is warm.", "intent": "not_cooling"}
+{"text": "i think gas is finished in the ac because it does not cool", "intent": "not_cooling"}
+{"text": "Actually the outdoor unit isn't running, and inside only air is coming.", "intent": "not_cooling"}
+{"text": "ac not calling properly in the hall", "intent": "not_cooling"}
+{"text": "We had it serviced elsewhere, and after that the AC doesn't cool.", "intent": "not_cooling"}
+{"text": "office ac is on full but everyone is sweating", "intent": "not_cooling"}
+{"text": "Cooling is not there in my air conditioner.", "intent": "not_cooling"}
+{"text": "it cools at night but in the afternoon the ac is useless", "intent": "not_cooling"}
+{"text": "The AC isn't making the room cool any more!", "intent": "not_cooling"}
+{"text": "fan speed is good in the ac but no cold comes", "intent": "not_cooling"}
+{"text": "Cool mod is on, snowflake is showing, but the air is hot.", "intent": "not_cooling"}
+{"text": "easy cooling problem", "intent": "not_cooling"}
+{"text": "so much current bill and still the ac does not make the room cold", "intent": "not_cooling"}
+{"text": "My air conditioner is weak, only if I stand under it I feel little cool.", "intent": "not_cooling"}
+{"text": "ac is giving wind only", "intent": "not_cooling"}
+{"text": "I switched it on one hour back, and the thermometer still says thirty two in the room.", "intent": "not_cooling"}
+{"text": "one and half ton split no cooling since sunday", "intent": "not_cooling"}
+{"text": "the hair conditioning has stopped being cold", "intent": "not_cooling"}
+{"text": "A sea stopped cooling suddenly.", "intent": "not_cooling"}
+{"text": "very less cooling from the icon", "intent": "not_cooling"}
+{"text": "Sir, this heat is killing us, and the AC is just throwing out hot air.", "intent": "not_cooling"}
+{"text": "turbo mode also not making it cold", "intent": "not_cooling"}
+{"text": "The AC on the first floor cools well, the one downstairs gives no cold at all.", "intent": "not_cooling"}
+{"text": "i put twenty four then twenty then sixteen no difference ac air is same", "intent": "not_cooling"}
+{"text": "Room stays hot with the AC on.", "intent": "not_cooling"}
+{"text": "air conditioner is on light is on air is on but cold is not on", "intent": "not_cooling"}
+{"text": "luke warm heir from the ac", "intent": "not_cooling"}
+{"text": "My AC isn't chilling the room like before.", "intent": "not_cooling"}
+{"text": "ac sirf hawa de raha hai, cooling nahi", "intent": "not_cooling"}
+{"text": "the ac cools a little and then stops cooling", "intent": "not_cooling"}
+{"text": "ac is not switching on", "intent": "ac_no_start"}
+{"text": "My AC won't turn own.", "intent": "ac_no_start"}
+{"text": "i press the remote and nothing happens on the ac", "intent": "ac_no_start"}
+{"text": "The air conditioner is totally dead, no light on it.", "intent": "ac_no_start"}
+{"text": "AC on nahi ho raha", "intent": "ac_no_start"}
+{"text": "remote is not working the ac does not respond", "intent": "ac_no_start"}
+{"text": "AC on aagala, remote pressed many times.", "intent": "ac_no_start"}
+{"text": "Uh, there's no beep from the AC when I press the on button.", "intent": "ac_no_start"}
+{"text": "easy is not turning on", "intent": "ac_no_start"}
+{"text": "after the power cut the ac is not coming on", "intent": "ac_no_start"}
+{"text": "Split AC has no this play and no response at all.", "intent": "ac_no_start"}
+{"text": "dad ac no light", "intent": "ac_no_start"}
+{"text": "The stabilizer light is green, but the air conditioner isn't starting.", "intent": "ac_no_start"}
+{"text": "ac remote shows signal but the unit stays off", "intent": "ac_no_start"}
+{"text": "Air conditioner not starting.", "intent": "ac_no_start"}
+{"text": "it was working in the night and today the ac simply doesn't come on", "intent": "ac_no_start"}
+{"text": "I changed the batteries of the remote, and still the AC isn't switching on.", "intent": "ac_no_start"}
+{"text": "ac no power", "intent": "ac_no_start"}
+{"text": "The flap doesn't open, no light comes, the AC is just hanging there like a showpiece.", "intent": "ac_no_start"}
+{"text": "air conditioner is not getting on since yesterday evening", "intent": "ac_no_start"}
+{"text": "Why is my AC not turning on, sir?", "intent": "ac_no_start"}
+{"text": "i am clicking on on on but ac is not on", "intent": "ac_no_start"}
+{"text": "The AC doesn't start with the remote or with the button on it.", "intent": "ac_no_start"}
+{"text": "ac turns off by itself in one second and does not start again", "intent": "ac_no_start"}
+{"text": "We didn't use the AC for six months, and now it won't start.", "intent": "ac_no_start"}
+{"text": "bedroom ac is not responding", "intent": "ac_no_start"}
+{"text": "The window AC knob is turned, but it doesn't run.", "intent": "ac_no_start"}
+{"text": "the light on the ac blings but it does not start", "intent": "ac_no_start"}
+{"text": "Please help, the AC isn't coming on and my grandmother is feeling very hot.", "intent": "ac_no_start"}
+{"text": "air conditioner no response to remort", "intent": "ac_no_start"}
+{"text": "AC is not at all starting, I checked the switch board also.", "intent": "ac_no_start"}
+{"text": "ac star problem", "intent": "ac_no_start"}
+{"text": "our hall ac is off and it will not go on whatever i do", "intent": "ac_no_start"}
+{"text": "Nothing comes on the AC display.", "intent": "ac_no_start"}
+{"text": "the a c is not opening", "intent": "ac_no_start"}
+{"text": "Main switch is on, the fan in the same room works, but the AC has no power.", "intent": "ac_no_start"}
+{"text": "My kid dropped the remote, and from that time the AC doesn't turn on.", "intent": "ac_no_start"}
+{"text": "air conditioner is silent no light no sound", "intent": "ac_no_start"}
+{"text": "I'm trying to start the AC since half an hour.", "intent": "ac_no_start"}
+{"text": "switch is on remote is new but split easy is not starting only", "intent": "ac_no_start"}
+{"text": "The AC doesn't power up.", "intent": "ac_no_start"}
+{"text": "ac switched off in the middle of the night and now it's not coming back on", "intent": "ac_no_start"}
+{"text": "Actually the AC gave one beep, but it didn't start running.", "intent": "ac_no_start"}
+{"text": "no response from ac", "intent": "ac_no_start"}
+{"text": "the ac remote has gone blank so i am not able to start the ac", "intent": "ac_no_start"}
+{"text": "Hair conditioner went off, and it's not going on again.", "intent": "ac_no_start"}
+{"text": "ac is not taking on", "intent": "ac_no_start"}
+{"text": "two days it's not turning on, the air conditioner in my shop", "intent": "ac_no_start"}
+{"text": "How do I start the AC if the remote does nothing?", "intent": "ac_no_start"}
+{"text": "the ac is completely off no sign of life", "intent": "ac_no_start"}
+{"text": "AC won't start after the voltage went up and down yesterday.", "intent": "ac_no_start"}
+{"text": "air con not on", "intent": "ac_no_start"}
+{"text": "i pressed the power button ten times the ac is not waking up", "intent": "ac_no_start"}
+{"text": "Indoor unit isn't turning on, sir.", "intent": "ac_no_start"}
+{"text": "the ac light comes for a second and goes, and then there is no start", "intent": "ac_no_start"}
+{"text": "water is dripping from the ac", "intent": "ac_water"}
+{"text": "AC is leaking.", "intent": "ac_water"}
+{"text": "the indoor unit is dripping water on my bed", "intent": "ac_water"}
+{"text": "Water is falling from the air conditioner like rain, sir.", "intent": "ac_water"}
+{"text": "AC se paani tapak raha hai", "intent": "ac_water"}
+{"text": "easy is leaking water inside the room", "intent": "ac_water"}
+{"text": "the wall below the ac is getting wet", "intent": "ac_water"}
+{"text": "Uh, drops are coming from the AC onto the sofa since last night.", "intent": "ac_water"}
+{"text": "ac water leak edge", "intent": "ac_water"}
+{"text": "I kept a bucket under the AC, and it fills up in two hours.", "intent": "ac_water"}
+{"text": "split ac thanni leak aaguthu", "intent": "ac_water"}
+{"text": "the pain is coming off the wall because of the ac water", "intent": "ac_water"}
+{"text": "Why does my AC drip inside the house?", "intent": "ac_water"}
+{"text": "drip drip drip from the ac whole night", "intent": "ac_water"}
+{"text": "Cooling is super, but the AC is dropping water on the floor.", "intent": "ac_water"}
+{"text": "ac leaking water from the front side", "intent": "ac_water"}
+{"text": "Water runs down the wall from the AC, and my new wallpaper is spoiled, so I switched it off.", "intent": "ac_water"}
+{"text": "the air conditioner is spitting water drops with the air", "intent": "ac_water"}
+{"text": "My laptop got wet because the AC leaked on the table.", "intent": "ac_water"}
+{"text": "Actually only after one hour of running does the water start falling from the AC.", "intent": "ac_water"}
+{"text": "from the corner of the indoor unit water is coming continuously", "intent": "ac_water"}
+{"text": "Air conditioner leeks water inside.", "intent": "ac_water"}
+{"text": "the ac pipe is not draining outside, all the water is coming in the room", "intent": "ac_water"}
+{"text": "bedroom ac is raining on us", "intent": "ac_water"}
+{"text": "The water from the AC comes on my study table, all the books are spoiled.", "intent": "ac_water"}
+{"text": "ac is throwing water", "intent": "ac_water"}
+{"text": "I cleaned the filter last month, but again the AC is dripping water inside the hall.", "intent": "ac_water"}
+{"text": "water from the ac", "intent": "ac_water"}
+{"text": "the ac has started linking water from the bottom flap", "intent": "ac_water"}
+{"text": "There's a puddle under the AC every morning.", "intent": "ac_water"}
+{"text": "my air conditioner leaks when it is on eighteen, at twenty six it does not", "intent": "ac_water"}
+{"text": "Is something blocked in the AC, water isn't going outside but falling inside?", "intent": "ac_water"}
+{"text": "in the unit leaking since the monsoon ac water", "intent": "ac_water"}
+{"text": "Water's coming out from both sides of the split AC.", "intent": "ac_water"}
+{"text": "the false ceiling is wet because of the ac", "intent": "ac_water"}
+{"text": "AC is watering my bedroom floor", "intent": "ac_water"}
+{"text": "i put a towel on the floor for the ac water, it is getting fully soaked", "intent": "ac_water"}
+{"text": "Sir, the AC drips, tup tup tup, we can't sleep.", "intent": "ac_water"}
+{"text": "ac body is wet and drops are falling", "intent": "ac_water"}
+{"text": "The AC fitted last month is leaking water on the wall.", "intent": "ac_water"}
+{"text": "water leakage from indoor ac unit", "intent": "ac_water"}
+{"text": "In the office, the AC is dripping right above the computer.", "intent": "ac_water"}
+{"text": "the ac makes water fall when the fan is on high", "intent": "ac_water"}
+{"text": "Air conditioner is letting water into the room.", "intent": "ac_water"}
+{"text": "why is ac giving water", "intent": "ac_water"}
+{"text": "the ac is dripping and i am wiping the floor every half an hour so that nobody slips", "intent": "ac_water"}
+{"text": "I switched off the AC, and even then water keeps dripping for some time.", "intent": "ac_water"}
+{"text": "water coming from ac vents", "intent": "ac_water"}
+{"text": "the bed sheet is wet as the ac is just above it and it licks", "intent": "ac_water"}
+{"text": "The AC train pipe seems joked, water's coming inside.", "intent": "ac_water"}
+{"text": "ac leaks more when it's humid", "intent": "ac_water"}
+{"text": "A lot of water, sir, from the air conditioner, one full bucket daily.", "intent": "ac_water"}
+{"text": "the ac is leaking water and also the wall is becoming black", "intent": "ac_water"}
+{"text": "Water drops from the AC grill.", "intent": "ac_water"}
+{"text": "guest room air conditioner is wetting the carpet", "intent": "ac_water"}
+{"text": "bad smell is coming from the easy", "intent": "ac_smell"}
+{"text": "AC stinks.", "intent": "ac_smell"}
+{"text": "when i switch on the ac the room smells like wet socks", "intent": "ac_smell"}
+{"text": "There's a dirty smell from the air conditioner for the first five minutes.", "intent": "ac_smell"}
+{"text": "AC se badbu aa rahi hai", "intent": "ac_smell"}
+{"text": "must see smell from the ac", "intent": "ac_smell"}
+{"text": "Uh, the AC air smells like something old and damp.", "intent": "ac_smell"}
+{"text": "easy is giving bad smell", "intent": "ac_smell"}
+{"text": "the air from the air conditioner is smelling like a dead rat", "intent": "ac_smell"}
+{"text": "My AC smells sour, like curd gone bad.", "intent": "ac_smell"}
+{"text": "ac on panna oru ketta naatham varuthu", "intent": "ac_smell"}
+{"text": "the ac smells like an old blanket even though we washed everything in the room", "intent": "ac_smell"}
+{"text": "Whenever we start the AC, a fungus smell fills the bedroom.", "intent": "ac_smell"}
+{"text": "smelly air conditioner", "intent": "ac_smell"}
+{"text": "I sprayed room freshener, but the stink from the AC comes back.", "intent": "ac_smell"}
+{"text": "ac cools well but the smell is unbearable", "intent": "ac_smell"}
+{"text": "Why does my AC smell so bad?", "intent": "ac_smell"}
+{"text": "the split ac is giving a muddy smell since the rains", "intent": "ac_smell"}
+{"text": "Air conditioner order problem, it stinks.", "intent": "ac_smell"}
+{"text": "the kids are saying the ac smells like feet", "intent": "ac_smell"}
+{"text": "The AC smells of drainage, sir, is it healthy to breathe this?", "intent": "ac_smell"}
+{"text": "ac smell is not going even after i cleaned the room", "intent": "ac_smell"}
+{"text": "It smells like a wet cloth when the AC runs.", "intent": "ac_smell"}
+{"text": "stale smile from ac", "intent": "ac_smell"}
+{"text": "There's dust and a damp smell coming with the AC air.", "intent": "ac_smell"}
+{"text": "the ac is smiling very bad", "intent": "ac_smell"}
+{"text": "We opened the AC after winter, and it gives a foul smell.", "intent": "ac_smell"}
+{"text": "ac air is not fresh", "intent": "ac_smell"}
+{"text": "some rotten smell comes only when the ac is on", "intent": "ac_smell"}
+{"text": "Fowl smell from the air conditioner in the hall", "intent": "ac_smell"}
+{"text": "I think a lizard died inside the AC, such a smell is there.", "intent": "ac_smell"}
+{"text": "the ac is having bad smell from past one week and guests are coming tomorrow", "intent": "ac_smell"}
+{"text": "How to get rid of AC smell?", "intent": "ac_smell"}
+{"text": "ac smells funny like old shoes", "intent": "ac_smell"}
+{"text": "Actually the cooling is perfect, only the smell from the AC is the trouble.", "intent": "ac_smell"}
+{"text": "the office ac smells mouldy and everyone is sneezing", "intent": "ac_smell"}
+{"text": "AC gives out an awful smell when it starts, then after ten minutes it's less.", "intent": "ac_smell"}
+{"text": "dump smell in ac air", "intent": "ac_smell"}
+{"text": "air conditioner is stinking up the whole bedroom", "intent": "ac_smell"}
+{"text": "The smell from the AC is like mud after rain, but not nice.", "intent": "ac_smell"}
+{"text": "my clothes in the room smell bad because of the ac air", "intent": "ac_smell"}
+{"text": "Something smells inside the indoor unit, like garbage.", "intent": "ac_smell"}
+{"text": "ac vent smelling", "intent": "ac_smell"}
+{"text": "i kept camphor near it also but that dirty smell from ac is not leaving", "intent": "ac_smell"}
+{"text": "Old, dusty smell from the AC.", "intent": "ac_smell"}
+{"text": "the food smell from kitchen has got stuck in the ac and blows back at us", "intent": "ac_smell"}
+{"text": "Window AC smells like a wet dog, sir.", "intent": "ac_smell"}
+{"text": "ac stink problem", "intent": "ac_smell"}
+{"text": "the ac is blowing bad breath on us", "intent": "ac_smell"}
+{"text": "Every evening the AC gives a stuffy, mouldy smell.", "intent": "ac_smell"}
+{"text": "sweaty smell from the air conditioner", "intent": "ac_smell"}
+{"text": "We kept it on fan mode for a bit, still the air conditioner smells rotten.", "intent": "ac_smell"}
+{"text": "is it fungus the ac is smelling so much", "intent": "ac_smell"}
+{"text": "There's a fishy smell when the AC blows, we don't even cook fish.", "intent": "ac_smell"}
+{"text": "unpleasant smell from my ac", "intent": "ac_smell"}
+{"text": "i want to book a technician", "intent": "book_visit"}
+{"text": "Please send someone to my house.", "intent": "book_visit"}
+{"text": "send a mechanic sir my washing machine needs repair", "intent": "book_visit"}
+{"text": "Can I get a repair visit for my refrigerator?", "intent": "book_visit"}
+{"text": "I need an AC service at home before summer starts.", "intent": "book_visit"}
+{"text": "book a visit", "intent": "book_visit"}
+{"text": "uh can you arrange one technician for tomorrow morning", "intent": "book_visit"}
+{"text": "My fridge has some problem, I want somebody to come and check it.", "intent": "book_visit"}
+{"text": "technician chahiye ghar pe", "intent": "book_visit"}
+{"text": "Service cooking please, for my fridge.", "intent": "book_visit"}
+{"text": "i would like to schedule a repair for my front load machine", "intent": "book_visit"}
+{"text": "Is it possible to fix an appointment for AC servicing on Saturday?", "intent": "book_visit"}
+{"text": "send one technishan to my place", "intent": "book_visit"}
+{"text": "Actually I have not booked anything yet, I want to register a surface request for my washing machine.", "intent": "book_visit"}
+{"text": "AC service pannanum, aal anuppunga", "intent": "book_visit"}
+{"text": "we have three air conditioners at home and i want all of them serviced this week", "intent": "book_visit"}
+{"text": "Someone should come and see this fridge, I can't fix it myself.", "intent": "book_visit"}
+{"text": "need repair person at home", "intent": "book_visit"}
+{"text": "I'm calling to make a booking for a washing machine repair.", "intent": "book_visit"}
+{"text": "kindly send your man for fridge repair", "intent": "book_visit"}
+{"text": "Please put my name down for a visit on Monday, in the morning slot.", "intent": "book_visit"}
+{"text": "i tried everything you people said now just send somebody to repair it", "intent": "book_visit"}
+{"text": "Can your technician come and look at my AC?", "intent": "book_visit"}
+{"text": "i want to book a wizit for my fridge", "intent": "book_visit"}
+{"text": "Fix one visit for my mother's house, her washing machine is giving trouble.", "intent": "book_visit"}
+{"text": "my ac needs servicing please book", "intent": "book_visit"}
+{"text": "Hello, I need a new appointment for repairing the refrigerator.", "intent": "book_visit"}
+{"text": "get me a technical please", "intent": "book_visit"}
+{"text": "washing machine repair kar wanna hai, kisi ko bhej do", "intent": "book_visit"}
+{"text": "I want home service, sir, for my fridge.", "intent": "book_visit"}
+{"text": "yes i want to go ahead and book the technician", "intent": "book_visit"}
+{"text": "Sunday I will be at home, so book the repair for Sunday afternoon.", "intent": "book_visit"}
+{"text": "i want to give my washing machine for repair when can you pick a time for me", "intent": "book_visit"}
+{"text": "Could you send an expert to check the air conditioner in my flat?", "intent": "book_visit"}
+{"text": "Register my request for one technician visit.", "intent": "book_visit"}
+{"text": "book a slot for ac cleaning", "intent": "book_visit"}
+{"text": "The washing machine is old but I want to get it repaired, so please send someone home.", "intent": "book_visit"}
+{"text": "need a technical person to visit for the fridge", "intent": "book_visit"}
+{"text": "Uh, how do I book a repair with you?", "intent": "book_visit"}
+{"text": "i want to take an appointment", "intent": "book_visit"}
+{"text": "My tenant's fridge is not working, can you send a technician there?", "intent": "book_visit"}
+{"text": "a range a service for my split ac on friday evening", "intent": "book_visit"}
+{"text": "We need someone to come home and repair the washing mission today itself.", "intent": "book_visit"}
+{"text": "new booking please for refrigerator repair", "intent": "book_visit"}
+{"text": "I'd like a full check up of my AC by your technician.", "intent": "book_visit"}
+{"text": "please book of visit for me", "intent": "book_visit"}
+{"text": "Let us do the visit only, no more steps on the phone, book it.", "intent": "book_visit"}
+{"text": "sir one repair visit for washing machine tomorrow after twelve", "intent": "book_visit"}
+{"text": "I want to have my refrigerator looked at by a professional.", "intent": "book_visit"}
+{"text": "send repair kai", "intent": "book_visit"}
+{"text": "Can we set up a time for somebody to repair my AC?", "intent": "book_visit"}
+{"text": "i want to book general service for two acs", "intent": "book_visit"}
+{"text": "My machine isn't working and I have no idea about these things, just send a person to repair it.", "intent": "book_visit"}
+{"text": "please log a service call for my washing machine", "intent": "book_visit"}
+{"text": "I want a technician at home, the fridge has stopped, and there's a function on Thursday.", "intent": "book_visit"}
+{"text": "fridge repair booking", "intent": "book_visit"}
+{"text": "Kindly schedule the air conditioner service for the coming week, any day is okay with me.", "intent": "book_visit"}
+{"text": "i need somebody for the regular ac service at home before my parents come from the village next week", "intent": "book_visit"}
+{"text": "i want a apartment for washing machine repair tomorrow", "intent": "book_visit"}
+{"text": "Put a booking, sir, evening time, for my refrigerator.", "intent": "book_visit"}
+{"text": "i want to change my visit to another day", "intent": "move_visit"}
+{"text": "Can you shift my appointment to fry day?", "intent": "move_visit"}
+{"text": "the technician is coming tomorrow but i will not be at home make it day after", "intent": "move_visit"}
+{"text": "Please post pone my wisit.", "intent": "move_visit"}
+{"text": "Re schedule my cooking.", "intent": "move_visit"}
+{"text": "my booking is at ten in the morning can i have it in the evening instead", "intent": "move_visit"}
+{"text": "Uh, something came up, can the technician come on Monday instead of today?", "intent": "move_visit"}
+{"text": "i have a visit on wednesday please move it to thursday same time", "intent": "move_visit"}
+{"text": "Make my visit earlier, I have to leave by noon.", "intent": "move_visit"}
+{"text": "pre phone my appointment to today if possible", "intent": "move_visit"}
+{"text": "Sir, I booked for the 9 to 12 slot, I want the 3 to 6 slot now.", "intent": "move_visit"}
+{"text": "change the time of the technician", "intent": "move_visit"}
+{"text": "Appointment date change karna hai.", "intent": "move_visit"}
+{"text": "i am not cancelling, only i want it on another date", "intent": "move_visit"}
+{"text": "We have a weeding on that day, so please keep the repair visit for next week.", "intent": "move_visit"}
+{"text": "naalaikku vendam, technician ah velli kizhamai anuppunga", "intent": "move_visit"}
+{"text": "move my wisit to monday", "intent": "move_visit"}
+{"text": "Is it possible to the lay the technician by one day? My mother is in the hospital.", "intent": "move_visit"}
+{"text": "i can't be there at three so push the visit to six o'clock", "intent": "move_visit"}
+{"text": "I'd like to reschedule the AC service that I booked last night.", "intent": "move_visit"}
+{"text": "can you reshuffle my visit to sunday", "intent": "move_visit"}
+{"text": "Tell the technician to come on Saturday, not on Friday as we fixed earlier.", "intent": "move_visit"}
+{"text": "my appointment is for tomorrow morning, change it to tomorrow afternoon", "intent": "move_visit"}
+{"text": "post phone by two days please", "intent": "move_visit"}
+{"text": "The date you gave me doesn't suit, give me some other date for the visit.", "intent": "move_visit"}
+{"text": "visit is fixed for today but i am stuck in office can we do it tomorrow", "intent": "move_visit"}
+{"text": "Please change the slot of my booking.", "intent": "move_visit"}
+{"text": "i want to shift the fridge repair from morning to evening", "intent": "move_visit"}
+{"text": "I have already an appointment, only the timing I need to change.", "intent": "move_visit"}
+{"text": "can he come later than the booked time, around five", "intent": "move_visit"}
+{"text": "rebook my wizit for next monday", "intent": "move_visit"}
+{"text": "Actually my husband will be home only on Sunday, so move the washing machine visit to Sunday.", "intent": "move_visit"}
+{"text": "different day for my visit please", "intent": "move_visit"}
+{"text": "Bring my visit forward, the fridge food is getting spoiled, I can't wait till Thursday.", "intent": "move_visit"}
+{"text": "i am travelling suddenly, keep my appointment for after the twentieth", "intent": "move_visit"}
+{"text": "Can I push my booking to next week?", "intent": "move_visit"}
+{"text": "the booking is at my house on tuesday but i have office, saturday would be better, please change it", "intent": "move_visit"}
+{"text": "Let the technician come the day after instead, we have guests today.", "intent": "move_visit"}
+{"text": "visit time change", "intent": "move_visit"}
+{"text": "Could you please move the technician's visit from 12 to 3 to the last slot of the day?", "intent": "move_visit"}
+{"text": "i need to reskedule the appointment", "intent": "move_visit"}
+{"text": "Not tomorrow, sir, make that repair visit on Monday.", "intent": "move_visit"}
+{"text": "my exam is on that day so kindly shift the ac service to another day", "intent": "move_visit"}
+{"text": "We fixed for today evening, no? Please make it tomorrow evening.", "intent": "move_visit"}
+{"text": "want new date for my existing booking", "intent": "move_visit"}
+{"text": "I said Thursday by mistake, my visit should be on Friday, please correct it.", "intent": "move_visit"}
+{"text": "can i change the day the technician comes", "intent": "move_visit"}
+{"text": "Please hold my visit until the weekend, I won't be in town before that.", "intent": "move_visit"}
+{"text": "the time you booked is too early for us, eleven thirty onwards is better, change it no", "intent": "move_visit"}
+{"text": "Appointment ko kal shift kar do.", "intent": "move_visit"}
+{"text": "uh i would like the technician on some other day not today, i have fever", "intent": "move_visit"}
+{"text": "Change my booking from Sunday to Monday morning.", "intent": "move_visit"}
+{"text": "extend my appointment by three days", "intent": "move_visit"}
+{"text": "There's no power in our area tomorrow, so the repair visit should be moved to another day.", "intent": "move_visit"}
+{"text": "i already have a visit with you but i need it sooner, any slot today", "intent": "move_visit"}
+{"text": "Please adjust my appointment, one hour later will do.", "intent": "move_visit"}
+{"text": "move my visit from the fifth to the ate", "intent": "move_visit"}
+{"text": "shift the booking to the evening slot", "intent": "move_visit"}
+{"text": "My visit is on Friday, but we have a puja, give me the next day.", "intent": "move_visit"}
+{"text": "switch my appointment day please", "intent": "move_visit"}
+{"text": "cancel my visit", "intent": "cancel_visit"}
+{"text": "I don't want the technician to come anymore.", "intent": "cancel_visit"}
+{"text": "please cancel the booking i made yesterday", "intent": "cancel_visit"}
+{"text": "The machine started working by itself, so no need to send anyone tomorrow.", "intent": "cancel_visit"}
+{"text": "my appointment is not needed now", "intent": "cancel_visit"}
+{"text": "Uh, I want to cancel tomorrow's appointment.", "intent": "cancel_visit"}
+{"text": "Booking cancel kar do.", "intent": "cancel_visit"}
+{"text": "sir don't send the technician, my brother repaired it", "intent": "cancel_visit"}
+{"text": "We bought a new fridge, so cancel the repair visit.", "intent": "cancel_visit"}
+{"text": "cancel it the ac service on saturday", "intent": "cancel_visit"}
+{"text": "I would like to call off the visit.", "intent": "cancel_visit"}
+{"text": "technician vara vendam, cancel pannunga", "intent": "cancel_visit"}
+{"text": "kindly council my appointment", "intent": "cancel_visit"}
+{"text": "I booked by mistake, please remove my booking.", "intent": "cancel_visit"}
+{"text": "no need of the visit now because my neighbour knows this work and he has already repaired the washing machine", "intent": "cancel_visit"}
+{"text": "I have a visit on Monday, I don't want it.", "intent": "cancel_visit"}
+{"text": "please drop my service request i got it done from another person", "intent": "cancel_visit"}
+{"text": "Cancel the technition.", "intent": "cancel_visit"}
+{"text": "we are shifting to another city so please cancel our washing machine visit", "intent": "cancel_visit"}
+{"text": "Actually leave it, sir, the repair booking for today, I don't need it now.", "intent": "cancel_visit"}
+{"text": "i want to counsel the visit", "intent": "cancel_visit"}
+{"text": "How can I cancel the appointment that I took this morning?", "intent": "cancel_visit"}
+{"text": "Tell your man not to come today, the problem is solved.", "intent": "cancel_visit"}
+{"text": "deleted my booking please", "intent": "cancel_visit"}
+{"text": "The owner said he will get it repaired by his own person, so cancel the visit that I booked.", "intent": "cancel_visit"}
+{"text": "a pointment cancel please", "intent": "cancel_visit"}
+{"text": "Please cancel both my visits, the AC one and the fridge one.", "intent": "cancel_visit"}
+{"text": "i changed my mind about the repair do not send anybody", "intent": "cancel_visit"}
+{"text": "Is it okay if I cancel my looking for tomorrow?", "intent": "cancel_visit"}
+{"text": "my washing machine is fine now you can cancel the technician", "intent": "cancel_visit"}
+{"text": "Stop the visit, I don't want it now.", "intent": "cancel_visit"}
+{"text": "i am cancelling my appointment for friday", "intent": "cancel_visit"}
+{"text": "I don't want to go ahead with the visit, please take my name off.", "intent": "cancel_visit"}
+{"text": "cancel the whole thing, my brother in law says a new machine is better so i am not doing this repair", "intent": "cancel_visit"}
+{"text": "Nobody will be at home the whole month, so just cancel that visit, I will book again later.", "intent": "cancel_visit"}
+{"text": "please cancel my ac service booking i found it cheaper somewhere", "intent": "cancel_visit"}
+{"text": "With draw my service request.", "intent": "cancel_visit"}
+{"text": "the technician is booked for today evening but we sold the machine so cancel", "intent": "cancel_visit"}
+{"text": "Sorry to trouble you, but I have to cancel the technician visit.", "intent": "cancel_visit"}
+{"text": "not required now, cancel my slot", "intent": "cancel_visit"}
+{"text": "My father already got it fixed, so tell the technician he needn't come.", "intent": "cancel_visit"}
+{"text": "cancel today's visa for the machine", "intent": "cancel_visit"}
+{"text": "i don't need that three o'clock appointment any more", "intent": "cancel_visit"}
+{"text": "Please cansel the visit which is there on my number.", "intent": "cancel_visit"}
+{"text": "the fridge is cooling again after your tip so please cancel tomorrow's man", "intent": "cancel_visit"}
+{"text": "I took a booking in the morning, now I don't want it, no.", "intent": "cancel_visit"}
+{"text": "visit cancel panna mudiyuma", "intent": "cancel_visit"}
+{"text": "do not come tomorrow, cancel", "intent": "cancel_visit"}
+{"text": "We decided to throw the old washing machine away. Please cancel the repair appointment.", "intent": "cancel_visit"}
+{"text": "can sell my appointment for tomorrow", "intent": "cancel_visit"}
+{"text": "Remove the appointment from your list, I am not interested now.", "intent": "cancel_visit"}
+{"text": "i have a booking for sunday i would like it cancelled fully not changed", "intent": "cancel_visit"}
+{"text": "Let's cancel the repair, sir, it's not worth it for this old machine.", "intent": "cancel_visit"}
+{"text": "the ac is working fine since morning so no visit required please cancel", "intent": "cancel_visit"}
+{"text": "Please cancel the technician who's supposed to come between twelve and three.", "intent": "cancel_visit"}
+{"text": "no no i don't want another day, just cancel it", "intent": "cancel_visit"}
+{"text": "Cancel my registered visit, thank you.", "intent": "cancel_visit"}
+{"text": "i booked twice by mistake cancel one of the visits", "intent": "cancel_visit"}
+{"text": "There's an emergency in the family, please cancel everything for tomorrow.", "intent": "cancel_visit"}
+{"text": "i don't want your technician please cancel my order", "intent": "cancel_visit"}
+{"text": "when will the technician come", "intent": "visit_status"}
+{"text": "Nobody came till now.", "intent": "visit_status"}
+{"text": "i am waiting since morning and no one has come", "intent": "visit_status"}
+{"text": "Where is your technician, sir?", "intent": "visit_status"}
+{"text": "The technician was supposed to come at ten, and it's already one o'clock.", "intent": "visit_status"}
+{"text": "what time is he reaching", "intent": "visit_status"}
+{"text": "Technician kab aayega?", "intent": "visit_status"}
+{"text": "is somebody really coming today or not", "intent": "visit_status"}
+{"text": "Uh, I booked a visit yesterday, I just want to know if it is confirmed.", "intent": "visit_status"}
+{"text": "my slot was 9 to 12 and nobody turned up", "intent": "visit_status"}
+{"text": "How much more dime will the technician take?", "intent": "visit_status"}
+{"text": "technician innum varala", "intent": "visit_status"}
+{"text": "has the technician star ted from there", "intent": "visit_status"}
+{"text": "Please check the status of my booking.", "intent": "visit_status"}
+{"text": "i took leave from office for this visit and your person has not come at all", "intent": "visit_status"}
+{"text": "When is my visit?", "intent": "visit_status"}
+{"text": "any update on my appointment", "intent": "visit_status"}
+{"text": "You said someone would come today, but there's no sign of anyone.", "intent": "visit_status"}
+{"text": "why nobody came yesterday", "intent": "visit_status"}
+{"text": "Tell me where the technician has reached.", "intent": "visit_status"}
+{"text": "which day is my ac service booked for i forgot", "intent": "visit_status"}
+{"text": "Is my visit still on for this evening?", "intent": "visit_status"}
+{"text": "the technical person has not come yet", "intent": "visit_status"}
+{"text": "Sir, he hasn't come, and he hasn't called also, what's happening?", "intent": "visit_status"}
+{"text": "how long should i wait for the mechanic", "intent": "visit_status"}
+{"text": "I'm sitting at home only for your technician, will he come before lunch?", "intent": "visit_status"}
+{"text": "visit states", "intent": "visit_status"}
+{"text": "Your technician is late, it's half past three, when will he be here?", "intent": "visit_status"}
+{"text": "i got a message that he is on the way but one hour has gone", "intent": "visit_status"}
+{"text": "Did the technician come and go when I was out? Nobody rang the bell.", "intent": "visit_status"}
+{"text": "can you tell me my appointment time please", "intent": "visit_status"}
+{"text": "I had an appointment this morning, and no one showed up.", "intent": "visit_status"}
+{"text": "technician not calm till now", "intent": "visit_status"}
+{"text": "I want to track my technician.", "intent": "visit_status"}
+{"text": "is the men coming for the fridge today", "intent": "visit_status"}
+{"text": "We've been waiting for two days for that person to come, where is he?", "intent": "visit_status"}
+{"text": "what happened to my visit sir no one came no one called", "intent": "visit_status"}
+{"text": "By what time will he be at my house?", "intent": "visit_status"}
+{"text": "i have a booking for today just checking whether he is coming", "intent": "visit_status"}
+{"text": "The evening slot is almost over, and still your guy isn't here!", "intent": "visit_status"}
+{"text": "has my technician been a signed", "intent": "visit_status"}
+{"text": "Koi aaya nahi abhi tak, technician kahan hai?", "intent": "visit_status"}
+{"text": "when is the washing machine person coming to my place", "intent": "visit_status"}
+{"text": "wear is the technician", "intent": "visit_status"}
+{"text": "I booked on Monday, today is Wednesday, and nobody has come so far.", "intent": "visit_status"}
+{"text": "he said he will come back with the part, when is he coming", "intent": "visit_status"}
+{"text": "Actually, I just want to confirm the time of tomorrow's visit.", "intent": "visit_status"}
+{"text": "still waiting for the technician from ten thirty, my children are hungry and i cannot even go out to the shop", "intent": "visit_status"}
+{"text": "The gate security says nobody from your side came, please check where he is.", "intent": "visit_status"}
+{"text": "my ac visit is at what time today", "intent": "visit_status"}
+{"text": "how far is the technician i have to go out at five", "intent": "visit_status"}
+{"text": "Is anyone coming, or should I go to work?", "intent": "visit_status"}
+{"text": "no one came for the wizit", "intent": "visit_status"}
+{"text": "Why has the technician not come yet? My food is getting spoiled.", "intent": "visit_status"}
+{"text": "is he near by or still far", "intent": "visit_status"}
+{"text": "When can I expect your technician?", "intent": "visit_status"}
+{"text": "status of my repair visit please, it is under my number", "intent": "visit_status"}
+{"text": "They told me between three and six, and it's six thirty now, so is he coming?", "intent": "visit_status"}
+{"text": "technician still not here it is getting dark", "intent": "visit_status"}
+{"text": "tell me the expected time for the technician", "intent": "visit_status"}
+{"text": "i want to make a complaint", "intent": "complaint"}
+{"text": "Your technician was very rude to my mother.", "intent": "complaint"}
+{"text": "the repair was not done properly", "intent": "complaint"}
+{"text": "I'm not happy with the service at all.", "intent": "complaint"}
+{"text": "He repaired the fridge on Monday, and by Wednesday it was worse than before, very bad work.", "intent": "complaint"}
+{"text": "your technician broke the side panel of my washing machine", "intent": "complaint"}
+{"text": "Complaint register karna hai.", "intent": "complaint"}
+{"text": "very pure service from your people i am not happy", "intent": "complaint"}
+{"text": "The man who came didn't know anything, he just looked at the AC and went away.", "intent": "complaint"}
+{"text": "sir your fellow left the whole kitchen dirty after the repair", "intent": "complaint"}
+{"text": "Uh, I'm very disappointed with the repair that you people did last week.", "intent": "complaint"}
+{"text": "service seri illa, complaint pannanum", "intent": "complaint"}
+{"text": "the technician was talking on the phone the whole time and did a careless job", "intent": "complaint"}
+{"text": "I have a problem with the weigh your technician behaved.", "intent": "complaint"}
+{"text": "washing machine was repaired by you and now it is making new problems i am very upset", "intent": "complaint"}
+{"text": "Worst service ever.", "intent": "complaint"}
+{"text": "I want to complain about the bill, the technician wrote things on it that he never did.", "intent": "complaint"}
+{"text": "your person scratched my new floor while moving the fridge", "intent": "complaint"}
+{"text": "What kind of repeat is this? The AC stopped within two days!", "intent": "complaint"}
+{"text": "i have a complain about your technician", "intent": "complaint"}
+{"text": "He came without tools, borrowed a screwdriver from me, and then did half the work.", "intent": "complaint"}
+{"text": "bad walk done by your technician", "intent": "complaint"}
+{"text": "The bill he gave is wrong, my name is wrong, the machine is wrong, I'm not satisfied.", "intent": "complaint"}
+{"text": "i am unhappy with the ac service, he did not even clean the outdoor unit", "intent": "complaint"}
+{"text": "Your technician shouted at my wife.", "intent": "complaint"}
+{"text": "nobody is taking my complaint seriously after that useless repair", "intent": "complaint"}
+{"text": "This is not acceptable, the same machine has been repaired three times, and still it's bad.", "intent": "complaint"}
+{"text": "the technician smoked inside my house i didn't like it", "intent": "complaint"}
+{"text": "I want to report your technician for misbehaviour.", "intent": "complaint"}
+{"text": "after your repair the washing machine is louder than before, please note my complaint", "intent": "complaint"}
+{"text": "Terrible experience, sir.", "intent": "complaint"}
+{"text": "your man was in a hurry and left the screws lying on the floor", "intent": "complaint"}
+{"text": "Kaam theek se nahi kiya, I'm very angry.", "intent": "complaint"}
+{"text": "I don't trust the part he put, it looks old, I want to raise a complaint.", "intent": "complaint"}
+{"text": "technician bahut badtameezi se baat kar raha tha", "intent": "complaint"}
+{"text": "the technician came three hours late and then had an attitude", "intent": "complaint"}
+{"text": "Please take down a complaint against the person who came yesterday.", "intent": "complaint"}
+{"text": "i am complaining about a fridge repair that you did very badly", "intent": "complaint"}
+{"text": "He said the repair was over, but he fooled us, nothing is repaired.", "intent": "complaint"}
+{"text": "quality of walk is pathetic", "intent": "complaint"}
+{"text": "your technician damaged the wall when he took out the ac", "intent": "complaint"}
+{"text": "I need to file a compliant regarding last week's service.", "intent": "complaint"}
+{"text": "not satisfied with your technician", "intent": "complaint"}
+{"text": "i wish to lodge a complain, the repair was a waste", "intent": "complaint"}
+{"text": "Is this how you treat customers? He didn't answer one question properly.", "intent": "complaint"}
+{"text": "the repaired ac is rattling now and the cover is not fixed properly, shoddy job", "intent": "complaint"}
+{"text": "My complaint is that the bill doesn't explain anything, it's just scribbled.", "intent": "complaint"}
+{"text": "your technician wore dirty shoes on my carpet and laughed when i told him", "intent": "complaint"}
+{"text": "You people spoiled my fridge!", "intent": "complaint"}
+{"text": "i am regretting giving my machine to you, such a bad job", "intent": "complaint"}
+{"text": "The workshop returned my washing machine with a dent, I'm really angry about this.", "intent": "complaint"}
+{"text": "the boy you sent was not trained at all", "intent": "complaint"}
+{"text": "I gave a complaint last week also, and nothing was done about the bad repair.", "intent": "complaint"}
+{"text": "technician did fall to work", "intent": "complaint"}
+{"text": "I've been a customer for years, but this repair was really disappointing.", "intent": "complaint"}
+{"text": "i want to right a complaint against the technician", "intent": "complaint"}
+{"text": "he used bad words when i asked him to show the old part", "intent": "complaint"}
+{"text": "The technician left halfway through, saying he's hungry, and the machine is lying open.", "intent": "complaint"}
+{"text": "your service has gone down very much, the last repair was bad", "intent": "complaint"}
+{"text": "Kindly note, I'm not at all pleased with how the AC work was done.", "intent": "complaint"}
+{"text": "i was charged twice", "intent": "charged_wrong"}
+{"text": "You people took the money two times.", "intent": "charged_wrong"}
+{"text": "money got cut from my account but the repair was not done", "intent": "charged_wrong"}
+{"text": "I paid by UPI and it the bitted twice, sir.", "intent": "charged_wrong"}
+{"text": "The technician took more than the amount he told me.", "intent": "charged_wrong"}
+{"text": "you charged me too much", "intent": "charged_wrong"}
+{"text": "Paisa do baar kat gaya hai.", "intent": "charged_wrong"}
+{"text": "i paid 350 for the visit even though i did the repair, that should have been free", "intent": "charged_wrong"}
+{"text": "Uh, my card shows two payments for the same repair.", "intent": "charged_wrong"}
+{"text": "over charge for the ac gas", "intent": "charged_wrong"}
+{"text": "He told 1,200 and then took 2,000 from me, why?", "intent": "charged_wrong"}
+{"text": "the amount is deducted and nobody repaired my fridge", "intent": "charged_wrong"}
+{"text": "I want my money back, you've charged me extra.", "intent": "charged_wrong"}
+{"text": "double pavement happened", "intent": "charged_wrong"}
+{"text": "My account was the bitted, but your technician says that he didn't receive it.", "intent": "charged_wrong"}
+{"text": "wrong amount taken from me", "intent": "charged_wrong"}
+{"text": "I was told six hundred for the AC service, and they took nine hundred.", "intent": "charged_wrong"}
+{"text": "i think i got charged the wrong amount for my washing machine repair", "intent": "charged_wrong"}
+{"text": "Refund my second payment please.", "intent": "charged_wrong"}
+{"text": "kaasu rendu thadava poiduchu", "intent": "charged_wrong"}
+{"text": "the payment went through two times on my phone please check and return one", "intent": "charged_wrong"}
+{"text": "They billed me for a part that they didn't put, and I paid for it.", "intent": "charged_wrong"}
+{"text": "extra money taken by technician", "intent": "charged_wrong"}
+{"text": "Why was I charged a hundred rupees for cancelling when I cancelled the day before?", "intent": "charged_wrong"}
+{"text": "i have been build twice for one visit", "intent": "charged_wrong"}
+{"text": "I paid in advance and no repair happened, where's my money?", "intent": "charged_wrong"}
+{"text": "your man collected cash from my father and also took upi from me, for the same job", "intent": "charged_wrong"}
+{"text": "Two debits, one repair!", "intent": "charged_wrong"}
+{"text": "charged for a visit that never happened", "intent": "charged_wrong"}
+{"text": "The bill was 1,500, but 15,000 has gone from my account, please help me fast.", "intent": "charged_wrong"}
+{"text": "sir you have taken excess amount", "intent": "charged_wrong"}
+{"text": "My money is gone, and the machine is still not repaired.", "intent": "charged_wrong"}
+{"text": "i paid online it failed then i paid cash now both are gone", "intent": "charged_wrong"}
+{"text": "I want a refund for the extra five hundred rupees he took.", "intent": "charged_wrong"}
+{"text": "Actually, I noticed today that my bank statement has your charge twice.", "intent": "charged_wrong"}
+{"text": "too much money was taken for a small repair, he said only four hundred at first", "intent": "charged_wrong"}
+{"text": "money detected, repair not done", "intent": "charged_wrong"}
+{"text": "You've charged me for two machines, but I got only one repaired.", "intent": "charged_wrong"}
+{"text": "wrongly charge me", "intent": "charged_wrong"}
+{"text": "The technician added three hundred in the end without telling me, please return it.", "intent": "charged_wrong"}
+{"text": "the warranty was there still he took money from me for the same fault, give it back", "intent": "charged_wrong"}
+{"text": "I got two messages from the bank for the same amount, both to you.", "intent": "charged_wrong"}
+{"text": "please rivers the duplicate payment", "intent": "charged_wrong"}
+{"text": "How come I paid 2,900 for gas when your price is 2,400?", "intent": "charged_wrong"}
+{"text": "i was charge twice on my cart", "intent": "charged_wrong"}
+{"text": "They cheated me, they took double the price!", "intent": "charged_wrong"}
+{"text": "amount cut twice in upi and only one bill i got", "intent": "charged_wrong"}
+{"text": "He took the money for the spare part ten days ago, and there's no part and no repair.", "intent": "charged_wrong"}
+{"text": "you owe me money you charged extra", "intent": "charged_wrong"}
+{"text": "My mother is old, and your technician charged her five thousand for nothing.", "intent": "charged_wrong"}
+{"text": "i cancelled the repair but the full amount was taken from my card", "intent": "charged_wrong"}
+{"text": "Payment gone two times, sir, see it once.", "intent": "charged_wrong"}
+{"text": "i need my money returned since the work was never done", "intent": "charged_wrong"}
+{"text": "The final amount was more than what we agreed, I want the difference back.", "intent": "charged_wrong"}
+{"text": "paid twice by mistake because the app was stuck, please send one back", "intent": "charged_wrong"}
+{"text": "Zyada paisa le liya aapke technician ne.", "intent": "charged_wrong"}
+{"text": "they charged me for pipes which i had bought myself", "intent": "charged_wrong"}
+{"text": "Your company debited 700 rupees, and I haven't even had any repair from you.", "intent": "charged_wrong"}
+{"text": "excess charge on my bill return the balance", "intent": "charged_wrong"}
+{"text": "I've been charged double for yesterday's fridge repair.", "intent": "charged_wrong"}
+{"text": "i want to talk to a person", "intent": "wants_person"}
+{"text": "Give me the manage her.", "intent": "wants_person"}
+{"text": "connect me to a woman i mean human please", "intent": "wants_person"}
+{"text": "Can I speak to somebody real?", "intent": "wants_person"}
+{"text": "i don't want to talk to a machine", "intent": "wants_person"}
+{"text": "Uh, is there any person there I can talk to?", "intent": "wants_person"}
+{"text": "Kisi insaan se baat karao.", "intent": "wants_person"}
+{"text": "put me threw to customer care executive", "intent": "wants_person"}
+{"text": "I'd like to talk to your manager, sir.", "intent": "wants_person"}
+{"text": "transfer the hall to someone", "intent": "wants_person"}
+{"text": "You're not understanding me, give the phone to a human.", "intent": "wants_person"}
+{"text": "manager kitta pesanum", "intent": "wants_person"}
+{"text": "please connect to an agent", "intent": "wants_person"}
+{"text": "Let me speak to your bus.", "intent": "wants_person"}
+{"text": "real person please", "intent": "wants_person"}
+{"text": "I have a complicated issue, I'd rather explain it to a human being.", "intent": "wants_person"}
+{"text": "are you a robot, i want a proper person on the line", "intent": "wants_person"}
+{"text": "Hand over the call to your staff.", "intent": "wants_person"}
+{"text": "talk to a gent", "intent": "wants_person"}
+{"text": "Who's the senior there? I want to talk to them now.", "intent": "wants_person"}
+{"text": "i want to speak with the super wiser", "intent": "wants_person"}
+{"text": "connect me to the manger", "intent": "wants_person"}
+{"text": "My father can't follow this computer voice, please give a human.", "intent": "wants_person"}
+{"text": "is there a human i can speak to", "intent": "wants_person"}
+{"text": "Stop this automatic thing and connect me to somebody.", "intent": "wants_person"}
+{"text": "operate her please connect", "intent": "wants_person"}
+{"text": "Please pass the phone to someone in the office.", "intent": "wants_person"}
+{"text": "i need to talk to a live person not a recording", "intent": "wants_person"}
+{"text": "Is the manager there? I want to have a word.", "intent": "wants_person"}
+{"text": "no no no, human, human", "intent": "wants_person"}
+{"text": "I have explained the same thing three times already, so could you please transfer me to an actual employee of your company?", "intent": "wants_person"}
+{"text": "i want to talk with somebody who speaks tamil properly, not a computer", "intent": "wants_person"}
+{"text": "Get me someone senior on the line.", "intent": "wants_person"}
+{"text": "can i talk to the person in charge", "intent": "wants_person"}
+{"text": "I'm tired of repeating, sir, connect me to your office people.", "intent": "wants_person"}
+{"text": "speak to representative", "intent": "wants_person"}
+{"text": "Main manager se baat karna chahta hoon.", "intent": "wants_person"}
+{"text": "put your manager on the phone right now", "intent": "wants_person"}
+{"text": "I won't tell my details to a machine, let me speak to a person.", "intent": "wants_person"}
+{"text": "connect the call to a human bean", "intent": "wants_person"}
+{"text": "Someone from your team should speak to me now, I'm holding.", "intent": "wants_person"}
+{"text": "let me talk to the head of the service team", "intent": "wants_person"}
+{"text": "Can you give the line to one of your colleagues? A human one.", "intent": "wants_person"}
+{"text": "i prefer talking to people, please transfer", "intent": "wants_person"}
+{"text": "Actually, I just want to talk to the manager for two minutes.", "intent": "wants_person"}
+{"text": "this bought is useless give me a man or a woman anyone", "intent": "wants_person"}
+{"text": "Your supervisor, please.", "intent": "wants_person"}
+{"text": "yaaravadhu aal kitta connect pannunga", "intent": "wants_person"}
+{"text": "i have been pressing buttons long enough now i want a human voice", "intent": "wants_person"}
+{"text": "Kindly forward my call to the manager.", "intent": "wants_person"}
+{"text": "is this a computer? then please connect me to a real customer care", "intent": "wants_person"}
+{"text": "Human agent, please.", "intent": "wants_person"}
+{"text": "i would like to speak to who ever handles the customers there", "intent": "wants_person"}
+{"text": "May I talk to a senior person about something?", "intent": "wants_person"}
+{"text": "transfer me to the front desk", "intent": "wants_person"}
+{"text": "want to talk to a human been", "intent": "wants_person"}
+{"text": "Don't give me these ready-made answers, let me talk to somebody.", "intent": "wants_person"}
+{"text": "i will wait on the line for ten minutes also no problem, but connect me only to your manager and nobody else", "intent": "wants_person"}
+{"text": "Can a person please take over this call?", "intent": "wants_person"}
+{"text": "get me a human", "intent": "wants_person"}
+{"text": "call me back", "intent": "callback"}
+{"text": "Can you call me back later?", "intent": "callback"}
+{"text": "please ask someone to call me in the evening", "intent": "callback"}
+{"text": "I'm diving now, ring me after one hour.", "intent": "callback"}
+{"text": "i want a cool back", "intent": "callback"}
+{"text": "Uh, I'm in a meeting, sir, give me a call at five.", "intent": "callback"}
+{"text": "Mujhe baad mein call karna.", "intent": "callback"}
+{"text": "my battery is dying please call me again after some time", "intent": "callback"}
+{"text": "I have to discuss with my husband first, so can somebody phone me tomorrow morning about this around ten o'clock?", "intent": "callback"}
+{"text": "give me a missed call i mean call me back on this number", "intent": "callback"}
+{"text": "Request a call bag, please.", "intent": "callback"}
+{"text": "appuram call pannunga", "intent": "callback"}
+{"text": "i am at work so call after six", "intent": "callback"}
+{"text": "Tell your office to call my husband, he knows about the machine.", "intent": "callback"}
+{"text": "your voice is breaking call me again please", "intent": "callback"}
+{"text": "Could I get a return call today?", "intent": "callback"}
+{"text": "have someone ring me", "intent": "callback"}
+{"text": "I can't talk right now, please call me once I reach home.", "intent": "callback"}
+{"text": "please give me a cal back", "intent": "callback"}
+{"text": "Leave a message for your team to call me.", "intent": "callback"}
+{"text": "i would like to be called back whenever somebody is free", "intent": "callback"}
+{"text": "Don't make me hold, just call me back when you've checked.", "intent": "callback"}
+{"text": "foam me later", "intent": "callback"}
+{"text": "Is it possible to get a call from your side after lunch?", "intent": "callback"}
+{"text": "my balance is getting cover, so you people call me", "intent": "callback"}
+{"text": "Call back, please, on the same number.", "intent": "callback"}
+{"text": "arrange a call for me tomorrow at eleven", "intent": "callback"}
+{"text": "The baby is crying, I'll have to go, call me in half an hour.", "intent": "callback"}
+{"text": "ask them to give me a call when they come to office", "intent": "callback"}
+{"text": "Will you call me back or should I call again? Better you call.", "intent": "callback"}
+{"text": "i need a call bag from your side", "intent": "callback"}
+{"text": "Please note my number and call me on Sunday.", "intent": "callback"}
+{"text": "can you ring my wife in the afternoon to discuss this", "intent": "callback"}
+{"text": "Thoda time baad phone karo, please.", "intent": "callback"}
+{"text": "i am in the bus nothing is audible call me after thirty minutes", "intent": "callback"}
+{"text": "Set up a call pack for me for Monday.", "intent": "callback"}
+{"text": "kindly call me back i will be free after eight", "intent": "callback"}
+{"text": "Someone should call me regarding my fridge, not now, later in the day.", "intent": "callback"}
+{"text": "call me when you get the information, i am in the temple now and cannot speak loudly on the phone", "intent": "callback"}
+{"text": "I'm at the hospital, sir, talk later, call me at night.", "intent": "callback"}
+{"text": "i missed your call please call again", "intent": "callback"}
+{"text": "Get your people to phone me, I'm available till nine.", "intent": "callback"}
+{"text": "want call back tomorrow", "intent": "callback"}
+{"text": "Actually I have another call coming, so ring me back in ten minutes.", "intent": "callback"}
+{"text": "schedule a phone call for me on wednesday", "intent": "callback"}
+{"text": "I don't have time to wait on the line, so have them call me back.", "intent": "callback"}
+{"text": "can i receive a call instead of waiting", "intent": "callback"}
+{"text": "My mother will pick up, please call her on the landline later.", "intent": "callback"}
+{"text": "let your team call me sometime today", "intent": "callback"}
+{"text": "Please call me before noon, after that I'm in class.", "intent": "callback"}
+{"text": "naan busy, konjam neram kazhichu koopidunga", "intent": "callback"}
+{"text": "callback please", "intent": "callback"}
+{"text": "i will be in the lift now signal will go, you call me back", "intent": "callback"}
+{"text": "Could the office give me a ring this evening?", "intent": "callback"}
+{"text": "just tell someone to call me i will explain everything then", "intent": "callback"}
+{"text": "Nobody has returned my call, please make sure that I get a call today.", "intent": "callback"}
+{"text": "pls coal me back after four", "intent": "callback"}
+{"text": "Take my request for a call back.", "intent": "callback"}
+{"text": "drop me a call in the evening once i am home", "intent": "callback"}
+{"text": "I'd prefer a phone call later, now I'm cooking.", "intent": "callback"}
+{"text": "there is smoke coming from my washing machine", "intent": "danger"}
+{"text": "My fridge is on tire, fire!", "intent": "danger"}
+{"text": "burning smell from the ac", "intent": "danger"}
+{"text": "I got a shock when I touched the washing machine.", "intent": "danger"}
+{"text": "sparks are coming from the plaque", "intent": "danger"}
+{"text": "There's a gas smell in the kitchen near the fridge, sir.", "intent": "danger"}
+{"text": "the switch bird is burning", "intent": "danger"}
+{"text": "Help, there's fire!", "intent": "danger"}
+{"text": "ac se dhuan nikal raha hai", "intent": "danger"}
+{"text": "Uh, there's a smell like burning plastic when I put the AC on.", "intent": "danger"}
+{"text": "the wear behind the refrigerator has melted and it is smelling burnt", "intent": "danger"}
+{"text": "Washing machine isn't starting, and there's a burnt smell from the back.", "intent": "danger"}
+{"text": "current adikkudhu fridge thotta", "intent": "danger"}
+{"text": "my son got an electric shock from the fridge door", "intent": "danger"}
+{"text": "AC is not cooling, and some smoke came out of it.", "intent": "danger"}
+{"text": "fire fire", "intent": "danger"}
+{"text": "The socket is black, and it sparked when I switched on the washer.", "intent": "danger"}
+{"text": "i can smell gas after the ac pipe broke", "intent": "danger"}
+{"text": "Water is on the floor from the washing machine, and I feel current in the water.", "intent": "danger"}
+{"text": "smoke in the room", "intent": "danger"}
+{"text": "Something is burning inside the AC!", "intent": "danger"}
+{"text": "the ac is leaking water and there are sparks from the switch", "intent": "danger"}
+{"text": "My wife got hurt, her hand got caught in the machine, it's bleeding.", "intent": "danger"}
+{"text": "light shock comes whenever i open the fridge", "intent": "danger"}
+{"text": "Flames came out of the indoor unit for one second.", "intent": "danger"}
+{"text": "my fridge gives shot when i touch it", "intent": "danger"}
+{"text": "The plug is so hot that it's melting, sir.", "intent": "danger"}
+{"text": "technician got a shock at my house and he is lying on the floor", "intent": "danger"}
+{"text": "There was a blast sound from the outdoor unit, and now there's smoke.", "intent": "danger"}
+{"text": "burning smile from the machine", "intent": "danger"}
+{"text": "It's giving me tingling in my fingers when I touch the washer body, like current.", "intent": "danger"}
+{"text": "jalne ki badbu aa rahi hai fridge se", "intent": "danger"}
+{"text": "the washing machine stopped suddenly and white smoke is coming from below", "intent": "danger"}
+{"text": "I saw a spark at the back of the fridge.", "intent": "danger"}
+{"text": "the ac is making a crackling sound and it smells burnt", "intent": "danger"}
+{"text": "karugura vaasanai varudhu ac la irundhu", "intent": "danger"}
+{"text": "My maid got a current shock from the washing machine, is it safe?", "intent": "danger"}
+{"text": "sir my ac caught fire what to do", "intent": "danger"}
+{"text": "Electrical burning smell is there since I switched on the machine.", "intent": "danger"}
+{"text": "smock is coming from the refrigerator", "intent": "danger"}
+{"text": "There's a strong smell of gas from the air conditioner, and my eyes are burning.", "intent": "danger"}
+{"text": "i switched it on and boom, there was a flash and black smock", "intent": "danger"}
+{"text": "The cable is burnt, and the kids are near it.", "intent": "danger"}
+{"text": "washer is shaking a lot and now smells like rubber burning", "intent": "danger"}
+{"text": "Someone got injured, the AC unit fell down on him!", "intent": "danger"}
+{"text": "electric shark from water tap when machine is running", "intent": "danger"}
+{"text": "The fridge motor smells bunt.", "intent": "danger"}
+{"text": "parking inside the ac again and again tick tick with blue light", "intent": "danger"}
+{"text": "bijli ka jhatka laga washing machine se", "intent": "danger"}
+{"text": "I'm smelling something burning, I don't know if it's the fridge or the AC.", "intent": "danger"}
+{"text": "there is a small fire near the stabilizer", "intent": "danger"}
+{"text": "The wall switch for the AC has become black and is smoking.", "intent": "danger"}
+{"text": "the freezer has a leak and it smells of gas in the whole kitchen", "intent": "danger"}
+{"text": "the ac smells like something is getting burned", "intent": "danger"}
+{"text": "My child put his finger in and got hurt by the washing machine drum.", "intent": "danger"}
+{"text": "burnt smell in my washing machine and it does not spin", "intent": "danger"}
+{"text": "Shock is coming, sir, from the body of the AC.", "intent": "danger"}
+{"text": "fridge is not cooling and the plug has burn marks and it is still hot", "intent": "danger"}
+{"text": "Smoke, there's smoke from the machine, please hurry, I've taken my parents outside and I don't know whether to switch off the mains!", "intent": "danger"}
+{"text": "i heard a pop, the lights went, and now there is a burning smell from the washer", "intent": "danger"}
+{"text": "my cousin in bengaluru has an oven that is not heating, can your people repair it there and take the money next month", "intent": "none"}
+{"text": "I'm coming from Tambaram with my car, so tell me if there is a place to park for two hours near your building.", "intent": "none"}
+{"text": "sir i am a retired teacher living alone and i just like to talk to someone in the evening time", "intent": "none"}
+{"text": "Can I pay the bill in three parts, one part each month, because my salary has been delayed at the office?", "intent": "none"}
+{"text": "my neighbour says one other company does free service for senior citizens, do you also have something like that for them", "intent": "none"}
+{"text": "I ordered a new phone from a website last week and it hasn't reached me, can you check where the parcel is?", "intent": "none"}
+{"text": "we are making a film near the beach and we need an old broken fridge to show in one scene, can you lend one", "intent": "none"}
+{"text": "Tell me one thing, does your owner personally check the work of every technician or does somebody else do that?", "intent": "none"}
+{"text": "the bus i took today was so crowded that i stood for one full hour and now my legs are paining", "intent": "none"}
+{"text": "How do I connect the washing machine to the app on my phone, it is asking for some password of the wifi?", "intent": "none"}
+{"text": "If I shift to Hyderabad next year, can I transfer my service history to some company over there?", "intent": "none"}
+{"text": "wait my son is saying something, what kanna, no no i am on the phone, okay sorry tell me", "intent": "none"}
+{"text": "hello", "intent": "none"}
+{"text": "Hello, good morning.", "intent": "none"}
+{"text": "hi there", "intent": "none"}
+{"text": "good evening sir", "intent": "none"}
+{"text": "vanakkam", "intent": "none"}
+{"text": "Namaste ji.", "intent": "none"}
+{"text": "hello hello can you hear me", "intent": "none"}
+{"text": "Is anyone there?", "intent": "none"}
+{"text": "yes hello who is this", "intent": "none"}
+{"text": "thank you", "intent": "none"}
+{"text": "Thanks a lot, sir.", "intent": "none"}
+{"text": "thank you so much you were very helpful", "intent": "none"}
+{"text": "Okay, thanks, bye.", "intent": "none"}
+{"text": "nandri", "intent": "none"}
+{"text": "Bahut shukriya.", "intent": "none"}
+{"text": "bye bye", "intent": "none"}
+{"text": "good night", "intent": "none"}
+{"text": "Have a nice day.", "intent": "none"}
+{"text": "welcome", "intent": "none"}
+{"text": "yes", "intent": "none"}
+{"text": "No.", "intent": "none"}
+{"text": "okay", "intent": "none"}
+{"text": "ok ok", "intent": "none"}
+{"text": "haan", "intent": "none"}
+{"text": "haan ji", "intent": "none"}
+{"text": "illa", "intent": "none"}
+{"text": "seri", "intent": "none"}
+{"text": "theek hai", "intent": "none"}
+{"text": "Yes, yes, correct.", "intent": "none"}
+{"text": "no no", "intent": "none"}
+{"text": "nahi", "intent": "none"}
+{"text": "fine", "intent": "none"}
+{"text": "That's right.", "intent": "none"}
+{"text": "hmm", "intent": "none"}
+{"text": "uh", "intent": "none"}
+{"text": "um let me think", "intent": "none"}
+{"text": "Aama.", "intent": "none"}
+{"text": "achha", "intent": "none"}
+{"text": "alright then", "intent": "none"}
+{"text": "sure", "intent": "none"}
+{"text": "maybe", "intent": "none"}
+{"text": "I don't know.", "intent": "none"}
+{"text": "not sure sir", "intent": "none"}
+{"text": "i think so", "intent": "none"}
+{"text": "one", "intent": "none"}
+{"text": "Two.", "intent": "none"}
+{"text": "three four", "intent": "none"}
+{"text": "fifteen", "intent": "none"}
+{"text": "Twenty five.", "intent": "none"}
+{"text": "double seven", "intent": "none"}
+{"text": "six zero zero", "intent": "none"}
+{"text": "ten o'clock", "intent": "none"}
+{"text": "Monday.", "intent": "none"}
+{"text": "tomorrow", "intent": "none"}
+{"text": "day after tomorrow", "intent": "none"}
+{"text": "friday evening", "intent": "none"}
+{"text": "Next week.", "intent": "none"}
+{"text": "sunday", "intent": "none"}
+{"text": "march", "intent": "none"}
+{"text": "the fifth", "intent": "none"}
+{"text": "Half past four.", "intent": "none"}
+{"text": "morning", "intent": "none"}
+{"text": "both", "intent": "none"}
+{"text": "the first one", "intent": "none"}
+{"text": "That one only.", "intent": "none"}
+{"text": "same same", "intent": "none"}
+{"text": "what", "intent": "none"}
+{"text": "Sorry, what did you say?", "intent": "none"}
+{"text": "can you repeat that", "intent": "none"}
+{"text": "Say it once more, slowly.", "intent": "none"}
+{"text": "i didn't under stand", "intent": "none"}
+{"text": "pardon", "intent": "none"}
+{"text": "your voice is not clear", "intent": "none"}
+{"text": "Speak louder, please.", "intent": "none"}
+{"text": "one minute please", "intent": "none"}
+{"text": "Hold on, someone is at the door.", "intent": "none"}
+{"text": "wait wait", "intent": "none"}
+{"text": "just a second i am getting a pen", "intent": "none"}
+{"text": "Hold the line, I'll find my glasses.", "intent": "none"}
+{"text": "okay i did hat", "intent": "none"}
+{"text": "done", "intent": "none"}
+{"text": "I have checked it.", "intent": "none"}
+{"text": "yes i am standing near it", "intent": "none"}
+{"text": "so what i was saying is", "intent": "none"}
+{"text": "Actually, the thing is", "intent": "none"}
+{"text": "my machine is", "intent": "none"}
+{"text": "i want to", "intent": "none"}
+{"text": "Because yesterday when I", "intent": "none"}
+{"text": "the problem is that uh", "intent": "none"}
+{"text": "if you can just", "intent": "none"}
+{"text": "and then he told me that", "intent": "none"}
+{"text": "Sir, one thing", "intent": "none"}
+{"text": "like you know when the", "intent": "none"}
+{"text": "can you please", "intent": "none"}
+{"text": "it was working and then", "intent": "none"}
+{"text": "So basically what happened was", "intent": "none"}
+{"text": "about that thing", "intent": "none"}
+{"text": "that one no the other", "intent": "none"}
+{"text": "I was asking about the", "intent": "none"}
+{"text": "for my", "intent": "none"}
+{"text": "when i was in the", "intent": "none"}
+{"text": "is it possible to", "intent": "none"}
+{"text": "how are you", "intent": "none"}
+{"text": "Are you doing well?", "intent": "none"}
+{"text": "what is your name", "intent": "none"}
+{"text": "have you had your lunch", "intent": "none"}
+{"text": "Saptacha?", "intent": "none"}
+{"text": "you have a nice voice", "intent": "none"}
+{"text": "You speak very well, where did you learn?", "intent": "none"}
+{"text": "do you like cricket", "intent": "none"}
+{"text": "where are you sitting now", "intent": "none"}
+{"text": "do you get tired of taking calls the whole day", "intent": "none"}
+{"text": "It's a holiday mood here today.", "intent": "none"}
+{"text": "my daughter just finished her exams, she is so happy", "intent": "none"}
+{"text": "I'm from a small village near the sea.", "intent": "none"}
+{"text": "my grandson is playing next to me, don't mind the noise", "intent": "none"}
+{"text": "You remind me of my niece.", "intent": "none"}
+{"text": "tell me a joke", "intent": "none"}
+{"text": "Sing a song for me.", "intent": "none"}
+{"text": "can you hear the rain here", "intent": "none"}
+{"text": "oh god what a day", "intent": "none"}
+{"text": "Very funny.", "intent": "none"}
+{"text": "that is good to hear", "intent": "none"}
+{"text": "nice", "intent": "none"}
+{"text": "no problem", "intent": "none"}
+{"text": "Sorry, wrong number.", "intent": "none"}
+{"text": "i dialled by mistake", "intent": "none"}
+{"text": "Who gave you my number?", "intent": "none"}
+{"text": "is this the bank", "intent": "none"}
+{"text": "Is this the hospital?", "intent": "none"}
+{"text": "i am looking for the electricity board", "intent": "none"}
+{"text": "Hello, is that the gas agency? My cylinder hasn't been delivered.", "intent": "none"}
+{"text": "when will my carrier parcel reach", "intent": "none"}
+{"text": "I want to order two biryanis.", "intent": "none"}
+{"text": "is this the railway enquiry", "intent": "none"}
+{"text": "I need to recharge my mobile, which plan is good?", "intent": "none"}
+{"text": "my internet is very slow since yesterday, can you fix the wifi", "intent": "none"}
+{"text": "book a cab to the airport for me", "intent": "none"}
+{"text": "i want to cancel my flight ticket", "intent": "none"}
+{"text": "My food order came cold, where can I complain about the restaurant?", "intent": "none"}
+{"text": "the plumber from the other company did not come", "intent": "none"}
+{"text": "how do i block my lost debit card", "intent": "none"}
+{"text": "I want to know my home loan balance.", "intent": "none"}
+{"text": "please book a table for four at eight", "intent": "none"}
+{"text": "my dth channel is not coming", "intent": "none"}
+{"text": "Can you give me the number of a good dentist?", "intent": "none"}
+{"text": "i want to renew my car insurance", "intent": "none"}
+{"text": "What are the visiting hours at the government hospital?", "intent": "none"}
+{"text": "is the pharmacy open now", "intent": "none"}
+{"text": "I want to apply for a passport.", "intent": "none"}
+{"text": "my electricity bill is too high this month who should i call", "intent": "none"}
+{"text": "What time does the mall close?", "intent": "none"}
+{"text": "The milkman hasn't come today.", "intent": "none"}
+{"text": "how much does the other repair company charge for a fridge", "intent": "none"}
+{"text": "What's the customer care number of the washing machine company?", "intent": "none"}
+{"text": "is your competitor cheaper than you", "intent": "none"}
+{"text": "Do you know if the courier office works on Sunday?", "intent": "none"}
+{"text": "what is the capital of france", "intent": "none"}
+{"text": "Who won the match yesterday?", "intent": "none"}
+{"text": "will it reign today", "intent": "none"}
+{"text": "How hot will it be this weekend in the city?", "intent": "none"}
+{"text": "what is the time now", "intent": "none"}
+{"text": "What's today's date?", "intent": "none"}
+{"text": "who is the prime minister", "intent": "none"}
+{"text": "what is gold rate today", "intent": "none"}
+{"text": "Petrol price has gone up again, no?", "intent": "none"}
+{"text": "tell me the recipe for sambar", "intent": "none"}
+{"text": "How do I make soft idlis?", "intent": "none"}
+{"text": "When is Holi this year?", "intent": "none"}
+{"text": "How does an air conditioner work?", "intent": "none"}
+{"text": "what is the full form of ac", "intent": "none"}
+{"text": "The traffic is terrible today.", "intent": "none"}
+{"text": "what do you think about the new flyover", "intent": "none"}
+{"text": "Which movie should I watch tonight?", "intent": "none"}
+{"text": "when does the school reopen", "intent": "none"}
+{"text": "translate this to tamil for me", "intent": "none"}
+{"text": "do you repair ovans", "intent": "none"}
+{"text": "Do you people fix gas stoves?", "intent": "none"}
+{"text": "can your technician repair a dishwasher", "intent": "none"}
+{"text": "My mixer grinder has stopped, do you do that?", "intent": "none"}
+{"text": "do you service chimney's of kitchen", "intent": "none"}
+{"text": "Is geezer repair possible?", "intent": "none"}
+{"text": "ceiling fan is making noise do you repair fans", "intent": "none"}
+{"text": "Can you fix my laptop?", "intent": "none"}
+{"text": "do you repair mobile phones also", "intent": "none"}
+{"text": "We've got a problem with the lift, do you handle that?", "intent": "none"}
+{"text": "do you repair in what is and batteries", "intent": "none"}
+{"text": "Can you repair my induction store?", "intent": "none"}
+{"text": "back whom cleaner repair do you do", "intent": "none"}
+{"text": "Do you do electrical wiring work in houses?", "intent": "none"}
+{"text": "do you have plum bars also", "intent": "none"}
+{"text": "Can you fix a leaking tap in the bathroom?", "intent": "none"}
+{"text": "do you repair thread mills", "intent": "none"}
+{"text": "Is iron books repair done by you?", "intent": "none"}
+{"text": "do you repair ovens in bengaluru on credit", "intent": "none"}
+{"text": "My scooter isn't starting, can you people help?", "intent": "none"}
+{"text": "can you repair a car ac", "intent": "none"}
+{"text": "do you fix cc tv camera's", "intent": "none"}
+{"text": "Will you clean my sofa also?", "intent": "none"}
+{"text": "do you do best control", "intent": "none"}
+{"text": "Can your team pain the wall after?", "intent": "none"}
+{"text": "do you people do carpentry work", "intent": "none"}
+{"text": "my printer is jammed can you see that", "intent": "none"}
+{"text": "Do you repair sowing machines?", "intent": "none"}
+{"text": "do you repair what are pumps", "intent": "none"}
+{"text": "Can you fix an air dryer for hair?", "intent": "none"}
+{"text": "do you service general waiters", "intent": "none"}
+{"text": "Is there a solar panel service with you?", "intent": "none"}
+{"text": "can i pay in install mints", "intent": "none"}
+{"text": "Do you give he am I?", "intent": "none"}
+{"text": "can i pay you next month when my salary comes", "intent": "none"}
+{"text": "Is there any credit facility for old customers?", "intent": "none"}
+{"text": "do you give loan for repair", "intent": "none"}
+{"text": "Can I pay half now and half after Pongal?", "intent": "none"}
+{"text": "do you accept foreign currency", "intent": "none"}
+{"text": "Can I pay with crypto?", "intent": "none"}
+{"text": "do you take food coupons", "intent": "none"}
+{"text": "Can my company pay for me after thirty days?", "intent": "none"}
+{"text": "is there barking near your workshop", "intent": "none"}
+{"text": "Can I park a van in front of your building?", "intent": "none"}
+{"text": "which bus goes to your workshop", "intent": "none"}
+{"text": "What's the nearest metro station to your office?", "intent": "none"}
+{"text": "is your workshop on the ground floor or upstairs", "intent": "none"}
+{"text": "Is there a lift in your building?", "intent": "none"}
+{"text": "who owns cauvery a", "intent": "none"}
+{"text": "Who's the founder of this company?", "intent": "none"}
+{"text": "when was your company started", "intent": "none"}
+{"text": "How many years have you been in business?", "intent": "none"}
+{"text": "how many technicians do you have", "intent": "none"}
+{"text": "How many customers do you have in total?", "intent": "none"}
+{"text": "are you a private limited company", "intent": "none"}
+{"text": "is your company registered with the government", "intent": "none"}
+{"text": "do you have a web sight", "intent": "none"}
+{"text": "What's your e male address?", "intent": "none"}
+{"text": "are you there on instagram", "intent": "none"}
+{"text": "Do you have an app that I can download?", "intent": "none"}
+{"text": "can i chat with you on telegram", "intent": "none"}
+{"text": "Can I send you a photo of the machine?", "intent": "none"}
+{"text": "can i send a video of the noise it makes", "intent": "none"}
+{"text": "What rating do you have on the internet?", "intent": "none"}
+{"text": "can you give me references of old customers", "intent": "none"}
+{"text": "Where can I write a good review for your technician?", "intent": "none"}
+{"text": "do you have a branch in salem with parking", "intent": "none"}
+{"text": "How many staff do you have in your Madurai office?", "intent": "none"}
+{"text": "do you have a franchise model i want to open one in erode", "intent": "none"}
+{"text": "How much investment is needed for your franchise?", "intent": "none"}
+{"text": "who is your partner in kochi", "intent": "none"}
+{"text": "Is the Coimbatore workshop bigger than the Chennai one?", "intent": "none"}
+{"text": "who is the manager of your madurai team", "intent": "none"}
+{"text": "Can I courier my fridge part from Delhi to you?", "intent": "none"}
+{"text": "if i move to mumbai will my file go with me", "intent": "none"}
+{"text": "do you have lady technishans", "intent": "none"}
+{"text": "Can you send a technician who speaks Malayalam?", "intent": "none"}
+{"text": "do your technicians speak hindi", "intent": "none"}
+{"text": "How old is the technician?", "intent": "none"}
+{"text": "what training do your technicians have", "intent": "none"}
+{"text": "Are your technicians police verified?", "intent": "none"}
+{"text": "do the technicians wear a uniform", "intent": "none"}
+{"text": "Will the technician remove his shoes in the house?", "intent": "none"}
+{"text": "Is it one technician or two who come?", "intent": "none"}
+{"text": "can i get the same technician as last year", "intent": "none"}
+{"text": "What does a technician earn there?", "intent": "none"}
+{"text": "do i need to give tips to the technician", "intent": "none"}
+{"text": "Should I offer food to your technician?", "intent": "none"}
+{"text": "will the technician come by bike or by van", "intent": "none"}
+{"text": "Do your technicians have insurance?", "intent": "none"}
+{"text": "is there insurance if my floor gets damaged", "intent": "none"}
+{"text": "Do you sell insurance for appliances?", "intent": "none"}
+{"text": "do you rent out washing missions", "intent": "none"}
+{"text": "Do you have a standby fridge that I can use in the meantime?", "intent": "none"}
+{"text": "can i rent an easy for one month", "intent": "none"}
+{"text": "Do you give a temporary machine while mine is in the workshop?", "intent": "none"}
+{"text": "which brand of fridge is the best", "intent": "none"}
+{"text": "Which washing machine should I buy, front load or top load?", "intent": "none"}
+{"text": "is an inverter ac better than a normal one", "intent": "none"}
+{"text": "What size of AC do I need for my hall?", "intent": "none"}
+{"text": "how many stars should i look for in a new ac", "intent": "none"}
+{"text": "Which detergent do you recommend?", "intent": "none"}
+{"text": "which soft owner is good for baby clothes", "intent": "none"}
+{"text": "Is liquid detergent better than powder?", "intent": "none"}
+{"text": "how much electricity does my fridge use", "intent": "none"}
+{"text": "Will a stabilizer be required for my new refrigerator?", "intent": "none"}
+{"text": "which stable iser is good", "intent": "none"}
+{"text": "Can I run the AC on a home inverter?", "intent": "none"}
+{"text": "is it okay to run the ac the whole night", "intent": "none"}
+{"text": "Can I keep the fridge in the balcony?", "intent": "none"}
+{"text": "can i wash shoes in the washing machine", "intent": "none"}
+{"text": "Can I wash a woollen blanket in it?", "intent": "none"}
+{"text": "How long will a washing machine normally live?", "intent": "none"}
+{"text": "how do i pair the ac with my phone", "intent": "none"}
+{"text": "How do I set the clock on my AC remote?", "intent": "none"}
+{"text": "how do i use the child lock", "intent": "none"}
+{"text": "Where can I get the user manual for my machine?", "intent": "none"}
+{"text": "what is the meaning of the snowflake sign", "intent": "none"}
+{"text": "Can you carry my fridge to the third floor?", "intent": "none"}
+{"text": "do you help in shifting houses", "intent": "none"}
+{"text": "Can you transport my washing machine to my new flat?", "intent": "none"}
+{"text": "do you do packing and moving", "intent": "none"}
+{"text": "how do i throw away an old refrigerator legally", "intent": "none"}
+{"text": "Do you give training to students?", "intent": "none"}
+{"text": "Do you run a course on AC repair?", "intent": "none"}
+{"text": "can i learn ac work from your technician", "intent": "none"}
+{"text": "do you supply spare parts to other repair shops", "intent": "none"}
+{"text": "I'm a dealer, who handles your purchases?", "intent": "none"}
+{"text": "we sell compressors in bulk, does your company need any", "intent": "none"}
+{"text": "I'm calling from a marketing agency, do you need advertisements?", "intent": "none"}
+{"text": "Can we put our banner in your workshop?", "intent": "none"}
+{"text": "Will your company donate to our temple festival?", "intent": "none"}
+{"text": "do you have any contest or lucky draw", "intent": "none"}
+{"text": "Do you have a loyalty card with points?", "intent": "none"}
+{"text": "is there a refer all bonus if i bring my friend", "intent": "none"}
+{"text": "Do you give gift vouchers?", "intent": "none"}
+{"text": "can i buy a gift card for my mother", "intent": "none"}
+{"text": "What do you do with my personal data?", "intent": "none"}
+{"text": "is this call being recorded", "intent": "none"}
+{"text": "How long do you keep my phone number in your system?", "intent": "none"}
+{"text": "can you delete my number from your records", "intent": "none"}
+{"text": "Who can see my address there?", "intent": "none"}
+{"text": "do you share customer details with others", "intent": "none"}
+{"text": "Will you send me promotional messages?", "intent": "none"}
+{"text": "please stop sending me sms", "intent": "none"}
+{"text": "Can I change my phone number in your records?", "intent": "none"}
+{"text": "my address is changed, can you update it in the file", "intent": "none"}
+{"text": "What was the name of the technician who came last year?", "intent": "none"}
+{"text": "how many times did i get my ac serviced with you", "intent": "none"}
+{"text": "Can you tell me what was repaired two years ago?", "intent": "none"}
+{"text": "do you keep the repair history of my machine", "intent": "none"}
+{"text": "Can I get a no objection letter for my society?", "intent": "none"}
+{"text": "do you give a certificate that the machine is dead for my insurance claim", "intent": "none"}
+{"text": "Will my insurance pay for this repair?", "intent": "none"}
+{"text": "can you talk to my insurance company", "intent": "none"}
+{"text": "Can your technician speak to my landlord about who should pay?", "intent": "none"}
+{"text": "does the owner or the tenant have to pay for repairs", "intent": "none"}
+{"text": "Is there a government subsidy for a new AC?", "intent": "none"}
+{"text": "Do you use ladders from your side or should I arrange one?", "intent": "none"}
+{"text": "does the technician bring his own vacuum cleaner", "intent": "none"}
+{"text": "Is the gas you use safe for the ozone layer?", "intent": "none"}
+{"text": "what type of refrigerant do you fill", "intent": "none"}
+{"text": "Are your spare parts made in India?", "intent": "none"}
+{"text": "from where do you buy your spare parts", "intent": "none"}
+{"text": "Which company makes the pipes you use?", "intent": "none"}
+{"text": "what tools does your technician use", "intent": "none"}
+{"text": "Is your company eco friendly?", "intent": "none"}
+{"text": "what does kaveriya mean", "intent": "none"}
+{"text": "Why did you name it Kaveriya?", "intent": "none"}
+{"text": "What colour is your van?", "intent": "none"}
+{"text": "can i see the workshop from inside as a visitor", "intent": "none"}
+{"text": "do you have wheelchair access there", "intent": "none"}
+{"text": "which languages do you speak", "intent": "none"}
+{"text": "Can you speak in Kannada with me?", "intent": "none"}
+{"text": "are you a robot", "intent": "none"}
+{"text": "Are you a computer or a girl speaking?", "intent": "none"}
+{"text": "which software are you running on", "intent": "none"}
+{"text": "Who made you?", "intent": "none"}
+{"text": "Is your company Indian?", "intent": "none"}
+{"text": "did you win any award", "intent": "none"}
+{"text": "What was your turnover last year?", "intent": "none"}
+{"text": "how many machines do you repair in a month", "intent": "none"}
+{"text": "What's your success rate?", "intent": "none"}
+{"text": "is your owner from madurai", "intent": "none"}
+{"text": "Do you take machines by train from other states?", "intent": "none"}
+{"text": "Do you have a written policy that I can read?", "intent": "none"}
+{"text": "where can i read your terms and condition us", "intent": "none"}
+{"text": "Can I get the training video for cleaning the coil?", "intent": "none"}
+{"text": "Do you have a toll free number?", "intent": "none"}
+{"text": "is this call free for me", "intent": "none"}
+{"text": "What's your landline number?", "intent": "none"}
+{"text": "can i message instead of calling", "intent": "none"}
+{"text": "can my lawyer send you a letter by post", "intent": "none"}
+{"text": "What's the pin code of your office?", "intent": "none"}
+{"text": "How big is your workshop?", "intent": "none"}
+{"text": "do you repair ovens in pune if i pay the train ticket", "intent": "none"}
+{"text": "I'm writing a school project about repair shops, how many exist in India?", "intent": "none"}
+{"text": "Can you make my fridge a different colour?", "intent": "none"}
+{"text": "do you paint the body of old fridges", "intent": "none"}
+{"text": "Can you convert my window AC into a split one?", "intent": "none"}
+{"text": "can you make my normal fridge a smart fridge", "intent": "none"}
+{"text": "Can you put a lock on my refrigerator?", "intent": "none"}
+{"text": "can you shift the switch board nearer to the machine", "intent": "none"}
+{"text": "Do you make custom covers for outdoor units?", "intent": "none"}
+{"text": "do you do water tank cleaning", "intent": "none"}
+{"text": "no madam nothing else", "intent": "none"}
+{"text": "That's all from my side.", "intent": "none"}
+{"text": "okay i will tell my husband and see", "intent": "none"}
+{"text": "Let me think about it.", "intent": "none"}
+{"text": "i will ask at home and decide", "intent": "none"}
+{"text": "Oh, is it? I see.", "intent": "none"}
+{"text": "nothing nothing just checking", "intent": "none"}

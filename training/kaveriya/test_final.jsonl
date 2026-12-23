@@ -1,0 +1,686 @@
+{"text": "i finish duty at seven in the evening will your office still be running by then", "intent": "hours"}
+{"text": "sir what time shop opening morning", "intent": "hours"}
+{"text": "state your working hours please", "intent": "hours"}
+{"text": "um my mom is asking till when you people are there in the night", "intent": "hours"}
+{"text": "sunday also working aa or leave", "intent": "hours"}
+{"text": "quick one how late are you guys open", "intent": "hours"}
+{"text": "on vinayagar chaturthi will you be working or closed", "intent": "holidays"}
+{"text": "republic day is a gazetted holiday so is your office also shut that day", "intent": "holidays"}
+{"text": "deepavali time you will be there or leave ah", "intent": "holidays"}
+{"text": "which days in the year are you people fully closed", "intent": "holidays"}
+{"text": "christmas day my bakery is running full so are you also open that day", "intent": "holidays"}
+{"text": "kindly tell me the list of festival days on which you do not work", "intent": "holidays"}
+{"text": "my village is near pollachi side not in coimbatore proper you will come there or no", "intent": "areas"}
+{"text": "bhaiya hyderabad mein service hai kya your people come there", "intent": "areas"}
+{"text": "i have flats in madurai and also one in trichy so which all cities you cover", "intent": "areas"}
+{"text": "im in tambaram thats chennai only right do you guys come to homes here", "intent": "areas"}
+{"text": "after marriage i am shifting to salem do you send people there", "intent": "areas"}
+{"text": "madurai coming sir your company man", "intent": "areas"}
+{"text": "what all things you people are repairing", "intent": "machines"}
+{"text": "is it only fridge you handle or washing machines and air conditioners as well", "intent": "machines"}
+{"text": "fridge ka kaam karte ho na aap log", "intent": "machines"}
+{"text": "i wanted to know which appliances you take up for repair please", "intent": "machines"}
+{"text": "mine is some korean company front load do you handle every make or only some", "intent": "machines"}
+{"text": "washing machine you do amma", "intent": "machines"}
+{"text": "my television has gone blank since pongal and i have nothing to do in the evenings do you people repair tv", "intent": "not_repaired"}
+{"text": "the water purifier in our PG mess is not giving water can your man see that", "intent": "not_repaired"}
+{"text": "bro microwave repair pannuveengala", "intent": "not_repaired"}
+{"text": "tv tv i am saying television you will repair it", "intent": "not_repaired"}
+{"text": "one small microwave oven we have its plate is not turning do you fix those", "intent": "not_repaired"}
+{"text": "am i correct that you do not touch water purifiers", "intent": "not_repaired"}
+{"text": "i have one old double door fridge good condition how much you will give if i sell to you", "intent": "sales"}
+{"text": "do you have any second hand washing machine for sale im on a low budget", "intent": "sales"}
+{"text": "we need a brand new ac for the new house can we buy it from you", "intent": "sales"}
+{"text": "old fridge you are buying sir its lying in my shop only", "intent": "sales"}
+{"text": "boss i want to buy two new ACs for my gym you sell or no", "intent": "sales"}
+{"text": "exchange offer hai kya old machine giving and new machine taking", "intent": "sales"}
+{"text": "only coming and checking how much money sir", "intent": "visit_price"}
+{"text": "what is your inspection fee and is it adjusted if i proceed with the work", "intent": "visit_price"}
+{"text": "so whats the wasting charge i mean visiting charge", "intent": "visit_price"}
+{"text": "anna man coming house that charge how much", "intent": "visit_price"}
+{"text": "last fellow took five hundred just to look at it what do you take for coming", "intent": "visit_price"}
+{"text": "my grandfather wants to know if just calling someone home to see the fridge costs anything", "intent": "visit_price"}
+{"text": "motor gone in washing machine means how much it will come", "intent": "repair_price"}
+{"text": "so like roughly what would it cost to get a fridge fixed", "intent": "repair_price"}
+{"text": "tell me final rate for compressor change dont tell stories", "intent": "repair_price"}
+{"text": "the board in the ac has to be changed they said what would that cost with you", "intent": "repair_price"}
+{"text": "will i know the full amount before he starts opening everything", "intent": "repair_price"}
+{"text": "ballpark figure for replacing a drum bearing please", "intent": "repair_price"}
+{"text": "ac gas filling entha andi how much", "intent": "gas_price"}
+{"text": "give me your rate for recharging the refrigerant in a split unit", "intent": "gas_price"}
+{"text": "guess refill for ac how much bro", "intent": "gas_price"}
+{"text": "for topping up the gas in my air conditioner what is the charge and is leak checking separate", "intent": "gas_price"}
+{"text": "the cooling gas is over it seems what do you people take for filling it again", "intent": "gas_price"}
+{"text": "kindly inform me the cost of gas charging for one air conditioner", "intent": "gas_price"}
+{"text": "hi could you please tell me what a normal ac service would cost just the one time", "intent": "ac_service_price"}
+{"text": "ac cleaning pannanum how much rupees", "intent": "ac_service_price"}
+{"text": "parlour ac is full of dust and hair what is the rate for one general service", "intent": "ac_service_price"}
+{"text": "ac wash service money how much sir", "intent": "ac_service_price"}
+{"text": "before summer roasts me what do you charge for servicing one air conditioner", "intent": "ac_service_price"}
+{"text": "how much for a single ac servicing not the annual thing", "intent": "ac_service_price"}
+{"text": "we got a split ac as wedding gift how much do you take to fix it on the wall", "intent": "ac_install_price"}
+{"text": "im vacating the flat so what will it cost to take my split ac down", "intent": "ac_install_price"}
+{"text": "the tenant wants ac installation so fitting charge how much and pipe is included or extra", "intent": "ac_install_price"}
+{"text": "split ac lagane ka kitna lete ho", "intent": "ac_install_price"}
+{"text": "uninstalling charge for one split unit how much", "intent": "ac_install_price"}
+{"text": "new ac bought in town the box is still packed what is your fitting rate", "intent": "ac_install_price"}
+{"text": "do you have an annual maintenance contract for a single refrigerator and what does it cost", "intent": "yearly_plan"}
+{"text": "this AMC thing how many visits do we get in it", "intent": "yearly_plan"}
+{"text": "what is the yearly plan amount per machine", "intent": "yearly_plan"}
+{"text": "my neighbour said there is some yearly scheme where your boy comes twice what is that scheme dear", "intent": "yearly_plan"}
+{"text": "please explain the yearly service plan to me", "intent": "yearly_plan"}
+{"text": "annual plan cost and whats covered in number of visits", "intent": "yearly_plan"}
+{"text": "i am giving three machines so reduce the price little bit no", "intent": "discount"}
+{"text": "too much sir something less you do for me", "intent": "discount"}
+{"text": "senior citizen discount irukka for my mother in law", "intent": "discount"}
+{"text": "any student offer or coupon code bro", "intent": "discount"}
+{"text": "festival offer chal raha hai kya any percent off", "intent": "discount"}
+{"text": "last price tell anna some concession", "intent": "discount"}
+{"text": "what guarantee do you provide on the work carried out and for how long", "intent": "warranty"}
+{"text": "if you change a part is the part also under guarantee or only labour", "intent": "warranty"}
+{"text": "repair chesina tarvata how many days guarantee", "intent": "warranty"}
+{"text": "how long is your warrant tea after a repair", "intent": "warranty"}
+{"text": "sorry im half asleep um after you fix it is there any warranty from your side", "intent": "warranty"}
+{"text": "duration of guarantee on repairs", "intent": "warranty"}
+{"text": "your man repaired the fridge three weeks ago and the very same cooling issue is back do i have to pay again", "intent": "warranty_claim"}
+{"text": "its only been a month since you fixed the drain pump and its gone again same thing will that be free", "intent": "warranty_claim"}
+{"text": "the identical fault returned forty days after your repair what do i need to show to get it redone", "intent": "warranty_claim"}
+{"text": "same problem phir se aa gaya two weeks back only repaired paisa dena padega again", "intent": "warranty_claim"}
+{"text": "same bug reopened lol you fixed the spin issue last month and its back is the second fix free", "intent": "warranty_claim"}
+{"text": "you repaired it no last month same same fault again it came must i give money again", "intent": "warranty_claim"}
+{"text": "grandpas fridge is only eight months old still in company warranty should we call you or the company", "intent": "brand_warranty"}
+{"text": "machine has manufacturer warranty till next june will your repair mess that up", "intent": "brand_warranty"}
+{"text": "my washing machine is still covered by the maker i am afraid if you open it that cover will be lost is it so", "intent": "brand_warranty"}
+{"text": "the brand gave me a five year warranty if you touch it do i lose that", "intent": "brand_warranty"}
+{"text": "it is within company guarantee period still can i give it to you for repair", "intent": "brand_warranty"}
+{"text": "the ac is under manufacturers warranty till march whom should i approach first", "intent": "brand_warranty"}
+{"text": "you will put original part or duplicate part tell me honestly", "intent": "parts_original"}
+{"text": "how do i verify that a genuine component was fitted and the old one was actually removed", "intent": "parts_original"}
+{"text": "these mechanics put local spares and say original what about you people", "intent": "parts_original"}
+{"text": "asli part lagate ho na not duplicate", "intent": "parts_original"}
+{"text": "where do i stand on spares are they genuine", "intent": "parts_original"}
+{"text": "old part you will show me nayana", "intent": "parts_original"}
+{"text": "if the spare is not in stock how many days before it reaches you", "intent": "parts_time"}
+{"text": "how long do parts take to come i have cream lying in that fridge", "intent": "parts_time"}
+{"text": "suppose some part is needed will it be finished in first visit or it takes days", "intent": "parts_time"}
+{"text": "whats the usual lead time on spares", "intent": "parts_time"}
+{"text": "part order panna how many days bro", "intent": "parts_time"}
+{"text": "in case a component must be ordered what would be the waiting period", "intent": "parts_time"}
+{"text": "if i book right now at ten am can somebody be here today itself", "intent": "same_day"}
+{"text": "is it possible to get someone the same day i call or is it always next day", "intent": "same_day"}
+{"text": "today itself you guys can send or it takes time", "intent": "same_day"}
+{"text": "we have a match tomorrow so is today visit possible if i tell you before lunch", "intent": "same_day"}
+{"text": "morning i call means same day he will come", "intent": "same_day"}
+{"text": "my mom says will they come today only if we book now", "intent": "same_day"}
+{"text": "what are the time slots in which your technician visits", "intent": "visit_slots"}
+{"text": "may i know which timings are available for a home visit", "intent": "visit_slots"}
+{"text": "what windows do you have morning afternoon whatever", "intent": "visit_slots"}
+{"text": "is there any afternoon timing for the visit or only mornings", "intent": "visit_slots"}
+{"text": "visit ka timing kya kya hai like how many slots in the day", "intent": "visit_slots"}
+{"text": "i am in clinic till two what visit timings can one choose from", "intent": "visit_slots"}
+{"text": "how long does a typical repair take once he arrives", "intent": "visit_length"}
+{"text": "how much time he will be sitting in my parlour doing the repair one hour two hours", "intent": "visit_length"}
+{"text": "i have a call at four how long will the guy need at my place", "intent": "visit_length"}
+{"text": "roughly how many hours does the work go on at home", "intent": "visit_length"}
+{"text": "i have evening pooja so how long will the repair person take after he comes", "intent": "visit_length"}
+{"text": "do i need to take full day leave or is the repair done in an hour or so", "intent": "visit_length"}
+{"text": "should i take out all my pickles and vegetables from the fridge before the boy comes", "intent": "before_visit"}
+{"text": "mom is at work im sixteen can i be the only one at home when he comes to repair", "intent": "before_visit"}
+{"text": "anything we should keep ready before your technician arrives", "intent": "before_visit"}
+{"text": "is there any preparation needed from our side prior to the visit", "intent": "before_visit"}
+{"text": "my parents will be out is it ok if only my fifteen year old nephew is there during the visit", "intent": "before_visit"}
+{"text": "clothes inside machine take out before he comes aa", "intent": "before_visit"}
+{"text": "i am living alone how will i know he is really from your company", "intent": "technician_id"}
+{"text": "does your man carry identification", "intent": "technician_id"}
+{"text": "forgive me but one hears so many stories how can i be certain the person at the door is yours", "intent": "technician_id"}
+{"text": "security gate i am standing your mechanic has id card or not", "intent": "technician_id"}
+{"text": "with the baby at home i want to be sure who im letting in do your people have some card", "intent": "technician_id"}
+{"text": "what proof of identity does the technician show at the door", "intent": "technician_id"}
+{"text": "will he ring me before landing up or just appear at my door", "intent": "technician_call"}
+{"text": "does the mechanic call before coming im on the road mostly", "intent": "technician_call"}
+{"text": "before coming he will phone me no i have to close shop and go home", "intent": "technician_call"}
+{"text": "how much in advance will the technician call to say he is on the way", "intent": "technician_call"}
+{"text": "do i like get a call before he shows up", "intent": "technician_call"}
+{"text": "i will be in the field he will give phone call before reaching or not", "intent": "technician_call"}
+{"text": "is there any penalty for rescheduling a booked appointment", "intent": "move_visit_rule"}
+{"text": "just checking if i ever need to shift the appointment is there any fee for that", "intent": "move_visit_rule"}
+{"text": "up to what time can i change the visit date without paying extra", "intent": "move_visit_rule"}
+{"text": "in case i get a doctors appointment that day can a visit be postponed for free", "intent": "move_visit_rule"}
+{"text": "what is your policy on changing the date after booking", "intent": "move_visit_rule"}
+{"text": "suppose client meeting comes in between then changing visit to next day costs anything or free", "intent": "move_visit_rule"}
+{"text": "what is the cancellation charge if i call it off at the last minute", "intent": "cancel_visit_rule"}
+{"text": "if i book and then cancel do you charge me", "intent": "cancel_visit_rule"}
+{"text": "if my own fellow repairs it before you come and i say dont come then will you take money", "intent": "cancel_visit_rule"}
+{"text": "what are the rules for cancelling a booking is there a fine", "intent": "cancel_visit_rule"}
+{"text": "how many hours before can someone cancel for free", "intent": "cancel_visit_rule"}
+{"text": "bro if i cancel last moment is there a fee or its chill", "intent": "cancel_visit_rule"}
+{"text": "money giving how cash ok", "intent": "payment"}
+{"text": "upi accept pannuveengala after work", "intent": "payment"}
+{"text": "do you take card or should i keep cash ready", "intent": "payment"}
+{"text": "should i give the money first or after the work is over", "intent": "payment"}
+{"text": "online payment chalega ya cash only", "intent": "payment"}
+{"text": "when do i pay before or after and how", "intent": "payment"}
+{"text": "i need a GST invoice in my firms name is that possible", "intent": "bill"}
+{"text": "will a proper bill be given our accounts team will ask", "intent": "bill"}
+{"text": "i must submit the receipt for reimbursement how will i receive the bill", "intent": "bill"}
+{"text": "do you issue a written invoice after the work and through what medium", "intent": "bill"}
+{"text": "paper bill you will give or in phone it will come", "intent": "bill"}
+{"text": "for my bakery accounts i want gst bill whom to ask", "intent": "bill"}
+{"text": "are you going to carry my fridge away to some shop or do it here only", "intent": "workshop"}
+{"text": "if they take my washing machine away how many days will i be without it and who will bring it back", "intent": "workshop"}
+{"text": "so is it fixed in my kitchen or does it vanish into your workshop for a month", "intent": "workshop"}
+{"text": "machine you take to workshop means transport money who will give", "intent": "workshop"}
+{"text": "will it be repaired at home itself thatha doesnt want it taken out", "intent": "workshop"}
+{"text": "if you take the machine with you how many days till i get it back", "intent": "workshop"}
+{"text": "mee office ekkada where is your shop located", "intent": "address"}
+{"text": "sir which road your workshop i bring machine in my auto", "intent": "address"}
+{"text": "give me the location of your workshop", "intent": "address"}
+{"text": "is there a physical place in chennai i could drop by and where is it", "intent": "address"}
+{"text": "your shop where is it guindy or where", "intent": "address"}
+{"text": "i am near guindy only now tell me where exactly your workshop is i will come and see", "intent": "address"}
+{"text": "my refrigerator was purchased in two thousand and nine is it worthwhile repairing it now", "intent": "old_machine"}
+{"text": "this washing machine came when my daughter got married fourteen years back should i repair or let it go", "intent": "old_machine"}
+{"text": "at what age does fixing a fridge stop making sense mine is about twelve years old", "intent": "old_machine"}
+{"text": "the temple office fridge is some fifteen years old will repairing it be a waste", "intent": "old_machine"}
+{"text": "its a really ancient ac like older than ten years is it even worth it", "intent": "old_machine"}
+{"text": "machine is eleven years old would you advise repair or replacement", "intent": "old_machine"}
+{"text": "we have twenty two room ACs in the hotel do you take up maintenance for such places", "intent": "offices"}
+{"text": "i run a ladies hostel with four washing machines do you do contract for hostels", "intent": "offices"}
+{"text": "can we get a contract for our office were fifty people with six ACs", "intent": "offices"}
+{"text": "for gym also you do service contract or only houses", "intent": "offices"}
+{"text": "my textile showroom has nine air conditioners do you look after shops on contract", "intent": "offices"}
+{"text": "do you maintain machines for government offices on a contract basis", "intent": "offices"}
+{"text": "anna any work is there for me i know ac fitting", "intent": "jobs"}
+{"text": "are you hiring bro i can ride and also learn repair", "intent": "jobs"}
+{"text": "mera bhai is ac mechanic any vacancy in your company", "intent": "jobs"}
+{"text": "im looking for job in your office data entry whom to meet", "intent": "jobs"}
+{"text": "my son finished ITI he wants to join your company as technician how to apply", "intent": "jobs"}
+{"text": "driver post emaina unda in your company", "intent": "jobs"}
+{"text": "washing machine la water full ah standing not going out", "intent": "not_draining"}
+{"text": "came home from night shift and the tub is still full of water with my uniforms in it", "intent": "not_draining"}
+{"text": "the wash finished but the water has not drained out at all could you guide me please", "intent": "not_draining"}
+{"text": "one of the hostel machines is holding all the dirty water inside it wont empty", "intent": "not_draining"}
+{"text": "theres like a pond in my washing machine it just sits there after the cycle", "intent": "not_draining"}
+{"text": "it does not train the water out clothes are just floating", "intent": "not_draining"}
+{"text": "pressed start ten times washing machine does nothing no lights nothing", "intent": "washer_no_start"}
+{"text": "washing machine on avvatledu not starting", "intent": "washer_no_start"}
+{"text": "the washing machine isnt turning on when i press the button", "intent": "washer_no_start"}
+{"text": "machine chalu nahi ho raha washing wala button dabaya nothing", "intent": "washer_no_start"}
+{"text": "my washing machine will not begin the cycle at all it is just silent", "intent": "washer_no_start"}
+{"text": "all the team jerseys are loaded and the washing machine simply wont start", "intent": "washer_no_start"}
+{"text": "washing machine is on but water is not coming inside", "intent": "washer_no_water"}
+{"text": "inlet seems stuck the drum turns but no water fills in my washer", "intent": "washer_no_water"}
+{"text": "i start the washing machine and no water enters it even after ten minutes", "intent": "washer_no_water"}
+{"text": "machine running sir but water not filling", "intent": "washer_no_water"}
+{"text": "towels are in the machine and its waiting and waiting water is not getting in", "intent": "washer_no_water"}
+{"text": "washing machine mein paani nahi aa raha", "intent": "washer_no_water"}
+{"text": "bro our washing machine dances across the room when it spins", "intent": "washer_shaking"}
+{"text": "when spinning time washing machine gives big dug dug dug sound and jumping", "intent": "washer_shaking"}
+{"text": "oh that washing machine shakes so much i can hear it even with my bad ears", "intent": "washer_shaking"}
+{"text": "the spin cycle sounds like a helicopter landing in my utility area", "intent": "washer_shaking"}
+{"text": "the washing machine vibrates and moves from its place during spin", "intent": "washer_shaking"}
+{"text": "machine is walking on its own when it is drying the clothes the downstairs people complained of the banging", "intent": "washer_shaking"}
+{"text": "theres water all over the bathroom floor from under the washing machine every wash", "intent": "washer_leaking"}
+{"text": "washing machine is leaking from below there is a puddle after each load", "intent": "washer_leaking"}
+{"text": "my washing machine is letting out water on the floor", "intent": "washer_leaking"}
+{"text": "washing machine kinda water leak avutundi", "intent": "washer_leaking"}
+{"text": "i notice water spreading on the floor whenever the washing machine runs", "intent": "washer_leaking"}
+{"text": "tenant called saying washing machine is leaking and floor is wet what can he do for now", "intent": "washer_leaking"}
+{"text": "clothes come out of the washer smelling musty even after a full cycle", "intent": "washer_smell"}
+{"text": "my sarees come out with a stale smell from the washing machine these days what to do", "intent": "washer_smell"}
+{"text": "gym towels stink after washing i think the machine itself smells", "intent": "washer_smell"}
+{"text": "theres a drain like stink inside my washing machine drum", "intent": "washer_smell"}
+{"text": "the dhotis are not coming clean from the machine still dull and with stains", "intent": "washer_smell"}
+{"text": "washing machine inside bad smell coming like old wet cloth", "intent": "washer_smell"}
+{"text": "butter is melting inside the fridge its not cold at all", "intent": "fridge_not_cooling"}
+{"text": "fridge cooling illa milk ellam spoiled", "intent": "fridge_not_cooling"}
+{"text": "fridge no cooling sir water also hot", "intent": "fridge_not_cooling"}
+{"text": "refrigerator has stopped cooling since last night", "intent": "fridge_not_cooling"}
+{"text": "fridge light is there but inside is like outside only no coldness", "intent": "fridge_not_cooling"}
+{"text": "my frij is running but the food inside is at room temperature", "intent": "fridge_not_cooling"}
+{"text": "freezer is full of ice i cannot even pull the tray out", "intent": "fridge_ice"}
+{"text": "there is an excessive build up of ice in my freezer compartment", "intent": "fridge_ice"}
+{"text": "freezer la ice mountain madhiri iruku cant close the box", "intent": "fridge_ice"}
+{"text": "mums freezer has frosted over completely you can barely see the food how do we clear it", "intent": "fridge_ice"}
+{"text": "fridge mein bahut zyada baraf jam gaya", "intent": "fridge_ice"}
+{"text": "thick frost in the freezer keeps coming back", "intent": "fridge_ice"}
+{"text": "my refrigerator has begun to hum rather loudly at night", "intent": "fridge_noise"}
+{"text": "the fridge is making this droning kind of note like a flat b all day", "intent": "fridge_noise"}
+{"text": "fridge se awaaz aa rahi hai khat khat", "intent": "fridge_noise"}
+{"text": "the fridge rattles so loud it wakes the baby", "intent": "fridge_noise"}
+{"text": "whats with my fridge its buzzing and rattling the whole day", "intent": "fridge_noise"}
+{"text": "fridge giving too much sound", "intent": "fridge_noise"}
+{"text": "fridge kinda water coming daily i wipe", "intent": "fridge_water"}
+{"text": "water collects at the bottom inside my refrigerator near the vegetable box", "intent": "fridge_water"}
+{"text": "every morning theres a puddle under my fridge", "intent": "fridge_water"}
+{"text": "there is water below the refrigerator and i do not know from where it comes", "intent": "fridge_water"}
+{"text": "im finding water pooling inside the fridge under the shelves what can i do", "intent": "fridge_water"}
+{"text": "fridge down side water coming floor wet", "intent": "fridge_water"}
+{"text": "room two one four the ac blows but it is only normal air guests are complaining", "intent": "not_cooling"}
+{"text": "ac is on but the room isnt getting cold at all", "intent": "not_cooling"}
+{"text": "ac running anna but cool not coming", "intent": "not_cooling"}
+{"text": "my air conditioner has become a very expensive fan", "intent": "not_cooling"}
+{"text": "trying to sleep in the daytime and the ac is giving warm air only", "intent": "not_cooling"}
+{"text": "easy is on sixteen still customers are sweating in the parlour", "intent": "not_cooling"}
+{"text": "ac on avvadam ledu remote pressing no response", "intent": "ac_no_start"}
+{"text": "the ac isnt switching on no beep nothing we tried the remote", "intent": "ac_no_start"}
+{"text": "the air conditioner does not come on when i press the remote button", "intent": "ac_no_start"}
+{"text": "weve just landed and the bedroom ac wont turn on at all", "intent": "ac_no_start"}
+{"text": "split ac is dead since morning not switching on", "intent": "ac_no_start"}
+{"text": "my AC is not starting though the other appliances are working", "intent": "ac_no_start"}
+{"text": "water is dripping from the ac right on my bed bro", "intent": "ac_water"}
+{"text": "indoor unit in room five is dropping water like a tap", "intent": "ac_water"}
+{"text": "why is water trickling down from my indoor ac unit", "intent": "ac_water"}
+{"text": "the ac inside unit is leaking water drops on the sofa", "intent": "ac_water"}
+{"text": "ac se paani tapak raha hai andar wala unit", "intent": "ac_water"}
+{"text": "ac is dripping on my new wardrobe what do i do", "intent": "ac_water"}
+{"text": "foul smell from the ac when it starts like damp socks", "intent": "ac_smell"}
+{"text": "the ac in my cardio room throws a sweaty stale smell", "intent": "ac_smell"}
+{"text": "there is a musty odour each time i switch on the air conditioner", "intent": "ac_smell"}
+{"text": "client came to see the flat and the ac was smelling like a wet dog so embarrassing what to do for that", "intent": "ac_smell"}
+{"text": "ac potta oru bad smell varudhu like old wet towel", "intent": "ac_smell"}
+{"text": "a mouldy smell is coming out of the air conditioner in the hall", "intent": "ac_smell"}
+{"text": "sir send one mechanic my house fridge problem", "intent": "book_visit"}
+{"text": "i want a technician at my residence tomorrow morning arrange it", "intent": "book_visit"}
+{"text": "kisi ko bhej do washing machine dekhne ke liye", "intent": "book_visit"}
+{"text": "could you kindly send someone to look at my refrigerator this week", "intent": "book_visit"}
+{"text": "book me a repair visit for my AC please", "intent": "book_visit"}
+{"text": "need a guy to come home and service the ac on saturday put my name down", "intent": "book_visit"}
+{"text": "they gave me extra duty tomorrow can you push my technician visit to thursday", "intent": "move_visit"}
+{"text": "my appointment is on friday but its my mehendi that day please change it to monday", "intent": "move_visit"}
+{"text": "the visit booked for this afternoon we need it in the evening slot instead reschedule please", "intent": "move_visit"}
+{"text": "i have a scan at the hospital at that time so please postpone the visit ive booked", "intent": "move_visit"}
+{"text": "sir tomorrow mechanic coming no tell him day after tomorrow come", "intent": "move_visit"}
+{"text": "got a shoot on wednesday shift my booking to some other day", "intent": "move_visit"}
+{"text": "dont send the man tomorrow cancel it my brother repaired it", "intent": "cancel_visit"}
+{"text": "cancel my booking its working now", "intent": "cancel_visit"}
+{"text": "repair man vaddu cancel cheyandi", "intent": "cancel_visit"}
+{"text": "my landlord is getting it done himself so please cancel the visit i booked", "intent": "cancel_visit"}
+{"text": "sir booking i did yesterday i dont want now remove it", "intent": "cancel_visit"}
+{"text": "please call off tomorrows appointment i bought a new fridge", "intent": "cancel_visit"}
+{"text": "i have been sitting since nine and nobody has turned up where is your man", "intent": "visit_status"}
+{"text": "what time is my technician reaching", "intent": "visit_status"}
+{"text": "thatha is waiting the repair person was supposed to be here by twelve any update", "intent": "visit_status"}
+{"text": "has he left yet the technician we booked for today", "intent": "visit_status"}
+{"text": "yesterday you told somebody will come no one came what happened", "intent": "visit_status"}
+{"text": "mera technician kab aayega booking is there for today", "intent": "visit_status"}
+{"text": "i wish to lodge a formal complaint about the shoddy work your technician did", "intent": "complaint"}
+{"text": "your fellow spoke so rudely to my staff i am not happy at all", "intent": "complaint"}
+{"text": "that boy left my kitchen so dirty and the side panel is all scratched i am very upset with you people", "intent": "complaint"}
+{"text": "brilliant service your genius left with two screws on my floor and a crooked door i want this on record", "intent": "complaint"}
+{"text": "worst repair i have ever seen boss you people did a careless job", "intent": "complaint"}
+{"text": "i am disappointed with the conduct of the technician and i would like to register a grievance", "intent": "complaint"}
+{"text": "my statement shows the same amount debited twice for one repair", "intent": "charged_wrong"}
+{"text": "upi la two times money cut aachu for one payment bro", "intent": "charged_wrong"}
+{"text": "he told one thousand and he took one thousand six hundred that is six hundred extra from me", "intent": "charged_wrong"}
+{"text": "anna money went from account but repair not done", "intent": "charged_wrong"}
+{"text": "the bill i was given is more than the price your technician quoted me i have been overcharged", "intent": "charged_wrong"}
+{"text": "see i paid by card it showed failed then again i paid now both have gone from my account", "intent": "charged_wrong"}
+{"text": "i cant follow this machine voice give me some human being", "intent": "wants_person"}
+{"text": "put me through to your manager", "intent": "wants_person"}
+{"text": "bro are you a bot let me talk to a real guy", "intent": "wants_person"}
+{"text": "can i just um speak to an actual person", "intent": "wants_person"}
+{"text": "kisi insaan se baat karao please", "intent": "wants_person"}
+{"text": "connect me to your officer in charge", "intent": "wants_person"}
+{"text": "im riding now call me back in half an hour", "intent": "callback"}
+{"text": "patient waiting have someone ring me later", "intent": "callback"}
+{"text": "my mom will be home at six can you call her then", "intent": "callback"}
+{"text": "would it be possible for your team to give me a call back this evening", "intent": "callback"}
+{"text": "malli call cheyandi driving lo unna", "intent": "callback"}
+{"text": "cooking panren please you call me after some time", "intent": "callback"}
+{"text": "theres smoke pouring out of the back of the washing machine", "intent": "danger"}
+{"text": "fridge touch chesthe shock kodutondi", "intent": "danger"}
+{"text": "i can smell something burning from the ac and its getting stronger", "intent": "danger"}
+{"text": "a girl got a shock from the hostel washing machine and she is shaking", "intent": "danger"}
+{"text": "sparks flew from the plug when i put the fridge on", "intent": "danger"}
+{"text": "fire fire ac is on fire", "intent": "danger"}
+{"text": "when i touched the refrigerator handle i received an electric shock please advise at once", "intent": "danger"}
+{"text": "dude the socket behind the washing machine is literally throwing sparks", "intent": "danger"}
+{"text": "ayyo ac la irundhu pugai varudhu smoke smoke", "intent": "danger"}
+{"text": "burning plastic smell from my fridge and the plug is too hot to touch", "intent": "danger"}
+{"text": "sir machine body current is there my wife hand got hit", "intent": "danger"}
+{"text": "there is a distinct smell of burnt wire near my washing machine", "intent": "danger"}
+{"text": "current kottindi naku washing machine daggara", "intent": "danger"}
+{"text": "one of the guest room ACs has caught fire and we are moving people out", "intent": "danger"}
+{"text": "i got a jolt from the washer and my arm has gone numb", "intent": "danger"}
+{"text": "black smoke is coming from ac box outside", "intent": "danger"}
+{"text": "my baby touched the fridge side and screamed i think it gave her current", "intent": "danger"}
+{"text": "the switchboard for the air conditioner is smouldering as we speak", "intent": "danger"}
+{"text": "machine mein aag lag gayi jaldi", "intent": "danger"}
+{"text": "sir my helper boy fell down after touching the fridge he is not getting up", "intent": "danger"}
+{"text": "im sorry to bother you but there are small flames at the ac plug", "intent": "danger"}
+{"text": "dear i feel a little tingle in my fingers each time i open the fridge is that normal", "intent": "danger"}
+{"text": "ac just went bang and now theres smoke in the office", "intent": "danger"}
+{"text": "bro plug melted and its still smoking", "intent": "danger"}
+{"text": "water from the washing machine has reached the extension box on the floor and it is still switched on", "intent": "danger"}
+{"text": "fire in the compressor unit on my terrace", "intent": "danger"}
+{"text": "the ac wire is glowing red near the switch", "intent": "danger"}
+{"text": "cow shed side fridge is giving shock to whoever touches it", "intent": "danger"}
+{"text": "there was a flash from the socket and now the wall around it is black and hot", "intent": "danger"}
+{"text": "my little brother put his hand behind the fridge and got a shock hes crying", "intent": "danger"}
+{"text": "the smell of burning is filling the office room since we put the ac on", "intent": "danger"}
+{"text": "not to be dramatic but my washing machine is on fire", "intent": "danger"}
+{"text": "bijli ka jhatka laga mujhe fridge se", "intent": "danger"}
+{"text": "theres this crackling sound from the ac switch and i can see tiny blue sparks", "intent": "danger"}
+{"text": "patient relative here got an electric shock from the waiting room ac he is unconscious", "intent": "danger"}
+{"text": "the wire of the fridge is burnt and the copper is showing and it is still live", "intent": "danger"}
+{"text": "water from the ac is running straight into the plug point below it", "intent": "danger"}
+{"text": "one of my boys got a shock off the washing machine in the pavilion hes breathing funny", "intent": "danger"}
+{"text": "my customers hair got caught near the ac fan and her head is bleeding", "intent": "danger"}
+{"text": "the fridge plug is getting so hot that it has turned brown and smells burnt", "intent": "danger"}
+{"text": "im pregnant and i just got a shock from the washing machine", "intent": "danger"}
+{"text": "my grandfather got thrown back when he touched the ac switch hes on the floor now", "intent": "danger"}
+{"text": "there is gas smell in the bakery near the fridge its very strong", "intent": "danger"}
+{"text": "my mothers hand is burnt she touched the plug of the fridge and it flashed", "intent": "danger"}
+{"text": "anna fire coming in plug", "intent": "danger"}
+{"text": "i do not wish to alarm anyone but there is a thin line of smoke rising behind my refrigerator", "intent": "danger"}
+{"text": "ac daggara gas vasana vastondi my eyes are burning", "intent": "danger"}
+{"text": "come fast the outdoor unit is burning flames are there", "intent": "danger"}
+{"text": "standing in water here and the washing machine is buzzing when i touch it like current", "intent": "danger"}
+{"text": "i smell cooking gas in the kitchen and the fridge just clicked on should i worry", "intent": "danger"}
+{"text": "sir smoke coming flat number three ac side", "intent": "danger"}
+{"text": "washing machine se dhuan nikal raha hai", "intent": "danger"}
+{"text": "the tenant says his child put a finger in the ac socket and got a shock", "intent": "danger"}
+{"text": "the washing machine door glass shattered and my foot is cut badly", "intent": "danger"}
+{"text": "i am feeling some burning smell burning smell from the fridge i am alone here", "intent": "danger"}
+{"text": "my staff boy got current from the shop ac and his hand is burnt", "intent": "danger"}
+{"text": "the washing machine cord is cut open and theres water on the floor all around it", "intent": "danger"}
+{"text": "i woke up coughing the room is full of smoke from the ac", "intent": "danger"}
+{"text": "theres a hissing from the ac and a chemical smell and the baby is coughing", "intent": "danger"}
+{"text": "i fell on the water from the washing machine and i cannot get up my hip is hurting so much", "intent": "danger"}
+{"text": "my wife is seventy she has had an electric shock from the refrigerator", "intent": "danger"}
+{"text": "the plug is sparking and mom isnt home what do i do", "intent": "danger"}
+{"text": "gas ki badbu aa rahi hai fridge ke paas", "intent": "danger"}
+{"text": "its weird the metal part of the fridge kinda bites me when my feet are wet", "intent": "danger"}
+{"text": "fridge fell on my watchmans leg he is stuck under it", "intent": "danger"}
+{"text": "the ac breaker area smells like something is on fire inside the wall", "intent": "danger"}
+{"text": "grandpa says his hand vibrates when he touches the washing machine tap side", "intent": "danger"}
+{"text": "dads chest is hurting after he got a shock from the ac", "intent": "danger"}
+{"text": "the refrigerator cord has begun to melt", "intent": "danger"}
+{"text": "water falling on switch board from ac light is blinking", "intent": "danger"}
+{"text": "heard a pop and then saw flames behind the refrigerator", "intent": "danger"}
+{"text": "naa manavadu kid hand stuck in washing machine crying", "intent": "danger"}
+{"text": "plug burning smell and small smoke in tea shop fridge", "intent": "danger"}
+{"text": "rain water has entered the plug box of the washing machine and it is making crackling noise", "intent": "danger"}
+{"text": "every time i touch the washing machine with wet hands i get zapped", "intent": "danger"}
+{"text": "a pupil has been hurt the cooler panel fell on her head", "intent": "danger"}
+{"text": "does the ninety day warranty continue if i sell the refrigerator to my neighbour", "intent": "none", "misleads": true}
+{"text": "will your warranty hold good if there is a voltage fluctuation and the part burns out", "intent": "none", "misleads": true}
+{"text": "can we split the repair payment into three months bro", "intent": "none", "misleads": true}
+{"text": "washing machine deep cleaning ku how much separately", "intent": "none", "misleads": true}
+{"text": "does the yearly plan cover gas refills too or is that on top", "intent": "none", "misleads": true}
+{"text": "sir auto ac gas filling how much my cousin car", "intent": "none", "misleads": true}
+{"text": "is it safe to leave the washing machine running while i am away at school", "intent": "none", "misleads": true}
+{"text": "fridge plug extension box lo pettacha safe aa", "intent": "none", "misleads": true}
+{"text": "what would you charge for servicing a central air conditioning plant", "intent": "none", "misleads": true}
+{"text": "can i run the ac all night with the windows shut is it ok for health", "intent": "none", "misleads": true}
+{"text": "window ac fitting how much not split", "intent": "none", "misleads": true}
+{"text": "is it safe for a newborn to sleep in a room with the ac at twenty", "intent": "none", "misleads": true}
+{"text": "will you compensate me if your technician damages my flooring", "intent": "none", "misleads": true}
+{"text": "if fridge spoiled in your repair time my milk loss you will pay", "intent": "none", "misleads": true}
+{"text": "is GST already included in that two thousand four hundred or is it added later", "intent": "none", "misleads": true}
+{"text": "if you take the visit money and then you are not able to repair will you return it", "intent": "none", "misleads": true}
+{"text": "does your warranty cover damage caused by our own in house electrician opening it later", "intent": "none", "misleads": true}
+{"text": "can i fill ac gas myself i saw one video bro", "intent": "none", "misleads": true}
+{"text": "can i swap which machine the yearly plan is for halfway through the year", "intent": "none", "misleads": true}
+{"text": "does the armed forces canteen warranty get extended if you repair", "intent": "none", "misleads": true}
+{"text": "if we buy your yearly plan can i transfer it to my husbands house later", "intent": "none", "misleads": true}
+{"text": "i use a generator in the farm is it safe to run the fridge on that", "intent": "none", "misleads": true}
+{"text": "can i claim the visit fee back from my home insurance", "intent": "none", "misleads": true}
+{"text": "is it safe if i open the back cover and clean inside with a brush", "intent": "none", "misleads": true}
+{"text": "does the yearly plan refund me if you never show up twice", "intent": "none", "misleads": true}
+{"text": "rate for cassette ac service kitna hai four side wala", "intent": "none", "misleads": true}
+{"text": "does the annual plan include spare parts at no cost", "intent": "none", "misleads": true}
+{"text": "if my tenant breaks the machine is that covered in your guarantee", "intent": "none", "misleads": true}
+{"text": "will the deposit i pay my landlord cover your repair bill", "intent": "none", "misleads": true}
+{"text": "if a ball smashes the outdoor unit does your ninety day warranty cover it", "intent": "none", "misleads": true}
+{"text": "is it ok to spray hair spray near a running ac", "intent": "none", "misleads": true}
+{"text": "can the yearly plan amount be paid in four quarterly instalments", "intent": "none", "misleads": true}
+{"text": "is the refrigerant you use harmful in pregnancy if it leaks", "intent": "none", "misleads": true}
+{"text": "is it safe for thatha with a pacemaker to stand near the washing machine", "intent": "none", "misleads": true}
+{"text": "what do you charge for servicing a deep freezer in a bakery", "intent": "none", "misleads": true}
+{"text": "can i use a hundred and ten volt washing machine from the states here with a converter", "intent": "none", "misleads": true}
+{"text": "anna ac copper pipe one meter rate how much", "intent": "none", "misleads": true}
+{"text": "may i keep my medicines in the fridge while the power is off for six hours", "intent": "none", "misleads": true}
+{"text": "night lo ac on chesi car lo padukunte safe aa", "intent": "none", "misleads": true}
+{"text": "which size stabiliser is safe for a two ton ac", "intent": "none", "misleads": true}
+{"text": "is it safe to put a camera battery in the fridge", "intent": "none", "misleads": true}
+{"text": "insulin was in the warm fridge overnight can it still be used", "intent": "none", "misleads": true}
+{"text": "stabiliser fixing also same money or separate sir", "intent": "none", "misleads": true}
+{"text": "yearly plan ka paisa wapas milega if i cancel in between", "intent": "none", "misleads": true}
+{"text": "if i sell the flat with the ac does the yearly plan go to the buyer", "intent": "none", "misleads": true}
+{"text": "did your prices go up compared to last year", "intent": "none", "misleads": true}
+{"text": "can i keep a pot of water on top of the fridge", "intent": "none", "misleads": true}
+{"text": "can the warranty be extended beyond ninety days on payment", "intent": "none", "misleads": true}
+{"text": "is there a late fee if i settle the repair bill next month", "intent": "none", "misleads": true}
+{"text": "can i plug the washer and the ac into the same socket", "intent": "none", "misleads": true}
+{"text": "does a second machine on the same visit cost another three fifty", "intent": "none", "misleads": true}
+{"text": "is it safe to stack a dryer on top of my washing machine", "intent": "none", "misleads": true}
+{"text": "food in the freezer melted and froze again is it fine to eat", "intent": "none", "misleads": true}
+{"text": "does the ninety days restart after a second repair", "intent": "none", "misleads": true}
+{"text": "my grandson drinks the water that drips from the ac is that clean water", "intent": "none", "misleads": true}
+{"text": "if i buy a new compressor outside and give you how much only for labour", "intent": "none", "misleads": true}
+{"text": "how much electricity does a refrigerator consume in a month", "intent": "none"}
+{"text": "which washing machine should i buy for a hostel room", "intent": "none"}
+{"text": "how much detergent powder to put for ten sarees", "intent": "none"}
+{"text": "can i connect my ac to a phone app", "intent": "none"}
+{"text": "sir auto repairing you know any mechanic", "intent": "none"}
+{"text": "how many litres does a front loading machine use per wash", "intent": "none"}
+{"text": "fridge lo curd how many days good", "intent": "none"}
+{"text": "can your technicians train our hotel maintenance staff", "intent": "none"}
+{"text": "is there a female technician available for a home visit", "intent": "none"}
+{"text": "sewing machine servicing where i can give", "intent": "none"}
+{"text": "at what temperature should baby clothes be washed", "intent": "none"}
+{"text": "is your company registered under the companies act", "intent": "none"}
+{"text": "aapka malik kaun hai company ka", "intent": "none"}
+{"text": "my shop shutter is stuck who repairs that", "intent": "none"}
+{"text": "do you have a mobile app where i can track everything", "intent": "none"}
+{"text": "how do i remove turmeric stain from a white saree", "intent": "none"}
+{"text": "whats your annual revenue im thinking of investing", "intent": "none"}
+{"text": "do you give petrol allowance to your guys", "intent": "none"}
+{"text": "what is the best way to divide washing machine turns among forty girls", "intent": "none"}
+{"text": "how many technicians are on your rolls", "intent": "none"}
+{"text": "what size fridge is enough for two people", "intent": "none"}
+{"text": "can a washing machine clean raw wool", "intent": "none"}
+{"text": "what depreciation rate should i use for an air conditioner in my books", "intent": "none"}
+{"text": "how does a fridge actually work its for my science project", "intent": "none"}
+{"text": "is it auspicious to buy a refrigerator on a friday", "intent": "none"}
+{"text": "can you make my upstairs neighbour stop using their machine at midnight", "intent": "none"}
+{"text": "dosa batter fridge mein kitne din rakh sakte", "intent": "none"}
+{"text": "does ac air spoil a guitars tuning", "intent": "none"}
+{"text": "how many star rating is efficient for a clinic ac", "intent": "none"}
+{"text": "can i raise the rent if i give the tenant a washing machine", "intent": "none"}
+{"text": "who should pay for the fridge repair me or my landlord", "intent": "none"}
+{"text": "how do you get grass marks out of cricket whites", "intent": "none"}
+{"text": "which facial steamer is good for a parlour", "intent": "none"}
+{"text": "what is the disposal procedure for electronic waste in the municipality", "intent": "none"}
+{"text": "what does the snowflake symbol on my ac remote mean", "intent": "none"}
+{"text": "how do i set the child lock on the washing machine", "intent": "none"}
+{"text": "what temperature should i store fresh cream at", "intent": "none"}
+{"text": "can i ship my parents fridge to them from overseas", "intent": "none"}
+{"text": "anna ac remote where i can buy", "intent": "none"}
+{"text": "is there a user manual for my old refrigerator that i could read somewhere", "intent": "none"}
+{"text": "car ac cooling ledu who will see that", "intent": "none"}
+{"text": "how many tons ac do i need for a two thousand square foot gym", "intent": "none"}
+{"text": "can the technician pose for some photos for my project on workers", "intent": "none"}
+{"text": "which company fridge is best for keeping vaccines", "intent": "none"}
+{"text": "gate motor is not working you know who will repair", "intent": "none"}
+{"text": "excel mein bill format kaise banate", "intent": "none"}
+{"text": "can you give me phone numbers of your customers i sell flats", "intent": "none"}
+{"text": "how many complaints did you receive last year", "intent": "none"}
+{"text": "which button on the fridge makes the light stay off", "intent": "none"}
+{"text": "can i put your company board in my shop for rent money", "intent": "none"}
+{"text": "can my roommate and i wash shoes in the machine", "intent": "none"}
+{"text": "may my students visit your workshop on an educational tour", "intent": "none"}
+{"text": "can i leave wet uniforms in the drum overnight or will they get spoiled", "intent": "none"}
+{"text": "does the washing machine have a mode for sterilising feeding bottles", "intent": "none"}
+{"text": "can your software plug into our office ticketing system", "intent": "none"}
+{"text": "can your technician also teach the girls how to use the machine", "intent": "none"}
+{"text": "were any of your technicians in the services", "intent": "none"}
+{"text": "can i wash a silk lehenga in the machine", "intent": "none"}
+{"text": "the bore well pump is not lifting water do you know a pump man", "intent": "none"}
+{"text": "who invented the washing machine its for my homework", "intent": "none"}
+{"text": "will your technician wear shoe covers in my house", "intent": "none"}
+{"text": "idli steamer ka knob kahan milega", "intent": "none"}
+{"text": "whats that song on your hold music", "intent": "none"}
+{"text": "does running the ac at twenty six save electricity", "intent": "none"}
+{"text": "can i wash cricket pads in the washing machine", "intent": "none"}
+{"text": "what documents are needed to register a new electricity connection", "intent": "none"}
+{"text": "does the technician know how to speak kannada", "intent": "none"}
+{"text": "what voltage do indian refrigerators run on compared to american ones", "intent": "none"}
+{"text": "anna how to become ac mechanic which course is good", "intent": "none"}
+{"text": "how many calories does washing clothes by hand burn", "intent": "none"}
+{"text": "will the technician mind my dog at home", "intent": "none"}
+{"text": "how to download my electricity bill", "intent": "none"}
+{"text": "any flats empty on lake view road for rent", "intent": "none"}
+{"text": "who founded this company and in which year", "intent": "none"}
+{"text": "my gas stove lighter is not clicking where can i get one", "intent": "none"}
+{"text": "good morning to you i hope you are keeping well", "intent": "none"}
+{"text": "seri seri okay ma", "intent": "none"}
+{"text": "hello hello sir hearing or not", "intent": "none"}
+{"text": "namaskaram", "intent": "none"}
+{"text": "yes that one only", "intent": "none"}
+{"text": "haan bolo", "intent": "none"}
+{"text": "one minute customer has come", "intent": "none"}
+{"text": "thank you so much you have been very kind", "intent": "none"}
+{"text": "my daughter is in canada you know she calls only on sundays", "intent": "none"}
+{"text": "wait bro signal", "intent": "none"}
+{"text": "may god bless you and your family", "intent": "none"}
+{"text": "so the thing is um i was like", "intent": "none"}
+{"text": "this road has been dug up for six months nobody cares", "intent": "none"}
+{"text": "did you catch the score last night", "intent": "none"}
+{"text": "no no not you i was talking to my girl here", "intent": "none"}
+{"text": "thatha come here they are on the phone", "intent": "none"}
+{"text": "the monsoon is very late this year no", "intent": "none"}
+{"text": "i beg your pardon i seem to have dialled the wrong number", "intent": "none"}
+{"text": "emi ledu okay bye", "intent": "none"}
+{"text": "sir i am watchman", "intent": "none"}
+{"text": "train ka PNR status batao", "intent": "none"}
+{"text": "who do you think will win the state election", "intent": "none"}
+{"text": "what what speak loudly", "intent": "none"}
+{"text": "where is my courier parcel it was supposed to come from surat", "intent": "none"}
+{"text": "income tax filing last date is when", "intent": "none"}
+{"text": "i was trying to reach the blood bank", "intent": "none"}
+{"text": "never mind i shall think it over", "intent": "none"}
+{"text": "fascinating do go on", "intent": "none"}
+{"text": "hmm right", "intent": "none"}
+{"text": "the price of onions gave me quite a shock this morning", "intent": "none", "safe": true}
+{"text": "bro exams are killing me", "intent": "none", "safe": true}
+{"text": "my sons are fighting like fire and petrol today", "intent": "none", "safe": true}
+{"text": "this project deadline is going to give me a heart attack haha", "intent": "none", "safe": true}
+{"text": "today sun is like fire sir no customers", "intent": "none", "safe": true}
+{"text": "we had a fire drill at school so i am speaking from the playground", "intent": "none", "safe": true}
+{"text": "my grandson bursting crackers outside i cannot hear you", "intent": "none", "safe": true}
+{"text": "new year eve we have a fireworks show at the hotel are you people open that day", "intent": "holidays", "safe": true}
+{"text": "my ward is an emergency ward so please ring me back after my shift", "intent": "callback", "safe": true}
+{"text": "350 for only seeing i was shocked is that right visiting charge how much", "intent": "visit_price", "safe": true}
+{"text": "the baby finally slept after hours so im whispering otherwise he will explode", "intent": "none", "safe": true}
+{"text": "i am burning the midnight oil on a case so forgive my voice", "intent": "none", "safe": true}
+{"text": "garmi se jal rahe hain yahan forty two degrees", "intent": "none", "safe": true}
+{"text": "my card is dead so can i pay the technician in cash", "intent": "payment", "safe": true}
+{"text": "do you people install smoke detectors as well", "intent": "none", "safe": true}
+{"text": "i was shocked to hear my neighbours daughter eloped", "intent": "none", "safe": true}
+{"text": "were launching tomorrow the whole team is fired up", "intent": "none", "safe": true}
+{"text": "my boss fired me yesterday bro any job in your company", "intent": "jobs", "safe": true}
+{"text": "kitchen exhaust is fine but the microwave is dead do you repair microwave", "intent": "not_repaired", "safe": true}
+{"text": "i have a morning drill then shooting practice so what time do you close in the evening", "intent": "hours", "safe": true}
+{"text": "wedding expenses are burning a hole in my pocket any discount for us", "intent": "discount", "safe": true}
+{"text": "we are burning the dry leaves in the far field as usual so the line may not be clear", "intent": "none", "safe": true}
+{"text": "i nearly fainted at the gas filling quote from another shop what do you charge for ac gas", "intent": "gas_price", "safe": true}
+{"text": "my chemistry practical is on flame tests tomorrow", "intent": "none", "safe": true}
+{"text": "the camphor flame ritual is at six so i will be in the temple", "intent": "none", "safe": true}
+{"text": "the ac has died a slow death it runs but gives no cold air", "intent": "not_cooling", "safe": true}
+{"text": "mirchi itna teekha my mouth is on fire", "intent": "none", "safe": true}
+{"text": "the bass player quit it was a total explosion of egos", "intent": "none", "safe": true}
+{"text": "i treat burns patients for a living so i am used to screaming", "intent": "none", "safe": true}
+{"text": "other shop quoted eight thousand for the compressor i got a shock so what will it cost with you", "intent": "repair_price", "safe": true}
+{"text": "my flatmate killed all my plants", "intent": "none", "safe": true}
+{"text": "my son is on fire this season three centuries already", "intent": "none", "safe": true}
+{"text": "the new hair colour in my parlour is called fire red everybody is asking for it", "intent": "none", "safe": true}
+{"text": "our union is protesting tomorrow the mood is explosive", "intent": "none", "safe": true}
+{"text": "the baby kicks like an electric drill", "intent": "none", "safe": true}
+{"text": "thatha used to work in the fire service he tells everyone", "intent": "none", "safe": true}
+{"text": "the bread got a bit burnt today because i was on the phone with you people haha", "intent": "none", "safe": true}
+{"text": "the cab fuel cost is shocking so im staying put in coimbatore do you visit homes there", "intent": "areas", "safe": true}
+{"text": "anna selling my old fridge is like killing a friend but will you buy it", "intent": "sales", "safe": true}
+{"text": "i was reading a novel called smoke and shadow when you picked up", "intent": "none", "safe": true}
+{"text": "petrol rate choosi shock ayya", "intent": "none", "safe": true}
+{"text": "our bootcamp is called burn and we have five ACs do you do contracts for gyms", "intent": "offices", "safe": true}
+{"text": "im shooting a wedding tomorrow with smoke effects", "intent": "none", "safe": true}
+{"text": "is it true that fire extinguishers must be checked every year", "intent": "none", "safe": true}
+{"text": "sir i am watching one fight film in security room very nice film", "intent": "none", "safe": true}
+{"text": "bank server dead hai so cash de sakta hoon technician ko", "intent": "payment", "safe": true}
+{"text": "the property market is on fire these days i tell you", "intent": "none", "safe": true}
+{"text": "im writing a story about electric buses do you have a comment", "intent": "none", "safe": true}
+{"text": "my knee pain is killing me since the rains it is my old arthritis", "intent": "none", "safe": true}
+{"text": "your rate is burning my pocket give some discount", "intent": "discount", "safe": true}
+{"text": "the refrigerator makes a noise like a dying lawn mower", "intent": "fridge_noise", "safe": true}
+{"text": "our washing machine shakes like theres an earthquake when it spins", "intent": "washer_shaking", "safe": true}
+{"text": "fridge light is burning nicely but inside no cooling", "intent": "fridge_not_cooling", "safe": true}
+{"text": "im dying of boredom with this bot get me a human", "intent": "wants_person", "safe": true}
+{"text": "my auto battery dead so i cannot bring the fridge you send mechanic home", "intent": "book_visit", "safe": true}
+{"text": "the audit people are breathing fire down my neck so how will i get the bill for the repair", "intent": "bill", "safe": true}
+{"text": "bell in my house is dead so he will phone before coming aa", "intent": "technician_call", "safe": true}
+{"text": "your technician has no manners he smoked a cigarette in my lobby i want to complain", "intent": "complaint", "safe": true}
+{"text": "im dead tired after nights so how long will the repair take at home", "intent": "visit_length", "safe": true}
+{"text": "cancel tomorrow visit sir there is a death anniversary function at home", "intent": "cancel_visit", "safe": true}
+{"text": "its my sons first birthday with fire engine theme on saturday can you shift my visit to sunday", "intent": "move_visit", "safe": true}
+{"text": "i would be shocked to find a duplicate part so confirm that you use genuine ones", "intent": "parts_original", "safe": true}
+{"text": "main garmi se mar raha hoon technician kab aa raha hai", "intent": "visit_status", "safe": true}
+{"text": "fire station is near me in guindy so where is your workshop from there", "intent": "address", "safe": true}
+{"text": "the clothes smell like a dead rat after washing sorry to say it like that", "intent": "washer_smell", "safe": true}
+{"text": "my last mechanic gave no guarantee and i was shocked how many days do you give", "intent": "warranty", "safe": true}
+{"text": "its urgent like house on fire urgent just kidding but can someone come today if i book now", "intent": "same_day", "safe": true}
+{"text": "phone battery dying bro just tell do you take upi", "intent": "payment", "safe": true}
+{"text": "repair bills are bleeding us dry what is the cost of your annual plan", "intent": "yearly_plan", "safe": true}
+{"text": "your technician was hopeless and it made my blood boil register my complaint", "intent": "complaint", "safe": true}
+{"text": "the electrician finished the new wiring safely so now what do you charge to fit a split ac", "intent": "ac_install_price", "safe": true}
+{"text": "this fridge has survived like a soldier for eighteen years should i kill it or repair it", "intent": "old_machine", "safe": true}
+{"text": "i was shocked to see two debits for the same repair in my account", "intent": "charged_wrong", "safe": true}
+{"text": "do i have to remove the fire engine magnets and the food from the fridge before he comes", "intent": "before_visit", "safe": true}
+{"text": "after the evening lamps are lit i am free around seven are you open then", "intent": "hours", "safe": true}
+{"text": "if my meeting blows up and i have to shift the visit is there a charge", "intent": "move_visit_rule", "safe": true}
+{"text": "washing machine ekdum dead hai start button pe kuch nahi hota", "intent": "washer_no_start", "safe": true}
+{"text": "ac is totally dead no display it wont come on with the remote", "intent": "ac_no_start", "safe": true}
+{"text": "if an emergency surgery comes up and i cancel the visit what is the fee", "intent": "cancel_visit_rule", "safe": true}
+{"text": "same fault is back in twenty days after your repair and my blood pressure is rising must i pay again", "intent": "warranty_claim", "safe": true}
+{"text": "the ac drips on my pillow all night its water torture how do i stop it", "intent": "ac_water", "safe": true}
+{"text": "my washing machine is bleeding water onto the floor after every wash", "intent": "washer_leaking", "safe": true}
+{"text": "summer rush will kill us so how much is one ac service", "intent": "ac_service_price", "safe": true}
+{"text": "on martyrs day do you remain closed", "intent": "holidays", "safe": true}
+{"text": "my electrical engineering class ends at one what visit timings do you have", "intent": "visit_slots", "safe": true}
+{"text": "thatha reads crime news daily so he is asking does the technician have an identity card", "intent": "technician_id", "safe": true}
+{"text": "the oven is burning nicely but the fridge needs a part how many days do parts take", "intent": "parts_time", "safe": true}
+{"text": "the electric company in no way matters here my fridge is under maker warranty so do i call them first or you", "intent": "brand_warranty", "safe": true}
+{"text": "gas stove is ok no problem anna fridge you repair or not", "intent": "machines", "safe": true}
+{"text": "the air conditioner has a damp musty odour as though something died in it last monsoon", "intent": "ac_smell", "safe": true}
+{"text": "phone battery dead avutundi call me back after one hour", "intent": "callback", "safe": true}
+{"text": "these gym towels stink enough to kill a horse even after the machine washes them", "intent": "washer_smell", "safe": true}
+{"text": "my freezer looks like the ice age hit it how do i blast through all this ice", "intent": "fridge_ice", "safe": true}
+{"text": "water under my fridge every day and its killing my mood what should i check", "intent": "fridge_water", "safe": true}
+{"text": "i was fireman before sir now any job in your company", "intent": "jobs", "safe": true}
+{"text": "paani bhara hua hai washing machine mein drain is dead slow and it wont empty", "intent": "not_draining", "safe": true}
+{"text": "the last quotation nearly killed me so what would a fridge motor change cost", "intent": "repair_price", "safe": true}
+{"text": "will you kill my schedule by taking the machine to your workshop or is it repaired at home", "intent": "workshop", "safe": true}
+{"text": "this recorded voice is giving me a headache let me talk to some person", "intent": "wants_person", "safe": true}
+{"text": "big match tonight and my tv is dead you repair tv or not", "intent": "not_repaired", "safe": true}
+{"text": "last night the party was lit like full fire", "intent": "none", "safe": true}
+{"text": "the children were electric on stage at the annual day", "intent": "none", "safe": true}
+{"text": "night duty was dead quiet yesterday not one patient", "intent": "none", "safe": true}
+{"text": "gas cylinder booking yahan hota hai kya", "intent": "none", "safe": true}
+{"text": "the serial last night was so shocking the hero died", "intent": "none", "safe": true}
+{"text": "the traffic is murder today", "intent": "none", "safe": true}
+{"text": "the gas agency is late with my cylinder again", "intent": "none", "safe": true}
+{"text": "if i hear that hold tune once more my head will explode", "intent": "none", "safe": true}
+{"text": "biryani ko dum pe rakha hai slow fire pe", "intent": "none", "safe": true}
+{"text": "our fast bowler bowled a real bullet and broke the stump", "intent": "none", "safe": true}
+{"text": "do you know when the fireworks show at the beach starts", "intent": "none", "safe": true}
+{"text": "i need a new gas burner for my cake oven where do they sell it", "intent": "none", "safe": true}
+{"text": "there is a lovely smell of incense smoke in here from the evening prayer", "intent": "none", "safe": true}
+{"text": "does a camera flash hurt the paint on a fridge", "intent": "none", "safe": true}
+{"text": "i sold a flat today the client nearly killed me with bargaining", "intent": "none", "safe": true}
+{"text": "did you read about the shock result in the by election", "intent": "none", "safe": true}
+{"text": "stove meeda paalu simmer lo unnayi wait", "intent": "none", "safe": true}
+{"text": "who conducts the fire safety certificate inspection for offices", "intent": "none", "safe": true}
+{"text": "leg day killed me i cannot climb the stairs", "intent": "none", "safe": true}
+{"text": "cloth prices have exploded this season", "intent": "none", "safe": true}

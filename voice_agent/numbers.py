@@ -167,6 +167,20 @@ def guessed(kind: Kind, text: str) -> bool:
     return not (PHONE.search(text) if kind is Kind.PHONE else ORDER.search(text) or NAMES_NUMBER.search(text))
 
 
+_HOUR = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|1[0-2]|[1-9])"
+_HOURS = re.compile(rf"(?<!\w )\b({_HOUR}) to ({_HOUR})\b(?!\W+(?:{_HOUR}|zero|oh|double|triple|\d))|\b({_HOUR}) to ({_HOUR})\b(?!\W+(?:{_HOUR}|zero|oh|double|triple|\d))", re.I)
+
+
+def hours_apart(text: str) -> str:
+    """"Nine to twelve" is a time, not the digits 9 2 12. Not after another digit, nor before one: "four nine to one" stays a number."""
+    def fix(m):
+        before = words_in(text[: m.start()])[-1:]
+        a, b = m[1] or m[3], m[2] or m[4]
+        return m[0] if before and (before[0] in UNITS or before[0] in REPEAT or before[0].isdigit()) else f"{a} till {b}"
+
+    return text if NAMES_NUMBER.search(text) or PHONE.search(text) else _HOURS.sub(fix, text)
+
+
 def _something_else(text: str, h: Heard, kind: Kind) -> bool:
     """A number that is plainly not the one being checked."""
     before = text[: h.start]

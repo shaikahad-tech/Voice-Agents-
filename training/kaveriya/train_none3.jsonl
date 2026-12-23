@@ -1,0 +1,902 @@
+{"text": "who is on duty at your counter on sunday warnings", "intent": "none"}
+{"text": "do your staff get pain extra for working on sundays", "intent": "none"}
+{"text": "Which hour of the day do you get the most calls?", "intent": "none"}
+{"text": "Do your staff work in shifts?", "intent": "none"}
+{"text": "my office also is open nine to eight same like yours", "intent": "none"}
+{"text": "Since how many years have you kept these timings?", "intent": "none"}
+{"text": "will the electricity office be open at this hour", "intent": "none"}
+{"text": "Is your lunch cooked in the office or do you order?", "intent": "none"}
+{"text": "the temple opens at five and closes at noon", "intent": "none"}
+{"text": "What time does the ration shop open on Sunday?", "intent": "none"}
+{"text": "Why do banks close so early, I never understand.", "intent": "none"}
+{"text": "how many people sit in your office at a time", "intent": "none"}
+{"text": "do your workers get a diwali bone us", "intent": "none"}
+{"text": "is there a special festival lift for customers children", "intent": "none"}
+{"text": "Why do you people close for Diwali but not for Eid?", "intent": "none"}
+{"text": "What sweets are you making at home for Pongal?", "intent": "none"}
+{"text": "which date is diwali falling next year", "intent": "none"}
+{"text": "Are the schools closed for Pongal week?", "intent": "none"}
+{"text": "we are going to our native place for the holidays", "intent": "none"}
+{"text": "Did you enjoy the Pongal holidays?", "intent": "none"}
+{"text": "How many paid leaves do your technicians get in a year?", "intent": "none"}
+{"text": "train tickets for diwali are all sold out", "intent": "none"}
+{"text": "Is the vegetable market closed on Pongal day?", "intent": "none"}
+{"text": "my son got only two days leave for diwali poor fellow", "intent": "none"}
+{"text": "who is the head of your madurai dream", "intent": "none"}
+{"text": "which area of chennai has the most break towns", "intent": "none"}
+{"text": "How many technicians do you have in Madurai?", "intent": "none"}
+{"text": "Is Coimbatore cooler than Chennai these days?", "intent": "none"}
+{"text": "How many homes have you visited in Chennai so far?", "intent": "none"}
+{"text": "from chennai to madurai how many hours by bus", "intent": "none"}
+{"text": "Why did you choose Coimbatore and not Salem for your work?", "intent": "none"}
+{"text": "do your madurai people speak telugu", "intent": "none"}
+{"text": "My sister got married and settled in Coimbatore.", "intent": "none"}
+{"text": "Does the technician come by bike or by van in Coimbatore?", "intent": "none"}
+{"text": "madurai jasmine is the best no", "intent": "none"}
+{"text": "Is there a good hotel to stay in Madurai near the station?", "intent": "none"}
+{"text": "is a front road better than a top load for a family of four", "intent": "none"}
+{"text": "my iron box is not eating do you mend it", "intent": "none"}
+{"text": "Which brand of fridge breaks down the least?", "intent": "none"}
+{"text": "What brand of AC do you have in your own office?", "intent": "none"}
+{"text": "how many litres is a normal family fridge", "intent": "none"}
+{"text": "Do you repair ceiling fans?", "intent": "none"}
+{"text": "can your man look at my mixer when he comes", "intent": "none"}
+{"text": "Which country makes the best washing machines?", "intent": "none"}
+{"text": "Do you fix gas stoves?", "intent": "none"}
+{"text": "inverter and battery problem do you people see to that", "intent": "none"}
+{"text": "How many washing machines do you repair in a month?", "intent": "none"}
+{"text": "is the vacuum cleaner included in your work", "intent": "none"}
+{"text": "how many litres of water does a purifier taste", "intent": "none"}
+{"text": "Which TV is better, forty inch or fifty inch?", "intent": "none"}
+{"text": "how do i connect my phone to the television", "intent": "none"}
+{"text": "Is it safe to heat steel vessels in a microwave?", "intent": "none"}
+{"text": "Can I drink borewell water after boiling it?", "intent": "none"}
+{"text": "which channel is showing the cricket match on tv", "intent": "none"}
+{"text": "is purified water better than can water", "intent": "none"}
+{"text": "How long should I keep rice in the microwave?", "intent": "none"}
+{"text": "my children watch tv the whole day", "intent": "none"}
+{"text": "What's the recharge pack for the dish TV?", "intent": "none"}
+{"text": "How often does a purifier filter need changing?", "intent": "none"}
+{"text": "What is the difference between RO and UV?", "intent": "none"}
+{"text": "is it better to buy a washing machine now or weight for the festival sale", "intent": "none"}
+{"text": "Which online site has the best price for a new fridge?", "intent": "none"}
+{"text": "How much does a new five star AC cost in the market these days?", "intent": "none"}
+{"text": "my cousin sells used cars", "intent": "none"}
+{"text": "Where can I donate an old working fridge?", "intent": "none"}
+{"text": "which shop in t nagar gives good exchange", "intent": "none"}
+{"text": "How does e waste collection work in my street?", "intent": "none"}
+{"text": "is no cost emi really without cost", "intent": "none"}
+{"text": "What price should I put for my old washer on the internet?", "intent": "none"}
+{"text": "my neighbour bought a very big fridge yesterday", "intent": "none"}
+{"text": "Should I buy a two door or a three door fridge?", "intent": "none"}
+{"text": "what capacity of washing machine is right for six people", "intent": "none"}
+{"text": "how much does a plum bar take for one visit", "intent": "none"}
+{"text": "is barking money added to the visit charge", "intent": "none"}
+{"text": "Is the visit charge going to increase next year?", "intent": "none"}
+{"text": "does the technician get to keep the three hundred and fifty or the company", "intent": "none"}
+{"text": "Why is it three hundred and fifty and not three hundred?", "intent": "none"}
+{"text": "My doctor takes six hundred for a visit nowadays.", "intent": "none"}
+{"text": "is there extra visit charge if i live on the tenth floor without lift", "intent": "none"}
+{"text": "Is the visit charge extra on a Sunday?", "intent": "none"}
+{"text": "two machines in one visit is it one charge or two", "intent": "none"}
+{"text": "What do electricians charge for coming home?", "intent": "none"}
+{"text": "Will you refund the visit fee if I am not satisfied with his behaviour?", "intent": "none"}
+{"text": "can i pay the visit charge for my friend as a gift", "intent": "none"}
+{"text": "How much margin do you keep on a repair?", "intent": "none"}
+{"text": "what was the costliest repair you ever did", "intent": "none"}
+{"text": "Does my home insurance pay for a fridge repair?", "intent": "none"}
+{"text": "How much does it cost to repair a cracked phone screen?", "intent": "none"}
+{"text": "if the repair fails on the same day who gives my money back for the food that spoils", "intent": "none"}
+{"text": "Is the repair price the same in Madurai as in Chennai?", "intent": "none"}
+{"text": "petrol price has gone up again everything is costly now", "intent": "none"}
+{"text": "What percentage of the repair amount is labour?", "intent": "none"}
+{"text": "car repair cost me nine thousand last week", "intent": "none"}
+{"text": "Do you charge more for a repair done at night?", "intent": "none"}
+{"text": "How much would a carpenter charge to mend my door?", "intent": "none"}
+{"text": "can my tenant and i split the repair cost on two cards", "intent": "none"}
+{"text": "how many kilos of gas go into a to turn ac", "intent": "none"}
+{"text": "why does the gas go over in the ac each year", "intent": "none"}
+{"text": "Which gas do you use, R32 or R410?", "intent": "none"}
+{"text": "Is the AC gas harmful to my baby?", "intent": "none"}
+{"text": "How long does one gas filling last?", "intent": "none"}
+{"text": "cooking gas cylinder price has gone up again", "intent": "none"}
+{"text": "what is the cost of filling car ac gas", "intent": "none"}
+{"text": "Is the old type of AC gas banned now?", "intent": "none"}
+{"text": "can i fill the ac gas myself with a kit", "intent": "none"}
+{"text": "Does the gas come from Chennai or from abroad?", "intent": "none"}
+{"text": "what colour is the ac gas cylinder", "intent": "none"}
+{"text": "How do I know if my AC gas is getting over?", "intent": "none"}
+{"text": "how much for a card service these days i mean the car", "intent": "none"}
+{"text": "is it bad if i never serve his my ac", "intent": "none"}
+{"text": "How often should an AC be serviced?", "intent": "none"}
+{"text": "do you use a jet pump or a cloth for cleaning", "intent": "none"}
+{"text": "What chemical goes into the AC cleaning?", "intent": "none"}
+{"text": "will the wall get dirty when you clean the ac", "intent": "none"}
+{"text": "How much water is needed for one AC service?", "intent": "none"}
+{"text": "does a service reduce my current bill", "intent": "none"}
+{"text": "Which month is best for servicing the AC?", "intent": "none"}
+{"text": "Do you clean ceiling fans also when you do the AC?", "intent": "none"}
+{"text": "How much do you charge to clean a kitchen chimney?", "intent": "none"}
+{"text": "do you bring your own ladder for the ac cleaning", "intent": "none"}
+{"text": "will the drilling damage my tails", "intent": "none"}
+{"text": "Which wall is best for putting the indoor unit?", "intent": "none"}
+{"text": "how high from the floor should the ac be fixed", "intent": "none"}
+{"text": "How many feet of pipe does a normal room need?", "intent": "none"}
+{"text": "do i need permission from the apartment association to fit an ac", "intent": "none"}
+{"text": "Do I need a separate wire line for the AC?", "intent": "none"}
+{"text": "What size of AC should I take for a twelve by twelve room?", "intent": "none"}
+{"text": "Is copper pipe better than aluminium for an AC?", "intent": "none"}
+{"text": "how much for fitting a ceiling fan", "intent": "none"}
+{"text": "How much do you charge to mount a TV on the wall?", "intent": "none"}
+{"text": "will you close the hole in the wall after removing the ac", "intent": "none"}
+{"text": "Which stabiliser should I buy with a new AC?", "intent": "none"}
+{"text": "is the compressor cupboard in the eighteen hundred plan", "intent": "none"}
+{"text": "Can I transfer the yearly plan to my brother's name?", "intent": "none"}
+{"text": "does the yearly plan include gas filling", "intent": "none"}
+{"text": "If I sell my fridge, what happens to the yearly plan?", "intent": "none"}
+{"text": "Can I get my money back if I leave the yearly plan halfway?", "intent": "none"}
+{"text": "how many people have taken your yearly plan", "intent": "none"}
+{"text": "Will the yearly plan renew by itself?", "intent": "none"}
+{"text": "is there a three year plan at a lower rate", "intent": "none"}
+{"text": "My gym yearly plan was a waste of money.", "intent": "none"}
+{"text": "which is the best yearly plan for mobile recharge", "intent": "none"}
+{"text": "Will the yearly plan start from today or from the first visit?", "intent": "none"}
+{"text": "can the yearly plan be paid in instalments", "intent": "none"}
+{"text": "is there a big sail on the shopping sites this week", "intent": "none"}
+{"text": "Why do some shops give fake discounts?", "intent": "none"}
+{"text": "Where do you advertise your offers, in the paper?", "intent": "none"}
+{"text": "Do you sell gift vouchers for repairs?", "intent": "none"}
+{"text": "the saree shop near my house has fifty percent off", "intent": "none"}
+{"text": "My wife is very good at bargaining.", "intent": "none"}
+{"text": "how much discount will i get on a new fridge at the showroom", "intent": "none"}
+{"text": "Do your staff get a repair for free at home?", "intent": "none"}
+{"text": "last year i got a free bag with the tv i bought", "intent": "none"}
+{"text": "Which bank card gives cash back on groceries?", "intent": "none"}
+{"text": "who in your company can i thank for the free visit i got", "intent": "none"}
+{"text": "Does your owner give free repairs to temples?", "intent": "none"}
+{"text": "does the warranty cover damage by rights i mean rats", "intent": "none"}
+{"text": "Can I buy a longer warranty for two years?", "intent": "none"}
+{"text": "is the ninety days warranty valid if i move to delhi", "intent": "none"}
+{"text": "Will the warranty pass to the person who buys my fridge?", "intent": "none"}
+{"text": "If lightning strikes, will your warranty cover the machine?", "intent": "none"}
+{"text": "what is the warranty on my new mobile phone", "intent": "none"}
+{"text": "is there a penalty on you if you do not honour the warranty", "intent": "none"}
+{"text": "My mixer had five years warranty and it broke in the sixth.", "intent": "none"}
+{"text": "does your ninety days count when the machine is locked in a closed house", "intent": "none"}
+{"text": "Which brand gives the longest warranty on compressors?", "intent": "none"}
+{"text": "if my child breaks the new part does the warranty cover it", "intent": "none"}
+{"text": "Is a warranty on paper legally valid without a stamp?", "intent": "none"}
+{"text": "do you send a different technician for the second pair", "intent": "none"}
+{"text": "How many of your repairs come back within ninety days?", "intent": "none"}
+{"text": "Will you give me a spare fridge while you repair it again?", "intent": "none"}
+{"text": "can i claim warranty for my mixer from the shop where i bought it", "intent": "none"}
+{"text": "If it fails a third time, do I get a new machine from you?", "intent": "none"}
+{"text": "how do i claim my car insurance after an accident", "intent": "none"}
+{"text": "What compensation do you give for my lost time if the repair fails?", "intent": "none"}
+{"text": "my brother claimed warranty for his phone and got a new one", "intent": "none"}
+{"text": "Who judges whether it is the same fault or a different one?", "intent": "none"}
+{"text": "Does the ninety days start again after the second repair?", "intent": "none"}
+{"text": "i lost my warranty card of the television", "intent": "none"}
+{"text": "How long should I keep electricity bills?", "intent": "none"}
+{"text": "where is the cereal number written on a washing machine", "intent": "none"}
+{"text": "What's the customer care number of the company that made my fridge?", "intent": "none"}
+{"text": "how do i register my new ac for the brand warranty", "intent": "none"}
+{"text": "Can I extend the company warranty after it ends?", "intent": "none"}
+{"text": "Do you have a tie up with any brand?", "intent": "none"}
+{"text": "the shop did not stamp my warranty card what now", "intent": "none"}
+{"text": "Which brand has the best after sales service?", "intent": "none"}
+{"text": "how do i check online if my warranty is still running", "intent": "none"}
+{"text": "Will the company replace my fridge if it fails three times?", "intent": "none"}
+{"text": "is extended warranty from the shop worth the money", "intent": "none"}
+{"text": "Does the brand's warranty cover the plastic parts?", "intent": "none"}
+{"text": "can i complain in consumer court against the brand", "intent": "none"}
+{"text": "does the old part have cooper inside", "intent": "none"}
+{"text": "Which factory makes your spare parts?", "intent": "none"}
+{"text": "can i buy the spare part myself and give it to your man to fit", "intent": "none"}
+{"text": "Can I sell the old part to a scrap dealer?", "intent": "none"}
+{"text": "how much is a compressor worth in scrap", "intent": "none"}
+{"text": "Do you sell a door handle for my fridge separately?", "intent": "none"}
+{"text": "how can i spot a fake charger for my phone", "intent": "none"}
+{"text": "Are your parts made in India or imported?", "intent": "none"}
+{"text": "what is the part number of my washer's belt", "intent": "none"}
+{"text": "Is a repaired part as strong as a new one?", "intent": "none"}
+{"text": "What does the capacitor do in an AC?", "intent": "none"}
+{"text": "do you have a spare remote cover in blue colour", "intent": "none"}
+{"text": "can i truck the part on my phone", "intent": "none"}
+{"text": "where is the main go down for your spears", "intent": "none"}
+{"text": "Which courier brings your parts?", "intent": "none"}
+{"text": "Will you lend me another fridge until the part comes?", "intent": "none"}
+{"text": "my parcel from the shopping site is late by a week", "intent": "none"}
+{"text": "Can I pick up the part from the supplier myself?", "intent": "none"}
+{"text": "what if the company has stopped making that part", "intent": "none"}
+{"text": "How big is your parts store?", "intent": "none"}
+{"text": "Do you send parts to other repair shops?", "intent": "none"}
+{"text": "what will you do if the wrong part arrives", "intent": "none"}
+{"text": "Who pays for ice while I wait for the part?", "intent": "none"}
+{"text": "my passport took three weeks to arrive", "intent": "none"}
+{"text": "i booked a tax he and it came in two minutes", "intent": "none"}
+{"text": "Do you have a priority line if I pay extra?", "intent": "none"}
+{"text": "who gets the first visit of the day", "intent": "none"}
+{"text": "How many visits does one technician do in a day?", "intent": "none"}
+{"text": "do you come faster for old people", "intent": "none"}
+{"text": "Same day delivery of groceries, do you know who does it?", "intent": "none"}
+{"text": "can i get my passport on the same day", "intent": "none"}
+{"text": "What's the fastest visit you have ever done?", "intent": "none"}
+{"text": "is there traffic in your area now", "intent": "none"}
+{"text": "My doctor gave me an appointment on the same day, very nice.", "intent": "none"}
+{"text": "how do you decide whose house to go to first", "intent": "none"}
+{"text": "Can I see the technician moving on a map?", "intent": "none"}
+{"text": "which slot has the least graphic", "intent": "none"}
+{"text": "Why are your slots three hours long?", "intent": "none"}
+{"text": "Which slot do most people choose?", "intent": "none"}
+{"text": "how do i book a slot for the vaccine", "intent": "none"}
+{"text": "What does your technician do between two slots?", "intent": "none"}
+{"text": "is the doctor's slot at three or at four i forgot", "intent": "none"}
+{"text": "Can two technicians come in the same slot for two machines?", "intent": "none"}
+{"text": "which slot does your best technician work in", "intent": "none"}
+{"text": "My cooking class is from three to six.", "intent": "none"}
+{"text": "do you pay a penalty if he comes after the slot is over", "intent": "none"}
+{"text": "The gym has a slot from nine to twelve only for ladies.", "intent": "none"}
+{"text": "is there a slot free for darshan at the temple", "intent": "none"}
+{"text": "do two technicians finish faster than won", "intent": "none"}
+{"text": "Does he take a tea break in between?", "intent": "none"}
+{"text": "what was the longest repair your people ever did", "intent": "none"}
+{"text": "Do you charge by the hour if it goes beyond two hours?", "intent": "none"}
+{"text": "how long does it take to become a good technician", "intent": "none"}
+{"text": "How long does one wash cycle take on quick mode?", "intent": "none"}
+{"text": "the movie is three hours long i will sleep", "intent": "none"}
+{"text": "How long does the bus take from Guindy to the airport?", "intent": "none"}
+{"text": "will he work without a break if he is fasting", "intent": "none"}
+{"text": "How long does a fridge last on average?", "intent": "none"}
+{"text": "How long should clothes dry in the sun?", "intent": "none"}
+{"text": "my haircut takes only ten minutes", "intent": "none"}
+{"text": "should i tie my dock he is very friendly", "intent": "none"}
+{"text": "does he bring his own stools and torch", "intent": "none"}
+{"text": "Should I give the technician lunch?", "intent": "none"}
+{"text": "do i have to switch off the lights in the hall when he works", "intent": "none"}
+{"text": "Does he remove his shoes before coming inside?", "intent": "none"}
+{"text": "is a mask needed when the technician is at home", "intent": "none"}
+{"text": "Where can he park his bike?", "intent": "none"}
+{"text": "Will he need a ladder from my side?", "intent": "none"}
+{"text": "can i record a video while he works", "intent": "none"}
+{"text": "Will he clean the floor after the work?", "intent": "none"}
+{"text": "Should I offer him a tip?", "intent": "none"}
+{"text": "do i need to inform my apartment watchman about a guest", "intent": "none"}
+{"text": "can i take a photo of his cart and keep it", "intent": "none"}
+{"text": "Do you do a police check on your staff?", "intent": "none"}
+{"text": "what is the blood group written on the card for", "intent": "none"}
+{"text": "Who prints your identity cards?", "intent": "none"}
+{"text": "i lost my college id card what should i do", "intent": "none"}
+{"text": "Is the technician's phone number written on the card?", "intent": "none"}
+{"text": "how do i update the address on my aadhaar card", "intent": "none"}
+{"text": "What colour is the uniform of your technicians?", "intent": "none"}
+{"text": "What's the technician's name who comes to Velachery?", "intent": "none"}
+{"text": "how old are your technicians", "intent": "none"}
+{"text": "Does the card have a chip or a QR code?", "intent": "none"}
+{"text": "my voter id has the wrong spelling", "intent": "none"}
+{"text": "unknown numbers keep calling me the hole day", "intent": "none"}
+{"text": "From which number does the technician call?", "intent": "none"}
+{"text": "does he call on whatsapp video", "intent": "none"}
+{"text": "Will he speak Hindi when he calls?", "intent": "none"}
+{"text": "can he message me instead i am deaf in one ear", "intent": "none"}
+{"text": "How many times will he try if I don't pick up?", "intent": "none"}
+{"text": "Can you call my son's number in Dubai when he starts?", "intent": "none"}
+{"text": "my phone does not ring properly after the update", "intent": "none"}
+{"text": "Will the technician share his live location?", "intent": "none"}
+{"text": "how do i block spam calls on my phone", "intent": "none"}
+{"text": "What if my phone is off when he calls?", "intent": "none"}
+{"text": "someone called me just now saying i won a lottery", "intent": "none"}
+{"text": "how many people change visit in a day", "intent": "none"}
+{"text": "Can I change the date of my train ticket online?", "intent": "none"}
+{"text": "Can I change the technician instead of the date?", "intent": "none"}
+{"text": "the exam got postponed to next month", "intent": "none"}
+{"text": "Will the same technician come if a visit is moved?", "intent": "none"}
+{"text": "can i change the address of a visit to my brother's house", "intent": "none"}
+{"text": "How do I move a cupboard without scratching the floor?", "intent": "none"}
+{"text": "the wedding date has been changed again", "intent": "none"}
+{"text": "what if your side changes the date do i get something for it", "intent": "none"}
+{"text": "Do I get a message when a date is changed?", "intent": "none"}
+{"text": "can the visit be changed from my fridge to my neighbour's fridge", "intent": "none"}
+{"text": "Which app can I use to change the date?", "intent": "none"}
+{"text": "what do you do with the hundred rupees you correct", "intent": "none"}
+{"text": "How do I cancel my gym membership?", "intent": "none"}
+{"text": "How many customers cancel in a week?", "intent": "none"}
+{"text": "my flight was cancelled and they gave no refund", "intent": "none"}
+{"text": "Do I pay if you people cancel from your side?", "intent": "none"}
+{"text": "can i cancel my credit card without going to the bank", "intent": "none"}
+{"text": "Will you block my number if I cancel many times?", "intent": "none"}
+{"text": "the match got cancelled due to rain", "intent": "none"}
+{"text": "do you give a reason form when somebody cancels", "intent": "none"}
+{"text": "Will I get a cancellation letter by post?", "intent": "none"}
+{"text": "how do i cancel an online order after it is shipped", "intent": "none"}
+{"text": "Do other companies also charge for cancelling?", "intent": "none"}
+{"text": "how do i set a new u p i bin", "intent": "none"}
+{"text": "is there a two percent extra charge on credit cards", "intent": "none"}
+{"text": "What's your UPI ID?", "intent": "none"}
+{"text": "the bank server is down since morning", "intent": "none"}
+{"text": "Can I get change for a two thousand rupee note?", "intent": "none"}
+{"text": "What's the daily limit for UPI?", "intent": "none"}
+{"text": "my card got blocked yesterday", "intent": "none"}
+{"text": "Which bank do you have your account in?", "intent": "none"}
+{"text": "Is it safe to save my card on shopping sites?", "intent": "none"}
+{"text": "Why does UPI fail so often at night?", "intent": "none"}
+{"text": "is the money going to a company account or to the owner's own account", "intent": "none"}
+{"text": "How do I check my bank balance on the phone?", "intent": "none"}
+{"text": "how long do you keep coffees of the bills", "intent": "none"}
+{"text": "what just rate is applied on repairs", "intent": "none"}
+{"text": "Can you change the date on the bill?", "intent": "none"}
+{"text": "can you make the bill for a higher amount", "intent": "none"}
+{"text": "What's your GST number?", "intent": "none"}
+{"text": "the electricity bill this month is six thousand rupees", "intent": "none"}
+{"text": "Can I claim the GST back for my home?", "intent": "none"}
+{"text": "how do i download my phone bill", "intent": "none"}
+{"text": "Can the bill be printed in Tamil?", "intent": "none"}
+{"text": "who pays the restaurant bill today you or me", "intent": "none"}
+{"text": "Do you have a bill book from two thousand eighteen?", "intent": "none"}
+{"text": "will the bill have the technician's signature", "intent": "none"}
+{"text": "how many people walk in the workshop", "intent": "none"}
+{"text": "Is your workshop insured if there is a flood?", "intent": "none"}
+{"text": "will you give me another washer to use while mine is at the workshop", "intent": "none"}
+{"text": "How many machines are there in your workshop now?", "intent": "none"}
+{"text": "can i watch my machine being repaired on camera", "intent": "none"}
+{"text": "What if you drop my fridge on the stairs?", "intent": "none"}
+{"text": "what is the size of the van you use", "intent": "none"}
+{"text": "do you have a carpentry workshop also", "intent": "none"}
+{"text": "Can you store my fridge for two months while I travel?", "intent": "none"}
+{"text": "is there air conditioning inside your workshop", "intent": "none"}
+{"text": "Can school children come to see the workshop?", "intent": "none"}
+{"text": "my car is in the workshop since monday", "intent": "none"}
+{"text": "which bus goes to lake view load", "intent": "none"}
+{"text": "Which flour is your workshop on?", "intent": "none"}
+{"text": "is there a petrol bank on that road", "intent": "none"}
+{"text": "Is there car parking near your workshop?", "intent": "none"}
+{"text": "Is there a good tea shop near your workshop?", "intent": "none"}
+{"text": "Is Guindy flooded in this rain?", "intent": "none"}
+{"text": "do you own the building or is it rented", "intent": "none"}
+{"text": "how much is the rent for a house near lake view road", "intent": "none"}
+{"text": "What colour is your workshop gate?", "intent": "none"}
+{"text": "My college was in Guindy, such good days.", "intent": "none"}
+{"text": "who are your neighbours on lake view road", "intent": "none"}
+{"text": "Is there a lift in your workshop building?", "intent": "none"}
+{"text": "is there any museum that take sold machines", "intent": "none"}
+{"text": "What is the oldest fridge you have ever repaired?", "intent": "none"}
+{"text": "how do i find out in which year my fridge was made", "intent": "none"}
+{"text": "Do old fridges use more current than new ones?", "intent": "none"}
+{"text": "my grandfather is ninety and still walks every day", "intent": "none"}
+{"text": "Which year did this brand start making washers?", "intent": "none"}
+{"text": "How many years does an AC normally last?", "intent": "none"}
+{"text": "old songs are the best no new song is like that", "intent": "none"}
+{"text": "Does an old machine have any resale value?", "intent": "none"}
+{"text": "will the government give me money to replace an old ac", "intent": "none"}
+{"text": "Why don't they make machines strong like in the old days?", "intent": "none"}
+{"text": "our house is more than fifty years old", "intent": "none"}
+{"text": "do you clean office car pets", "intent": "none"}
+{"text": "Is your own office near the metro station?", "intent": "none"}
+{"text": "do you rent out office space", "intent": "none"}
+{"text": "How many hostels do you look after at present?", "intent": "none"}
+{"text": "what is the penalty clause in your office contract", "intent": "none"}
+{"text": "Can you name some companies that use you?", "intent": "none"}
+{"text": "How many years is an office contract for?", "intent": "none"}
+{"text": "is there a good ladies hostel in guindy", "intent": "none"}
+{"text": "Does your company work for government tenders?", "intent": "none"}
+{"text": "our office lift is not working since morning", "intent": "none"}
+{"text": "Do you do electrical wiring for new offices?", "intent": "none"}
+{"text": "can your man stay full time at our factory", "intent": "none"}
+{"text": "is there a uni form for people who work there", "intent": "none"}
+{"text": "What salary does a technician get?", "intent": "none"}
+{"text": "which course should my son take to become an ac mechanic", "intent": "none"}
+{"text": "Do you give accommodation for workers?", "intent": "none"}
+{"text": "How many employees do you have?", "intent": "none"}
+{"text": "my son got a job in a bank last week", "intent": "none"}
+{"text": "Do you give health insurance to your staff?", "intent": "none"}
+{"text": "Is this a government job?", "intent": "none"}
+{"text": "do you know any other company that is hiring drivers", "intent": "none"}
+{"text": "What age do your people retire?", "intent": "none"}
+{"text": "my boss is troubling me too much these days", "intent": "none"}
+{"text": "How do I write a good resume?", "intent": "none"}
+{"text": "kitchen sing is not draining at all", "intent": "none"}
+{"text": "what is the size of the drain house", "intent": "none"}
+{"text": "How much water does a washing machine use for one load?", "intent": "none"}
+{"text": "where should the drain water go can i use it for plants", "intent": "none"}
+{"text": "Why is the water from my washer so black?", "intent": "none"}
+{"text": "The bathroom drain is full of hair, any powder for that?", "intent": "none"}
+{"text": "how long should the drain pipe be for a washer on the balcony", "intent": "none"}
+{"text": "Can I use the washing machine water to mop the floor?", "intent": "none"}
+{"text": "rain water is standing on our road", "intent": "none"}
+{"text": "Is grey water good for coconut trees?", "intent": "none"}
+{"text": "can i connect the washer drain to the sink pipe", "intent": "none"}
+{"text": "My ears are blocked with water after swimming.", "intent": "none"}
+{"text": "my lap top is not starting since yes today", "intent": "none"}
+{"text": "What does the child lock button do on a washer?", "intent": "none"}
+{"text": "can i set my washer to start at six in the morning", "intent": "none"}
+{"text": "How do I start a wash with only half the clothes?", "intent": "none"}
+{"text": "my scooter does not start in the morning", "intent": "none"}
+{"text": "Which plug point is needed for a washing machine, fifteen amps?", "intent": "none"}
+{"text": "Does the wash start faster if I use warm water?", "intent": "none"}
+{"text": "can i add a shirt after the wash has started", "intent": "none"}
+{"text": "Where is the start button on a front loader usually?", "intent": "none"}
+{"text": "the generator in our building did not start", "intent": "none"}
+{"text": "How do I start a small laundry business?", "intent": "none"}
+{"text": "can i run the washer on an extension box", "intent": "none"}
+{"text": "what water pleasure does a front load need", "intent": "none"}
+{"text": "Can I run a washing machine with bucket water?", "intent": "none"}
+{"text": "water tanker has not come to our street for two days", "intent": "none"}
+{"text": "Is borewell water bad for a washing machine?", "intent": "none"}
+{"text": "Which filter should I fix on the tap for hard water?", "intent": "none"}
+{"text": "corporation water comes only in the morning here", "intent": "none"}
+{"text": "How do I get a new water connection for my house?", "intent": "none"}
+{"text": "does the washer take hot water from the geyser directly", "intent": "none"}
+{"text": "How high should the overhead tank be for the washer?", "intent": "none"}
+{"text": "the motor on the terrace is not pumping water", "intent": "none"}
+{"text": "How many litres should I drink in a day?", "intent": "none"}
+{"text": "can a plumber make a new tap point for my washing machine", "intent": "none"}
+{"text": "my hands shake when i right", "intent": "none"}
+{"text": "Which stand is good for a front load washer?", "intent": "none"}
+{"text": "is it okay to keep the washing machine on the first floor balcony", "intent": "none"}
+{"text": "Do those rubber pads under the washer really work?", "intent": "none"}
+{"text": "the whole building shook did you feel the earthquake", "intent": "none"}
+{"text": "What spin speed is right for cotton sarees?", "intent": "none"}
+{"text": "Why does the washer have a big stone inside?", "intent": "none"}
+{"text": "can i keep a microwave on top of the washer", "intent": "none"}
+{"text": "How much does a front load washer weigh?", "intent": "none"}
+{"text": "the neighbours are drilling since morning such a noise", "intent": "none"}
+{"text": "What is the best spin speed for jeans?", "intent": "none"}
+{"text": "can i move the washer to another room on my own", "intent": "none"}
+{"text": "can i use dish soup in the washing machine", "intent": "none"}
+{"text": "What detergent is best for a front load machine?", "intent": "none"}
+{"text": "the ceiling is leaking because of the upstairs bathroom", "intent": "none"}
+{"text": "How much fabric softener should I pour?", "intent": "none"}
+{"text": "my water bottle leaked inside my bag", "intent": "none"}
+{"text": "How do I remove a rust stain from the bathroom floor?", "intent": "none"}
+{"text": "who will waterproof my balcony", "intent": "none"}
+{"text": "The exam paper was leaked, did you see the news?", "intent": "none"}
+{"text": "can i use vinegar in place of detergent", "intent": "none"}
+{"text": "What does the little flower sign on the soap tray mean?", "intent": "none"}
+{"text": "is one capsule enough for a full load", "intent": "none"}
+{"text": "Does the washer need a special tray under it?", "intent": "none"}
+{"text": "how do i remove a turmeric train from a white shirt", "intent": "none"}
+{"text": "do dark close need a separate wash", "intent": "none"}
+{"text": "Which programme should I use for woollens?", "intent": "none"}
+{"text": "can i wash a silk saree in the machine", "intent": "none"}
+{"text": "What temperature kills germs in baby clothes?", "intent": "none"}
+{"text": "is it okay to dry clothes inside the bedroom", "intent": "none"}
+{"text": "How do I get chewing gum off jeans?", "intent": "none"}
+{"text": "what does the tub clean button do", "intent": "none"}
+{"text": "Can I put bleach with coloured clothes?", "intent": "none"}
+{"text": "my perfume smells so nice today", "intent": "none"}
+{"text": "How do I remove oil stains from a tablecloth?", "intent": "none"}
+{"text": "Which brand of descaling powder is best?", "intent": "none"}
+{"text": "how do i set the bridge to holiday mode", "intent": "none"}
+{"text": "How long does cooked rice stay good in the fridge?", "intent": "none"}
+{"text": "can i keep medicines in the fridge door", "intent": "none"}
+{"text": "Should bananas be kept in the fridge?", "intent": "none"}
+{"text": "is it okay to switch off the fridge every night to save current", "intent": "none"}
+{"text": "What temperature should insulin be stored at?", "intent": "none"}
+{"text": "How do I cool the house without an AC?", "intent": "none"}
+{"text": "how much current does a double door fridge use in a month", "intent": "none"}
+{"text": "Do I need a stabiliser for the fridge?", "intent": "none"}
+{"text": "Which shelf should the milk go on?", "intent": "none"}
+{"text": "we keep our water in a mud pot it is so cool", "intent": "none"}
+{"text": "Can a fridge run on a home inverter?", "intent": "none"}
+{"text": "how much time does an ice train take to set", "intent": "none"}
+{"text": "How do I make clear ice cubes?", "intent": "none"}
+{"text": "Where can I buy a big ice block for a party?", "intent": "none"}
+{"text": "does frozen chicken go bad after a month", "intent": "none"}
+{"text": "What is the difference between frost free and direct cool?", "intent": "none"}
+{"text": "my child wants ice cream at this hour", "intent": "none"}
+{"text": "Can I keep glass bottles in the freezer?", "intent": "none"}
+{"text": "which is better freezer on top or freezer at the bottom", "intent": "none"}
+{"text": "How do I turn on the ice maker?", "intent": "none"}
+{"text": "is it bad to eat ice when you have a cold", "intent": "none"}
+{"text": "Can I refreeze meat after taking it out?", "intent": "none"}
+{"text": "there is snow in ooty they are saying", "intent": "none"}
+{"text": "can i keep the fridge in my bad room", "intent": "none"}
+{"text": "How many decibels is a silent fridge?", "intent": "none"}
+{"text": "Which fridge is the quietest one in the market?", "intent": "none"}
+{"text": "the marriage hall next door is making so much noise", "intent": "none"}
+{"text": "How do I turn off the door beep on my fridge?", "intent": "none"}
+{"text": "can you hear my grandson crying behind me", "intent": "none"}
+{"text": "Is an inverter compressor quieter than a normal one?", "intent": "none"}
+{"text": "there is too much noise on your line", "intent": "none"}
+{"text": "Where do I complain about loudspeakers at night?", "intent": "none"}
+{"text": "can i put a cloth cover on top of the fridge", "intent": "none"}
+{"text": "What noise does a peacock make?", "intent": "none"}
+{"text": "is it fine to keep the fridge beside the gas stove", "intent": "none"}
+{"text": "how many battles of water fit in the fridge door", "intent": "none"}
+{"text": "can i wash the fridge selves in hot water", "intent": "none"}
+{"text": "How do I change the filter in the fridge's water dispenser?", "intent": "none"}
+{"text": "can i connect the fridge to a water line for cold water", "intent": "none"}
+{"text": "Is it healthy to drink water straight from the fridge?", "intent": "none"}
+{"text": "Is a steel bottle better than plastic for fridge water?", "intent": "none"}
+{"text": "the flower vase fell and water is all over my table", "intent": "none"}
+{"text": "How do I clean the vegetable box in the fridge?", "intent": "none"}
+{"text": "how can i get rid of the fish smell from my hands", "intent": "none"}
+{"text": "What is the vegetable drawer slider for?", "intent": "none"}
+{"text": "Does cold water make you fat?", "intent": "none"}
+{"text": "our street is flooded up to the knee", "intent": "none"}
+{"text": "is an hair cooler better than an ac in chennai", "intent": "none"}
+{"text": "Which is better for sleep, twenty four or twenty six degrees?", "intent": "none"}
+{"text": "how many units does a one ton ac use overnight", "intent": "none"}
+{"text": "What does dry mode do on the AC?", "intent": "none"}
+{"text": "Can I run the fan and the AC together?", "intent": "none"}
+{"text": "is it so hot in coimbatore also", "intent": "none"}
+{"text": "What is the difference between a three star and a five star AC?", "intent": "none"}
+{"text": "will curtains help to keep the room cool", "intent": "none"}
+{"text": "How do I set the sleep timer on the AC?", "intent": "none"}
+{"text": "my tea has become cold", "intent": "none"}
+{"text": "Is it bad for a newborn to sleep in an AC room?", "intent": "none"}
+{"text": "can one ac cool two rooms", "intent": "none"}
+{"text": "where can i buy a new remove for my ac", "intent": "none"}
+{"text": "how do i pair a universal road", "intent": "none"}
+{"text": "How do I use my phone as an AC remote?", "intent": "none"}
+{"text": "Can I lock the AC remote so my kids don't touch it?", "intent": "none"}
+{"text": "my car ac is not switching on", "intent": "none"}
+{"text": "What size of batteries does an AC remote take?", "intent": "none"}
+{"text": "the tv remote is lost again", "intent": "none"}
+{"text": "Can I run the AC on solar power?", "intent": "none"}
+{"text": "What load should I ask from the electricity board for two ACs?", "intent": "none"}
+{"text": "does the ac come back on by itself after a power cut", "intent": "none"}
+{"text": "Is there any app to switch on the AC from the office?", "intent": "none"}
+{"text": "my watch has stopped i think the battery is over", "intent": "none"}
+{"text": "is the water from the ac good for pants", "intent": "none"}
+{"text": "Can I use AC water in my car battery?", "intent": "none"}
+{"text": "How many litres of water does an AC make in a day?", "intent": "none"}
+{"text": "can the ac outlet pipe go into the neighbour's side", "intent": "none"}
+{"text": "Is AC water safe for ironing clothes?", "intent": "none"}
+{"text": "the tap in my kitchen is dripping all night", "intent": "none"}
+{"text": "My neighbour's AC pipe drops water on my car.", "intent": "none"}
+{"text": "who should i call for a leaking roof", "intent": "none"}
+{"text": "What length of drain pipe does a split AC need?", "intent": "none"}
+{"text": "my nose is running since yesterday", "intent": "none"}
+{"text": "Can AC water be used for mopping?", "intent": "none"}
+{"text": "why does an ac make water at all", "intent": "none"}
+{"text": "which room fresh nor is good for the bedroom", "intent": "none"}
+{"text": "Can I spray perfume in the AC?", "intent": "none"}
+{"text": "does an ac clean the air or only cool it", "intent": "none"}
+{"text": "Is an air purifier needed along with the AC?", "intent": "none"}
+{"text": "Does AC air cause sinus trouble?", "intent": "none"}
+{"text": "how do i get cigarette smell out of my car", "intent": "none"}
+{"text": "Can I light a mosquito coil in an AC room?", "intent": "none"}
+{"text": "is it okay to burn incense when the ac is on", "intent": "none"}
+{"text": "What does the ioniser button on my AC do?", "intent": "none"}
+{"text": "fresh paint smell in my new flat how long will it stay", "intent": "none"}
+{"text": "Does the AC bring in fresh air from outside?", "intent": "none"}
+{"text": "the garbage truck is standing outside our gate what a smell", "intent": "none"}
+{"text": "please arrange a pointer for two rooms", "intent": "none"}
+{"text": "Can you book a cab for me to the airport?", "intent": "none"}
+{"text": "i want to book two tickets for the evening show", "intent": "none"}
+{"text": "How many bookings do you get in summer?", "intent": "none"}
+{"text": "send me an electrician to fix my switchboard", "intent": "none"}
+{"text": "I need a plumber for the bathroom tap.", "intent": "none"}
+{"text": "can you send somebody to repair my car", "intent": "none"}
+{"text": "Which website can I use to see my old bookings?", "intent": "none"}
+{"text": "Can you get me a cook for a function?", "intent": "none"}
+{"text": "i want to book a hall for my son's birthday", "intent": "none"}
+{"text": "Can you send a cleaning lady every morning?", "intent": "none"}
+{"text": "pest control for cockroaches can you come and do", "intent": "none"}
+{"text": "i need packers and lovers for saturday", "intent": "none"}
+{"text": "Can you move my sofa to the next room?", "intent": "none"}
+{"text": "Can you shift my dentist appointment to Friday?", "intent": "none"}
+{"text": "my parcel delivery should come tomorrow and not today", "intent": "none"}
+{"text": "We're moving to a new flat in March.", "intent": "none"}
+{"text": "please change my bus ticket to the evening one", "intent": "none"}
+{"text": "Can you bring forward my gas cylinder delivery?", "intent": "none"}
+{"text": "my interview got shifted to monday", "intent": "none"}
+{"text": "Move a little, I can't see the screen.", "intent": "none"}
+{"text": "can i change my boarding point to guindy", "intent": "none"}
+{"text": "The function is not on Friday any more, it's on Sunday.", "intent": "none"}
+{"text": "the school has changed the timing of the exam", "intent": "none"}
+{"text": "i want to stop my news pepper from tomorrow", "intent": "none"}
+{"text": "Please cancel my food order.", "intent": "none"}
+{"text": "Cancel my hotel room in Ooty, please.", "intent": "none"}
+{"text": "stop sending me those loan messages", "intent": "none"}
+{"text": "I don't want the milk packet tomorrow.", "intent": "none"}
+{"text": "please cancel the cab i booked", "intent": "none"}
+{"text": "How do I cancel my internet connection?", "intent": "none"}
+{"text": "we cancelled our trip because of the rain", "intent": "none"}
+{"text": "Cancel the pizza, we'll cook at home.", "intent": "none"}
+{"text": "i want to close my bank account", "intent": "none"}
+{"text": "My daughter cancelled her wedding, what to say.", "intent": "none"}
+{"text": "cancel my courier pickup for today", "intent": "none"}
+{"text": "where has the bus rich", "intent": "none"}
+{"text": "When will my food order arrive?", "intent": "none"}
+{"text": "Has my courier left Chennai?", "intent": "none"}
+{"text": "the plumber was to come at ten and he has not come", "intent": "none"}
+{"text": "When will the current come back in our area?", "intent": "none"}
+{"text": "my son has not reached home from school yet", "intent": "none"}
+{"text": "What's the status of my passport application?", "intent": "none"}
+{"text": "when is the gas cylinder man coming", "intent": "none"}
+{"text": "Is the train running late today?", "intent": "none"}
+{"text": "my cab driver is going round and round", "intent": "none"}
+{"text": "When will the doctor reach the clinic?", "intent": "none"}
+{"text": "the milk man did not come today", "intent": "none"}
+{"text": "my trailer spoiled my blouse", "intent": "none"}
+{"text": "The carpenter did very bad work on my cupboard.", "intent": "none"}
+{"text": "i want to complain about the garbage in my street", "intent": "none"}
+{"text": "My internet company never listens to me.", "intent": "none"}
+{"text": "the food from that hotel was very bad yesterday", "intent": "none"}
+{"text": "Where do I complain about a street light?", "intent": "none"}
+{"text": "the auto driver was very rude to me", "intent": "none"}
+{"text": "the shopping site sent me the wrong shoes", "intent": "none"}
+{"text": "How many complaints do you get in a month?", "intent": "none"}
+{"text": "the school bus driver drives too fast", "intent": "none"}
+{"text": "The painter left half the wall and ran away.", "intent": "none"}
+{"text": "my neighbour keeps complaining about my dog", "intent": "none"}
+{"text": "auto driver took double money from me in the train", "intent": "none"}
+{"text": "My toll tag got deducted two times at the toll.", "intent": "none"}
+{"text": "The restaurant charged me twice yesterday.", "intent": "none"}
+{"text": "my mobile balance got cut for no reason", "intent": "none"}
+{"text": "The bank took a yearly fee from my account.", "intent": "none"}
+{"text": "Electricity board has sent me a wrong bill.", "intent": "none"}
+{"text": "the shopping site has not refunded me for the shoes", "intent": "none"}
+{"text": "i sent money to a wrong number by upi what to do", "intent": "none"}
+{"text": "The supermarket billed me for two packets of rice.", "intent": "none"}
+{"text": "somebody took money from my card in another country", "intent": "none"}
+{"text": "My phone charger is not charging properly.", "intent": "none"}
+{"text": "the parking fellow took fifty rupees extra", "intent": "none"}
+{"text": "i spoke to my manager about my live", "intent": "none"}
+{"text": "Can I speak to the doctor, please?", "intent": "none"}
+{"text": "is this the school i want to talk to the principal", "intent": "none"}
+{"text": "Connect me to the bank manager.", "intent": "none"}
+{"text": "give the phone to amma", "intent": "none"}
+{"text": "Please connect me to the railway enquiry.", "intent": "none"}
+{"text": "i want to speak to the hotel reception", "intent": "none"}
+{"text": "can i talk to someone in the electricity office", "intent": "none"}
+{"text": "Put me through to the pharmacy.", "intent": "none"}
+{"text": "who is the manager of the cricket team now", "intent": "none"}
+{"text": "Human beings are getting replaced everywhere these days.", "intent": "none"}
+{"text": "Is your manager a nice person to work with?", "intent": "none"}
+{"text": "i got a call from the bank asking for my bin", "intent": "none"}
+{"text": "Tell my brother to call me back when he is free.", "intent": "none"}
+{"text": "i have to call the bank back before four", "intent": "none"}
+{"text": "Did my daughter call you by any chance?", "intent": "none"}
+{"text": "i will call my wife and ask her which colour she likes", "intent": "none"}
+{"text": "why do insurance people call me ten times a day", "intent": "none"}
+{"text": "Ask the doctor to ring me after the clinic, please.", "intent": "none"}
+{"text": "my friend never calls me back", "intent": "none"}
+{"text": "How much does an international call cost per minute?", "intent": "none"}
+{"text": "Tell the school I'll ring them later.", "intent": "none"}
+{"text": "the loan company said they will call back and never did", "intent": "none"}
+{"text": "How do I save a contact on this phone?", "intent": "none"}
+{"text": "trackers are banned in our street this time", "intent": "none"}
+{"text": "My uncle works in the fire service.", "intent": "none"}
+{"text": "where can i buy a small fire extinguisher for the kitchen", "intent": "none"}
+{"text": "We watched a film about a big fire last night.", "intent": "none"}
+{"text": "How do I become a fireman?", "intent": "none"}
+{"text": "i got a shock when i saw the price of tomatoes", "intent": "none"}
+{"text": "Smoking is not allowed in our office.", "intent": "none"}
+{"text": "the news about the cricketer was a shock for everyone", "intent": "none"}
+{"text": "Which crackers make less noise for children?", "intent": "none"}
+{"text": "sparks is the name of my son's tuition centre", "intent": "none"}
+{"text": "The new song is on fire, everyone is dancing.", "intent": "none"}
+{"text": "how do i stop smoking cigarettes", "intent": "none"}
+{"text": "one minute the pleasure cooker is whistling", "intent": "none"}
+{"text": "nice whether today no", "intent": "none"}
+{"text": "my grandson is learning the violent", "intent": "none"}
+{"text": "my in tonight is very slow since morning", "intent": "none"}
+{"text": "i want to discharge my phone for eighty four days", "intent": "none"}
+{"text": "who wrote the three coral", "intent": "none"}
+{"text": "how much is one doll in rupees", "intent": "none"}
+{"text": "is the man soon late this year", "intent": "none"}
+{"text": "petrol should be cheaper what is the apartment doing", "intent": "none"}
+{"text": "which party do you boat for", "intent": "none"}
+{"text": "is key good for the heart", "intent": "none"}
+{"text": "is coconut water good in favour", "intent": "none"}
+{"text": "who is the hair oil in that new movie", "intent": "none"}
+{"text": "how do i make my phone front bigger", "intent": "none"}
+{"text": "is there a knight train to rameswaram", "intent": "none"}
+{"text": "is the god road open for cars", "intent": "none"}
+{"text": "which month is good to wizard kerala", "intent": "none"}
+{"text": "my roses are not flooring", "intent": "none"}
+{"text": "Turn down the TV, I'm on a call.", "intent": "none"}
+{"text": "Dei, close the door, mosquitoes are coming.", "intent": "none"}
+{"text": "Two coffees please, less sugar.", "intent": "none"}
+{"text": "don't pull the cat's tail i told you", "intent": "none"}
+{"text": "Ask papa where the scissors are.", "intent": "none"}
+{"text": "give me the pen no not that one the blue one", "intent": "none"}
+{"text": "Go and take a bath, you'll be late for school.", "intent": "none"}
+{"text": "beta finish your homework first", "intent": "none"}
+{"text": "Put the vegetables on the table, how much is it?", "intent": "none"}
+{"text": "arrey sit down properly you will fall", "intent": "none"}
+{"text": "Take your umbrella, it may rain.", "intent": "none"}
+{"text": "i am talking to someone wait", "intent": "none"}
+{"text": "Who ate all the murukku?", "intent": "none"}
+{"text": "switch on the fan it is so hot here", "intent": "none"}
+{"text": "Leave the newspaper there, I haven't read it.", "intent": "none"}
+{"text": "kanna say hello to aunty", "intent": "none"}
+{"text": "No no, I was telling my daughter.", "intent": "none"}
+{"text": "Move your bike, the car has to go out.", "intent": "none"}
+{"text": "he is asking me to buy chocolates", "intent": "none"}
+{"text": "Don't touch that, it's hot.", "intent": "none"}
+{"text": "tell the driver to wait near the gate", "intent": "none"}
+{"text": "Come and eat, the dosa is getting cold.", "intent": "none"}
+{"text": "the baby has just slept speak softly", "intent": "none"}
+{"text": "Good evening, how's the day going?", "intent": "none"}
+{"text": "vanakkam saptacha", "intent": "none"}
+{"text": "How was your weekend?", "intent": "none"}
+{"text": "Are you having your lunch now?", "intent": "none"}
+{"text": "happy new year to you and your family", "intent": "none"}
+{"text": "Merry Christmas in advance.", "intent": "none"}
+{"text": "happy pongal to all of you there", "intent": "none"}
+{"text": "God bless you, child.", "intent": "none"}
+{"text": "best wishes for your daughter's exam", "intent": "none"}
+{"text": "Have a great day ahead.", "intent": "none"}
+{"text": "sorry to hear that take care", "intent": "none"}
+{"text": "Congratulations on your promotion!", "intent": "none"}
+{"text": "happy birthday to your boss", "intent": "none"}
+{"text": "You sound very tired today.", "intent": "none"}
+{"text": "which place are you from originally", "intent": "none"}
+{"text": "Do you have children?", "intent": "none"}
+{"text": "you speak very good english", "intent": "none"}
+{"text": "I like your accent.", "intent": "none"}
+{"text": "how old are you if i may ask", "intent": "none"}
+{"text": "Are you a morning person?", "intent": "none"}
+{"text": "do you get bored talking the whole day", "intent": "none"}
+{"text": "What did you have for breakfast?", "intent": "none"}
+{"text": "i am just passing time actually", "intent": "none"}
+{"text": "My back is paining since last week.", "intent": "none"}
+{"text": "these days nobody talks to old people", "intent": "none"}
+{"text": "I retired from the railways ten years ago.", "intent": "none"}
+{"text": "We had fish curry for lunch.", "intent": "none"}
+{"text": "life is like that only what to do", "intent": "none"}
+{"text": "Time flies so quickly.", "intent": "none"}
+{"text": "i did not sleep well last night", "intent": "none"}
+{"text": "My knees won't let me climb stairs any more.", "intent": "none"}
+{"text": "the coffee here is really good", "intent": "none"}
+{"text": "So yesterday when I was", "intent": "none"}
+{"text": "actually the thing which", "intent": "none"}
+{"text": "But if the, uh", "intent": "none"}
+{"text": "i was thinking that maybe", "intent": "none"}
+{"text": "Because my husband he", "intent": "none"}
+{"text": "and then after that you see", "intent": "none"}
+{"text": "What I meant to say", "intent": "none"}
+{"text": "the one that we", "intent": "none"}
+{"text": "No but suppose", "intent": "none"}
+{"text": "like last time when", "intent": "none"}
+{"text": "For example if there", "intent": "none"}
+{"text": "hmm so in that case", "intent": "none"}
+{"text": "I just wanted", "intent": "none"}
+{"text": "that that that one", "intent": "none"}
+{"text": "Whichever way it", "intent": "none"}
+{"text": "okay but then again", "intent": "none"}
+{"text": "Somebody was saying that", "intent": "none"}
+{"text": "it is not that it is", "intent": "none"}
+{"text": "If only he had", "intent": "none"}
+{"text": "where was i yes", "intent": "none"}
+{"text": "Let me see now", "intent": "none"}
+{"text": "you know the", "intent": "none"}
+{"text": "Not exactly but", "intent": "none"}
+{"text": "it was on the", "intent": "none"}
+{"text": "Is that the dentist's clinic?", "intent": "none"}
+{"text": "hello pizza place one large margherita please", "intent": "none"}
+{"text": "I want to check my account balance.", "intent": "none"}
+{"text": "is this the school office my son has fever today", "intent": "none"}
+{"text": "I'd like two tickets to Bengaluru by the night bus.", "intent": "none"}
+{"text": "Is this the blood bank?", "intent": "none"}
+{"text": "your company sold me a bad mattress", "intent": "none"}
+{"text": "Have my lab reports come?", "intent": "none"}
+{"text": "is this the courier company", "intent": "none"}
+{"text": "My SIM card isn't getting any network.", "intent": "none"}
+{"text": "Can you deliver ten kilos of rice?", "intent": "none"}
+{"text": "is this swimming class still taking children", "intent": "none"}
+{"text": "My flight booking shows failed.", "intent": "none"}
+{"text": "i ordered biryani and got plain rice", "intent": "none"}
+{"text": "Hello, is that the tailor? Is my kurta ready?", "intent": "none"}
+{"text": "i need a loan of five lakhs for my shop", "intent": "none"}
+{"text": "Is this the marriage bureau?", "intent": "none"}
+{"text": "your insurance agent promised to come and see my papers", "intent": "none"}
+{"text": "How do I change my email password?", "intent": "none"}
+{"text": "is this the travels i need a tempo traveller for tirupati", "intent": "none"}
+{"text": "I want to renew my library book.", "intent": "none"}
+{"text": "the gas agency has not picked up for two days", "intent": "none"}
+{"text": "Is the eye camp on this Sunday?", "intent": "none"}
+{"text": "Has the new batch started in your yoga class?", "intent": "none"}
+{"text": "is my blouse stitching over madam", "intent": "none"}
+{"text": "What is the capital of Australia?", "intent": "none"}
+{"text": "how many states are there in india", "intent": "none"}
+{"text": "Who won the match last night?", "intent": "none"}
+{"text": "what is seventeen times six", "intent": "none"}
+{"text": "How tall is Mount Everest?", "intent": "none"}
+{"text": "Which is the longest river in the world?", "intent": "none"}
+{"text": "what is the meaning of serendipity", "intent": "none"}
+{"text": "How many days are there in a leap year?", "intent": "none"}
+{"text": "when did india get freedom", "intent": "none"}
+{"text": "What time is it in London now?", "intent": "none"}
+{"text": "who is the president of france", "intent": "none"}
+{"text": "How far is the moon?", "intent": "none"}
+{"text": "which planet has rings", "intent": "none"}
+{"text": "Why is the sky blue?", "intent": "none"}
+{"text": "how do aeroplanes fly", "intent": "none"}
+{"text": "What's the price of gold today?", "intent": "none"}
+{"text": "Which is the biggest animal in the sea?", "intent": "none"}
+{"text": "who invented the telephone", "intent": "none"}
+{"text": "What's the full form of ISRO?", "intent": "none"}
+{"text": "how many bones are there in our body", "intent": "none"}
+{"text": "Which vitamin is there in lemon?", "intent": "none"}
+{"text": "what language do they speak in brazil", "intent": "none"}
+{"text": "Is tomato a fruit or a vegetable?", "intent": "none"}
+{"text": "how old is the big temple in thanjavur", "intent": "none"}
+{"text": "Will it rain in Chennai this evening?", "intent": "none"}
+{"text": "cyclone warning has been given it seems", "intent": "none"}
+{"text": "How hot will it be in May?", "intent": "none"}
+{"text": "It was so foggy in the morning.", "intent": "none"}
+{"text": "yesterday there was hail in our village", "intent": "none"}
+{"text": "Who will win the election?", "intent": "none"}
+{"text": "The mayor has done nothing for our ward.", "intent": "none"}
+{"text": "They're digging the road again near my house.", "intent": "none"}
+{"text": "politics is a dirty game", "intent": "none"}
+{"text": "How do I make crispy vada?", "intent": "none"}
+{"text": "how much water for one cup of basmati rice", "intent": "none"}
+{"text": "Tell me a recipe for lemon pickle.", "intent": "none"}
+{"text": "How do I set curd in winter?", "intent": "none"}
+{"text": "what can i cook with leftover chapati", "intent": "none"}
+{"text": "What medicine is good for a headache?", "intent": "none"}
+{"text": "my blood sugar is one eighty is it high", "intent": "none"}
+{"text": "How do I stop hiccups?", "intent": "none"}
+{"text": "Which exercise is good for back pain?", "intent": "none"}
+{"text": "the baby has a rash on the arm", "intent": "none"}
+{"text": "sing one old song for me", "intent": "none"}
+{"text": "Which film is running in the theatre?", "intent": "none"}
+{"text": "Have you watched the new serial?", "intent": "none"}
+{"text": "give me a riddle", "intent": "none"}
+{"text": "What's the score now?", "intent": "none"}
+{"text": "is the final match on sunday", "intent": "none"}
+{"text": "Which phone has a good camera under fifteen thousand?", "intent": "none"}
+{"text": "My laptop is hanging, what should I do?", "intent": "none"}
+{"text": "how to delete photos from the cloud", "intent": "none"}
+{"text": "What's the wifi password?", "intent": "none"}
+{"text": "can you translate this into kannada", "intent": "none"}
+{"text": "Which stream should my son take after tenth?", "intent": "none"}
+{"text": "when are the board exam results coming", "intent": "none"}
+{"text": "How do I learn English fast?", "intent": "none"}
+{"text": "is engineering better or commerce", "intent": "none"}
+{"text": "Which college is good for nursing?", "intent": "none"}
+{"text": "what is the fees for tuition of maths", "intent": "none"}
+{"text": "Which bus goes to Marina beach?", "intent": "none"}
+{"text": "How much is an auto from Egmore to Adyar?", "intent": "none"}
+{"text": "Do I need a visa for Sri Lanka?", "intent": "none"}
+{"text": "What's the best gift for a housewarming?", "intent": "none"}
+{"text": "which colour suits a small bedroom", "intent": "none"}
+{"text": "How do I grow curry leaves at home?", "intent": "none"}
+{"text": "What do I feed a street puppy?", "intent": "none"}
+{"text": "how do i keep lizards away from the kitchen", "intent": "none"}
+{"text": "Is today an auspicious day?", "intent": "none"}
+{"text": "which rasi is good for travel this week", "intent": "none"}
+{"text": "When is the next new moon?", "intent": "none"}
+{"text": "what time does the sun set today", "intent": "none"}
+{"text": "Do ghosts exist?", "intent": "none"}
+{"text": "is money more important than love", "intent": "none"}
+{"text": "Are you happy with your life?", "intent": "none"}
+{"text": "what is your favourite colour", "intent": "none"}
+{"text": "Do you dream at night?", "intent": "none"}
+{"text": "can you do my homework", "intent": "none"}
+{"text": "Say something in Malayalam.", "intent": "none"}
+{"text": "Let's go for a walk later.", "intent": "none"}
+{"text": "i will have to buy vegetables on the way", "intent": "none"}
+{"text": "Remind me to take my tablet at nine.", "intent": "none"}
+{"text": "play some music", "intent": "none"}
+{"text": "Set an alarm for five thirty.", "intent": "none"}
+{"text": "call an auto for me", "intent": "none"}
+{"text": "aiyo i forgot my keys", "intent": "none"}
+{"text": "Ha ha, very funny.", "intent": "none"}
+{"text": "chumma dhaan pesaren", "intent": "none"}
+{"text": "Kuch nahi, bas aise hi.", "intent": "none"}
+{"text": "enna solla poren na", "intent": "none"}
+{"text": "Suniye, wo baat aisi hai ki", "intent": "none"}
+{"text": "romba nalla irukku", "intent": "none"}
+{"text": "Theek hai ji, sab badhiya.", "intent": "none"}
+{"text": "seri seri paakalaam", "intent": "none"}
+{"text": "Testing testing one two three.", "intent": "none"}
+{"text": "my dog is barking at the crow", "intent": "none"}
+{"text": "I dropped the phone, sorry.", "intent": "none"}
+{"text": "the signal is weak near the lift", "intent": "none"}
+{"text": "There's a wedding procession outside.", "intent": "none"}
+{"text": "i am in the bus so noise is there", "intent": "none"}
+{"text": "Wait, someone is at the door with flowers.", "intent": "none"}
+{"text": "i am driving through a tunnel now", "intent": "none"}
+{"text": "My tea is boiling over, one second.", "intent": "none"}
+{"text": "the auto fellow is honking behind me", "intent": "none"}
+{"text": "Our maid didn't come today.", "intent": "none"}
+{"text": "i have an exam tomorrow and i have read nothing", "intent": "none"}
+{"text": "The price of onions has doubled.", "intent": "none"}
+{"text": "my wife is watching her serial", "intent": "none"}

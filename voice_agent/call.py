@@ -44,7 +44,7 @@ from pipecat.turns.user_turn_strategies import UserTurnStrategies
 from pipecat.workers.runner import WorkerRunner
 
 from voice_agent.config import NUMBER_LINES, Business, Script, Settings, fill
-from voice_agent.desk import NAMES_ORDER, OLD_TICKET, WRITES, Act, Desk, Do, danger, refuses
+from voice_agent.desk import NAMES_ORDER, OLD_TICKET, WRITES, Act, Desk, Do, refuses
 from voice_agent.guards import Shorten, asks_recording, offers_secret
 from voice_agent.limits import LlmGate
 from voice_agent.llm import make_llm
@@ -63,6 +63,7 @@ from voice_agent.numbers import (
     find,
     groups,
     guessed,
+    hours_apart,
     may_hold_number,
     wanted,
     without_numbers,
@@ -70,7 +71,7 @@ from voice_agent.numbers import (
 from voice_agent.overlap import AGAIN, HOLD, Over, corrects, meaning, sounds_finished
 from voice_agent.player import Player
 from voice_agent.record import Costs, Recorder, Turn
-from voice_agent.redact import REMOVED, redact
+from voice_agent.redact import REMOVED, SECRET, redact
 from voice_agent.speech.pool import OUT_RATE, SpeechLost, SpeechPool
 from voice_agent.speech.services import HEARD, Clauses, PoolSTT, PoolTTS
 
@@ -459,6 +460,8 @@ class Call:
         self._turn_ended = self.speech_ended_at  # speech over the reply moves the other one
         self._turns += 1
         self._raw = " ".join((text or "").split())
+        if text and not self._capture and not SECRET.search(text):
+            text = hours_apart(text)
         # Bare digits are an answer only if we had just asked for a number.
         asked = self._capture is not None or self._desk is not None and self._desk.wants is not None
         self.heard = redact(" ".join((text or "").split()), asked=asked)
@@ -466,7 +469,7 @@ class Call:
         checked, self._checked_in = self._checked_in, False
         if self.heard:
             self._silences, self._patience = 0, SILENCE_S
-        if self._desk and danger(self.heard):  # before anything else, also in the middle of a number
+        if self._desk and self._desk.hears_danger(self.heard):  # before anything else, also in the middle of a number
             self._capture = None
             self._close_keypad()
             return await self._ask_desk()
@@ -575,13 +578,13 @@ class Call:
             self.say(act.name)
         elif act.fields:
             self.phase = Phase.REPLYING
-            self._spawn(self._say_filled(act.name, act.fields, act.after))
+            self._spawn(self._say_filled(act.name, act.fields, act.after, act.text))
         else:
             self.say(act.name)
         return False
 
-    async def _say_filled(self, name, fields, after=""):
-        await self._say_made(name, " ".join(filter(None, (fill(self.script.lines[name], **fields), self.script.lines.get(after)))))
+    async def _say_filled(self, name, fields, after="", more=""):
+        await self._say_made(name, " ".join(filter(None, (fill(self.script.lines[name], **fields), self.script.lines.get(after), more))))
 
     async def _say_made(self, name, text):
         try:

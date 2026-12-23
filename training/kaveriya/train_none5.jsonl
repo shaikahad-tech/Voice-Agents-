@@ -1,0 +1,600 @@
+{"text": "Is your Guindy workshop counter also open till eight, or only the phone?", "intent": "none"}
+{"text": "Till eight in the evening you people are open, isn't it?", "intent": "hours"}
+{"text": "after eight at night is there an emergency number", "intent": "none"}
+{"text": "after eight at night you will be closed is it", "intent": "hours"}
+{"text": "On the day before Diwali do you close early?", "intent": "none"}
+{"text": "On Diwali day itself you are closed, no?", "intent": "holidays"}
+{"text": "are your technicians on half day for bhogi", "intent": "none"}
+{"text": "is bhogi a working day for your company or closed", "intent": "holidays"}
+{"text": "Do you charge extra to come to the far end of Coimbatore?", "intent": "none"}
+{"text": "Do you come to homes at the far end of Coimbatore?", "intent": "areas"}
+{"text": "if i bring my fridge from trichy to your workshop will you repair it", "intent": "none"}
+{"text": "if i am in trichy will you come to my home", "intent": "areas"}
+{"text": "We're between Chennai and Mahabalipuram, on the highway. Would a visit there cost more?", "intent": "none"}
+{"text": "We're in Mahabalipuram. Do your technicians visit homes there?", "intent": "areas"}
+{"text": "do you repair the voltage stabiliser of the fridge", "intent": "none"}
+{"text": "do you repair the fridge if voltage has spoilt it or you don't do fridges", "intent": "machines"}
+{"text": "Do you repair the big walk in cold room of a meat shop?", "intent": "none"}
+{"text": "Do you repair double door refrigerators of any make?", "intent": "machines"}
+{"text": "clothes dryer alone the separate one do you repair", "intent": "none"}
+{"text": "washing machine with top door do you repair that", "intent": "machines"}
+{"text": "Do you repair deep freezers with a glass top?", "intent": "none"}
+{"text": "Do you repair normal fridges with a freezer on top?", "intent": "machines"}
+{"text": "when he comes for the fridge can he just fix the tv plug also", "intent": "none"}
+{"text": "when he comes for the fridge can he repair the tv also", "intent": "not_repaired"}
+{"text": "Is it safe to use my microwave if the door doesn't shut?", "intent": "none"}
+{"text": "The microwave door doesn't shut, can you repair it?", "intent": "not_repaired"}
+{"text": "do you sell only the remote for an ac", "intent": "none"}
+{"text": "do you sell a new ac with remote", "intent": "sales"}
+{"text": "Can I buy a compressor alone from you and get it fixed by my own man?", "intent": "none"}
+{"text": "Can I buy a second hand fridge from you?", "intent": "sales"}
+{"text": "do you give a machine on rent for one month", "intent": "none"}
+{"text": "do you sell second hand machines at a low rate", "intent": "sales"}
+{"text": "Is the visit still three fifty if I want him at seven in the morning?", "intent": "none"}
+{"text": "Is the visit three fifty, or did it go up?", "intent": "visit_price"}
+{"text": "two machines in one visit do i pay three fifty two times", "intent": "none"}
+{"text": "for one machine visit do i pay three fifty even if i don't repair", "intent": "visit_price"}
+{"text": "If he comes again only to bring the part, is there a second visit charge?", "intent": "none"}
+{"text": "If he comes and I say no to the repair, is there a visit charge?", "intent": "visit_price"}
+{"text": "i agreed for the repair but cancelled halfway is the visit still free", "intent": "none"}
+{"text": "i agree for the repair so is the visit free", "intent": "visit_price"}
+{"text": "Is the visit fee more for an office building?", "intent": "none"}
+{"text": "What's the visit fee for a house?", "intent": "visit_price"}
+{"text": "if he fails to find the fault do i get the visit money back", "intent": "none"}
+{"text": "if he finds the fault and i don't go ahead do i pay for the visit", "intent": "visit_price"}
+{"text": "Will the final repair amount go up if he finds a second fault after I agree?", "intent": "none"}
+{"text": "Will he tell me the full repair amount before he begins?", "intent": "repair_price"}
+{"text": "do you charge storage if i collect my machine late", "intent": "none"}
+{"text": "do you charge according to the fault for my washer", "intent": "repair_price"}
+{"text": "If I bring my own spare part, how much is only the labour?", "intent": "none"}
+{"text": "How much is labour and spare part together for my fridge?", "intent": "repair_price"}
+{"text": "if i say no after he has opened the machine do i pay for closing it", "intent": "none"}
+{"text": "can i say no when he tells me the repair price", "intent": "repair_price"}
+{"text": "How much for gas in a cassette type AC of four tons in my showroom, is it the same rate?", "intent": "none"}
+{"text": "How much for gas refilling in my AC?", "intent": "gas_price"}
+{"text": "half the gas is there only top up is the rate less than twenty four hundred", "intent": "none"}
+{"text": "gas has to be refilled in the ac is it twenty four hundred", "intent": "gas_price"}
+{"text": "If the gas leaks out again after four months, do I get half my money back?", "intent": "none"}
+{"text": "Does the gas rate include checking for the leak?", "intent": "gas_price"}
+{"text": "if there is a leak is the welding also inside the gas charge", "intent": "none"}
+{"text": "is the leak test also inside the gas charge", "intent": "gas_price"}
+{"text": "How much is a full service of a washing machine?", "intent": "none"}
+{"text": "How much is a full service of an AC?", "intent": "ac_service_price"}
+{"text": "what is the rate for cleaning the inside of a fridge", "intent": "none"}
+{"text": "what is the rate for cleaning my ac one time", "intent": "ac_service_price"}
+{"text": "If I service four ACs together, what's the total?", "intent": "none"}
+{"text": "If I service one AC, what's the amount?", "intent": "ac_service_price"}
+{"text": "is the six hundred service same rate for a ducted central ac", "intent": "none"}
+{"text": "is six hundred the service rate for a normal ac", "intent": "ac_service_price"}
+{"text": "What do you charge for fitting a window AC?", "intent": "none"}
+{"text": "What do you charge for fitting a split AC?", "intent": "ac_install_price"}
+{"text": "how much for the pipe if it is ten feet", "intent": "none"}
+{"text": "is the pipe extra when you fit a split ac", "intent": "ac_install_price"}
+{"text": "Is there an extra charge for hanging the outdoor unit outside the fourth floor wall?", "intent": "none"}
+{"text": "What's the charge for fitting an indoor and outdoor unit?", "intent": "ac_install_price"}
+{"text": "how much to install a washing machine in a new house", "intent": "none"}
+{"text": "how much to install a split ac in a new house", "intent": "ac_install_price"}
+{"text": "Do you take back the old AC in place of the removal charge?", "intent": "none"}
+{"text": "How much is the removal charge for an old split AC?", "intent": "ac_install_price"}
+{"text": "does the yearly plan include a gas refill", "intent": "none"}
+{"text": "does the yearly plan include two visits", "intent": "yearly_plan"}
+{"text": "Are spare parts free under the eighteen hundred rupee plan?", "intent": "none"}
+{"text": "How many visits do I get under the eighteen hundred rupee plan?", "intent": "yearly_plan"}
+{"text": "can i put my ac in the plan for six months and the fridge for the other six", "intent": "none"}
+{"text": "is the yearly plan for one machine or for ac and fridge both", "intent": "yearly_plan"}
+{"text": "If I shift to Trichy in the middle, do I get the plan money back?", "intent": "none"}
+{"text": "What do I pay for the plan for one year?", "intent": "yearly_plan"}
+{"text": "is there a price for the yearly plan when i have five machines", "intent": "none"}
+{"text": "price for the yearly plan when i have one machine", "intent": "yearly_plan"}
+{"text": "If you raise the visit fee next month, do I pay the old rate?", "intent": "none"}
+{"text": "Can you lower the visit fee for me?", "intent": "discount"}
+{"text": "my friend got a free service from you as a gift can i get the same", "intent": "none"}
+{"text": "my friend got a lower price from you can i get the same", "intent": "discount"}
+{"text": "Does the warranty stand if a power surge burns the new board?", "intent": "none"}
+{"text": "Does the new board come with a warranty?", "intent": "warranty"}
+{"text": "is rust on the repaired part covered in the ninety days", "intent": "none"}
+{"text": "is the repaired part covered for ninety days", "intent": "warranty"}
+{"text": "If another mechanic touches it later, is your warranty finished?", "intent": "none"}
+{"text": "Once you repair it, how many days is your warranty?", "intent": "warranty"}
+{"text": "i let the house on rent does your warranty stay for the tenant", "intent": "none"}
+{"text": "does your warranty cover both the part and the labour", "intent": "warranty"}
+{"text": "Does the ninety days apply to a gas refill also?", "intent": "none"}
+{"text": "Do the ninety days apply to the parts you put?", "intent": "warranty"}
+{"text": "rat cut the wire again is that free under your warranty", "intent": "none"}
+{"text": "same fault came again in a month is that free under your warranty", "intent": "warranty_claim"}
+{"text": "On day ninety five the same fault came. Any grace period?", "intent": "none"}
+{"text": "On day sixty the same fault came. Is it free?", "intent": "warranty_claim"}
+{"text": "the same part failed because my son poured water on it is it free", "intent": "none"}
+{"text": "the same part failed in thirty days is it free", "intent": "warranty_claim"}
+{"text": "A different part has gone now, within ninety days. Free or not?", "intent": "none"}
+{"text": "The same part has gone again within ninety days. Free or not?", "intent": "warranty_claim"}
+{"text": "will the ninety days start again from the second repair", "intent": "none"}
+{"text": "is the second repair free inside the ninety days", "intent": "warranty_claim"}
+{"text": "How do I extend my fridge's company warranty for another year?", "intent": "none"}
+{"text": "My fridge has one more year of company warranty, shall I call you or them?", "intent": "brand_warranty"}
+{"text": "the brand rejected my warranty for a broken seal can you get it back", "intent": "none"}
+{"text": "if you break the seal will my brand warranty go", "intent": "brand_warranty"}
+{"text": "Does the shop's extended plan count the same as the company warranty, and will it end if you come?", "intent": "none"}
+{"text": "Will my company warranty end if you repair it?", "intent": "brand_warranty"}
+{"text": "only the compressor is in company warranty will changing the door rubber with you end it", "intent": "none"}
+{"text": "the machine is in company warranty can i get it repaired by you", "intent": "brand_warranty"}
+{"text": "If the original part isn't made any more, will you put a local one?", "intent": "none"}
+{"text": "Will you put an original part or a local one?", "intent": "parts_original"}
+{"text": "will you give me the original box and hologram of the part", "intent": "none"}
+{"text": "is the part you fit an original one", "intent": "parts_original"}
+{"text": "Will you pay me for the copper in the old part?", "intent": "none"}
+{"text": "Will you show me the old part you take out?", "intent": "parts_original"}
+{"text": "If the part is late beyond three days, do I get something off?", "intent": "none"}
+{"text": "Will the part come within three days?", "intent": "parts_time"}
+{"text": "part for a fridge that is not sold in india how many days", "intent": "none"}
+{"text": "part for my fridge how many days", "intent": "parts_time"}
+{"text": "Is the food in my fridge your responsibility while the part is on the way?", "intent": "none"}
+{"text": "How long will I wait while the part is on the way?", "intent": "parts_time"}
+{"text": "if i pay extra can the part come tomorrow", "intent": "none"}
+{"text": "normally can the part come by tomorrow or takes longer", "intent": "parts_time"}
+{"text": "If you don't come on the same day, is the visit free?", "intent": "none"}
+{"text": "If I book in the morning, is the visit the same day?", "intent": "same_day"}
+{"text": "is there any extra charge for a same day visit", "intent": "none"}
+{"text": "is there any same day visit if i book at ten", "intent": "same_day"}
+{"text": "if he comes after my slot is over do i get money back", "intent": "none"}
+{"text": "if i want the slot after lunch what times are there", "intent": "visit_slots"}
+{"text": "Can I book two slots together for four machines?", "intent": "none"}
+{"text": "Can I choose the noon to three slot?", "intent": "visit_slots"}
+{"text": "Is there an extra charge if the work goes on for five hours?", "intent": "none"}
+{"text": "Does the work usually go on for five hours?", "intent": "visit_length"}
+{"text": "how long does it take to fit a split ac on the third floor", "intent": "none"}
+{"text": "how long does it take to do a repair at home", "intent": "visit_length"}
+{"text": "How many hours do four AC services take in one house?", "intent": "none"}
+{"text": "How many hours does one repair take at home?", "intent": "visit_length"}
+{"text": "is it okay if the adult at home cannot read or sign", "intent": "none"}
+{"text": "is it okay if a seventeen year old is alone at home for the visit", "intent": "before_visit"}
+{"text": "If my food spoils after I empty the fridge for him, who pays?", "intent": "none"}
+{"text": "Must I empty the food from the fridge for him?", "intent": "before_visit"}
+{"text": "should i pour a cleaning acid in the drum before he comes", "intent": "none"}
+{"text": "should i take the clothes out of the drum before he comes", "intent": "before_visit"}
+{"text": "If something goes missing after he leaves, does your company pay?", "intent": "none"}
+{"text": "How do I know the man is from your company before he enters?", "intent": "technician_id"}
+{"text": "he lost his card on the way can i accept a photo of it", "intent": "none"}
+{"text": "does he carry a card i can ask for", "intent": "technician_id"}
+{"text": "Can you send me his photo and ID number the night before?", "intent": "none"}
+{"text": "Can I ask him for his ID card at the door?", "intent": "technician_id"}
+{"text": "if i miss his call will he go away and charge me", "intent": "none"}
+{"text": "will he call me before he comes", "intent": "technician_call"}
+{"text": "Can he give me two hours' notice by phone, as I work far away?", "intent": "none"}
+{"text": "How many minutes before coming does he phone?", "intent": "technician_call"}
+{"text": "if i shift the visit one hour before what is the fee", "intent": "none"}
+{"text": "if i shift the visit five hours before is there a fee", "intent": "move_visit_rule"}
+{"text": "Is there a limit on how many weeks later I can push a visit?", "intent": "none"}
+{"text": "Can I push a visit to another day without paying?", "intent": "move_visit_rule"}
+{"text": "i moved it once already will a second change cost me", "intent": "none"}
+{"text": "will it cost me to change the visit to another day", "intent": "move_visit_rule"}
+{"text": "if i cancel the yearly plan how much do you cut", "intent": "none"}
+{"text": "if i cancel a visit late how much do you cut", "intent": "cancel_visit_rule"}
+{"text": "Is the hundred rupees taken even when there is a death in the family?", "intent": "none"}
+{"text": "Is the hundred rupees taken when I cancel the day before?", "intent": "cancel_visit_rule"}
+{"text": "upi showed failed but money was cut how many days for the refund", "intent": "none"}
+{"text": "upi is okay for paying after the repair no", "intent": "payment"}
+{"text": "Can my flatmate and I pay half each, on two different days?", "intent": "none"}
+{"text": "Do I pay before the work or after it?", "intent": "payment"}
+{"text": "is there a charge on top for paying by credit card", "intent": "none"}
+{"text": "is paying by credit card okay", "intent": "payment"}
+{"text": "If I pay cash, do I skip the GST?", "intent": "none"}
+{"text": "Can I pay cash?", "intent": "payment"}
+{"text": "can you make the gst bill for a repair done last year", "intent": "none"}
+{"text": "can i get a gst bill for the repair", "intent": "bill"}
+{"text": "Can the bill say it was a power surge, for my insurance?", "intent": "none"}
+{"text": "Will I get a bill that I can give to my insurance?", "intent": "bill"}
+{"text": "if my fridge gets a dent on the way to the workshop who pays", "intent": "none"}
+{"text": "if my fridge goes to the workshop who pays for the transport", "intent": "workshop"}
+{"text": "What happens if the workshop takes longer than five days, do I get compensation?", "intent": "none"}
+{"text": "Will the workshop return my machine within five days?", "intent": "workshop"}
+{"text": "i live in madurai will my machine go to the chennai workshop", "intent": "none"}
+{"text": "will my machine go to the workshop or be repaired at home", "intent": "workshop"}
+{"text": "If I bring the washer to Guindy myself, is it cheaper?", "intent": "none"}
+{"text": "Where in Guindy would I bring the washer?", "intent": "address"}
+{"text": "my fridge is eleven years old will the ninety days warranty be shorter", "intent": "none"}
+{"text": "my fridge is eleven years old is it worth a repair", "intent": "old_machine"}
+{"text": "How much is my twelve year old AC worth if I scrap it?", "intent": "none"}
+{"text": "Is my twelve year old AC worth repairing?", "intent": "old_machine"}
+{"text": "what is the yearly contract price for ten office acs", "intent": "none"}
+{"text": "do you take a yearly contract for ten office acs", "intent": "offices"}
+{"text": "Is there a penalty on you if you miss a service in the office contract?", "intent": "none"}
+{"text": "will the hostel contract cover machines broken by students", "intent": "none"}
+{"text": "What notice do we give to end an off is contract?", "intent": "none"}
+{"text": "Is the visit fee waived for shops also when they take a contract?", "intent": "none"}
+{"text": "What salary do you pay an AC technician with two years' work?", "intent": "none"}
+{"text": "Is there a joining fee or deposit for the job?", "intent": "none"}
+{"text": "Do you take workers below eighteen?", "intent": "none"}
+{"text": "is my i tea i certificate from another state okay for your job", "intent": "none"}
+{"text": "If I drop the machine at your workshop at night, is there a guard?", "intent": "none"}
+{"text": "is the workshop open to customers on sunday for collecting machines", "intent": "none"}
+{"text": "What do you charge if I collect my machine by my own van, less?", "intent": "none"}
+{"text": "can you carrier the repaired board to my address", "intent": "none"}
+{"text": "If I bring only the circuit board to Guindy, will you repair that alone?", "intent": "none"}
+{"text": "How many more years will my old fridge run after a new compressor?", "intent": "none"}
+{"text": "if the repair of an old machine fails next year do i get anything back", "intent": "none"}
+{"text": "Will you repair a machine if its model is banned now?", "intent": "none"}
+{"text": "do you give a certificate that my old machine is beyond repair", "intent": "none"}
+{"text": "Will you take away my dead machine for free if it's not worth repairing?", "intent": "none"}
+{"text": "Do you remove rust from an old washer body and paint it?", "intent": "none"}
+{"text": "how much to paint a trusted fridge door", "intent": "none"}
+{"text": "does the ninety days cover rush coming on the outdoor unit", "intent": "none"}
+{"text": "My house is near the sea, does the repair warranty stay the same with salt rust?", "intent": "none"}
+{"text": "is there any charge to change my bridge door from left opening to right", "intent": "none"}
+{"text": "What do you charge for taking out a coin from the washer drum?", "intent": "none"}
+{"text": "how much to unlock a washer door that my child locked, only that nothing broken", "intent": "none"}
+{"text": "What does it cost to shift my washer from the kitchen to the balcony?", "intent": "none"}
+{"text": "What do you charge for fixing the stand of a washing machine?", "intent": "none"}
+{"text": "price for connecting a new tap for the washer", "intent": "none"}
+{"text": "How much do you take for a demo of a new washing machine?", "intent": "none"}
+{"text": "Is there a price for a pre purchase check of a second hand AC?", "intent": "none"}
+{"text": "how much for changing the ac remote settings", "intent": "none"}
+{"text": "What's the rate for shifting a fridge to the first floor?", "intent": "none"}
+{"text": "how much do you charge to clean a washing machine drum with comical", "intent": "none"}
+{"text": "price for cleaning the out door you knit alone", "intent": "none"}
+{"text": "What does a second AC service in the same month cost?", "intent": "none"}
+{"text": "is the ac service six hundred if my ac is on the ninth floor outside", "intent": "none"}
+{"text": "Does the six hundred include a gas check?", "intent": "none"}
+{"text": "will six hundred cover taking down the indoor unit for a wash", "intent": "none"}
+{"text": "does the ac cleaning price include the wall stain cleaning", "intent": "none"}
+{"text": "What if water from the AC cleaning spoils my sofa, will you pay?", "intent": "none"}
+{"text": "is the ac service charge waived if he finds a fault and i repair it", "intent": "none"}
+{"text": "is the visit free added on top of the six hundred for service", "intent": "none"}
+{"text": "Is the three fifty visit fee added over the gas charge?", "intent": "none"}
+{"text": "do you add the visit fee on ac installation", "intent": "none"}
+{"text": "Do I pay GST on top of the twenty four hundred?", "intent": "none"}
+{"text": "is eighteen percent tacks extra on your prices", "intent": "none"}
+{"text": "price of gas for a card ac i mean car", "intent": "none"}
+{"text": "How much gas do you put for twenty four hundred, in grams?", "intent": "none"}
+{"text": "does the gas price change if my ac uses the new r thirty two", "intent": "none"}
+{"text": "Do I get a refund on the gas if the leak isn't found?", "intent": "none"}
+{"text": "how many months will the gas stay after refilling is it guaranteed for one year", "intent": "none"}
+{"text": "does the ac fitting charge include making a hole in a concrete wall", "intent": "none"}
+{"text": "Is the outdoor stand included in fifteen hundred?", "intent": "none"}
+{"text": "what is the charge if the ac has to be fitted at knight", "intent": "none"}
+{"text": "Does fitting include filling the gas?", "intent": "none"}
+{"text": "What do you charge for refitting on another wall one week later?", "intent": "none"}
+{"text": "does your ac fitting have a warranty for water dripping inside", "intent": "none"}
+{"text": "How much for removing a window AC and closing the gap?", "intent": "none"}
+{"text": "if the old bite can be used do you reduce the fitting price", "intent": "none"}
+{"text": "does removing the ac include saving the gas inside", "intent": "none"}
+{"text": "What do you charge to pack my AC in a box for the movers?", "intent": "none"}
+{"text": "if my landlord says no after you drill who pays for the hole", "intent": "none"}
+{"text": "Can the tenant pay for removal and the owner for fitting on two bills?", "intent": "none"}
+{"text": "How much is it to fit a stabiliser with the AC?", "intent": "none"}
+{"text": "how much for removing a cast ac from the ceiling", "intent": "none"}
+{"text": "Does the yearly plan cover the visit fee for a breakdown in between?", "intent": "none"}
+{"text": "if i use only one visit of the plane is nine hundred returned", "intent": "none"}
+{"text": "Does the plan include the AC gas and the filter chain?", "intent": "none"}
+{"text": "will the plan go on if i sell the machine to my neighbour", "intent": "none"}
+{"text": "is a third visit in the plan year at half price", "intent": "none"}
+{"text": "Can I start a yearly plan for a machine that's already broken?", "intent": "none"}
+{"text": "does the eighteen hundred plan cover the pcb bird if voltage burns it", "intent": "none"}
+{"text": "Is an emergency visit within an hour part of the yearly plan?", "intent": "none"}
+{"text": "if i miss one plant visit does it go to next year", "intent": "none"}
+{"text": "Can I pay the eighteen hundred in three parts?", "intent": "none"}
+{"text": "Will the plan price stay the same next year?", "intent": "none"}
+{"text": "is the yearly plan valid when my flat is locked for eight months", "intent": "none"}
+{"text": "Does the plan cover cleaning the washer drum as well as the outside pipes?", "intent": "none"}
+{"text": "What is the last date to renew my yearly plan?", "intent": "none"}
+{"text": "if my machine dies in the plan year do you give me a new one", "intent": "none"}
+{"text": "can i cancel the yearly plan in the first week with full refund", "intent": "none"}
+{"text": "if only the plug was lose do i still pay three fifty or less", "intent": "none"}
+{"text": "If I repair after a week and not today, will the visit fee still be adjusted?", "intent": "none"}
+{"text": "is the visit free if i repair only one of my two machines", "intent": "none"}
+{"text": "If he says the repair needs the workshop and I refuse, what do I pay?", "intent": "none"}
+{"text": "is the visit fee refunded if you can't get the path", "intent": "none"}
+{"text": "If your man comes very late, is the visit fee cut?", "intent": "none"}
+{"text": "Is the visit fee charged for giving only a quotation letter for insurance?", "intent": "none"}
+{"text": "three fifty is for how many minutes of his time", "intent": "none"}
+{"text": "Do I pay the visit fee if he comes and my power is off?", "intent": "none"}
+{"text": "Who pays the toll when he comes from the city to my house?", "intent": "none"}
+{"text": "does the visit fee cover small jobs like tightening a screw", "intent": "none"}
+{"text": "what if he comes and nobody opens do i pay three fifty", "intent": "none"}
+{"text": "does the price he tells include just or will it be added", "intent": "none"}
+{"text": "If I find a lower quote tomorrow, can I get the difference back?", "intent": "none"}
+{"text": "for how many days is the coated repair price valid", "intent": "none"}
+{"text": "If he breaks another part while repairing, who pays for it?", "intent": "none"}
+{"text": "is the repair price less if i return the old part", "intent": "none"}
+{"text": "Will I get my money back if I sell the machine next week?", "intent": "none"}
+{"text": "Do you repair on credit for thirty days?", "intent": "none"}
+{"text": "does my home insurance pay you directly for the repair", "intent": "none"}
+{"text": "Is there a maximum labour charge per hour?", "intent": "none"}
+{"text": "Can I get the repair estimate signed on a stamp paper?", "intent": "none"}
+{"text": "if two parts are gone do you charge labour twice", "intent": "none"}
+{"text": "Is a rush job charged more?", "intent": "none"}
+{"text": "Does the society maintenance pay for my AC pipe leak?", "intent": "none"}
+{"text": "if i say no to the repair will he leave the machine open or shut it back", "intent": "none"}
+{"text": "Do I get back the repair amount if the brand calls my model back?", "intent": "none"}
+{"text": "will you tell the price before for a repair done at the workshop and hold it for ten days", "intent": "none"}
+{"text": "does the warranty hole if i move the machine to bengaluru", "intent": "none"}
+{"text": "Will the warranty hold if I use a cheap stabiliser?", "intent": "none"}
+{"text": "flat water went inside i mean flood after your repair is that in warranty", "intent": "none"}
+{"text": "Does the warranty cover the part if I bought it myself and you only fitted it?", "intent": "none"}
+{"text": "does your warranty hold if i lose the bill and the phone both", "intent": "none"}
+{"text": "if the voltage jumps and bans the motor you changed do you change it free", "intent": "none"}
+{"text": "Can I pay a bit more and get one year warranty from you?", "intent": "none"}
+{"text": "does the ninety day warranty cover the clinic service", "intent": "none"}
+{"text": "If my tenant overloads the washer, is the new belt under warranty?", "intent": "none"}
+{"text": "do i get a warranty on a part that he only cleaned and didn't change", "intent": "none"}
+{"text": "does the warranty include clothes torn by the machine after repair", "intent": "none"}
+{"text": "If ants spoil the board again, is it free under the ninety days?", "intent": "none"}
+{"text": "is the warranty counted from the bill date or from the day i started using it", "intent": "none"}
+{"text": "Will you pay another mechanic if you can't come within the warranty?", "intent": "none"}
+{"text": "How is the ninety days counted when the machine sits in your workshop?", "intent": "none"}
+{"text": "if i pay by cash is the warranty shutter", "intent": "none"}
+{"text": "Does the warranty cover the visit when the fault is only my wrong use?", "intent": "none"}
+{"text": "The same fault came back and I got it fixed by another man. Will you pay his bill?", "intent": "none"}
+{"text": "If the fault comes back three times, do I get the full amount back?", "intent": "none"}
+{"text": "how fast must you come for a warranty repair is there a time limit", "intent": "none"}
+{"text": "If the bill is in my old tenant's name, can I use the ninety day repair?", "intent": "none"}
+{"text": "the fault came on day ninety but i am telling on day ninety two", "intent": "none"}
+{"text": "do i get the free repair if the stick her you put is torn", "intent": "none"}
+{"text": "Will the free repair be with a better part this time?", "intent": "none"}
+{"text": "same noise came back but from the other machine is it free", "intent": "none"}
+{"text": "If the machine falls while shifting and the same fault comes, is it covered?", "intent": "none"}
+{"text": "Does the free repair include a pickup from my new house in Madurai?", "intent": "none"}
+{"text": "is there a fee to check whether the fault is under your ninety days", "intent": "none"}
+{"text": "the brand's warranty needs a yearly service from them does yours count for that", "intent": "none"}
+{"text": "will the company accept your bill as roof for my warranty", "intent": "none"}
+{"text": "How much does the brand charge to repair after its warranty ends?", "intent": "none"}
+{"text": "if my warranty is ended by your repair will you pay for the loss", "intent": "none"}
+{"text": "The company says power surge isn't in their warranty. Is it in yours?", "intent": "none"}
+{"text": "does the brand warranty end if you only service the ac and don't open it", "intent": "none"}
+{"text": "does fitting the ac through you keep the brand's installation warranty", "intent": "none"}
+{"text": "Can I send the brand's own part to you for free fitting?", "intent": "none"}
+{"text": "is the company warranty valid if i bought the fridge from another person", "intent": "none"}
+{"text": "will putting a stable riser affect the company warranty", "intent": "none"}
+{"text": "Do you give a hologram certificate for every original part?", "intent": "none"}
+{"text": "What happens to the old part, do you throw it safely?", "intent": "none"}
+{"text": "if i find out the part is fake how much do you pay me", "intent": "none"}
+{"text": "can i keep the old compressor and sell it or is it yours", "intent": "none"}
+{"text": "Do you use original gas from the brand?", "intent": "none"}
+{"text": "are the pipes you use in ac fitting copper or aluminium", "intent": "none"}
+{"text": "Does the original part have its own warranty from the maker?", "intent": "none"}
+{"text": "will he use my own spear that i bought online", "intent": "none"}
+{"text": "is the screw and tape also from the original company", "intent": "none"}
+{"text": "If the part comes wrong the first time, do I wait three more days?", "intent": "none"}
+{"text": "does part delivery take longer to mother i than chennai", "intent": "none"}
+{"text": "If I cancel after the part is ordered, do I pay for it?", "intent": "none"}
+{"text": "must i pay an advance for a cost lee part to be ordered", "intent": "none"}
+{"text": "will he work without the part for now with some temporary fix", "intent": "none"}
+{"text": "Does the part come on Sundays also?", "intent": "none"}
+{"text": "do i get a spare mission if the part takes ten days", "intent": "none"}
+{"text": "What if the part never comes, will you take back the machine to my house free?", "intent": "none"}
+{"text": "is a gas cylinder always in his van", "intent": "none"}
+{"text": "If I book at five in the morning by message, am I first in the queue?", "intent": "none"}
+{"text": "is it the same day even for ac fitting", "intent": "none"}
+{"text": "Will you come the same day for the free warranty repair?", "intent": "none"}
+{"text": "Is same day also promised for a visit in a village near Madurai?", "intent": "none"}
+{"text": "what do you pay me if i take leave and nobody comes the same day", "intent": "none"}
+{"text": "Can three technicians come the same day for my hostel?", "intent": "none"}
+{"text": "If I book before noon, can I still ask for the nine to twelve slot of today?", "intent": "none"}
+{"text": "does a booking by a friend count from the time he called or i called", "intent": "none"}
+{"text": "What if it rains the whole day, is the same day visit still on?", "intent": "none"}
+{"text": "If my work spills over the slot, will he stay past six?", "intent": "none"}
+{"text": "is there a hire rate for the three to six slot", "intent": "none"}
+{"text": "Can I have a slot of only thirty minutes as I'm on duty?", "intent": "none"}
+{"text": "If he's late by more than an hour, do I get a free service?", "intent": "none"}
+{"text": "what is the latest he can start in the moon slot", "intent": "none"}
+{"text": "Will he come exactly at three if my slot is three to six and I pay more?", "intent": "none"}
+{"text": "Can I split the visit into two slots with a break?", "intent": "none"}
+{"text": "is the slot kept if i don't pick up his call", "intent": "none"}
+{"text": "Can he finish a compressor change in forty five minutes?", "intent": "none"}
+{"text": "How long after the repair can I start the washer?", "intent": "none"}
+{"text": "how long must the fridge stand after it is brought back before switching on", "intent": "none"}
+{"text": "Do I pay for his waiting time if I'm late?", "intent": "none"}
+{"text": "if the repair is not over by six does he stay or come back next day", "intent": "none"}
+{"text": "how long will the wall fixing of the ac take in a concrete wall", "intent": "none"}
+{"text": "Will the power be off in my whole flat during the work, and for how long?", "intent": "none"}
+{"text": "how long will it take in the workshop if i ask for only cleaning", "intent": "none"}
+{"text": "should i switch off the main power of the whole house before the visit", "intent": "none"}
+{"text": "Do I need a landlord's letter before you work in a rented flat?", "intent": "none"}
+{"text": "should i spray insect killer in the ac before he comes", "intent": "none"}
+{"text": "should i train the gas before he comes", "intent": "none"}
+{"text": "How much space in centimetres does he need around the machine?", "intent": "none"}
+{"text": "do i need get pass for him in my society who arranges it", "intent": "none"}
+{"text": "Should I take a photo of the scratches before he comes, will you accept it?", "intent": "none"}
+{"text": "is it fine if the adult at home has no phone", "intent": "none"}
+{"text": "should i keep the water tank full before an ac cleaning", "intent": "none"}
+{"text": "do i need to defrost for twelve hours before his visit", "intent": "none"}
+{"text": "If the card photo doesn't match the man, whom do I call at night?", "intent": "none"}
+{"text": "are your technicians insured if they fall in my house", "intent": "none"}
+{"text": "is there a police very fiction number on the card", "intent": "none"}
+{"text": "Can I keep his ID card with me till the work is over?", "intent": "none"}
+{"text": "will the helper who comes with him also have a card", "intent": "none"}
+{"text": "If he steals something, does your company return the cost?", "intent": "none"}
+{"text": "is he trained by the brand of my fridge is it on the card", "intent": "none"}
+{"text": "Will he call again when he's five minutes away?", "intent": "none"}
+{"text": "if he calls while i am in a meeting how long will he wait below", "intent": "none"}
+{"text": "Can he call at least one hour before on Sundays?", "intent": "none"}
+{"text": "Will he call the tenant or the owner if both numbers are given?", "intent": "none"}
+{"text": "if he can't fine my house how many times will he call before leaving", "intent": "none"}
+{"text": "Does the thirty minute call also come when the machine is being returned?", "intent": "none"}
+{"text": "will he call me on the landline if the mobile is off", "intent": "none"}
+{"text": "if i don't answer because i am driving do i lose the visit", "intent": "none"}
+{"text": "If I move the visit, do I lose the free visit when I repair?", "intent": "none"}
+{"text": "i changed the date twice will you still keep my price", "intent": "none"}
+{"text": "is the hundred rupee charge also their for moving a visit late", "intent": "none"}
+{"text": "If your technician moves the visit, do I get a free service?", "intent": "none"}
+{"text": "can i move the visit to my other house in coimbatore", "intent": "none"}
+{"text": "Can I move it ninety minutes before if I'm in hospital?", "intent": "none"}
+{"text": "can i move an ac installation if the scaffolding man is not ready", "intent": "none"}
+{"text": "if i move the date of a plan visit beyond the year is it lost", "intent": "none"}
+{"text": "Can I move half the work to another day once he has started?", "intent": "none"}
+{"text": "is there a limit of one change for each booking", "intent": "none"}
+{"text": "if i cancel because he is late do i still pay the hundred", "intent": "none"}
+{"text": "If I cancel the workshop repair, do I pay for the van?", "intent": "none"}
+{"text": "does cancelling an ac installation also cost a hundred", "intent": "none"}
+{"text": "if i cancel three times will you refuse to come next time", "intent": "none"}
+{"text": "What do I pay if I cancel after the part has reached you?", "intent": "none"}
+{"text": "is the late cancel charge different for offices", "intent": "none"}
+{"text": "If the phone line was busy and I couldn't cancel in time, is the hundred excused?", "intent": "none"}
+{"text": "do i pay a hundred for each mission if i cancel a visit for three machines", "intent": "none"}
+{"text": "will the hundred rupees be adjusted if i book again next week", "intent": "none"}
+{"text": "How many days does a refund to my credit card take?", "intent": "none"}
+{"text": "paid by card but want the refund in cash is it possible", "intent": "none"}
+{"text": "can i pay on any my for a costly repair", "intent": "none"}
+{"text": "Is there a refund if my wife also paid by cash after I paid by UPI?", "intent": "none"}
+{"text": "is there a maxi mom amount for cash payment", "intent": "none"}
+{"text": "Can the payment wait until I've tested the machine for two days?", "intent": "none"}
+{"text": "if my upi limit is over can he come tomorrow to collect", "intent": "none"}
+{"text": "Will I get cash back if I pay the plan amount by credit card?", "intent": "none"}
+{"text": "Is a part payment returned if he can't complete the work?", "intent": "none"}
+{"text": "Do I pay for the workshop repair before or when the van leaves the workshop?", "intent": "none"}
+{"text": "is a tip included in the card payment", "intent": "none"}
+{"text": "bell was lost with my phone will you send a copy after two years", "intent": "none"}
+{"text": "Can the GST bill be corrected after a month?", "intent": "none"}
+{"text": "can i get a gst bill for the visit fee when i don't repair", "intent": "none"}
+{"text": "Can the bill be split between me and my flatmate?", "intent": "none"}
+{"text": "Can you write a lower amount on the bill?", "intent": "none"}
+{"text": "is the bill enough for a consumer court case", "intent": "none"}
+{"text": "Do you give a bill for the hundred rupee cancel charge?", "intent": "none"}
+{"text": "can you give one single bill for repairs in three different houses", "intent": "none"}
+{"text": "can the bill show the date of last month because of my office claim", "intent": "none"}
+{"text": "Is there a fee for a printed copy of an old bill?", "intent": "none"}
+{"text": "does the bill show how many drums of gas were filled", "intent": "none"}
+{"text": "Is my machine insured while it's in your van?", "intent": "none"}
+{"text": "Do you give me a replacement washer for those five days?", "intent": "none"}
+{"text": "does the five days count some days i mean sundays", "intent": "none"}
+{"text": "will workshop repair be free if it takes more than five days", "intent": "none"}
+{"text": "Does the free transport also apply to Coimbatore?", "intent": "none"}
+{"text": "Is there extra cost to bring the fridge down from the sixth floor by rope?", "intent": "none"}
+{"text": "can i pick up the machine from the workshop at night after nine", "intent": "none"}
+{"text": "If the machine comes back with a new scratch, what do I get?", "intent": "none"}
+{"text": "who removes the ac from the wall when it goes to the workshop and is that free", "intent": "none"}
+{"text": "will you deliver the machine to a different address after the repair", "intent": "none"}
+{"text": "Is a workshop repair given a longer warranty than a home repair?", "intent": "none"}
+{"text": "is there a sunday surcharge", "intent": "none"}
+{"text": "do you have different clothing time in madurai", "intent": "none"}
+{"text": "If my slot is on the day before Pongal and work isn't finished, when will he return?", "intent": "none"}
+{"text": "does the ninety days scratch if it ends on diwali", "intent": "none"}
+{"text": "do you pay double to technicians on holidays and charge us for it", "intent": "none"}
+{"text": "Does the five days for the workshop count Pongal?", "intent": "none"}
+{"text": "I live in Chennai but the machine is in Bengaluru. Is the plan valid there?", "intent": "none"}
+{"text": "do you come to a houseboat or a ship in chennai port", "intent": "none"}
+{"text": "Is there an extra charge for villages around Madurai?", "intent": "none"}
+{"text": "is the ac sitting price the same in madurai", "intent": "none"}
+{"text": "Will your Chennai repair warranty be served in Coimbatore?", "intent": "none"}
+{"text": "Can I send my washer to you by train from Erode?", "intent": "none"}
+{"text": "is a same day visit given in all three cities equally", "intent": "none"}
+{"text": "Do you repair commercial laundry machines of fifty kilos?", "intent": "none"}
+{"text": "do you repair the ice cream phrase her of my shop", "intent": "none"}
+{"text": "can you repair a dish water it is like a washing machine only", "intent": "none"}
+{"text": "Do you repair a wine cooler or a small medicine fridge for a lab?", "intent": "none"}
+{"text": "do you repair water coolers in offices", "intent": "none"}
+{"text": "Will you repair a washer that somebody else has opened and left in pieces?", "intent": "none"}
+{"text": "do you change the software on a smart fridge", "intent": "none"}
+{"text": "Can you turn my normal AC into an inverter AC?", "intent": "none"}
+{"text": "can you make my semi automatic washer fully automatic", "intent": "none"}
+{"text": "Can he check my purifier's plug point while he's here?", "intent": "none"}
+{"text": "Do you buy scrap copper pipe from old ACs?", "intent": "none"}
+{"text": "do you higher out acs for a wedding", "intent": "none"}
+{"text": "Do you sell stabilisers for ACs?", "intent": "none"}
+{"text": "can i buy a bottle of the liquid you use for cleaning", "intent": "none"}
+{"text": "do you sell ac gas in small cans", "intent": "none"}
+{"text": "If I cancel and book again, is the visit free?", "intent": "none"}
+{"text": "Do I get a free AC service with a costly repair?", "intent": "none"}
+{"text": "Do regular customers get the ninety days made longer?", "intent": "none"}
+{"text": "can i pour rain acid into the washer to clear the block", "intent": "none"}
+{"text": "How do I drain the washer by tilting it to one side?", "intent": "none"}
+{"text": "can i use a wire to push out the block in the drain hose", "intent": "none"}
+{"text": "Is it okay to run the spin when water is standing inside?", "intent": "none"}
+{"text": "can i cut the drain hose shorter to make the water go faster", "intent": "none"}
+{"text": "Will boiling water poured in the drum clear the drain?", "intent": "none"}
+{"text": "if i break the filter cap while cleaning will you give a new one free", "intent": "none"}
+{"text": "can i connect the washer to a generator during a power cut", "intent": "none"}
+{"text": "Is it okay to press start with the lid switch taped down?", "intent": "none"}
+{"text": "can i replace the washer fuse myself which size", "intent": "none"}
+{"text": "Can I test the washer's wall socket with a tester on my own?", "intent": "none"}
+{"text": "will a low voltage of one seventy ham my washer", "intent": "none"}
+{"text": "how do i take off the washer's front panel to see the start switch", "intent": "none"}
+{"text": "Can I join two inlet hoses for a longer reach?", "intent": "none"}
+{"text": "can i pull out the inlet valve net with pliers and wash it", "intent": "none"}
+{"text": "can i pour water by bucket into a front load washer", "intent": "none"}
+{"text": "Is it safe to blow compressed air in the inlet valve?", "intent": "none"}
+{"text": "will hard water damage be covered by you", "intent": "none"}
+{"text": "what happens to my washer if i run it dry", "intent": "none"}
+{"text": "Can I put bricks under the washer to stop the shaking?", "intent": "none"}
+{"text": "do i have to remove the transit bolts myself and with which spanner", "intent": "none"}
+{"text": "Can I put oil in the washer's bearing from outside?", "intent": "none"}
+{"text": "Can I tie the washer to the wall with a rope?", "intent": "none"}
+{"text": "will a shaking washer crack my floor tiles and who pays", "intent": "none"}
+{"text": "Can I change the drum springs on my own?", "intent": "none"}
+{"text": "Can I seal the leaking washer tub with cement or m seal?", "intent": "none"}
+{"text": "which blue works on a torn washer door rubber", "intent": "none"}
+{"text": "Will you pay for my downstairs neighbour's ceiling if my washer leaks?", "intent": "none"}
+{"text": "Can I wrap tape on the split inlet hose and run it?", "intent": "none"}
+{"text": "Does my home insurance cover floor damage from a washer leak?", "intent": "none"}
+{"text": "can i use silly cone spray on the washer's seal", "intent": "none"}
+{"text": "Can I put chlorine and vinegar together in the drum for the smell?", "intent": "none"}
+{"text": "how many spoons of citric acid for a drum clean", "intent": "none"}
+{"text": "Is phenyl okay to clean the inside of the washer?", "intent": "none"}
+{"text": "Will baking soda spoil the rubber of my washer?", "intent": "none"}
+{"text": "can i use a toy let cleaner to take the stains off the drum", "intent": "none"}
+{"text": "Which tablet do you advise for descaling and how often?", "intent": "none"}
+{"text": "clothes got black marks after a hot empty wash will you pay for the shirt", "intent": "none"}
+{"text": "is milk safe to drink if the fridge was off for eight hours", "intent": "none"}
+{"text": "How long can meat stay when the fridge is off?", "intent": "none"}
+{"text": "can i hit the compressor lightly with a hammer to start it", "intent": "none"}
+{"text": "is it safe to run the fridge on a two pin plug", "intent": "none"}
+{"text": "Will turning it to the coldest setting for a week harm the compressor?", "intent": "none"}
+{"text": "can i put a table fan behind the fridge to cool the motor", "intent": "none"}
+{"text": "What voltage is too low for my fridge to run?", "intent": "none"}
+{"text": "Can I scrape the ice with a knife?", "intent": "none"}
+{"text": "can i use an air dryer to melt the freezer ice", "intent": "none"}
+{"text": "Is it okay to pour hot water in the freezer to melt it fast?", "intent": "none"}
+{"text": "can i spray salt water in the freezer so that ice does not form", "intent": "none"}
+{"text": "i made a hole in the freezer while removing ice how much to fix the hole", "intent": "none"}
+{"text": "can i use a screwdriver to lift the ice tray that is stuck", "intent": "none"}
+{"text": "Can I oil the fridge's compressor to stop the noise?", "intent": "none"}
+{"text": "can i put thermocol under the fridge to cut the sound", "intent": "none"}
+{"text": "how do i open the fridge back plate to clean the fan", "intent": "none"}
+{"text": "Is a fridge humming at forty five decibels within the limit?", "intent": "none"}
+{"text": "can i lay the fridge on its side for a day to stop the noise", "intent": "none"}
+{"text": "which chemical clears a blocked fridge drain", "intent": "none"}
+{"text": "Is the water under the fridge harmful for my baby to touch?", "intent": "none"}
+{"text": "can i drill a bigger drain hole in the fridge", "intent": "none"}
+{"text": "can i change the fridge door rubber with one bought online", "intent": "none"}
+{"text": "Can I wash the AC's outdoor unit with a hose on my own?", "intent": "none"}
+{"text": "can i use coal cleaner spray from the shop on the indoor unit", "intent": "none"}
+{"text": "Is it safe to add gas to my AC with a can from the internet?", "intent": "none"}
+{"text": "will sixteen degrees all night damage my ac", "intent": "none"}
+{"text": "can i run the ac without the filter for a week", "intent": "none"}
+{"text": "How do I open the AC's front panel screws to reach the coil?", "intent": "none"}
+{"text": "can a one ton ac be made to cool like two tons", "intent": "none"}
+{"text": "can i open the ac remote and solder it myself", "intent": "none"}
+{"text": "Which wire thickness should my AC line have?", "intent": "none"}
+{"text": "what baker size is safe for a two ton ac", "intent": "none"}
+{"text": "Can I start the outdoor unit directly without the board?", "intent": "none"}
+{"text": "Does a surge guard promise that my AC board won't burn?", "intent": "none"}
+{"text": "can i pour bleach in the ac drain pipe", "intent": "none"}
+{"text": "Can I blow into the AC drain pipe with my mouth or a pump?", "intent": "none"}
+{"text": "how do i tilt the indoor unit so water goes out properly", "intent": "none"}
+{"text": "can i block the ac drip with tape till next week", "intent": "none"}
+{"text": "is ac drip water a danger for the computer kept below", "intent": "none"}
+{"text": "Can I spray Dettol into the AC for the smell?", "intent": "none"}
+{"text": "Is the AC smell harmful for my asthma?", "intent": "none"}
+{"text": "can i wash the indoor unit's fan wheel with soap myself", "intent": "none"}
+{"text": "How do I kill the fungus inside the AC coil at home?", "intent": "none"}
+{"text": "Will you come to a rented flat if the owner refuses the repair?", "intent": "none"}
+{"text": "Can I book a visit for next year from now?", "intent": "none"}
+{"text": "do you take bookings for a paying guest room without the owner knowing", "intent": "none"}
+{"text": "Can I reserve the same technician for all my future visits?", "intent": "none"}
+{"text": "Can one booking cover my AC, my brother's fridge and my sister's washer in three houses?", "intent": "none"}
+{"text": "is there a token amount to hold a booking in april rush", "intent": "none"}
+{"text": "How long do you keep my complaint on file?", "intent": "none"}
+{"text": "Do you pay compensation when a complaint is proved?", "intent": "none"}
+{"text": "can i take you to consumer court for a delay", "intent": "none"}
+{"text": "Is there a fixed time in which a wrong charge is paid back?", "intent": "none"}
+{"text": "Will my bank reverse the charge if I dispute it, and for how many days can I?", "intent": "none"}
+{"text": "what proof do you need for a refund from two years ago", "intent": "none"}
+{"text": "Is the manager's direct number given to plan customers?", "intent": "none"}
+{"text": "in how many minutes does your team call back", "intent": "none"}
+{"text": "do you call back after eight in the night", "intent": "none"}
+{"text": "which type of extinguisher should be kept near an ac", "intent": "none"}
+{"text": "How far should the washing machine be from a gas stove?", "intent": "none"}
+{"text": "Is it safe to run the AC the whole night with old wiring?", "intent": "none"}
+{"text": "do you give a safety certificate for my rented flat's machines", "intent": "none"}
+{"text": "Does your company have insurance if a repair damages my house?", "intent": "none"}
+{"text": "is a two way adapter okay for a fridge and a microwave together", "intent": "none"}

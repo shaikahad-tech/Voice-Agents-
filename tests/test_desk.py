@@ -492,7 +492,7 @@ def broadband(tmp_path):
     ingest(s, ["help.txt"], ROOT / "knowledge/tarangini")
     script = load_script(b, Settings())
     calls = iter(range(10**6))  # each call has its own ID: a repeated one would find the first ticket again
-    return s, lambda: Desk(f"c{next(calls)}", s, b.approved, b.facts, script.lines, script.topics, script.statuses, b.hours, b.closed, b.about, clock=lambda: MONDAY)
+    return s, lambda: Desk(f"c{next(calls)}", s, b.approved, b.facts, script.lines, script.topics, script.statuses, b.hours, b.closed, b.about, b.asks_area, clock=lambda: MONDAY)
 
 
 def test_a_failed_connection_starts_the_checks(broadband):

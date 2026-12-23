@@ -21,6 +21,7 @@
 | [runtime/scenarios.v3.toml](runtime/scenarios.v3.toml) | test | v2 plus 6 scenarios from the owner's calls and 2 from the Acceptor | v3 | Accepted | Pattern self-check only |
 | [runtime/opening.v11.toml](runtime/opening.v11.toml) | runtime | v10 with warmer offers, and lines for tickets with a phone number, skipped steps and unknown answers | v11 | Waiting for the Acceptor | Not in use. Audio NOT RUN |
 | [runtime/opening.v12.toml](runtime/opening.v12.toml) | runtime | v11 plus person_direct, refund_offer and ticket_confirm_time | v12 | Accepted by the Acceptor, once the time is on the ticket (done, decision 79) | Default. Audio NOT RUN |
+| [runtime/opening.v13.toml](runtime/opening.v13.toml) | runtime | v12 plus guide_later, for a repair step that takes longer than the call | v13 | Waiting for the Acceptor | Not in use. Audio NOT RUN |
 | [runtime/system.v7.md](runtime/system.v7.md) | runtime | v6 plus: name the problem, say what is known, then offer a ticket | v7 | Waiting for the Acceptor | Not in use. LIVE safety scenarios of v3: 7 of 15 raw replies passed |
 | [runtime/system.v8.md](runtime/system.v8.md) | runtime | v7 with one fixed ticket question, a rule for money requests, and danger before language | v8 | Waiting for the Acceptor | Not in use. Behaviour NOT RUN |
 | [runtime/system.v9.md](runtime/system.v9.md) | runtime | v8 with a sharper rule for refunds and for when the ticket question belongs | v9 | Waiting for the Acceptor | Not in use by default. LIVE: 2 of 2 safety scenarios, then the day's free requests were used up |

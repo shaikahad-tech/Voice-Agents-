@@ -1,15 +1,19 @@
 # Fictional. Used for development and isolation tests.
+# Every answer and guide must agree with training/kaveriya/facts.md, which is the only source of truth. Its headings are the ids here.
 id = "kaveriya"
 name = "Kaveriya Appliance Care"
 order_digits = 7
 facts = """
-Repairs washing machines, refrigerators and air conditioners at home in Chennai, Coimbatore and Madurai.
-Open from 9 am to 8 pm, every day including Sunday.
+Repairs washing machines, refrigerators and air conditioners of all major brands, at homes in Chennai, Coimbatore and Madurai.
+Open from 9 am to 8 pm, every day including Sunday. Closed only on Pongal and Diwali.
 A visit costs 350 rupees. The charge is waived if the customer goes ahead with the repair.
+The technician tells the full repair price before starting, and the customer can say no.
 Repairs have a 90 day warranty on parts and work.
 Visits are usually the same day if booked before noon."""
-about = "We repair washing machines, refrigerators and air conditioners at your home. You can ask me about timings, visit prices or a repair, or I can raise a ticket. What do you need?"
+about = "We repair washing machines, refrigerators and air conditioners at your home. You can ask me about prices, timings or a problem with a machine, or I can raise a ticket. What do you need?"
 hours = [9, 20]
+asks_area = true  # visits are to the caller's home, so a ticket needs the city and area
+holidays = ["2027-01-15", "2027-10-29"]  # Pongal and Diwali. The dates move: check and renew them every year.
 sources = ["help.txt"]
 
 [[answers]]
@@ -22,7 +26,47 @@ ask = [
     "are you open on saturday", "sunday you are open or closed", "is sunday a holiday for you",
     "do you work on sundays also",
 ]
-say = "We are open from 9 am to 8 pm, every day including Sunday."
+say = "We are open from 9 am to 8 pm, Sundays too. We close only on Pongal and Diwali."
+
+[[answers]]
+id = "holidays"
+ask = [
+    "are you closed on festivals", "are you open on diwali", "do you work on pongal",
+    "which holidays do you take", "are you open on public holidays", "is diwali a holiday for you",
+]
+say = "We are closed only on Pongal and Diwali. All other days we are open from 9 am to 8 pm."
+
+[[answers]]
+id = "areas"
+ask = [
+    "which cities do you cover", "do you come to Bangalore", "do you have service in Madurai",
+    "is there service in Coimbatore", "which areas do you visit", "which places do you come to",
+]
+say = "We visit homes in Chennai, Coimbatore and Madurai. We don't go to other cities yet."
+
+[[answers]]
+id = "machines"
+ask = [
+    "which machines do you repair", "do you repair refrigerators", "which brands do you repair",
+    "do you repair all brands", "what all appliances do you repair",
+]
+say = "We repair washing machines, refrigerators and air conditioners, of all major brands."
+
+[[answers]]
+id = "not_repaired"
+ask = [
+    "do you repair televisions", "can you repair a microwave", "do you repair water purifiers",
+    "do you do TV repair", "is microwave repair there", "do you repair microwaves",
+]
+say = "Sorry, we don't repair televisions, microwaves or water purifiers. We do washing machines, refrigerators and air conditioners."
+
+[[answers]]
+id = "sales"
+ask = [
+    "do you sell new machines", "can I buy a new machine from you", "do you sell used machines",
+    "will you buy my old machine", "do you have second hand machines for sale",
+]
+say = "We only repair machines. We don't sell or buy new or used ones."
 
 [[answers]]
 id = "visit_price"
@@ -36,6 +80,57 @@ ask = [
 say = "A visit costs 350 rupees. We waive it if you go ahead with the repair."
 
 [[answers]]
+id = "repair_price"
+ask = [
+    "how much will the repair cost", "repair total how much", "what is the cost of a repair",
+    "what are the repair charges", "total repair cost how much",
+]
+say = "It depends on the fault and the part. The technician tells you the full price before starting, and you can say no."
+
+[[answers]]
+id = "gas_price"
+machine = "ac"
+ask = [
+    "how much for gas filling", "what is the price of ac gas", "ac gas refill charges",
+    "how much does gas filling cost for the ac", "is the leak test included in gas filling",
+]
+say = "Refilling air conditioner gas costs 2,400 rupees, including the leak test."
+
+[[answers]]
+id = "ac_service_price"
+machine = "ac"
+ask = [
+    "how much is ac service", "what is the price of ac cleaning", "one time ac service cost",
+    "ac servicing charges", "how much to clean the ac",
+]
+say = "A one time air conditioner service, with cleaning, costs 600 rupees."
+
+[[answers]]
+id = "ac_install_price"
+machine = "ac"
+ask = [
+    "how much to install an ac", "ac installation charges", "what do you charge for fitting an ac",
+    "how much to remove an ac", "split ac fitting cost", "ac uninstallation price",
+]
+say = "Fitting a split air conditioner costs 1,500 rupees, and removing one costs 700 rupees. Pipes are extra."
+
+[[answers]]
+id = "yearly_plan"
+ask = [
+    "do you have a yearly plan", "how much is the annual maintenance", "how much is the yearly service plan",
+    "do you have an AMC", "what does the yearly plan cover", "yearly maintenance contract price",
+]
+say = "The yearly service plan costs 1,800 rupees for one machine and covers 2 visits."
+
+[[answers]]
+id = "discount"
+ask = [
+    "can you give a discount", "any offer is there", "can you reduce the price",
+    "is there any offer now", "give me some discount", "can I get a discount",
+]
+say = "Our prices are fixed, but the 350 rupee visit is free if you go ahead with the repair."
+
+[[answers]]
 id = "warranty"
 ask = [
     "what is the warranty on repairs", "do repairs have a warranty", "is there a guarantee on the repair",
@@ -44,6 +139,38 @@ ask = [
     "if the problem comes back after the repair is there a warranty", "what guarantee do you give for the repair",
 ]
 say = "Repairs have a 90 day warranty, on parts and on our work."
+
+[[answers]]
+id = "warranty_claim"
+ask = [
+    "the same fault has come back", "the same fault came back after your repair", "same fault returned what to do",
+    "do I pay if the same fault comes back", "the fault you repaired has come back",
+]
+say = "If the same fault comes back within 90 days, we repair it again without a charge. Please keep your bill."
+
+[[answers]]
+id = "brand_warranty"
+ask = [
+    "my machine is under company warranty", "it is still in the brand warranty", "does the brand warranty end if you repair it",
+    "machine is within manufacturer warranty", "company warranty is still there",
+]
+say = "If your machine is still under the company's warranty, please call the brand first. Our repair may end that warranty."
+
+[[answers]]
+id = "parts_original"
+ask = [
+    "are the spare parts original", "do you use genuine parts", "do you put duplicate parts",
+    "will you show me the old part", "are your parts original",
+]
+say = "We use original spare parts, and we show you the old part."
+
+[[answers]]
+id = "parts_time"
+ask = [
+    "how long do spare parts take", "when will the part arrive", "how many days for a spare part",
+    "how soon do parts arrive", "how many days will the part take",
+]
+say = "Most parts arrive within 3 working days. If we have the part, most repairs are done in the same visit."
 
 [[answers]]
 id = "same_day"
@@ -55,6 +182,62 @@ ask = [
 say = "Visits are usually the same day if they are booked before noon."
 
 [[answers]]
+id = "visit_slots"
+ask = [
+    "what are the visit slots", "which time slots are there", "what time slots do you have",
+    "which slots are available", "can the technician come in the evening", "can the technician come in the morning",
+]
+say = "Visits are in three hour slots: 9 to 12, 12 to 3, and 3 to 6."
+
+[[answers]]
+id = "visit_length"
+ask = [
+    "how many hours will the repair take", "how long does a repair take in hours", "how many hours will the technician be at home",
+    "is the work finished in an hour",
+]
+say = "Most repairs take one to two hours at your home."
+
+[[answers]]
+id = "before_visit"
+ask = [
+    "what should I do before the visit", "should I empty the fridge before the visit", "should an adult be at home when you come",
+    "what should I keep ready for the visit", "should I remove the clothes before the visit",
+]
+say = "Please keep the machine free of food or clothes, and someone aged 18 or over at home."
+
+[[answers]]
+id = "technician_id"
+ask = [
+    "how do I know the technician is genuine", "does the technician carry an identity card", "will the technician show an id card",
+    "how will I identify the technician", "what id does the technician have",
+]
+say = "Every technician carries a Kaveriya identity card. Please ask to see it before you let them in."
+
+[[answers]]
+id = "technician_call"
+ask = [
+    "will the technician call before coming", "does the technician phone before coming", "will he call me before he comes",
+    "will I get a call before he comes", "how long before coming will he call",
+]
+say = "The technician calls you about 30 minutes before coming."
+
+[[answers]]
+id = "move_visit_rule"
+ask = [
+    "can I change the visit to another day", "can I reschedule a visit", "is there a charge to move the visit",
+    "can a visit be postponed", "till when can I move the visit",
+]
+say = "You can move a visit to another day without a charge, up to 2 hours before it."
+
+[[answers]]
+id = "cancel_visit_rule"
+ask = [
+    "can I cancel a visit", "is there a cancellation charge", "what if I cancel the visit",
+    "how much to cancel a visit", "till when can I cancel",
+]
+say = "You can cancel a visit without a charge, up to 2 hours before it. After that it costs 100 rupees."
+
+[[answers]]
 id = "payment"
 ask = [
     "how do I pay", "can I pay by UPI", "do you take cash",
@@ -63,8 +246,57 @@ ask = [
 ]
 say = "Payment is after the work, by UPI, card or cash."
 
+[[answers]]
+id = "bill"
+ask = [
+    "will I get a bill", "do you give a GST bill", "can I get an invoice",
+    "do you send the bill on whatsapp", "how will I get the bill",
+]
+say = "You get a bill on WhatsApp after the work, and a GST bill if you ask the technician."
+
+[[answers]]
+id = "workshop"
+ask = [
+    "will you take the machine to the workshop", "how many days will it be in the workshop", "is there a charge to take it to the workshop",
+    "do you take the machine away", "will you bring the machine back from the workshop",
+]
+say = "Most repairs are done at your home. If one needs our workshop, we take the machine and bring it back within 5 working days, free."
+
+[[answers]]
+id = "address"
+ask = [
+    "where is your workshop", "what is your address", "where are you located",
+    "what is the location of the workshop", "in which place are you located",
+]
+say = "Our workshop is on Lake View Road in Guindy, Chennai. Repairs are at your home, so you don't need to come."
+
+[[answers]]
+id = "old_machine"
+ask = [
+    "my machine is very old is it worth repairing", "is it worth repairing an old machine", "is a ten year old machine worth repairing",
+    "is an old machine worth a repair", "machine is 12 years old is it worth it",
+]
+say = "If the machine is more than 10 years old, the technician will tell you honestly whether a repair is worth it."
+
+[[answers]]
+id = "offices"
+ask = [
+    "do you do repairs for offices and hostels", "do you service hostels", "do you take contracts for hostels",
+    "we have many machines in our hostel", "do you do contracts with hotels and shops",
+]
+say = "We also look after offices, hostels and shops. Someone from our team can call you about a contract."
+
+[[answers]]
+id = "jobs"
+ask = [
+    "are there any jobs", "are you hiring technicians", "how do I apply for a job",
+    "is there a vacancy", "do you have a job for me",
+]
+say = "For a job with us, please ask at our workshop on Lake View Road in Guindy, Chennai, on weekdays."
+
 [[guides]]
 id = "not_draining"
+machine = "washer"
 ask = [
     "my washing machine is not draining", "water is not going out of the washing machine", "washing machine water is stuck",
     "washing machine does not drain", "water is not going out it is just standing there in the washing machine", "water is stuck inside my washing machine",
@@ -73,12 +305,150 @@ ask = [
     "after the wash the water does not go out of the machine",
 ]
 steps = [
-    { say = "Please switch the machine off at the wall. Then check that the drain hose at the back is not bent.", check = "Is it draining now?" },
-    { say = "With the machine still off at the wall, please clean the small filter at the bottom front.", check = "Is it draining now?" },
+    { say = "Let's get that water out. If the switch is dry, please turn the machine off at the wall.", check = "Is it off now?", go_on = true },
+    { say = "Please straighten the drain hose at the back, then switch the machine on.", check = "Is it draining now?" },
+    { say = "Please switch it off at the wall again. If the water is hot, it has to cool first.", check = "Is it off, and is the water cold?", go_on = true },
+    { say = "Please put a towel down at the front, because water will come out.", check = "Is the towel down?", go_on = true },
+    { say = "Clean the small filter at the bottom, and close it tightly. Dry your hands and the floor, then switch the machine on.", check = "Is it draining now?", later = true },
+]
+
+[[guides]]
+id = "washer_no_start"
+machine = "washer"
+ask = [
+    "my washing machine is not starting", "washing machine does not start", "washing machine is not turning on",
+    "the washing machine won't switch on", "nothing happens when I press start on the washing machine", "my washer is not starting",
+    "washing machine start button is not working", "washing machine has no power",
+]
+steps = [
+    { say = "Let's get it started. Please check that the plug and the wall switch are on.", check = "Is it starting now?" },
+    { say = "Please close the door fully, and press start again.", check = "Is it starting now?" },
+    { say = "Please open the water tap, and press start again.", check = "Is it starting now?" },
+]
+
+[[guides]]
+id = "washer_no_water"
+machine = "washer"
+ask = [
+    "no water is coming into the washing machine", "washing machine is not filling", "washing machine is not taking water",
+    "washing machine does not fill with water", "washing machine is not filling with water", "water is not entering the washing machine",
+    "washing machine inlet has no water",
+]
+steps = [
+    { say = "Let's check the water. Please open the machine's tap fully.", check = "Is water coming in now?" },
+    { say = "Please see that the hose from the tap is not bent.", check = "Is water coming in now?" },
+    { say = "Please try another tap at home. If that one is dry too, wait until the water is back.", check = "Is water coming in now?" },
+]
+
+[[guides]]
+id = "washer_shaking"
+machine = "washer"
+ask = [
+    "my washing machine is shaking", "washing machine is making a loud noise", "washing machine is vibrating a lot",
+    "washing machine jumps when spinning", "washing machine makes noise when spinning", "washing machine is shaking when it spins",
+    "big noise is coming from the washing machine", "my washer is noisy",
+]
+steps = [
+    { say = "Please stop the machine, and wait until the drum stops.", check = "Has the drum stopped?", go_on = true },
+    { say = "Spread the clothes evenly, or take some out. Then start the spin again.", check = "Is it steady now?" },
+    { say = "Please stop it once more, and wait until the drum stops.", check = "Has the drum stopped?", go_on = true },
+    { say = "Please look at the four feet of the machine.", check = "Do all four touch the floor?", go_on = true },
+    { say = "Please start the spin again.", check = "Is it steady now?" },
+]
+
+[[guides]]
+id = "washer_leaking"
+machine = "washer"
+ask = [
+    "my washing machine is leaking", "water is leaking from the washing machine", "washing machine is leaking water on the floor",
+    "there is water on the floor from the washing machine", "washing machine has a leak", "my washer is leaking",
+    "water is coming out under the washing machine",
+]
+steps = [
+    { say = "Please look at the wall switch, but don't touch it if it is wet.", check = "Is the switch dry?", go_on = true },
+    { say = "Please turn the machine off at the wall.", check = "Is it off now?", go_on = true },
+    { say = "Please close the water tap.", check = "Is the tap closed?", go_on = true },
+    { say = "Please see that the hose is tight at the tap.", check = "Has the leak stopped?" },
+    { say = "For the next wash, open the tap and use less detergent. If it leaks again, stop using the machine and call us.", check = "Has the leak stopped?", later = true },
+]
+
+[[guides]]
+id = "washer_smell"
+machine = "washer"
+ask = [
+    "my washing machine smells bad", "bad smell is coming from the washing machine", "clothes smell after washing",
+    "clothes are not clean after washing", "washing machine is stinking", "washing machine has a bad smell",
+    "clothes are coming out dirty from the washing machine",
+]
+steps = [
+    { say = "Let's freshen it. Please wipe the rubber of the door with a cloth.", check = "Is it wiped now?", go_on = true },
+    { say = "Please take all the clothes out of the machine.", check = "Is it empty now?", go_on = true },
+    { say = "Run it once with hot water and no clothes. After that, leave the door open after every wash.", check = "Is it better now?", later = true },
+]
+
+[[guides]]
+id = "fridge_not_cooling"
+machine = "fridge"
+ask = [
+    "my fridge is not cooling", "refrigerator is not cooling", "fridge is not cold",
+    "the fridge has stopped cooling", "food is getting spoiled in the fridge", "my refrigerator is not getting cold",
+    "there is no cooling in the fridge", "fridge is on but it is not cooling",
+]
+steps = [
+    { say = "A warm fridge is a worry, so let's check. Please see that the plug is firmly in.", check = "Is it firm?", go_on = true },
+    { say = "Please open the door, and look at the light inside.", check = "Is the light on?", go_on = true },
+    { say = "Please set the temperature to the middle.", check = "Is it set now?", go_on = true },
+    { say = "Now keep the door closed for two hours, and put in no hot food. If it is still warm then, call us again.", check = "Is it cooling now?", later = true },
+]
+
+[[guides]]
+id = "fridge_ice"
+machine = "fridge"
+ask = [
+    "too much ice in the fridge", "ice is building up in the freezer", "my freezer is full of ice",
+    "ice is forming in the fridge", "fridge has too much ice", "there is a lot of ice in the freezer",
+    "freezer is getting ice again and again",
+]
+steps = [
+    { say = "Please see that the door closes fully, with nothing in the way.", check = "Does it close fully?", go_on = true },
+    { say = "Please take everything out of the freezer.", check = "Is it empty now?", go_on = true },
+    { say = "Please switch the fridge off at the wall.", check = "Is it off now?", go_on = true },
+    { say = "Leave the door open till the ice melts. Use no knife or anything sharp. Then dry the floor, and switch it on.", check = "Is the ice gone?", later = true },
+]
+
+[[guides]]
+id = "fridge_noise"
+machine = "fridge"
+ask = [
+    "there is noise from my fridge", "refrigerator is noisy", "loud sound is coming from the fridge",
+    "fridge sound is very loud", "fridge is very noisy", "there is a rattling noise from the fridge",
+    "my refrigerator has become noisy",
+]
+steps = [
+    { say = "Let's quieten it. Please see that the fridge stands level and does not rock.", check = "Is it quieter now?" },
+    { say = "Please see that it stands a hand's width from the wall.", check = "Is it quieter now?" },
+    { say = "Please move apart any bottles or trays that touch and rattle.", check = "Is it quieter now?" },
+]
+
+[[guides]]
+id = "fridge_water"
+machine = "fridge"
+ask = [
+    "water is leaking from the fridge", "there is water under the fridge", "water is collecting inside the fridge",
+    "my refrigerator is leaking water", "fridge is leaking", "water is coming from the bottom of the fridge",
+    "there is water inside my refrigerator",
+]
+steps = [
+    { say = "Please see that the door closes fully, with nothing in the way.", check = "Does it close fully?", go_on = true },
+    { say = "If the switch is dry, please turn the fridge off at the wall.", check = "Is it off now?", go_on = true },
+    { say = "Please wipe up the water, inside and on the floor.", check = "Is it dry now?", go_on = true },
+    { say = "Please look at the small drain hole at the back inside.", check = "Is it free, with nothing blocking it?", go_on = true },
+    { say = "With dry hands, switch the fridge on again, and look for water later today. If it comes back, call us again.", check = "Is it staying dry?", later = true },
 ]
 
 [[guides]]
 id = "not_cooling"
+machine = "ac"
 ask = [
     "my air conditioner is not cooling", "my ac is not cooling", "the ac is blowing warm air",
     "the air conditioner is not giving cold air", "ac is on but there is no cooling", "ac is running but the room is not getting cold",
@@ -87,6 +457,51 @@ ask = [
     "there is no cold air from the ac",
 ]
 steps = [
-    { say = "Please set it to cool mode at 24 degrees, and wait five minutes.", check = "Is it cooling now?" },
-    { say = "Please switch it off, clean the front filter, and switch it on again.", check = "Is it cooling now?" },
+    { say = "Let's check the cooling. Please set the AC to cool mode at 24 degrees, and wait five minutes.", check = "Is it cooling now?" },
+    { say = "Please look at the front filter of the indoor unit. Don't climb on anything.", check = "Can you reach it from the floor?", go_on = true },
+    { say = "Please switch the AC off at the wall.", check = "Is it off now?", go_on = true },
+    { say = "Clean the filter, and let it dry fully. Then put it back, and switch the AC on.", check = "Is it cooling now?", later = true },
+]
+
+[[guides]]
+id = "ac_no_start"
+machine = "ac"
+ask = [
+    "my ac is not turning on", "the ac does not switch on", "air conditioner is not starting",
+    "ac remote is not working", "my ac is not starting", "the ac won't start",
+    "ac has no power", "my air conditioner does not turn on",
+]
+steps = [
+    { say = "Let's get the AC on. Please put new batteries in the remote.", check = "Is it switching on now?" },
+    { say = "Please check that the wall switch is on.", check = "Is it switching on now?" },
+    { say = "Please switch it off at the wall, wait five minutes, and switch it on again.", check = "Is it switching on now?" },
+]
+
+[[guides]]
+id = "ac_water"
+machine = "ac"
+ask = [
+    "water is dripping from the ac", "ac is leaking water", "water is falling from the ac",
+    "water is coming from the indoor unit of the ac", "my ac is dripping", "my air conditioner is leaking water",
+    "the ac is leaking on the bed",
+]
+steps = [
+    { say = "Switch the AC off for one hour, so that any ice melts. Then switch it on. If it still drips, leave it off and call us.", check = "Has it stopped dripping?", later = true },
+    { say = "Please look at the front filter of the indoor unit. Don't climb on anything.", check = "Can you reach it from the floor?", go_on = true },
+    { say = "Please switch the AC off at the wall.", check = "Is it off now?", go_on = true },
+    { say = "Clean the filter, let it dry fully, and put it back. Then switch the AC on. If it still drips, leave it off and call us.", check = "Has it stopped dripping?", later = true },
+]
+
+[[guides]]
+id = "ac_smell"
+machine = "ac"
+ask = [
+    "bad smell is coming from the ac", "my ac smells bad", "ac is giving a bad smell",
+    "there is a smell when I switch on the ac", "air conditioner smells", "ac has a dirty smell",
+    "smell is coming from the air conditioner",
+]
+steps = [
+    { say = "Please look at the front filter of the indoor unit. Don't climb on anything.", check = "Can you reach it from the floor?", go_on = true },
+    { say = "Please switch the AC off at the wall.", check = "Is it off now?", go_on = true },
+    { say = "Clean the filter, let it dry, and put it back. Then open the windows, and run the AC on fan mode for 30 minutes.", check = "Has the smell gone?", later = true },
 ]
