@@ -35,6 +35,7 @@ AUDIO, OUT = ROOT / "bench/audio/numbers", ROOT / "bench/out/numbers"
 REPORT = ROOT / "docs/evidence/p1.3-spoken-numbers.md"
 CONDITIONS = ("phone", "phone_noise")
 YES, NO = "Yes, that's right.", "No, that's wrong."
+ITS_KIND = {"order": "No, it's my order number.", "phone": "No, it's my phone number."}  # when the read-back names the wrong kind
 FRAME = 640  # 20 ms of 16-bit audio at 16 kHz
 
 
@@ -161,12 +162,17 @@ async def dialogue(ear, kind, truth, voice, cond, sounds, noise, seed, first, mi
     c = Capture(found[0][0], Format(), keypad=True, guessed=guessed(found[0][0], heard))
     say = c.start(found[0][1])
     while c.step in (Step.CONFIRM, Step.RETRY):
-        row["steps"][-1]["then"] = say.value + (f" {c.number}" if say is Say.CHECK else "")
+        named = c.kind.value if say is Say.CHECK and c.guessed else ""  # the product names a kind only when it guessed it
+        row["steps"][-1]["then"] = say.value + (f" {named}".rstrip() + f" {c.number}" if say is Say.CHECK else "")
         if c.step is Step.RETRY:
             heard, damaged = await turn(slowly(sounds, voice, truth, rng), "retry")
         else:
             fine = c.number == truth or rng.random() < misses
-            heard, damaged = await turn(sounds[voice, YES if fine else NO], "yes" if fine else "no")
+            if fine and c.number == truth and named and named != kind.value:
+                row["kind_corrections"] = row.get("kind_corrections", 0) + 1
+                heard, damaged = await turn(sounds[voice, ITS_KIND[kind.value]], "wrong kind")
+            else:
+                heard, damaged = await turn(sounds[voice, YES if fine else NO], "yes" if fine else "no")
         say = c.turn(heard, damaged)
     row["steps"][-1]["then"] = c.step.name.lower()
     if c.step is Step.DONE:
@@ -187,7 +193,7 @@ async def run(seed, per_kind, stt, workers, misses, name):
     noise = sf.read(SRC / "noise/STRAFFIC/ch01.wav", dtype="float32")[0]
     numbers = truths(seed, per_kind)
     jobs = [(kind, n, SAY[i % 3], cond, first_words(kind, n, i), seed * 100000 + i) for i, (kind, n) in enumerate(numbers) for cond in CONDITIONS]
-    sounds = say_all([(j[2], j[4]) for j in jobs] + [(v, t) for v in SAY for t in [*DIGITS, YES, NO]])
+    sounds = say_all([(j[2], j[4]) for j in jobs] + [(v, t) for v in SAY for t in [*DIGITS, YES, NO, *ITS_KIND.values()]])
     OUT.mkdir(parents=True, exist_ok=True)
     path, queue = OUT / f"{name}.jsonl", list(enumerate(jobs))
     with open(path, "w") as f:
@@ -350,7 +356,8 @@ def causes(rows):
         if not passed(r):
             count["a wrong number was confirmed" if r["by"] == "voice" else "went to the keypad after two misses" if r["after"] == "keypad" else
                   "capture never started" if r["after"] == "not captured" else "gave up"] += 1
-    return ", ".join(f"{k}: {n}" for k, n in sorted(count.items(), key=lambda x: -x[1])) or "none"
+    told = sum("kind_corrections" in r for r in rows)
+    return (", ".join(f"{k}: {n}" for k, n in sorted(count.items(), key=lambda x: -x[1])) or "none") + f". Callers who had to correct the kind: {told}"
 
 
 WHY = {

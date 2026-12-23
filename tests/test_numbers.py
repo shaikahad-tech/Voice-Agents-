@@ -399,3 +399,11 @@ def test_a_yes_can_be_taken_back():
         assert TAKES_BACK.match(said), said
     for said in ("no", "wait", "no thank you", "no I don't have it", "no that's all", "no my phone number is 98450 12345", "that's right"):
         assert not TAKES_BACK.match(said), said
+
+
+def test_an_order_id_heard_as_one_word():
+    """Kaggle, seed 584027, row 188: confirmed with the right digits, but as a phone number."""
+    text = "The Oderid is eight four nine four zero four six five six three"
+    ((kind, h),) = wanted(text)
+    assert kind is Kind.ORDER and h.digits == "8494046563" and not guessed(kind, text)
+    assert wanted("I paid for it, call me on 98450 12345")[0][0] is Kind.PHONE

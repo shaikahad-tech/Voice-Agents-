@@ -12,3 +12,4 @@ bench/out/
 .DS_Store
 /data/
 .cursor/
+tests/calls/transcripts*.md

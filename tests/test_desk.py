@@ -559,7 +559,7 @@ def test_no_number_still_saves_what_was_agreed_and_says_so(broadband, said):
     ("call me back please", PHONE, "the first one", "yes tell me the price of a sofa"), ("call me back please", PHONE, "the first one", "ya I heard you"),
     ("call me back please", PHONE, "the first one", "ya, I heard you"), ("call me back please", PHONE, "the first one", "okay"),
     *((("the router is broken, please send someone"), "yes please", said) for said in (
-        "I don't have time for that, forget it", "no number, cancel it", "Cancel the ticket", "please cancel", "I changed my mind")),
+        "I don't have time for that, forget it", "no number, cancel it", "Cancel the ticket", "please cancel", "I changed my mind", "let it be", "rehne do", "I will do it later myself")),
     *((("the router is broken, please send someone"), PHONE, said) for said in (
         "I will raise it myself", "did you raise it already", "they make it difficult", "I want to file it in consumer court")),
     ("call me back please", PHONE, "the first one", "just do something"), ("call me back please", PHONE, "forget it"),
@@ -608,6 +608,10 @@ def test_an_offer_from_the_llm_needs_a_yes_to_the_ticket(broadband):
     talk(d, "the router is broken since morning")
     d.check("Would you like a ticket raised, so our team can follow up?")
     assert names(talk(d, "yes please", PHONE)) == ["ticket_phone", "ticket_done"]
+
+
+def test_having_tried_it_oneself_is_no_refusal(broadband):
+    assert flow(broadband, "please send someone, the router is broken", "I checked it myself, still not working")[0][-1] != "write_dropped"
 
 
 def test_a_request_alone_is_asked_about_again_once_the_number_is_known(broadband):
@@ -689,7 +693,8 @@ def test_a_new_complaint_with_an_order_number_is_not_an_old_ticket(broadband):
     ("Yes, call me. Before Thursday I want it, guests are coming.", True), ("Yes, I am saying yes.", True), ("Yes please, Saturday after four.", True), ("haan yes both", True),
     ("Yes, and tell them to come today itself.", True), ("yes yes please send him", True),
     ("yes but first tell me the price", False), ("yes?", False), ("yes no wait", False), ("yes if it is free", False), ("yes I don't want it", False), ("okay", False),
-    ("yes maybe later", False), ("what yes", False)])
+    ("yes maybe later", False), ("what yes", False),
+    ("yes, tell them I will come myself", False), ("go", False), ("please go", False)])
 def test_a_yes_with_more_behind_it(said, yes):
     assert clear_yes(said) is yes
 

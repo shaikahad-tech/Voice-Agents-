@@ -127,7 +127,7 @@ class Format:
 
 DATE = re.compile(r"(?:0?[1-9]|[12]\d|3[01])(?:0?[1-9]|1[0-2])(?:19|20)\d\d")  # 15 12 2025, said or written without a word between
 NAMES_NUMBER = re.compile(
-    r"\b(?:order|\w{0,2}odd?[eo]r|booking|ticket|invoice|complaint|customer|consumer|account|reference|docket|registration|phone|mobile|contact)(?: id| no| number| num)\b", re.I)
+    r"\b(?:order|\w{0,2}odd?[eo]r|booking|ticket|invoice|complaint|customer|consumer|account|reference|docket|registration|phone|mobile|contact)(?: ?id| no| number| num)\b", re.I)
 
 
 CALL_ME_ON = re.compile(r"\b(?:call|reach|contact) me (?:on|at)\b", re.I)

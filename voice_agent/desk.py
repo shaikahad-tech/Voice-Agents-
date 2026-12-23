@@ -86,14 +86,14 @@ OLD_TICKET = re.compile(  # one that exists: "I have a complaint" is a new one
     r"|\b(?:raised|registered|gave|made) (?:a |one |the )?(?:ticket|complaint) (?:already|yesterday|last|before|earlier)\b", re.I)
 NAMES_ORDER = re.compile(r"\border (?:number|no|id)\b", re.I)
 REFUSAL = re.compile(  # said to a question about saving something
-    r"\b(?:(?:cancel|forget|leave|drop|skip) (?:it|that|this|about|(?:the|this|that|my) (?:ticket|request|callback|call|complaint))|please cancel|cancel\W*$|changed? my mind|never ?mind|no need|not needed|nothing(?! (?:has|have|had|came|come|is|was|works?|happened|arrived|reached)\b)|(?:don't|do not|dont) (?:want|need|bother|save|raise|send|call)|not interested|stop)\b", re.I)
+    r"\b(?:(?:cancel|forget|leave|drop|skip) (?:it|that|this|about|(?:the|this|that|my) (?:ticket|request|callback|call|complaint))|please cancel|cancel\W*$|changed? my mind|never ?mind|let it be|rehne do|rahne do|\b(?:do|call|raise|fix|file|check|handle|manage) (?:it |that |again |back )?(?:later )?myself|no need|not needed|nothing(?! (?:has|have|had|came|come|is|was|works?|happened|arrived|reached)\b)|(?:don't|do not|dont) (?:want|need|bother|save|raise|send|call)|not interested|stop)\b", re.I)
 NO_PHONE = re.compile(
     r"\b(?:(?:don't|do not|dont) (?:have|know|remember)|won't give|will not give|not (?:going to )?giv(?:e|ing)|can't give|cannot give)\b.*\b(?:number|phone|mobile|it|one|that)\b"
     r"|\b(?:number|phone)\b.*\b(?:don't|do not|dont) (?:have|know|remember)\b|\bno (?:phone|mobile|number)\b|\bwithout (?:a |the |my )?number\b", re.I)
 YES_LEAD = re.compile(
     r"^\W*(?:(?:ok|okay|arre|oh|uh|um)\W+)*(?:yes|yeah|yep|yup|ya|haan|han|sure)\b(?:\W+(?:yes|yeah|haan|please|sir|madam|sure|okay|ok)\b)*", re.I)
 ELSEWHERE = re.compile(  # beside a yes: they mean something else, or take it back
-    r"\b(?:tell(?! (?:them|him|your|that))|show|explain|heard|hear|know|understand|understood|price|cost|rate|check|see|cancel|close|leave|forget|drop|wrong|different|instead|listening|got it|status|(?<!call )me)\b", re.I)
+    r"\b(?:tell(?! (?:them|him|your|that))|show|explain|heard|hear|know|understand|understood|price|cost|rate|check|see|cancel|close|leave|forget|drop|wrong|different|instead|listening|got it|status|myself|(?<!call )me)\b", re.I)
 WHEN = {*"monday tuesday wednesday thursday friday saturday sunday morning afternoon evening night noon today tomorrow after before at by around only o'clock oclock am pm "
         "one two three four five six seven eight nine ten eleven twelve".split()}  # "yes please Saturday after four"
 PROBLEM = re.compile(  # they told of something that is wrong, and did not only ask a question
@@ -174,7 +174,7 @@ HOUR = "twelve one two three four five six seven eight nine ten eleven".split()
 def clear_yes(said: str) -> bool:
     """The only thing that may save something: a yes to the question, with nothing beside it but details (decision 77)."""
     words = re.findall(r"[a-z']+", said.lower())
-    if not words or "?" in said or REFUSAL.search(said) or DECLINES.search(said) or set(words) <= NOT_YET:
+    if not words or "?" in said or REFUSAL.search(said) or DECLINES.search(said) or set(words) <= NOT_YET | {"go"}:
         return False
     if answer(said) is True:
         return True
@@ -509,7 +509,7 @@ class Desk:
             self._hinted = self._hinted or "person"
         # What the caller claimed is no source: "my friend said I get 50 percent off". It may only be repeated as theirs.
         passed = r"\byou(?:'ve| have) (?:already )?(?:waited|been waiting|been without)\b|\b(?:is|was) (?:such )?a (?:very )?long (?:time|wait)\b"  # only time already gone
-        waited = re.search(passed, said, re.I) and not re.search(r"\b(?:will|'ll|take|takes|taking|within|need|only|usually)\b", said, re.I)
+        waited = re.search(passed, said, re.I) and not re.search(r"\b(?:will|'ll|take|takes|taking|within|needs?|comes?|arrives?|only|usually)\b", said, re.I)
         theirs = self._sources[-12:] if waited or re.search(r"\byou (?:said|say|told|mentioned|asked)\b", said, re.I) else ()
         return "not_known" if invented(said, *self.passages, *theirs, self._facts) else None
 
@@ -908,11 +908,10 @@ class Desk:
         return self._offer_windows()
 
     def _new_write(self, what):
-        unsure, self._unsure_write = self._unsure_write, None
+        unsure, self._unsure_write, self._agreed = self._unsure_write, None, False
         if unsure and unsure[0] == what:
             self._pending = unsure
             return
-        self._agreed = False
         self._writes += 1
         self._pending = (what, f"{self._id}:{what}:{self._writes}")
 

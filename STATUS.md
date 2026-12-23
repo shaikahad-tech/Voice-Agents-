@@ -30,13 +30,14 @@ Built ahead of phase 2 at the user's request not to wait. SIMULATED unless marke
 Everything is on `main`. **Not ready for real callers.**
 
 - Acceptor, second review by reading: P0.2 and P1.1 ACCEPT. P0.3, P1.2 and P1.3 ACCEPT ON CONDITION. Phases 2 to 6 are not reviewed by the Acceptor.
+- Number gate, seed 584027, on Kaggle, commit 70ef090: NOT PASSED. 194, 193, 193 and 195 of 200, no wrong number confirmed, no turn lost, but one order number was stored as a phone number. Fixed since. The final code needs seed 317905.
 - Number gate, seed 731904, on Kaggle: NOT PASSED. All four groups were above 95% with no wrong confirmation, but 1 of 1,796 turns was lost on the slow machine. It also exposed a bug, now fixed (decision 69), so a new seed is needed. Seed 584027 is running on Kaggle on commit 70ef090: at least 192 of 200 in each group, at most 4 lost turns. Kaggle and the Mac matched on the 360 clips.
 - Still needed for phase 1: that gate run, the Acceptor's view of the 3 real-speech calls (numbers and OTP right in all 3; one caller was cut off in a pause after a misheard clip), and latency of the default engines over 5 calls and 100 turns, timed from outside. The Acceptor found `docs/evidence/p1.2-latency.md` too small.
 - Sarvam AI can do the speech (decision 67). The local engines stay the default.
 - Red Team, first attack on phases 3 to 6: 1 critical and 7 high findings, fixed (decision 62). Second attack, on 3823936: no critical, 6 high and 6 medium. The 6 high ones are fixed for every example it gave (decisions 71 to 73), not attacked again.
 - Phase 2: interruptions, silence, "hold on" and "say that again" work with stand-in speech. Preparing replies early is not built, so SPEC 8's latency is still missed.
 - Phone and WhatsApp have met only stand-ins. Live transfer is not built.
-- Full suite, 2026-12-23: all 1,038 tests passed on the code of decisions 70 to 78.
+- Full suite, 2026-12-23: all 1,046 tests passed on the code of decisions 70 to 78 and the fixes after them.
 - Call quality (SIMULATED, a subagent plays and scores callers, LLM turns played): the need of the same 18 callers was met in 6 at first and in 13 after three rounds; none is left with nothing (3 before). The Acceptor accepts the new call flow. Still open for it: three LIVE runs of every safety scenario with system.v9 (v5 stays the default), the number gate on the final code (seed 317905), and the three spoken calls with new values.
 - Latency, default local engines, stand-in LLM at 0.3 s, commit 4f3d23f, 5 calls one at a time, 100 answers, timed from outside: p50 1.00 s, p95 1.20 s, longest 1.77 s, none over 2 s. Small tests ran on the same Mac during part of it.
 - With callers who miss 5% of wrong read-backs, seed 219403 failed in 3 of 4 cells and seed 268815 in 2 of 4 (order numbers only). These runs are a reported risk, not the gate.
