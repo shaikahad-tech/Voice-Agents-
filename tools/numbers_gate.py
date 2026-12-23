@@ -150,7 +150,7 @@ async def dialogue(ear, kind, truth, voice, cond, sounds, noise, seed, first, mi
 
     async def turn(x, what):
         text, gap = await ear.hear(line(x), capturing=what != "first")
-        heard = redact(text or "")
+        heard = redact(text or "", asked=what != "first")
         row["steps"].append({"said": what, "heard": heard, "damaged": text is None or gap})
         return heard, text is None or gap
 

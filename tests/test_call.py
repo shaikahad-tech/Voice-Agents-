@@ -374,6 +374,21 @@ def test_a_digit_too_short_for_voice_detection_does_not_end_the_number(tmp_path)
     serve(tmp_path, t, ["my order number is 4577", ["4 5 7 7", "4 5 7 7 1", "4 5 7 7 1 2"]])
 
 
+def test_a_pause_inside_a_number_does_not_end_it(tmp_path):
+    """The Acceptor's case: 0.95 s between two halves of a number that is being given for the first time."""
+    import numpy as np
+
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            assert await c.ask(np.concatenate([SPEECH, np.zeros(int(0.95 * 48000), "float32"), SPEECH])) > 0
+            await c.quiet()
+        rows = await rig.records("fixed_line")
+        assert len(rows) == 1 and rows[0]["caller"].endswith("seven seven one two") and "four five seven" in rows[0]["agent"]
+
+    serve(tmp_path, t, [["my order number is four five", "my order number is four five seven seven one two"]])
+
+
 def test_a_lost_word_beside_the_number_never_confirms_it(tmp_path):
     from voice_agent.speech.pool import TurnText
 

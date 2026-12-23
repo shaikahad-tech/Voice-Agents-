@@ -317,12 +317,21 @@ class Call:
         """Wait for the rest of a number that is being said slowly, then read the stream a last time (decision 34)."""
         limit, turn, pause, words_at = now() + DIGITS_S, self._stt.turn, DIGIT_PAUSE_S, 0.0
         while True:
-            while self.phase is Phase.LISTENING and now() < limit and (self.caller_speaking or now() - max(self.speech_ended_at, words_at) < pause):
+            # The gate is held up by this wait and sees no new speech, so ask the ear, which does.
+            while self.phase is Phase.LISTENING and now() < limit and (
+                    self._stt.hears_speech or now() - max(self.speech_ended_at, self._stt.ended_at, words_at) < pause):
                 await asyncio.sleep(0.02)
             before = turn.text
             await self._stt.read(final=True)
             grew = turn.text is not None and turn.text != before
-            if not self._capture or self._whole_number(turn.text) or now() >= limit or self.phase is not Phase.LISTENING:
+            if now() >= limit or self.phase is not Phase.LISTENING:
+                return
+            if not self._capture:  # the number is still being given for the first time: wait again as long as digits keep coming
+                if not grew or not find(turn.text) or self._whole_number(turn.text):
+                    return
+                words_at = now()
+                continue
+            if self._whole_number(turn.text):
                 return
             if not grew:
                 if pause == MISSING_PAUSE_S or not self._too_short(turn.text):
@@ -344,6 +353,8 @@ class Call:
     def _whole_number(self, text) -> bool:
         """The text already holds a number of exactly the expected length, so there is nothing more to wait for."""
         low, high = self.business.order_digits
+        if not self._capture:  # it is not known yet which kind it will be
+            return bool(text) and low == high and any(len(h.digits) == low for h in find(text) if low != 10)
         kind = self._capture.kind
         return bool(text) and (kind is Kind.PHONE or low == high) and any(Format(low, high).clean(kind, h.digits) for h in find(text))
 
@@ -362,6 +373,7 @@ class Call:
             self._finishing = True
             await self._finish_number()  # adds to this same turn, even if a filler has started and the next turn with it
             self._finishing = False
+            self.speech_ended_at = max(self.speech_ended_at, self._stt.ended_at)  # for the records and the filler
         text, gap = turn.text, turn.gap
         # Pipecat's own copy of a turn holds only markers. There can be two, if the caller went on during the wait.
         context.set_messages([m for m in context.get_messages() if _lasting(m)])
@@ -370,7 +382,9 @@ class Call:
             return False  # not our turn to listen, or left over from pauses inside a turn that has already been answered
         self.mark("turn")
         self._turns += 1
-        self.heard = redact(" ".join((text or "").split()))
+        # Bare digits are an answer only if we had just asked for a number.
+        asked = self._capture is not None or self._desk is not None and self._desk.wants is not None
+        self.heard = redact(" ".join((text or "").split()), asked=asked)
         if self._capture:
             self._empties = 0
             complete = self._capture.step is Step.RETRY and self._whole_number(text)
@@ -387,8 +401,10 @@ class Call:
                 self.say("say_again")
             return False
         self._empties = 0
-        if "secret_offered" in self.script.lines and (offers_secret(self.heard) or REMOVED in self.heard and not found):
+        if "secret_offered" in self.script.lines and offers_secret(self.heard):
             return self._reply_with("secret_offered")
+        if "secret_offered" in self.script.lines and REMOVED in self.heard and not found:
+            return self._reply_with("which_number" if "which_number" in self.script.lines else "secret_offered")
         if self._desk and DANGER.search(self.heard) and not SAFE.search(self.heard):
             return await self._ask_desk()
         if "recording_answer" in self.script.lines and not found and asks_recording(self.heard):
@@ -456,7 +472,7 @@ class Call:
 
     async def _speakable(self, text, _type):
         """The last look at each piece of an LLM reply. A made-up figure or a false claim ends the reply, and code says something true."""
-        text = redact(text)
+        text = redact(text, asked=True)
         if self._stopped:
             return ""
         if self._desk and self.phase is Phase.REPLYING and (instead := self._desk.check(text)):
@@ -790,7 +806,7 @@ class Call:
                       ("total", self.speech_ended_at, m.get("playing"))]
             ms = {n: round((b - a) * 1000, 1) for n, a, b in points if a is not None and b is not None}
             ms["speech_wait"] = round(m.get("tts_wait", 0.0) * 1000, 1)
-        t = Turn(self.id, self.business.id, self.channel, self._turns, kind, caller=self.heard, agent=redact(" ".join(self.said)), ms=ms,
+        t = Turn(self.id, self.business.id, self.channel, self._turns, kind, caller=self.heard, agent=redact(" ".join(self.said), asked=True), ms=ms,
                  prompt=f"system.{self.settings.prompt_version}", simulated=self.settings.llm == "fake", errors=list(self.errors))
         if self._llm_started:
             t.model = self.settings.llm_model

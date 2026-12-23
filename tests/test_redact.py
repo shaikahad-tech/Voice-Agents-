@@ -126,3 +126,26 @@ def test_only_the_secret_goes():
     assert redact("Aadhaar 2345 6789 0123, phone 98450 12345") == "Aadhaar [removed], phone 98450 12345"
     assert redact("OTP is 482913 rupees 500").startswith("OTP is [removed]")
     assert redact(redact("my PIN is 4521")) == "my PIN is [removed]"
+
+
+@pytest.mark.parametrize("text", [  # what the real engine made of an OTP or PIN, in three voices (decision 59)
+    "I got an OT eight is four eight two nine one three", "I got an OTC it is four eight two nine one three", "Its four eight two nine one three dot fee",
+    "It's four eight two nine one three Dotp", "My ATM fin is four eight two nine", "My OTV is four eight two nine one three",
+    "My audifi is four eight two nine one three", "Myphen is four eight two nine", "Lysin is four eight two nine", "Myupersin is four eight two nine one three",
+    "ODP four eight two nine one three", "Audifi number is four eight two nine one three", "Dotpi received is four eight two nine one three",
+    "Dotp for my order is four eight two nine one three", "The codai received as four eight two nine one three",
+    "They sent May four eight two nine one three", "The method four eight two nine one three",
+])
+def test_digits_nobody_named_are_removed(text):
+    out = redact(text)
+    assert "[removed]" in out and "two nine" not in out
+    assert "two nine" in redact(text, asked=True) or "order" in text or "ATM" in text
+
+
+@pytest.mark.parametrize("text", [
+    "my order number is four eight two nine one three", "The Odoid is four seven four five", "It is odd a number double nine seven nine",
+    "four eight two nine one three", "it's four eight two nine one three", "four eight two nine one three is my order number",
+    "the model number is seven three five one", "you can call me on nine eight four five zero one two three", "I waited three four days",
+])
+def test_digits_that_were_named_stay(text):
+    assert redact(text) == text

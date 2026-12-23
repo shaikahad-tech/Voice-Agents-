@@ -157,9 +157,9 @@ OTHER_ID = re.compile(  # spelled out too, but never an order number
     r"|warranty|policy|gst|pan|licen[cs]e|passport)\b|\bcall$", re.I)
 
 
-def _spelled(piece: str) -> int:
+def spelled(piece: str) -> int:
     """How many digits were said one at a time. People spell out an ID that way, but not a price, a year or a flat number."""
-    words = _words(piece)
+    words = words_in(piece)
     alone = [w in UNITS or w in SOUNDS_LIKE or len(w) == 1 and w.isdigit() for w in words]
     return sum(ok * REPEAT.get(before, 1) for ok, before in zip(alone, ["", *words], strict=False))
 
@@ -192,12 +192,12 @@ def wanted(text: str, damaged=False) -> list[tuple[Kind, Heard | None]]:
         if out and out[-1][1] and unnamed and len(h.digits) >= 3 and len(text[out[-1][1].end : h.start].split()) <= 5:
             out[-1] = (out[-1][0], None)  # more of the same number, heard apart
             continue
-        alone = set(_words(text[: h.start] + " " + after)) <= WITH_NUMBER
-        spelled = _spelled(text[h.start : h.end])
-        if alone and spelled == 3:  # "zero nine seven" as a whole answer: most of a longer number was missed
+        alone = set(words_in(text[: h.start] + " " + after)) <= WITH_NUMBER
+        apart = spelled(text[h.start : h.end])
+        if alone and apart == 3:  # "zero nine seven" as a whole answer: most of a longer number was missed
             out.append((Kind.ORDER, None))
             continue
-        spelled_id = spelled >= 4 and not OTHER_ID.search(near)
+        spelled_id = apart >= 4 and not OTHER_ID.search(near)
         if not (named or order or looks_phone or alone or spelled_id) or not named and len(h.digits) < 4 and not (h.damaged and order):
             continue
         # "call me about my order on 98450 12345": the order is only mentioned, and the number is a phone number.
@@ -219,7 +219,7 @@ def answer(text: str) -> bool | None:
     """Yes, no, or None when it is not clear. A doubtful yes is not a yes."""
     if NO.search(text):
         return False
-    return True if YES & set(_words(text)) and _agrees(text) else None
+    return True if YES & set(words_in(text)) and _agrees(text) else None
 
 
 IS_MY_PHONE = re.compile(r"\W*(?:is|that's|that is) my (?:phone|mobile|contact|whats ?app)", re.I)
@@ -229,7 +229,7 @@ WITH_NUMBER = FILLER | {  # words that may stand beside a number given as a bare
 
 def _agrees(text: str) -> bool:
     """Nothing but agreement, or nothing at all beside the number itself."""
-    words = _words(text)
+    words = words_in(text)
     asks = "?" in text or words[:1] in (["is"], ["was"])  # "is that right?" is a question back
     if "correct" in words and not YES & set(words) - {"correct"}:  # alone it can be a request: "correct that please"
         if not re.fullmatch(r"\W*(?:(?:that's|thats|that is|it's|it is|this is|(?:the |my )?number is)\W+)?(?:absolutely )?correct(?:\W+(?:sir|madam|ma'am|thank you|thanks))*\W*",
@@ -238,7 +238,7 @@ def _agrees(text: str) -> bool:
     return set(words) <= WITH_YES and not asks and not re.search(r"\bcorrect (?:it|this|that|the|my|number)\b", text, re.I)
 
 
-def _words(text):
+def words_in(text):
     return [w.lower() for w in re.findall(r"[\w']+", text.replace("’", "'"))]
 
 

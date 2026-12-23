@@ -1,6 +1,7 @@
 """Pipecat speech services over the shared worker pool. They hold no model and know no engine."""
 
 import re
+import time
 from collections.abc import AsyncGenerator, AsyncIterator
 
 from pipecat.frames.frames import (
@@ -33,6 +34,12 @@ class PoolSTT(STTService):
     def __init__(self, stream: SttStream, on_text):
         super().__init__(ttfs_p99_latency=FINISH_S, settings=STTSettings(model="pool", language=None))
         self._stream, self._on_text, self._deaf, self.turn = stream, on_text, False, TurnText()
+        self.ended_at = 0.0  # when the caller last fell quiet
+
+    @property
+    def hears_speech(self) -> bool:
+        """True while the caller is speaking. Unlike the call's own copy, it stays right while the call waits for the rest of a number."""
+        return self._user_speaking
 
     def next_turn(self):
         self._stream.next_turn()
@@ -64,6 +71,7 @@ class PoolSTT(STTService):
 
     async def _handle_vad_user_stopped_speaking(self, frame: VADUserStoppedSpeakingFrame):
         await super()._handle_vad_user_stopped_speaking(frame)
+        self.ended_at = time.monotonic() - frame.stop_secs
         if not self._deaf:
             self.create_task(self._read(), "stt-read")  # audio keeps flowing while the last chunk is flushed
 
