@@ -336,6 +336,20 @@ def test_a_digit_too_short_for_voice_detection_does_not_end_the_number(tmp_path)
     serve(tmp_path, t, ["my order number is 4577", ["4 5 7 7", "4 5 7 7 1", "4 5 7 7 1 2"]])
 
 
+def test_a_complete_number_is_not_thrown_away_over_a_blip(tmp_path):
+    from types import SimpleNamespace
+
+    from voice_agent.call import Call
+    from voice_agent.numbers import Capture, Format, Kind, Step
+
+    c = SimpleNamespace(business=SimpleNamespace(order_digits=(7, 7)), _capture=Capture(Kind.ORDER, Format(7, 7), True))
+    assert Call._whole_number(c, "3 3 0 1 2 8 9") and not Call._whole_number(c, "3 3 0 1 2") and not Call._whole_number(c, None)
+    c.business.order_digits = (4, 11)  # any length would do, so nothing proves that it is complete
+    assert not Call._whole_number(c, "3 3 0 1 2 8 9")
+    c._capture.step, c.business.order_digits = Step.RETRY, (7, 7)
+    assert Call._too_short(c, "3 3 0 1 2") and not Call._too_short(c, "") and not Call._too_short(c, "3 3 0 1 2 8 9")
+
+
 def test_without_a_working_screen_the_caller_is_told_honestly(tmp_path):
     async def t(rig):
         async with Caller(rig.base, "mithila", screen=False) as c:

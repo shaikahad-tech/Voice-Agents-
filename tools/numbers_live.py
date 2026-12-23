@@ -74,7 +74,7 @@ async def dialogue(base, records, business, kind, truth, voice, cond, sounds, ba
     return row
 
 
-async def run(base, records, seed, per_cell, callers, retry=False):
+async def run(base, records, seed, per_cell, callers, retry=False, count=None):
     rng, places = random.Random(seed), load_businesses()
     jobs = []
     for i in range(per_cell):
@@ -88,7 +88,7 @@ async def run(base, records, seed, per_cell, callers, retry=False):
     speech = np.concatenate([sounds[v, YES] for v in SAY])
     noise = sf.read(SRC / "noise/STRAFFIC/ch01.wav", dtype="float32")[0][: SR * 60]
     background = up(noise * np.sqrt(np.mean(speech**2) / np.mean(noise**2) / 10))  # 10 dB below the callers' speech
-    rows, todo = [], list(jobs)
+    rows, todo = [], jobs[:count]
 
     async def caller():
         while todo:
@@ -114,9 +114,10 @@ def main():
     p.add_argument("--records", type=Path, default=Path("data/turns.jsonl"))
     p.add_argument("--per-cell", type=int, default=10)
     p.add_argument("--callers", type=int, default=4)
+    p.add_argument("--count", type=int, help="most calls to place")
     p.add_argument("--retry", action="store_true", help="leave a digit out of the first attempt, so that every call needs the spoken retry")
     a = p.parse_args()
-    asyncio.run(run(a.base, a.records, a.seed, a.per_cell, a.callers, a.retry))
+    asyncio.run(run(a.base, a.records, a.seed, a.per_cell, a.callers, a.retry, a.count))
 
 
 if __name__ == "__main__":

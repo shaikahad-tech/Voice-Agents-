@@ -60,6 +60,7 @@ STALL_S = 1.2  # silence in the middle of a reply before it is given up
 FILLER_S = 1.6  # after the caller stops, if nothing has been said yet: a caller hears it about 0.25 s later, inside the 2 s limit
 PAUSE_S = 1.3  # Smart Turn thinks they have not finished: how much more silence before answering anyway (Pipecat's 3 s breaks the 2 s limit)
 DIGIT_PAUSE_S = 1.2  # quiet that ends a number: longer than the pauses between digits said one by one, short enough to answer within 2 s
+MISSING_PAUSE_S = 1.55  # the same, when digits are plainly still missing
 DIGITS_S = 20.0  # the longest wait for a number to be finished, if the line never goes quiet
 OVERTIME_S = 15.0  # past the time limit, a call that never pauses is cut off
 GROUP_PAUSE_S = 0.25  # between groups of digits, so a caller can follow them
@@ -264,24 +265,35 @@ class Call:
 
     async def _finish_number(self):
         """Wait for the rest of a number that is being said slowly, then read the stream a last time (decision 34)."""
-        limit, turn = now() + DIGITS_S, self._stt.turn
+        limit, turn, pause = now() + DIGITS_S, self._stt.turn, DIGIT_PAUSE_S
         while True:
-            while self.phase is Phase.LISTENING and now() < limit and (self.caller_speaking or now() - self.speech_ended_at < DIGIT_PAUSE_S):
+            while self.phase is Phase.LISTENING and now() < limit and (self.caller_speaking or now() - self.speech_ended_at < pause):
                 await asyncio.sleep(0.02)
             before = turn.text
             await self._stt.read(final=True)
             grew = turn.text is not None and turn.text != before
-            if not grew or not self._capture or self._whole_number(turn.text) or now() >= limit or self.phase is not Phase.LISTENING:
+            if not self._capture or self._whole_number(turn.text) or now() >= limit or self.phase is not Phase.LISTENING:
                 return
+            if not grew:
+                if pause == MISSING_PAUSE_S or not self._too_short(turn.text):
+                    return
+                pause = MISSING_PAUSE_S
+                continue
+            pause = DIGIT_PAUSE_S
             # A short digit does not trigger voice detection. New words prove that they are still speaking, so the wait starts again,
             # and "One moment", which would mute them in the middle of the number, waits too.
             self.speech_ended_at = now()
+
+    def _too_short(self, text) -> bool:
+        """They are giving the number again, and what came so far has fewer digits than it must have."""
+        need = 10 if self._capture.kind is Kind.PHONE else self.business.order_digits[0]
+        return self._capture.step is Step.RETRY and 0 < max((len(h.digits) for h in find(text or "")), default=0) < need
 
     def _whole_number(self, text) -> bool:
         """The text already holds a number of exactly the expected length, so there is nothing more to wait for."""
         low, high = self.business.order_digits
         kind = self._capture.kind
-        return (kind is Kind.PHONE or low == high) and any(Format(low, high).clean(kind, h.digits) for h in find(text))
+        return bool(text) and (kind is Kind.PHONE or low == high) and any(Format(low, high).clean(kind, h.digits) for h in find(text))
 
     async def take_turn(self, context: LLMContext) -> bool:
         """The caller's turn is over. True sends it to the LLM."""
@@ -297,14 +309,14 @@ class Call:
         # Pipecat's own copy of a turn holds only markers. There can be two, if the caller went on during the wait.
         context.set_messages([m for m in context.get_messages() if HEARD not in str(m["content"])])
         self._stt.next_turn()
-        if self.phase is not Phase.LISTENING:
-            return False
+        if self.phase is not Phase.LISTENING or not turn.heard_from:
+            return False  # not our turn to listen, or left over from pauses inside a turn that has already been answered
         self.mark("turn")
         self._turns += 1
         self.heard = redact(" ".join((text or "").split()))
         if self._capture:
             self._empties = 0
-            self._capture_says(self._capture.turn(self.heard, damaged=text is None or gap))
+            self._capture_says(self._capture.turn(self.heard, damaged=text is None or gap and not self._whole_number(text)))
             return False
         if text is None:
             self.errors.append("caller audio lost")
@@ -436,7 +448,8 @@ class Call:
         while self.phase is not Phase.ENDING:
             await asyncio.sleep(0.05)
             t = now()
-            waiting = self.phase is Phase.REPLYING or self.phase is Phase.LISTENING and (self._finishing or self.keypad and not self.keypad.shown)
+            waiting = self.phase is Phase.REPLYING or self.phase is Phase.LISTENING and (
+                self._finishing and not self._capture or self.keypad and not self.keypad.shown)
             if waiting and not self._filled and not self.play_until and not self.caller_speaking and t - self.speech_ended_at > FILLER_S:
                 self._filled = True
                 if "one_moment" in self.audio:

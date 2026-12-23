@@ -271,7 +271,7 @@ class TurnText:
 
     def reset(self):
         self.text: str | None = ""  # None once any of the turn's audio was lost
-        self._changed, self._owed = False, 0
+        self._changed, self._owed, self.heard_from = False, 0, False  # heard_from: something was read, even if it held no words
 
     @property
     def gap(self) -> bool:
@@ -280,6 +280,7 @@ class TurnText:
 
     def add(self, so_far: str | None, final=False):
         """so_far is the whole turn up to this pause, or None if audio was lost. final: a last read, with no new speech before it."""
+        self.heard_from |= not final
         if so_far is None or self.text is None:
             self.text = None
             return
