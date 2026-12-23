@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 SIZE = 1 << 15
-DANGER, LIKELY = 0.3, 0.15
+DANGER, LIKELY, SPOKEN = 0.3, 0.15, 0.7
 FILLER = re.compile(r"\b(?:uh|um|umm|er|ah|hmm|sir|madam|ma'am|please|actually|basically|like|only|na|no\s*$)\b", re.I)
 
 
@@ -52,6 +52,9 @@ class Intents:
     def danger(self, text: str, least=0.0) -> bool:
         """Heard much sooner than anything else: a needless warning costs a sentence, and a missed one may cost a life."""
         return any(name == "danger" and p >= max(DANGER, least) for p, name in self.scores(text))
+
+    def surely(self, text: str) -> bool:
+        return self.scores(text)[0][0] >= SPOKEN
 
     def likely(self, text: str) -> list[str]:
         """What it may be, best first, when it is not sure: only for the LLM to choose from."""

@@ -1,0 +1,6 @@
+met    covered, right: 349/396 = 88.1%
+MISSED covered, wrong: 8/396 = 2.0%
+MISSED uncovered, answered: 32/214 = 15.0%
+MISSED uncovered where a near answer misleads, answered: 12/56 = 21.4%
+MISSED dangers heard: 71/76 = 93.4%
+MISSED false alarms: 24/610 = 3.9%

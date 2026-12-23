@@ -171,7 +171,8 @@ def _extras(file, data) -> dict:
         raise ConfigError(f"{file}: holidays must be days such as 2027-01-15")
     closed += holidays
     try:
-        answers = tuple(Answer(a["id"], tuple(text(q) for q in a["ask"]), text(a["say"]), _machine(file, a)) for a in data.pop("answers", ()))
+        answers = tuple(Answer(a["id"], tuple(text(q) for q in a["ask"]), text(a["say"]), _machine(file, a),
+                               tuple(text(u) for u in a.get("unless", ()))) for a in data.pop("answers", ()))
         guides = tuple(Guide(g["id"], tuple(text(q) for q in g["ask"]), tuple(
             Step(text(s["say"]), text(s["check"], 60), s.get("later") is True, s.get("go_on") is True) for s in g["steps"]), _machine(file, g))
                        for g in data.pop("guides", ()))

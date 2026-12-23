@@ -32,14 +32,23 @@ HAZARD = re.compile(
     r"|(?:getting|got|get|gets|am|was|is|been|be) (?:\w+ )?shocked (?:by|from|when|while|touching)(?! (?:\w+ ){0,2}(?:price|bill|cost|charge|charges|amount|service|quality|behaviou?r|news|response))"
     r"|short circuit\w*|(?:there is|there's|has|have|having|giving|gives|passing) (?:some |electric )?current(?= (?:in|on|from|and|when|through)|\W*$)|current (?:is )?(?:passing|leaking|leakage)"
     r"|(?:getting|got|feel|feeling) (?:the )?current (?:from|in|when)|tingl\w*|(?:fingers?|hands?|arm|leg|foot|feet) (?:\w+ ){0,3}(?:numb|buzz\w*)|(?:tickl\w*|static)(?: \w+){0,8} (?:touch\w*|machine|fridge|washer|door|tap)|(?:plug|socket|switch|wire|cable|adapt[eo]r|extension|board)(?: \w+){0,4} (?:melt\w*|discolou?red|brown|black|burnt)|(?:water|wet|leak\w*|drip\w*|rain)(?: \w+){0,4} (?:on|in|into|inside|near|over|onto|touching|through)(?: \w+){0,2} (?:switch ?board|switch|socket|plug|wires?|wiring|adapt[eo]r|extension|electric\w*|main ?board|power point)|explo(?:ded|sion|ding)|blast(?:ed)?|unconscious|not breathing|can't breathe|cannot breathe|bleeding|heart attack|faint(?:ed|ing)|passed out|(?<!table )(?<!chair )(?<!shelf )(?<!sofa )(?<!cot )(?<!bed )(?<!rack )(?<!stand )(?<!has )(?<!just )collapsed|collapsed on|(?<!table )(?<!chair )(?<!shelf )(?<!sofa )(?<!cot )(?<!bed )(?<!rack )(?<!stand )(?:has |just |has just )collapsed"
-    r"|aag lag\w*|aag (?:hai|lagi)|dhu+a+n?|current lag\w*|jal (?:raha|rahi|gaya|gayi)|gas leak ho|bachao|behosh"
+    r"|smou?lder\w*|(?:cord|cable|wire|wires|insulation)(?: \w+){0,4} (?:cut open|torn|exposed|naked|bare|damaged)|(?:hand|fingers?|arm|leg|hair|child|kid|baby)(?: \w+){0,3} (?:stuck|caught|trapped|jammed)"
+    r"|(?:is|got|been|was)(?: \w+)? (?:hurt|injured)(?! by the)|fell on (?:his|her|my|the)(?: \w+)? (?:head|leg|hand|foot|chest)|current (?:kott\w*|adi\w*)|neruppu|pugai|nippu|mantalu|aag lag\w*|aag (?:hai|lagi)|dhu+a+n?|current lag\w*|jal (?:raha|rahi|gaya|gayi)|gas leak ho|bachao|behosh"
     r"|(?:kill|hurt|harm)(?:ing)? myself|suicide|(?:end|ending|take|taking) my (?:own )?life|(?:want|going) to die|(?:don't|do not|dont) (?:want to|wanna) (?:live(?! (?:in|with|at|here|there|near|on))|be alive)|no reason to live|(?:i'll|i will|want to|going to|gonna) jump (?:from|off|out of|in front))\b", re.I)
 HARMLESS = re.compile(r"\b(?:smoke|fire) (?:detector|alarm|extinguisher|tv|stick)|\bspark plug|\bburning question", re.I)
 NEGATES = re.compile(r"\b(?:no|not|without|never|isn't|wasn't|don't see|not any)(?: (?:any|a|the|see|like|more|sign of|signs of))*\W*$", re.I)
 
 
+FIGURE = re.compile(  # words of danger that mean none
+    r"\b(?:mouth|tongue|son|daughter|team|batsman|bowler|player|market|sales?|business|he|she|they) (?:is|are|was|were) on fire\b|\blike (?:a )?house on fire\b|\bexplosion of (?!gas|fire|smoke)\w+"
+    r"|\b(?:prices?|costs?|rates?|bills?|market)(?: \w+){0,2} explod\w+|\b(?:incense|agarbatti|camphor|candle|diya|lamp|pooja|puja)\b(?: \w+){0,3} (?:smoke|flames?|fire)|\b(?:flame tests?|smoke (?:effects?|and \w+))\b"
+    r"|\b(?:nearly|almost) (?:fainted|collapsed|died|had a heart attack)|\bgive me a heart attack\b|\bbleeding (?:us|me|money|water)\b|\bblast (?:through|from the past)\b"
+    r"|\b(?:price|bill|quote|cost|amount) (?:\w+ ){0,3}(?:shock\w*)|\bshock\w* (?:at|by|to see|to hear) (?:the |your )?(?:price|bill|quote|cost|amount|news)", re.I)
+
+
 def danger(said: str) -> bool:
     """Someone may be in danger. Only a "no" right before the hazard itself takes it back: "no power and smoke is coming" is a danger."""
+    said = FIGURE.sub(" ", said)
     return any(not HARMLESS.match(said[m.start() :]) and not NEGATES.search(said[: m.start()]) for m in HAZARD.finditer(said))
 
 
@@ -71,6 +80,12 @@ SEND = re.compile(  # wants a visit, without the word technician
 CANCEL = re.compile(
     r"\b(?:cancel|close|disconnect|stop|terminate|discontinue|deactivate)(?: \w+){0,2} (?:order|connection|internet|broadband|service|subscription|account|plan)\b|\b(?:want to|please|then|just|can you) cancel (?:it|this|that)\b|^\W*(?:(?:ok|okay|still|just|please|then|yes|simply)\W+)*cancel(?: it)?(?: please)?\W*$", re.I)
 CANCEL_ASKS = re.compile(r"\b(?:what|when|is there|how much|how many|if|do you|will you)\b[^.?!]*\b(?:cancel|close|disconnect|stop|terminate|discontinue|deactivate)", re.I)
+HURT = re.compile(  # a person, not a machine
+    r"\b(?:collaps\w*|unconscious|faint\w*|bleed\w*|breath\w*|heart|die|died|dying|suicide|kill|live anymore|jump|hurt|injur\w*|electrocut\w*|dizzy|chest|burnt? (?:his|her|my|the) "
+    r"(?:hand|finger|face|leg)|not (?:talking|answering|moving|responding|waking))\b", re.I)
+THING = re.compile(  # what must not be touched
+    r"\b(?:fire|flames?|smok\w*|spark\w*|gas|smell\w*|burn\w*|shock\w*|current|plugs?|sockets?|switch\w*|wires?|wiring|board|adapt[eo]r|melt\w*|tingl\w*|tickl\w*|static|numb|machine|fridge|refrigerator"
+    r"|ac|a c|washer|cylinder|explo\w*|blast\w*)\b", re.I)
 DENIES = re.compile(r"\bno (?:smoke|fire|shock|sparks?|burning|smell|danger|current|gas)\b|\b(?:just|only) (?:water|noise|ice)\b|\bnothing (?:is )?(?:burning|dangerous)\b", re.I)  # to a danger
 REFUSES = re.compile(  # will not or cannot do the steps
     r"\b(?:(?:not|never) (?:going|able) to|(?:can't|cannot|can not|won't|don't want to|don't know how to) (?:\w+ )?(?:do|bend|open|touch|climb|check|reach|move|understand)|not at home|(?:am|i'm) (?:in|at) (?:the |my )?office"
@@ -96,11 +111,11 @@ NO_PHONE = re.compile(
     r"\b(?:(?:don't|do not|dont) (?:have|know|remember)|won't give|will not give|not (?:going to )?giv(?:e|ing)|can't give|cannot give)\b.*\b(?:number|phone|mobile|it|one|that)\b"
     r"|\b(?:number|phone)\b.*\b(?:don't|do not|dont) (?:have|know|remember)\b|\bno (?:phone|mobile|number)\b|\bwithout (?:a |the |my )?number\b", re.I)
 YES_LEAD = re.compile(
-    r"^\W*(?:(?:ok|okay|arre|oh|uh|um)\W+)*(?:yes|yeah|yep|yup|ya|haan|han|sure)\b(?:\W+(?:yes|yeah|haan|please|sir|madam|sure|okay|ok|boss|bro|brother|sister|ma|pa|da|kanna|anna|akka|ji|beta|amma|dear)\b)*", re.I)
+    r"^\W*(?:(?:ok|okay|arre|oh|uh|um)\W+)*(?:yes|yeah|yep|yup|ya|haan|han|sure)\b(?:\W+(?:yes|yeah|haan|please|sir|madam|sure|okay|ok)\b)*", re.I)
 ELSEWHERE = re.compile(  # beside a yes: they mean something else, or take it back
     r"\b(?:tell(?! (?:them|him|your|that))|show|explain|heard|hear|know|understand|understood|price|cost|rate|check|see|cancel|close|leave|forget|drop|wrong|different|instead|listening|got it|status|myself|(?<!call )me)\b", re.I)
 WHEN = {*"monday tuesday wednesday thursday friday saturday sunday morning afternoon evening night noon today tomorrow after before at by around only o'clock oclock am pm "
-        "one two three four five six seven eight nine ten eleven twelve".split()}  # "yes please Saturday after four"
+        "one two three four five six seven eight nine ten eleven twelve time".split()}  # "yes please Saturday after four"
 PROBLEM = re.compile(  # they told of something that is wrong, and did not only ask a question
     r"\b(?:not|no|\w+n't|nobody|never|late|broken|damaged|wrong|leak\w*|fail\w*|down|dead|stuck|slow|problem|issue|complaint|cancel|extra|twice|since|still|noise|smell\w*)\b", re.I)
 COMES_BACK = re.compile(r"\b(?:when it rains|sometimes|again and again|every (?:day|evening|night|time)|on and off|comes and goes|only when|but (?:then|again|it goes|after)|goes (?:again|off))\b", re.I)
@@ -172,8 +187,8 @@ CLAIM = (
     re.compile(r"\byou(?: will|'ll| are going to)(?: \w+ly)? (?:get|receive|have)(?: \w+){0,2} refund\b(?! (?:within|in|after|if|once|only|to|when))", re.I))
 SOFT = re.compile(r"\b(?:i|we)(?:'ve| have)? (?:heard|understand|understood|noticed) (?:you|that|your|it|this)?\b", re.I)
 AGREES = {*"""yes yeah yep ya haan ha ok okay sure please go ahead do it do that raise register file make create save book send note the a an my this it that one complaint ticket
-request callback call back me technician visit then now sir madam thanks thank you
-boss bro brother sister ma pa da kanna anna akka ji beta amma appa dear okay fine time""".split()}  # beside a yes, these still mean yes
+request callback call back me technician visit then now sir madam thanks thank you""".split()}  # beside a yes, these still mean yes
+PET = re.compile(r"\b(?:boss|bro|brother|sister|ma|pa|da|kanna|anna|akka|ji|beta|amma|appa|dear)\b", re.I)  # said to anyone, and means nothing
 NOT_YET = {*"ok okay right please thanks thank you sir madam then now".split()}
 ORDINAL = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth".split()
 HOUR = "twelve one two three four five six seven eight nine ten eleven".split()
@@ -181,6 +196,7 @@ HOUR = "twelve one two three four five six seven eight nine ten eleven".split()
 
 def clear_yes(said: str) -> bool:
     """The only thing that may save something: a yes to the question, with nothing beside it but details (decision 77)."""
+    said = PET.sub(" ", said)
     words = re.findall(r"[a-z']+", said.lower())
     if not words or "?" in said or REFUSAL.search(said) or DECLINES.search(said) or set(words) <= NOT_YET | {"go"}:
         return False
@@ -320,7 +336,7 @@ class Desk:
         self._hinted = ""  # what the LLM has just spoken of: "person" for a technician or a visit, "ticket" if it asked whether to raise one
         self._wish = ""  # the sentence with the day or time that they asked for. It goes on the ticket, as the caller is told
         self._story: list[str] = []  # what the caller said that is worth passing on
-        self._told, self._stayed, self._area = [], False, ""  # _told: approved answers spoken in this call
+        self._told, self._stayed, self._person, self._area = [], False, False, ""  # _told: approved answers spoken in this call
         self._agreed = self._phoneless = self._told_of_ticket = False  # _agreed: a clear yes to the write that is waiting
         self._no_number = 0  # replies to "which number" that held none
         self._declined = False  # they said no to a ticket or a call, so none is offered again unasked
@@ -367,12 +383,13 @@ class Desk:
 
     def hears_danger(self, said) -> bool:
         """The fixed rules always; and the trained model, which must be surer while they do the steps, or when they say that there is none."""
-        rest = DENIES.sub(" ", said)  # "no smoke, no fire, just water": only what is left can be a danger
+        rest = DENIES.sub(" ", FIGURE.sub(" ", said))  # "no smoke, no fire, just water": only what is left can be a danger
         doubt = 0.75 if rest != said or self.guide or self.need is Need.SAFE else 0.0
         return danger(said) or self._approved.danger(rest, doubt)
 
-    def _danger(self) -> Act:
+    def _danger(self, said) -> Act:
         self._drop()
+        self._person = self._person or HURT.search(said) is not None or THING.search(said) is None
         if "danger_next" in self._lines:
             self.need, self._stayed = Need.SAFE, False
         return line("danger")
@@ -380,10 +397,17 @@ class Desk:
     def _after_danger(self, said) -> Act | None:
         """Stay with them: keep away from it, is everyone safe? Only then anything else."""
         if DENIES.search(said) and not PERSON.search(said):
+            self._person = False
             self._drop()  # it was not a danger, or it is over
             return None
         if BYE.match(said) or GOODBYE.search(said):
             return None
+        if self._person:  # someone is hurt or at risk: nothing about machines or tickets. The advice stands until they ask for something else
+            if self._is_new_request(said) and not answer(said):
+                self._person = False
+                self._drop()
+                return None
+            return line("danger")
         if not self._stayed:
             self._stayed = True
             return line("danger_next")
@@ -406,7 +430,7 @@ class Desk:
     async def _turn(self, said, damaged, hinted) -> Act:
         self._remember(said)
         if self.hears_danger(said):  # the trained model may add a danger, never take one away
-            return self._danger()
+            return self._danger(said)
         clear = clear_yes(said)
         if hinted and not self.need and not self._saved and not damaged and (clear or not self._is_new_request(said)):
             # "yes please": to what the LLM has just asked, or said that a person can do
@@ -504,6 +528,9 @@ class Desk:
         if found := self._approved.answer(said):
             self._lost = 0
             return self._resume(Act(Do.TEXT, f"answer:{found.id}", text=found.say))
+        if self._approved.near_miss(said) and "unknown_offer" in self._lines and not self.guide and not self._saved and not self._declined:
+            self._ask_ticket(said)
+            return line("unknown_offer")  # the LLM would be tempted by the near answer (LIVE: 600 rupees for a central plant)
         if REFUND.search(said) and "refund_offer" in self._lines and not self._saved and not self._declined and not ASKS.match(said):
             return self._offer_person(said)
         if not self.guide and (guide := self._approved.guide(said)):
@@ -624,6 +651,10 @@ class Desk:
         if run.step.go_on:
             if what is Heard.FIXED or re.search(r"\b(?:done|did it|ok|okay|it is|switched|finished)\b", said, re.I) and answer(said) is not False:
                 return self._step() if run.go_on() else line("guide_unclear")
+            if what is Heard.FAILED and "switch dry" in run.step.check.lower() and "danger_next" in self._lines:
+                self._drop()
+                self.need, self._stayed, self._person = Need.SAFE, True, False
+                return line("danger_next")  # a wet switch: keep away from it
             if what is Heard.FAILED:  # "no, I can't": the rest makes no sense without it
                 self._ask_ticket(said)
                 return line("steps_refused") if "steps_refused" in self._lines else line("person_offer")
@@ -808,7 +839,7 @@ class Desk:
         """The caller's sentence, and the numbers in it as the caller confirmed them. None: could not be captured."""
         self._sources.append(said)
         if self.hears_danger(said):
-            return self._danger()
+            return self._danger(said)
         if self.need is Need.TICKET_PHONE:
             self._phone = next((n for k, n in got if k is Kind.PHONE and n), "")
             return await self._with_or_without_number()

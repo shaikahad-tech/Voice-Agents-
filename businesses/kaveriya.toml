@@ -16,6 +16,7 @@ asks_area = true  # visits are to the caller's home, so a ticket needs the city 
 holidays = ["2027-01-15", "2027-10-29"]  # Pongal and Diwali. The dates move: check and renew them every year.
 sources = ["help.txt"]
 
+# unless: words that mean the answer does not fit the question, so that it is not spoken.
 [[answers]]
 id = "hours"
 ask = [
@@ -26,6 +27,10 @@ ask = [
     "are you open on saturday", "sunday you are open or closed", "is sunday a holiday for you",
     "do you work on sundays also",
 ]
+unless = [
+    "24 hours", "midnight", "emergency", "workshop", "technician", "visit",
+    "slot", "come", "home", "lunch",
+]
 say = "We are open from 9 am to 8 pm, Sundays too. We close only on Pongal and Diwali."
 
 [[answers]]
@@ -33,6 +38,10 @@ id = "holidays"
 ask = [
     "are you closed on festivals", "are you open on diwali", "do you work on pongal",
     "which holidays do you take", "are you open on public holidays", "is diwali a holiday for you",
+]
+unless = [
+    "half day", "workshop", "technician", "visit", "slot", "charge",
+    "extra", "emergency", "staff", "job",
 ]
 say = "We are closed only on Pongal and Diwali. All other days we are open from 9 am to 8 pm."
 
@@ -42,6 +51,10 @@ ask = [
     "which cities do you cover", "do you come to Bangalore", "do you have service in Madurai",
     "is there service in Coimbatore", "which areas do you visit", "which places do you come to",
 ]
+unless = [
+    "outside", "village", "km", "kilometre", "distance", "extra",
+    "charge", "branch", "workshop", "pick up", "tomorrow",
+]
 say = "We visit homes in Chennai, Coimbatore and Madurai. We don't go to other cities yet."
 
 [[answers]]
@@ -49,6 +62,11 @@ id = "machines"
 ask = [
     "which machines do you repair", "do you repair refrigerators", "which brands do you repair",
     "do you repair all brands", "what all appliances do you repair",
+]
+unless = [
+    "oven", "dishwasher", "chimney", "geyser", "cooler", "mixer",
+    "dryer", "microwave", "television", "tv", "purifier", "deep freezer",
+    "industrial", "cassette", "central",
 ]
 say = "We repair washing machines, refrigerators and air conditioners, of all major brands."
 
@@ -58,6 +76,10 @@ ask = [
     "do you repair televisions", "can you repair a microwave", "do you repair water purifiers",
     "do you do TV repair", "is microwave repair there", "do you repair microwaves",
 ]
+unless = [
+    "oven", "dishwasher", "chimney", "geyser", "cooler", "mixer",
+    "fan", "laptop", "who", "where", "recommend", "instead",
+]
 say = "Sorry, we don't repair televisions, microwaves or water purifiers. We do washing machines, refrigerators and air conditioners."
 
 [[answers]]
@@ -65,6 +87,11 @@ id = "sales"
 ask = [
     "do you sell new machines", "can I buy a new machine from you", "do you sell used machines",
     "will you buy my old machine", "do you have second hand machines for sale",
+]
+unless = [
+    "spare part", "part", "remote", "filter", "stabiliser", "stabilizer",
+    "stand", "cover", "pipe", "rent", "lease", "scrap",
+    "exchange", "recommend", "which brand",
 ]
 say = "We only repair machines. We don't sell or buy new or used ones."
 
@@ -77,6 +104,11 @@ ask = [
     "how much for one home visit", "visiting charge is how much", "if I don't do the repair do I still have to pay for the visit",
     "if I say no to the repair do I have to give the visit money", "do you take money only for checking",
 ]
+unless = [
+    "second visit", "two machine", "three machine", "both", "each machine", "another machine",
+    "outside", "night", "holiday", "tenant", "landlord", "insurance",
+    "refund", "office", "already paid",
+]
 say = "A visit costs 350 rupees. We waive it if you go ahead with the repair."
 
 [[answers]]
@@ -85,6 +117,10 @@ ask = [
     "how much will the repair cost", "repair total how much", "what is the cost of a repair",
     "what are the repair charges", "total repair cost how much",
 ]
+unless = [
+    "instalment", "installment", "emi", "insurance", "tenant", "landlord",
+    "refund", "already paid", "charged", "cheaper", "free", "warranty",
+    "workshop", "gas", "advance", "labour", "my own part", "buy", "bought"]
 say = "It depends on the fault and the part. The technician tells you the full price before starting, and you can say no."
 
 [[answers]]
@@ -93,6 +129,11 @@ machine = "ac"
 ask = [
     "how much for gas filling", "what is the price of ac gas", "ac gas refill charges",
     "how much does gas filling cost for the ac", "is the leak test included in gas filling",
+]
+unless = [
+    "car", "fridge", "refrigerator", "lpg", "cylinder", "cassette",
+    "central", "ducted", "kg", "only leak", "without", "how often",
+    "how long", "warranty", "instalment",
 ]
 say = "Refilling air conditioner gas costs 2,400 rupees, including the leak test."
 
@@ -103,6 +144,11 @@ ask = [
     "how much is ac service", "what is the price of ac cleaning", "one time ac service cost",
     "ac servicing charges", "how much to clean the ac",
 ]
+unless = [
+    "cassette", "central", "ducted", "car", "two ac", "three ac",
+    "yearly", "amc", "gas", "water wash", "jet", "chemical",
+    "without", "part", "repair",
+]
 say = "A one time air conditioner service, with cleaning, costs 600 rupees."
 
 [[answers]]
@@ -112,6 +158,11 @@ ask = [
     "how much to install an ac", "ac installation charges", "what do you charge for fitting an ac",
     "how much to remove an ac", "split ac fitting cost", "ac uninstallation price",
 ]
+unless = [
+    "window", "cassette", "central", "ducted", "portable", "pipe",
+    "copper", "metre", "meter", "stand", "bracket", "stabiliser",
+    "wiring", "shift", "drilling",
+]
 say = "Fitting a split air conditioner costs 1,500 rupees, and removing one costs 700 rupees. Pipes are extra."
 
 [[answers]]
@@ -120,6 +171,11 @@ ask = [
     "do you have a yearly plan", "how much is the annual maintenance", "how much is the yearly service plan",
     "do you have an AMC", "what does the yearly plan cover", "yearly maintenance contract price",
 ]
+unless = [
+    "part", "gas", "compressor", "two machine", "three machine", "both",
+    "all machine", "more visit", "third visit", "refund", "cancel", "transfer",
+    "instalment", "emi", "office",
+]
 say = "The yearly service plan costs 1,800 rupees for one machine and covers 2 visits."
 
 [[answers]]
@@ -127,6 +183,11 @@ id = "discount"
 ask = [
     "can you give a discount", "any offer is there", "can you reduce the price",
     "is there any offer now", "give me some discount", "can I get a discount",
+]
+unless = [
+    "refund", "already paid", "charged", "wrong", "instalment", "emi",
+    "bulk", "contract", "yearly", "plan", "office", "hostel",
+    "other company",
 ]
 say = "Our prices are fixed, but the 350 rupee visit is free if you go ahead with the repair."
 
@@ -138,6 +199,11 @@ ask = [
     "do you give a guarantee on the parts", "how long is the warranty after repair", "repair has how much warranty",
     "if the problem comes back after the repair is there a warranty", "what guarantee do you give for the repair",
 ]
+unless = [
+    "extend", "extended", "brand", "company", "manufacturer", "gas",
+    "service", "install", "tenant", "dropped", "physical damage", "different",
+    "workshop", "transfer", "yearly plan",
+]
 say = "Repairs have a 90 day warranty, on parts and on our work."
 
 [[answers]]
@@ -145,6 +211,11 @@ id = "warranty_claim"
 ask = [
     "the same fault has come back", "the same fault came back after your repair", "same fault returned what to do",
     "do I pay if the same fault comes back", "the fault you repaired has come back",
+]
+unless = [
+    "different", "another", "new fault", "other fault", "after 90", "month",
+    "last year", "lost", "without bill", "refund", "compensation", "money back",
+    "tenant", "dropped", "still not",
 ]
 say = "If the same fault comes back within 90 days, we repair it again without a charge. Please keep your bill."
 
@@ -154,6 +225,11 @@ ask = [
     "my machine is under company warranty", "it is still in the brand warranty", "does the brand warranty end if you repair it",
     "machine is within manufacturer warranty", "company warranty is still there",
 ]
+unless = [
+    "expired", "over", "ended", "extended", "your warranty", "claim for me",
+    "how long", "phone number", "refund", "insurance", "without", "lost",
+    "dealer",
+]
 say = "If your machine is still under the company's warranty, please call the brand first. Our repair may end that warranty."
 
 [[answers]]
@@ -162,6 +238,10 @@ ask = [
     "are the spare parts original", "do you use genuine parts", "do you put duplicate parts",
     "will you show me the old part", "are your parts original",
 ]
+unless = [
+    "price", "cost", "how much", "cheaper", "cheap", "local",
+    "second hand", "compatible", "my own part", "bring my", "buy", "keep",
+    "warranty", "instead", "my own", "bought", "outside"]
 say = "We use original spare parts, and we show you the old part."
 
 [[answers]]
@@ -169,6 +249,11 @@ id = "parts_time"
 ask = [
     "how long do spare parts take", "when will the part arrive", "how many days for a spare part",
     "how soon do parts arrive", "how many days will the part take",
+]
+unless = [
+    "price", "cost", "how much", "not available", "discontinued", "imported",
+    "courier", "myself", "late", "still", "ordered", "waiting",
+    "week ago", "fitted",
 ]
 say = "Most parts arrive within 3 working days. If we have the part, most repairs are done in the same visit."
 
@@ -179,6 +264,11 @@ ask = [
     "will a technician come the same day", "do you come on the same day", "how soon can somebody come",
     "can you people come today only", "is same day service there", "if I book now will someone come today",
 ]
+unless = [
+    "night", "evening", "after 6", "afternoon", "tomorrow", "extra",
+    "within an hour", "one hour", "outside", "village", "workshop", "holiday",
+    "diwali", "pongal",
+]
 say = "Visits are usually the same day if they are booked before noon."
 
 [[answers]]
@@ -186,6 +276,11 @@ id = "visit_slots"
 ask = [
     "what are the visit slots", "which time slots are there", "what time slots do you have",
     "which slots are available", "can the technician come in the evening", "can the technician come in the morning",
+]
+unless = [
+    "night", "after 6", "before 9", "early", "exact time", "late",
+    "one hour", "extra", "emergency", "my visit", "booked", "already",
+    "same technician", "lady",
 ]
 say = "Visits are in three hour slots: 9 to 12, 12 to 3, and 3 to 6."
 
@@ -195,6 +290,11 @@ ask = [
     "how many hours will the repair take", "how long does a repair take in hours", "how many hours will the technician be at home",
     "is the work finished in an hour",
 ]
+unless = [
+    "install", "installation", "gas", "service", "workshop", "days",
+    "week", "two machine", "both", "late", "waiting", "yesterday",
+    "still", "compressor",
+]
 say = "Most repairs take one to two hours at your home."
 
 [[answers]]
@@ -202,6 +302,11 @@ id = "before_visit"
 ask = [
     "what should I do before the visit", "should I empty the fridge before the visit", "should an adult be at home when you come",
     "what should I keep ready for the visit", "should I remove the clothes before the visit",
+]
+unless = [
+    "child", "children", "tenant", "neighbour", "watchman", "maid",
+    "alone", "key", "not at home", "nobody", "dog", "pet",
+    "parking", "document",
 ]
 say = "Please keep the machine free of food or clothes, and someone aged 18 or over at home."
 
@@ -211,6 +316,11 @@ ask = [
     "how do I know the technician is genuine", "does the technician carry an identity card", "will the technician show an id card",
     "how will I identify the technician", "what id does the technician have",
 ]
+unless = [
+    "lost", "name", "number", "police", "verification", "lady",
+    "female", "same technician", "did not show", "no card", "refused", "stole",
+    "theft",
+]
 say = "Every technician carries a Kaveriya identity card. Please ask to see it before you let them in."
 
 [[answers]]
@@ -218,6 +328,10 @@ id = "technician_call"
 ask = [
     "will the technician call before coming", "does the technician phone before coming", "will he call me before he comes",
     "will I get a call before he comes", "how long before coming will he call",
+]
+unless = [
+    "did not call", "didn't call", "not called", "never called", "missed", "number",
+    "now", "sms", "whatsapp", "tomorrow", "night", "talk to",
 ]
 say = "The technician calls you about 30 minutes before coming."
 
@@ -227,6 +341,11 @@ ask = [
     "can I change the visit to another day", "can I reschedule a visit", "is there a charge to move the visit",
     "can a visit be postponed", "till when can I move the visit",
 ]
+unless = [
+    "late", "one hour", "already", "on the way", "refund", "paid",
+    "twice", "other address", "new address", "another address", "someone else", "same technician",
+    "did not come",
+]
 say = "You can move a visit to another day without a charge, up to 2 hours before it."
 
 [[answers]]
@@ -234,6 +353,11 @@ id = "cancel_visit_rule"
 ask = [
     "can I cancel a visit", "is there a cancellation charge", "what if I cancel the visit",
     "how much to cancel a visit", "till when can I cancel",
+]
+unless = [
+    "yearly", "plan", "amc", "contract", "repair", "order",
+    "refund", "paid", "on the way", "already", "halfway", "did not come",
+    "nobody came", "part",
 ]
 say = "You can cancel a visit without a charge, up to 2 hours before it. After that it costs 100 rupees."
 
@@ -244,6 +368,11 @@ ask = [
     "can I pay by card", "should I pay before or after the work", "is payment after the work",
     "which payment do you accept", "do I have to pay in advance",
 ]
+unless = [
+    "instalment", "installment", "emi", "month", "later", "on credit",
+    "cheque", "foreign", "half", "tenant", "landlord", "insurance",
+    "refund", "twice", "who",
+]
 say = "Payment is after the work, by UPI, card or cash."
 
 [[answers]]
@@ -251,6 +380,11 @@ id = "bill"
 ask = [
     "will I get a bill", "do you give a GST bill", "can I get an invoice",
     "do you send the bill on whatsapp", "how will I get the bill",
+]
+unless = [
+    "lost", "duplicate", "old", "wrong", "mistake", "too high",
+    "before the work", "estimate", "company name", "another name", "tenant", "landlord",
+    "insurance", "last year", "not received",
 ]
 say = "You get a bill on WhatsApp after the work, and a GST bill if you ask the technician."
 
@@ -260,6 +394,11 @@ ask = [
     "will you take the machine to the workshop", "how many days will it be in the workshop", "is there a charge to take it to the workshop",
     "do you take the machine away", "will you bring the machine back from the workshop",
 ]
+unless = [
+    "already", "still", "late", "not returned", "damage", "scratch",
+    "lost", "myself", "install", "loan", "spare machine", "insurance",
+    "transport", "who pays",
+]
 say = "Most repairs are done at your home. If one needs our workshop, we take the machine and bring it back within 5 working days, free."
 
 [[answers]]
@@ -267,6 +406,11 @@ id = "address"
 ask = [
     "where is your workshop", "what is your address", "where are you located",
     "what is the location of the workshop", "in which place are you located",
+]
+unless = [
+    "branch", "coimbatore", "madurai", "open", "time", "parking",
+    "bus", "metro", "map", "bring", "send", "courier",
+    "my address", "phone number",
 ]
 say = "Our workshop is on Lake View Road in Guindy, Chennai. Repairs are at your home, so you don't need to come."
 
@@ -276,6 +420,11 @@ ask = [
     "my machine is very old is it worth repairing", "is it worth repairing an old machine", "is a ten year old machine worth repairing",
     "is an old machine worth a repair", "machine is 12 years old is it worth it",
 ]
+unless = [
+    "sell", "buy", "exchange", "scrap", "new one", "price",
+    "cost", "how much", "warranty", "part", "which brand", "recommend",
+    "remove",
+]
 say = "If the machine is more than 10 years old, the technician will tell you honestly whether a repair is worth it."
 
 [[answers]]
@@ -284,6 +433,11 @@ ask = [
     "do you do repairs for offices and hostels", "do you service hostels", "do you take contracts for hostels",
     "we have many machines in our hostel", "do you do contracts with hotels and shops",
 ]
+unless = [
+    "school", "hospital", "factory", "restaurant", "price", "cost",
+    "how much", "cassette", "central", "industrial", "today", "discount",
+    "monthly", "tender",
+]
 say = "We also look after offices, hostels and shops. Someone from our team can call you about a contract."
 
 [[answers]]
@@ -291,6 +445,11 @@ id = "jobs"
 ask = [
     "are there any jobs", "are you hiring technicians", "how do I apply for a job",
     "is there a vacancy", "do you have a job for me",
+]
+unless = [
+    "good job", "bad job", "repair job", "your job", "not done", "finish",
+    "salary", "training", "online", "email", "phone number", "part time",
+    "freelance",
 ]
 say = "For a job with us, please ask at our workshop on Lake View Road in Guindy, Chennai, on weekdays."
 

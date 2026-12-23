@@ -35,7 +35,7 @@ async def over(c, clip=SHORT, after=1.2):
 def test_a_real_interruption_stops_the_reply_and_is_answered(tmp_path):
     async def t(rig):
         await rig.llm(reply=LONG)
-        async with Caller(rig.base, "kaveriya") as c:
+        async with Caller(rig.base, "tarangini") as c:
             await opened(c)
             assert await c.ask(SPEECH) is not None
             await rig.llm(reply="Yes, we do.")  # the first reply has been made by now
@@ -90,7 +90,7 @@ def test_yes_over_the_digits_confirms_nothing_but_no_is_heard(tmp_path):
 def test_going_on_before_the_reply_makes_one_turn(tmp_path):
     async def t(rig):
         await rig.llm(delay_s=1.1, reply="We do.")
-        async with Caller(rig.base, "kaveriya") as c:
+        async with Caller(rig.base, "tarangini") as c:
             await opened(c)
             c.voice.say(np.concatenate([SPEECH, np.zeros(int(48000 * 0.8), "float32"), SPEECH]))
             while c.voice.talking:
@@ -98,11 +98,11 @@ def test_going_on_before_the_reply_makes_one_turn(tmp_path):
             assert await c.hear(c.voice.spoke_until, 8)
             await c.quiet()
         rows = await rig.records("reply")
-        assert rows[-1]["caller"] == "do you repair washing machines made by Samsung" and rows[-1]["agent"].endswith("We do.")
+        assert rows[-1]["caller"] == "it is a new washing machine made by Samsung" and rows[-1]["agent"].endswith("We do.")
         users = [m["content"] for m in (await rig.seen())[-1]["messages"] if m["role"] == "user" and "<reference>" not in m["content"]]
-        assert users == ["do you repair washing machines made by Samsung"] and "dropped" in [r["kind"] for r in await rig.records()]
+        assert users == ["it is a new washing machine made by Samsung"] and "dropped" in [r["kind"] for r in await rig.records()]
 
-    serve(tmp_path, t, ["do you repair washing machines", "made by Samsung"], **NEW)
+    serve(tmp_path, t, ["it is a new washing machine", "made by Samsung"], **NEW)
 
 
 def test_silence_is_checked_twice_and_then_the_call_ends(tmp_path, monkeypatch):

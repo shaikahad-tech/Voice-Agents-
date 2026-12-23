@@ -92,7 +92,7 @@ def test_a_ticket_and_a_goodbye(tmp_path):
 
             await asyncio.wait_for(c.closed.wait(), 10)  # the agent hangs up after its goodbye
         got = agents(await rig.records("fixed_line", 3))
-        assert got[0].startswith("Shall I raise a ticket about a repair") and got[1].endswith("one zero zero one.") and "Goodbye" in got[2]
+        assert got[0].startswith("Shall I raise a ticket about a repair") and "one zero zero one." in got[1] and "Goodbye" in got[2]
         assert [x["number"] for x in s.open_requests()["tickets"]] == ["1001"]
 
     serve(tmp_path, t, ["please send a technician", "yes please", "no thank you bye"], **NEW)

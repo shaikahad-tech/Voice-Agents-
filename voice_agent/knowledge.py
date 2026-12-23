@@ -74,6 +74,12 @@ class Answer:
     ask: tuple[str, ...]
     say: str
     machine: str = ""  # only about this one: a key of MACHINES
+    unless: tuple[str, ...] = ()  # with one of these words the question is another one: "window AC fitting" is not split AC fitting
+
+    def fits(self, said: str) -> bool:
+        """Nothing in the question says that this approved answer would be about something else."""
+        return not another_machine(said, self.machine) and not (self.unless and re.search(
+            rf"\b(?:{'|'.join(re.escape(u) for u in self.unless)})s?\b", said, re.I))
 
 
 @dataclass(frozen=True)
@@ -129,7 +135,12 @@ class Approved:
     def likely(self, said: str) -> list[str]:
         """Approved answers that may fit, for the LLM to read, when none is sure enough to be spoken as it is."""
         names = self._intents.likely(said) if self._intents else []
-        return [a.say for n in names for a in self.answers if a.id == n and not another_machine(said, a.machine)]
+        return [a.say for n in names for a in self.answers if a.id == n and a.fits(said)]
+
+    def near_miss(self, said: str) -> bool:
+        """It asks about something close to an approved answer that is known not to fit: the price of window AC fitting. Nobody may guess it."""
+        names = self._intents.likely(said) if self._intents else []
+        return any(a.id == n and not a.fits(said) for n in names[:1] for a in self.answers)
 
     def request(self, said: str) -> str | None:
         """Something they want done, such as "move_visit", if the trained model is sure of it."""
@@ -144,8 +155,8 @@ class Approved:
     def answer(self, question: str) -> Answer | None:
         """Only a clear match. Anything about this caller's own business, or with a twist the approved question lacks, is left alone."""
         found, decided = self._trained(question, self.answers)
-        if decided:
-            return found
+        if decided:  # an answer is spoken as it is only when the model is very sure, else the LLM reads it (likely)
+            return found if found and found.fits(question) and self._intents.surely(question) else None
         question = re.sub(r",?\s*\b(?:or (?:not|no)|no)\s*(?=\W*$)", "", question, flags=re.I)  # "is it free or not?", "you are open, no?"
         if ACCOUNT.search(question) or EARLIER.search(question) or question.count("?") > 1:
             return None
@@ -219,6 +230,8 @@ def reads(reply: str, question="") -> Heard:
     for pattern, what in ((_REPEAT, Heard.REPEAT), (_STOP, Heard.STOP), (_WAITING, Heard.WAIT), (_FAILED, Heard.FAILED), (_NOT_YET, Heard.FAILED), (_WAIT, Heard.WAIT), (_DOUBT, Heard.UNCLEAR),
                           (_FIXED, Heard.FIXED)):
         if pattern.search(reply):
+            if what is Heard.FIXED and question and re.search(r"\bdry\b", reply, re.I) and not _STOPS.search(question):
+                return Heard.UNCLEAR  # "the tap is dry" is no good news when they hoped for water
             return what
     words = re.findall(r"[\w']+", reply)
     if _NO.search(reply) and len(words) <= 6:
@@ -364,12 +377,17 @@ def _about_something_else(said: str, sources) -> set[str]:
     return bad
 
 
+CALLS_HELP = re.compile(r"\b(?:call|calling|dial|phone|ring|emergency|ambulance)\b", re.I)
+EMERGENCY = re.compile(rf"\b(?:one[ ,-]+one[ ,-]+two|1[ -]?1[ -]?2)\b(?!\W*(?:{'|'.join(KINDS)}|percent|km|times)\b)", re.I)
+
+
 def invented(said: str, *sources: str) -> set[str]:
     """Figures in a reply that none of its sources hold, or hold only for something else: a 90 day warranty is no 90 rupee visit.
 
     "One" on its own is left out, because it is mostly just a word, as in "one moment". "One year" is not.
     """
-    said = re.sub(r"\b(?:one[ ,-]+one[ ,-]+two|1[ -]?1[ -]?2)\b", "emergency services", said, flags=re.I)  # the one number that must never be held back
+    if CALLS_HELP.search(said):  # the one number that must never be held back, as a number to call and not as a price or a count
+        said = EMERGENCY.sub("them", said)
     known, counted = set().union(*(figures(s) for s in sources)), set().union(*(measures(s) for s in sources))
     bad = figures(said) - {"1"} - known
     for n, kind in measures(said):

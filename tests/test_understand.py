@@ -173,3 +173,78 @@ def test_a_time_range_is_no_otp():
         assert "[removed]" not in heard and wanted(heard) == []
     for said in ("four nine to one three", "my order number is four five to seven one", "order number nine to twelve"):
         assert hours_apart(said) == said
+
+
+# The Acceptor's second look: each of these was wrong once.
+@pytest.mark.parametrize("said", [
+    "The part costs 112 rupees.", "your refund is 1 1 2 rupees", "the warranty is 112 days",
+    "A visit costs one one two rupees.", "Please call us, the part costs 112 rupees."])
+def test_one_one_two_is_a_number_to_call_and_nothing_else(repairs, said):
+    assert repairs[1]().check(said) is not None
+
+
+@pytest.mark.parametrize("said", ["my father collapsed", "my mother is bleeding", "I want to die",
+    "he is not breathing", "my worker got electrocuted, he is not talking"])
+def test_when_a_person_is_hurt_it_repeats_the_help_and_offers_nothing_else(repairs, said):
+    store, new = repairs
+    assert set(names(talk(new(), said, "what do I do", "yes", "okay", "yes please"))) == {"danger"}
+    assert not any(store.open_requests().values())
+
+
+def test_a_person_hurt_later_changes_what_is_said(repairs):
+    got = names(talk(repairs[1](), "sparks are coming from the plug", "okay", "my son is unconscious", "yes"))
+    assert got == ["danger", "danger_next", "danger", "danger"]
+
+
+@pytest.mark.parametrize("said", ["okay boss", "ok da", "okay dear", "okay fine", "right boss", "fine bro"])
+def test_a_friendly_okay_is_still_no_yes(said):
+    from voice_agent.desk import clear_yes
+    assert not clear_yes(said)
+
+
+@pytest.mark.parametrize("said", [
+    "Dotpi is six and three to one and four", "the number on my card back is four to nine", "four to nine", "it is three to one",
+    "today my code is nine to twelve", "come at six five to two"])
+def test_digits_that_are_no_times_stay_as_they_were(said):
+    from voice_agent.numbers import hours_apart
+    assert hours_apart(said) == said
+
+
+def test_a_dry_tap_is_no_good_news():
+    from voice_agent.knowledge import Heard, reads
+    assert reads("the tap is dry", "Is water coming in now?") is not Heard.FIXED and reads("it is dry now", "Has the leak stopped?") is Heard.FIXED
+
+
+def test_a_wet_switch_means_keep_away(repairs):
+    got = names(talk(repairs[1](), "water is leaking from my washing machine on the floor", "no, it is wet"))
+    assert got == ["step:washer_leaking:0", "danger_next"]
+
+
+@pytest.mark.parametrize("said", [
+    "window ac fitting how much", "what would you charge for servicing a central air conditioning plant", "rate for cassette ac service",
+    "ac copper pipe one meter rate how much", "can I pay the repair in instalments"])
+def test_a_near_answer_that_does_not_fit_is_neither_spoken_nor_shown_to_the_llm(repairs, said):
+    d = repairs[1]()
+    (act,) = talk(d, said)
+    assert not act.name.startswith("answer:") and not any("rupees" in p for p in act.passages)
+
+
+def test_no_answer_is_ruled_out_by_its_own_words():
+    for a in load_businesses()["kaveriya"].answers:
+        assert a.unless and all(a.fits(q) for q in a.ask), a.id
+
+
+@pytest.mark.parametrize("said", [
+    "the property market is on fire these days", "my son is on fire this season three centuries already",
+    "I nearly fainted at the quote from another shop",
+    "my chemistry practical is on flame tests tomorrow", "there is a smell of incense smoke from the evening prayer"])
+def test_figures_of_speech_are_no_danger(repairs, said):
+    assert not repairs[1]().hears_danger(said)
+
+
+@pytest.mark.parametrize("said", [
+    "my son's shirt is on fire", "the switchboard is smouldering",
+    "the washing machine cord is cut open and water is on the floor", "a kid's hand is stuck in the machine",
+    "the cooler panel fell on her head", "the market next door is on fire and smoke is coming in", "neruppu varudhu"])
+def test_real_dangers_beside_them_are_heard(repairs, said):
+    assert repairs[1]().hears_danger(said)
