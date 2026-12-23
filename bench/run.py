@@ -273,11 +273,11 @@ class Run:
                 self.row("memory", model=n, peak_mb=r("peak"), load_s=r.load_s, threads=self.threads.get(n, 2))
             r.close()
 
-    def check_words(self, stt):
+    def check_words(self, stt, names=TTS):
         import soxr
 
         r = Remote("stt", stt, 2)
-        for n in self.alive(TTS):
+        for n in self.alive(names):
             for i, t in enumerate(tts_texts()[:: 10 if self.quick else 1]):
                 x, sr = sf.read(self.out / "tts" / f"{n}-{i:02}.wav", dtype="float32")
                 heard = r("transcribe", np.pad(soxr.resample(x, sr, SR), SR // 2), "fast")[0]
@@ -397,6 +397,7 @@ def linux(run):
     run.threads = chosen["threads"]
     run.stage(lambda: run.latency([chosen["stt"]]))
     run.stage(lambda: run.speech([chosen["tts"]]))
+    run.stage(lambda: run.check_words(chosen["stt"], [chosen["tts"]]))
     mac = next(r for r in report.rows(full, "safe") if r["label"] == "pair")["safe"]
     run.capacity("pair", max(1, mac), True, stt=(chosen["stt"], *chosen["stt_layout"]), tts=(chosen["tts"], *chosen["tts_layout"]))
     report.write(full)

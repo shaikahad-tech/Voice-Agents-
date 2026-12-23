@@ -2,6 +2,7 @@
 
 import os
 import re
+import sys
 import threading
 import time
 from pathlib import Path
@@ -183,7 +184,8 @@ class PocketNative:
         from pocket_tts import TTSModel
 
         torch.set_num_threads(threads)
-        self.m = TTSModel.load_model()
+        # Eight-bit weights: 2.3 times faster per frame on Linux, but 28 times slower on macOS (decision 47).
+        self.m = TTSModel.load_model(quantize=sys.platform != "darwin")
         assert str(self.m.device) == "cpu"
         self.rate, self.state = self.m.sample_rate, self.m.get_state_for_audio_prompt(voice or "marius")
 
