@@ -32,7 +32,7 @@ def main():
             rows = s.open_requests()
             for t in rows["tickets"]:
                 print(f"ticket {t['number']}  {when(t['at'])}  {t['topic']}  {'verified' if t['verified'] else 'NOT VERIFIED'}  "
-                      f"order {t['order_number'] or '-'}  {t['words']!r}")
+                      f"order {t['order_number'] or '-'}  phone {t['phone'] or 'NONE GIVEN'}  {t['words']!r}")
             for c in rows["callbacks"]:
                 late = "  OVERDUE" if c["window_end"] < time.time() else ""
                 print(f"callback c{c['id']}  {when(c['window_start'])} "

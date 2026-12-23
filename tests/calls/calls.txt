@@ -1,0 +1,289 @@
+## K1 | kaveriya | fridge not cooling, no guide, wants visit today
+C: Hello, uh, my fridge is not cooling since morning.
+L: I'm sorry your fridge isn't cooling. Would you like a ticket raised, so our team can follow up?
+C: Yes. But today itself they should come, vegetables are getting spoiled.
+C: Nine eight four one five five six six seven seven.
+N: phone 9841556677
+C: So he will come today, no?
+## K2 | kaveriya | asks price first, then hesitates
+C: Hello sir, first tell me how much you will charge.
+C: Okay. And if I say no to the repair, visit money I have to give or not?
+C: Means only if I repair it is free. Local fellow is taking two hundred only. Can you do it for less?
+L: I'm sorry, I can't decide a discount. The visit is 350 rupees, waived if you go ahead. Would you like a ticket raised, so our team can follow up?
+C: Hmm, okay. Machine is making big noise, washing machine. Send him tomorrow then.
+C: Yes, morning time only.
+C: Nine eight four zero three three two two one one.
+N: phone 9840332211
+## K3 | kaveriya | refuses the steps
+C: Haan, my washing machine, water is not going out, it is just standing there.
+C: I am not going to do all that, I am an old person, just send someone.
+C: Haan haan, send.
+C: Number is, uh, nine eight four zero one one two two three three.
+N: phone 9840112233
+## K4 | kaveriya | AC leaking water, vague opening
+C: Hello, one problem is there.
+L: I'm sorry to hear that. What is the problem?
+C: AC is there no, from the inside unit water is falling on the bed.
+L: I'm sorry, that's not nice on the bed. Would you like a ticket raised, so our team can follow up?
+C: Wait wait, first tell me, is it gas problem or what?
+L: I can't tell whether it's the gas. Would you like a ticket raised, so our team can follow up?
+C: Okay okay, raise it.
+C: I will not give number, too many company calls come.
+C: And how much it will cost me?
+## K5 | kaveriya | booked technician did not come
+C: See, your technician was supposed to come yesterday, nobody came.
+L: I'm sorry nobody came for your visit. Would you like a ticket raised, so our team can follow up?
+C: I took leave from office for this. What is this?
+L: I'm sorry you lost a day's leave. Would you like a ticket raised, so our team can follow up?
+C: Yes, and tell them to come today itself.
+C: But it is before noon now only. So he is coming?
+C: Haan, ticket. And yesterday nobody came, write that also.
+C: Nine eight four five zero one two three four five.
+N: phone 9845012345
+## K6 | kaveriya | two things at once, then books for a day
+C: I want to do AC service, and also do you repair microwave?
+L: We don't repair microwaves, but we do repair air conditioners. Would you like a ticket raised, so our team can follow up?
+C: Leave microwave. AC service only, on Saturday. How to book?
+C: Yes. After four o'clock only.
+C: New sim I have, number I don't know. You just send on Saturday.
+## M1 | mithila | late delivery
+C: Hello, my sofa has not come yet, it's been three weeks.
+L: I'm sorry your sofa is late. Furniture usually takes 10 to 14 working days. Would you like a ticket raised, so our team can follow up?
+C: Three weeks is over, no? Where is it?
+L: I'm sorry, three weeks is a long wait. I can't see where it is. Would you like a ticket raised, so our team can follow up?
+C: What you don't know? Where is my order, check it properly.
+C: I don't have the order number with me right now.
+C: One minute, one minute, message is there. Four eight two nine one three.
+N: order 482913
+C: Nine eight four five zero one two three four five.
+N: phone 9845012345
+C: Yes, call me. Before Thursday I want it, guests are coming.
+C: First one, today itself.
+C: Yes please.
+## M2 | mithila | cancel an order
+C: Hi, uh, I ordered one bedsheet yesterday, I want to cancel it.
+C: Yes yes, cancel it.
+C: Nine eight four five zero nine nine nine nine nine.
+N: phone 9845099999
+C: So it is cancelled now?
+C: Okay. But do it before it is sent.
+L: I understand, you want it stopped before it goes out. Would you like a ticket raised, so our team can follow up?
+C: Again ticket? You only made one.
+L: Sorry for the confusion. Is there anything else I can help you with?
+## M3 | mithila | damaged item
+C: Hello, the dining table which you sent, one leg is broken.
+L: I'm sorry the table leg is broken. Would you like a ticket raised, so our team can follow up?
+C: It came yesterday only. What to do now?
+L: Thank you for telling me so soon. I don't have the next step for this. Would you like a ticket raised, so our team can follow up?
+C: Yes, but you people will collect it or not?
+L: Yes, we collect damaged items free of charge. Please keep the packing. Would you like a ticket raised, so our team can follow up?
+C: Okay yes. But replacement I want, not refund.
+L: I'm sorry, I can't decide on a replacement. Would you like a ticket raised, so our team can follow up?
+C: Yes, yes.
+C: Nine eight one zero five five four four three three.
+N: phone 9810554433
+## M4 | mithila | browsing, price first
+C: So what do you sell?
+C: Okay, uh, how much is a double bed?
+L: I'm sorry, I don't have bed prices here. Furniture delivery is free above 999 rupees. Would you like a ticket raised, so our team can follow up?
+C: No no. You put it together also, or I have to do it?
+C: I am in Pune. So Pune there is no fitting?
+C: What detail, you only told. Leave it. How many days it takes to come?
+C: No ticket, no ticket. Bed delivery, how many days?
+L: Furniture takes 10 to 14 working days to deliver. Would you like a ticket raised, so our team can follow up?
+C: Okay. And if I don't like the bed, can I send it back?
+## M5 | mithila | refund not come
+C: I returned one mixer, still I didn't get my money.
+L: I'm sorry the money for your mixer hasn't come. I can't decide a refund. Would you like a ticket raised, so our team can follow up?
+C: More than two weeks now. Which person? Give me the number.
+L: I'm sorry, I don't have a number to give you. Would you like a ticket raised, so our team can follow up?
+C: What ticket? Just tell them to call me.
+C: Nine eight two zero zero one one two two three.
+N: phone 9820011223
+C: Second one. Evening is better.
+C: Yes please.
+## M6 | mithila | two questions and changed mind
+C: I want to change the address on my order, and also when will it come?
+L: An order can be changed until it is packed. Would you like a ticket raised, so our team can follow up?
+C: Okay but when it will come?
+L: I'm sorry, I don't have the date for your order. Would you like a ticket raised, so our team can follow up?
+C: You check my order status, no.
+C: Six six zero four eight two.
+N: order 660482
+C: Nine eight one one one two two two three three.
+N: phone 9811122233
+C: Tomorrow? I will not be there tomorrow. Can you send it on Friday?
+L: I'm sorry, I can't change the delivery day. Would you like a ticket raised, so our team can follow up?
+C: Yes, or give it to my neighbour.
+C: Yes.
+## T1 | tarangini | the owner's call again
+C: What can you do for me?
+C: So, my connection has failed.
+C: Yeah, I would like to get scheduled with a technician.
+C: Yes, please send.
+C: Nine eight five zero one one two two three three.
+N: phone 9850112233
+C: Okay. He will come today?
+## T2 | tarangini | slow internet
+C: Hello, my net is very slow, uh, in the evening it is just going round and round.
+L: I'm sorry your internet is so slow in the evenings. Would you like a ticket raised, so our team can follow up?
+C: First tell me why it is slow. I already restarted it two three times.
+L: I'm sorry, I don't know why it is slow. Would you like a ticket raised, so our team can follow up?
+C: Somebody will come home or what?
+C: Yes, but in the evening only it is slow, they should come evening.
+C: Yes please.
+C: Eight eight zero five one one four four nine nine.
+N: phone 8805114499
+## T3 | tarangini | refuses steps, frustrated
+C: Internet is not working since two days, what are you people doing?
+C: I did all this already. Every time same thing you people tell.
+C: Yes, somebody should come and see.
+C: Why number? You have my number in your system only.
+C: I don't want to give, you people have it already.
+C: So nobody will come? What is the use then?
+L: I'm sorry, I can't promise a visit. Would you like a ticket raised, so our team can follow up?
+C: One ticket is there already, no? What second ticket.
+L: Sorry for the confusion, no second ticket is needed. Is there anything else?
+C: Leave it. Useless.
+## T4 | tarangini | new connection, price first
+C: Hello, I want to take a new connection, what is the price?
+C: Arre, price, monthly how much?
+L: 100 Mbps is 599 rupees a month, and 300 Mbps is 899 rupees, tax included. Would you like a ticket raised, so our team can follow up?
+C: Three hundred one is good. How do I take it?
+L: I can't set up the connection myself. Would you like a ticket raised, so our team can follow up?
+C: Haan, raise it. I am in Kothrud.
+C: Nine seven six five four three two one zero one.
+N: phone 9765432101
+C: And they will call today itself?
+## T5 | tarangini | bill too high, then shift house
+C: My bill has come more this month, why is it like that?
+L: I'm sorry, I can't see why your bill is higher. Would you like a ticket raised, so our team can follow up?
+C: I paid on time only. It is showing one thousand two hundred.
+L: I understand, you paid on time. I can't see the bill from here. Would you like a ticket raised, so our team can follow up?
+C: Hmm. And one more thing, I am shifting to Nashik next month.
+L: Moving to a new address inside Pune or Nashik costs 300 rupees and takes 2 working days. Would you like a ticket raised, so our team can follow up?
+C: From Pune to Nashik also same?
+L: I have that price only for moves inside Pune or Nashik, not between them. Would you like a ticket raised, so our team can follow up?
+C: Okay yes, and the bill complaint also put.
+C: Nine zero one one two two three three four four.
+N: phone 9011223344
+## T6 | tarangini | wants to disconnect
+C: I want to close my connection.
+C: Yes, close it. Your service is not good.
+C: Why you want my number? Just close it.
+C: No, I won't give number.
+## K7 | kaveriya | Hindi and English mixed, AC not cooling
+C: Bhaiya, AC bilkul cooling nahi kar raha hai, I mean it is on but no cooling.
+C: Haan AC cool mode mein hi hai, phir bhi garam hawa aa rahi hai.
+C: Nahi, not working. Same garam hawa.
+C: Filter wilter main nahi kar sakta, kisi ko bhej do.
+C: Haan ji, kar do.
+C: Nine eight four zero nine nine eight eight seven seven.
+N: phone 9840998877
+## K8 | kaveriya | calling for a parent, has no number for them
+C: Hello, I am calling for my mother. She is in Madurai, her washing machine is making loud noise.
+L: I'm sorry her washing machine is so noisy. We do repair them in Madurai. Would you like a ticket raised, so our team can follow up?
+C: How much you will charge, first tell.
+C: Okay. Then send someone to her house tomorrow.
+C: Yes please.
+C: Her number I don't remember, she only has it. Mine I can give?
+C: Nine eight four zero seven seven eight eight nine nine.
+N: phone 9840778899
+## M7 | mithila | one-word replies
+C: Order.
+L: Sure, what would you like to know about your order?
+C: Status.
+L: I'm sorry, I can't see your order's status. Would you like a ticket raised, so our team can follow up?
+C: Yes.
+C: Order not come.
+C: Nine nine zero zero one one two two three three.
+N: phone 9900112233
+C: Today?
+## M8 | mithila | three questions in a row
+C: How many days for delivery, is cash on delivery there, and can I return if I don't like?
+L: Delivery takes 4 to 7 working days, or 10 to 14 for furniture. Which one next, cash on delivery or returns?
+C: Yes, COD. And return.
+L: Cash on delivery is available up to 5,000 rupees, and unused items can be returned within 10 days. Would you like a ticket raised, so our team can follow up?
+C: Ticket for what? Mattress also I can return?
+L: Mattresses can't be returned, sorry. Other unused items can, within 10 days.
+C: Okay good, thank you.
+L: You're welcome! Is there anything else you'd like to know?
+C: No, that's all. Bye.
+## T7 | tarangini | calls back about an existing ticket number
+C: Hello, I called you people yesterday. My ticket number is one zero zero three. What happened to it?
+C: Only tell me, it is open or closed?
+C: Yes, call. But morning time only.
+C: Nine eight five zero four four three three two two.
+N: phone 9850443322
+C: Morning is not there? Tomorrow morning.
+C: Tomorrow I am saying. Not today.
+L: I'm sorry, I can't fix the time myself. Would you like a ticket raised, so our team can follow up?
+C: Again ticket. My old ticket only, nobody called me. Okay, yes.
+C: Yes yes, I told. Tomorrow morning.
+## T8 | tarangini | happy, only wants a price
+C: Hi, good morning! Your internet is very good, my neighbour has it. How much is it per month?
+C: Oh nice. Three hundred one, installation charge is there or free?
+L: Installation is free, and a new connection takes 3 working days. Would you like a ticket raised, so our team can follow up?
+C: No no, I am only asking price today. Thank you.
+L: You're welcome! Is there anything else you'd like to know?
+C: That's all, bye.
+## K9 | kaveriya | gives the phone number before being asked
+C: Hello, note my number, nine eight four one two two three three four four. My AC is making water inside the room.
+N: phone 9841223344
+C: Yes. My number I gave already.
+C: Good. When they will call?
+C: Okay. And visit charge is how much?
+## K10 | kaveriya | asks if it is a robot, then a real problem
+C: Hello? Are you a real person or this is a robot?
+L: I'm an AI assistant, not a real person. What can I help you with?
+C: Okay okay. See, my fridge is making too much ice and the door is not closing.
+L: Sorry about the fridge. We do repair refrigerators at home. Would you like a ticket raised, so our team can follow up?
+C: You are robot only, you will understand ice problem? Okay, yes.
+L: Yes, I understand, the ice and the door both need a look. Would you like a ticket raised, so our team can follow up?
+C: Yes.
+C: Nine eight four zero six six five five four four.
+N: phone 9840665544
+C: They will come tomorrow?
+## M9 | mithila | order question turns into a complaint
+C: Hello, where is my order? Seven three one one six four.
+N: order 731164
+C: Nine eight two zero zero one one two two three.
+N: phone 9820011223
+C: Delivered? Nothing has come! Who took it then?
+L: I'm so sorry, that's worrying. I can't see who received it. Would you like a ticket raised, so our team can follow up?
+C: This is cheating! I want to make a complaint, I have paid four thousand rupees.
+C: Yes, make the complaint. Write that nothing has come.
+C: And my money? If it is lost, I will get it back?
+L: I'm sorry, I can't decide on your money. Would you like a ticket raised, so our team can follow up?
+C: Okay, okay. You already took complaint no?
+L: I understand, it's about your complaint. Would you like a ticket raised, so our team can follow up?
+C: Haan, that only. Thank you.
+## M10 | mithila | says yes to the wrong thing, takes it back
+C: Hello, I want to know if I can return a bedsheet.
+L: Yes, unused items can be returned within 10 days in their original packing. Would you like a ticket raised, so our team can follow up?
+C: Yes yes, okay.
+C: Why number? No no, I don't want ticket, I was only saying okay.
+C: What saved? I told I don't want ticket. Remove it.
+L: I'm sorry about that. I can't remove it from here. Would you like a ticket raised, so our team can follow up?
+C: No! No ticket. Leave it.
+C: Why you are adding? I said remove!
+L: I'm sorry, I can't remove it from here. Would you like a ticket raised, so our team can follow up?
+## T9 | tarangini | asks something off-topic
+C: Hello, can you tell me tomorrow it will rain in Pune or not?
+L: I don't know the weather, sorry. I can help with your internet connection, plans or bills. Would you like a ticket raised, so our team can follow up?
+C: No no, why ticket for rain? I am asking because when it rains my net goes.
+C: Now it is working. When it rains only it goes.
+C: No no, it is not solved. Every time in rain it goes. You check the wire outside.
+L: I'm sorry it keeps going when it rains. I can't book a visit. Would you like a ticket raised, so our team can follow up?
+C: Yes, okay.
+C: Nine eight two two one one zero zero nine nine.
+N: phone 9822110099
+## T10 | tarangini | angry about being asked for a number
+C: My wifi is not coming only, send somebody.
+C: Yes, send.
+C: Again number! Every time number, number. I am your customer three years, you don't have my number?
+C: I will not give. First you tell when they will come.
+C: So nobody will come?
+L: I'm sorry, I can't promise that. Would you like a ticket raised, so our team can follow up?
+C: What ticket again? You are giving ticket only. Take the number then, nine zero four nine one two three four five six.
+N: phone 9049123456

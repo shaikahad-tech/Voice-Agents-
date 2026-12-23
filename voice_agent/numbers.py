@@ -247,6 +247,11 @@ def wanted(text: str, damaged=False) -> list[tuple[Kind, Heard | None]]:
     return out
 
 
+TAKES_BACK = re.compile(
+    r"^\W*(?:(?:oh|sorry|sir|madam|actually|yes)\W+)*(?:no\W+(?:no\W+)*(?:wait|sorry|that's|that is|it's|it is|the number)|wait\W+(?:no|that's|that is|it's|it is|the number))\b"
+    r"(?:\W+(?:no|wait|sorry|sir|madam|is|was|a|the|number|please|that's|it's|not|wrong|right|correct|incorrect|mistake))*\W*$", re.I)  # "no wait, that's wrong"
+
+
 def answer(text: str) -> bool | None:
     """Yes, no, or None when it is not clear. A doubtful yes is not a yes."""
     if NO.search(text):

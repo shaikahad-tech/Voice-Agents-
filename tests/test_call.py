@@ -603,6 +603,7 @@ def test_a_tool_call_nobody_offered_is_asked_again_once(tmp_path):
                 await c.quiet()
         one, two = await rig.records("reply", 2)
         assert one["agent"].startswith("I heard you say") and "called a tool" in one["errors"][0]
+        assert one["rupees"] is None  # the first request's tokens are never reported
         assert "had trouble answering" in two["agent"]
 
     serve(tmp_path, t)

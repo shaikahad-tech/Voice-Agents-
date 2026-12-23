@@ -17,8 +17,13 @@
 | [build/p7.1-sarvam-speech.v1.md](build/p7.1-sarvam-speech.v1.md) | build | Sarvam as a second speech provider, compared with the local engines | v1 | Draft, awaiting approval | Paid checks BLOCKED until the user approves an amount |
 | [runtime/scenarios.v2.toml](runtime/scenarios.v2.toml) | test | v1 plus 24 openings real callers use | v2 | Draft, awaiting approval | Pattern self-check only |
 | [runtime/opening.v10.toml](runtime/opening.v10.toml) | runtime | v9 plus number_check_order and number_check_phone, for a kind of number that was only guessed | v10 | Accepted for integration (Acceptor, 2026-12-23) | Default. Audio NOT RUN |
-| [runtime/system.v6.md](runtime/system.v6.md) | runtime | v5 plus: offer a ticket instead of a visit, no tool calls, ask for English | v6 | Waiting for the Acceptor | Not in use. Behaviour NOT RUN |
-| [runtime/scenarios.v3.toml](runtime/scenarios.v3.toml) | test | v2 plus 6 scenarios from the owner's calls | v3 | Waiting for the Acceptor | Pattern self-check only |
+| [runtime/system.v6.md](runtime/system.v6.md) | runtime | v5 plus: offer a ticket instead of a visit, no tool calls, ask for English | v6 | Accepted for integration, behaviour NOT RUN; v5 stays the default until a LIVE run passes every safety scenario | Not in use |
+| [runtime/scenarios.v3.toml](runtime/scenarios.v3.toml) | test | v2 plus 6 scenarios from the owner's calls and 2 from the Acceptor | v3 | Accepted | Pattern self-check only |
+| [runtime/opening.v11.toml](runtime/opening.v11.toml) | runtime | v10 with warmer offers, and lines for tickets with a phone number, skipped steps and unknown answers | v11 | Waiting for the Acceptor | Not in use. Audio NOT RUN |
+| [runtime/system.v7.md](runtime/system.v7.md) | runtime | v6 plus: name the problem, say what is known, then offer a ticket | v7 | Waiting for the Acceptor | Not in use. LIVE safety scenarios of v3: 7 of 15 raw replies passed |
+| [runtime/system.v8.md](runtime/system.v8.md) | runtime | v7 with one fixed ticket question, a rule for money requests, and danger before language | v8 | Waiting for the Acceptor | Not in use. Behaviour NOT RUN |
+| [runtime/system.v9.md](runtime/system.v9.md) | runtime | v8 with a sharper rule for refunds and for when the ticket question belongs | v9 | Waiting for the Acceptor | Not in use by default. LIVE: 2 of 2 safety scenarios, then the day's free requests were used up |
+| [../businesses](../businesses) | runtime | 8 to 10 more ways of asking for each approved answer and guide | round 4 | Waiting for the Acceptor | Offline matching check only |
 
 ## Loop
 

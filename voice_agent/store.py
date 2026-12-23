@@ -29,7 +29,7 @@ CREATE TABLE attempts (id INTEGER PRIMARY KEY, order_number TEXT NOT NULL, call_
 CREATE INDEX attempts_at ON attempts (at);
 CREATE TABLE tool_calls (id INTEGER PRIMARY KEY, call_id TEXT NOT NULL, tool TEXT NOT NULL, input TEXT NOT NULL, result TEXT NOT NULL, ms REAL NOT NULL,
                          at REAL NOT NULL);
-"""]
+""", "ALTER TABLE tickets ADD COLUMN phone TEXT;"]
 KEEP_DAYS = {"tickets": 180, "callbacks": 90, "attempts": 2, "tool_calls": 30}
 
 
@@ -145,15 +145,21 @@ class Store:
                               (call_id, number, since)).fetchone()
 
     # --- writes: each has a key, and the same key always gives the first result
-    def add_ticket(self, key, topic, words, order_number, verified) -> str:
+    def add_ticket(self, key, topic, words, order_number, verified, phone=None) -> str:
         with self._write() as db:
             if row := db.execute("SELECT number FROM tickets WHERE key = ?", (key,)).fetchone():
                 return row[0]
             last = db.execute("SELECT COALESCE(MAX(id), 0) FROM tickets").fetchone()[0]
             number = str(1000 + last + 1)
-            db.execute("INSERT INTO tickets (key, number, topic, words, order_number, verified, at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                       (key, number, topic, words, order_number, bool(verified), time.time()))
+            db.execute("INSERT INTO tickets (key, number, topic, words, order_number, verified, at, phone) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                       (key, number, topic, words, order_number, bool(verified), time.time(), phone))
             return number
+
+    def add_to_ticket(self, number, words, phone=None) -> bool:
+        with self._write() as db:
+            more = f" / later: {words[:200]}" if words else ""
+            return db.execute("UPDATE tickets SET words = substr(words || ?, 1, 1500), phone = COALESCE(?, phone) WHERE number = ? AND state = 'open'",
+                              (more, phone, number)).rowcount == 1
 
     def ticket(self, key) -> str | None:
         with self._open() as db:

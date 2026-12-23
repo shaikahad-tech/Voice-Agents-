@@ -102,6 +102,8 @@ def _unnamed(text, start, end, digits, beside=WITH_NUMBER) -> bool:
     if not 3 <= n <= 11 or not apart and (n < 4 or DATE.fullmatch(digits) or n == 4 and digits[:2] in ("19", "20")):
         return False
     before, after = text[:start], text[end:]
+    if len(digits) <= 3 and re.match(r"\W*times?\b", after, re.I):
+        return False  # "I restarted it two three times"
     arrived = ARRIVED.search(before) and not CALLED.search(before) and n < 10
     if not arrived and NAMED.search(before) or NAMED_FAR.search(before) or IS_MY_PHONE.match(after) or re.match(r"\W*(?:is|that's|that is) my (?:order|ticket|bill|complaint)", after, re.I):
         return False

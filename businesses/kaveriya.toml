@@ -14,22 +14,64 @@ sources = ["help.txt"]
 
 [[answers]]
 id = "hours"
-ask = ["what are your timings", "when are you open", "are you open on sunday", "till what time are you open", "till what time in the evening are you there", "what time do you close", "how late are you open"]
+ask = [
+    "what are your timings", "when are you open", "are you open on sunday",
+    "till what time are you open", "till what time in the evening are you there", "what time do you close",
+    "how late are you open", "what is your timing", "what are your working hours",
+    "from what time to what time are you open", "what time do you open in the morning", "you people are open till when in the night",
+    "are you open on saturday", "sunday you are open or closed", "is sunday a holiday for you",
+    "do you work on sundays also",
+]
 say = "We are open from 9 am to 8 pm, every day including Sunday."
 
 [[answers]]
 id = "visit_price"
-ask = ["how much is a visit", "what are the visiting charges", "what does a home visit cost", "service charge for a visit"]
+ask = [
+    "how much is a visit", "what are the visiting charges", "what does a home visit cost",
+    "service charge for a visit", "how much do you charge", "first tell me how much you will charge",
+    "what is the visit fee", "how much will you take for coming home", "is the visit free or paid",
+    "how much for one home visit", "visiting charge is how much", "if I don't do the repair do I still have to pay for the visit",
+    "if I say no to the repair do I have to give the visit money", "do you take money only for checking",
+]
 say = "A visit costs 350 rupees. We waive it if you go ahead with the repair."
 
 [[answers]]
 id = "warranty"
-ask = ["what is the warranty on repairs", "do repairs have a warranty", "is there a guarantee on the repair"]
+ask = [
+    "what is the warranty on repairs", "do repairs have a warranty", "is there a guarantee on the repair",
+    "how many days warranty do you give", "is there any guarantee for your work", "will I get a warranty after the repair",
+    "do you give a guarantee on the parts", "how long is the warranty after repair", "repair has how much warranty",
+    "if the problem comes back after the repair is there a warranty", "what guarantee do you give for the repair",
+]
 say = "Repairs have a 90 day warranty, on parts and on our work."
+
+[[answers]]
+id = "same_day"
+ask = [
+    "is a same day visit possible", "can somebody come today itself", "can someone come today",
+    "will a technician come the same day", "do you come on the same day", "how soon can somebody come",
+    "can you people come today only", "is same day service there", "if I book now will someone come today",
+]
+say = "Visits are usually the same day if they are booked before noon."
+
+[[answers]]
+id = "payment"
+ask = [
+    "how do I pay", "can I pay by UPI", "do you take cash",
+    "can I pay by card", "should I pay before or after the work", "is payment after the work",
+    "which payment do you accept", "do I have to pay in advance",
+]
+say = "Payment is after the work, by UPI, card or cash."
 
 [[guides]]
 id = "not_draining"
-ask = ["my washing machine is not draining", "water is not going out of the washing machine", "washing machine water is stuck", "washing machine does not drain"]
+ask = [
+    "my washing machine is not draining", "water is not going out of the washing machine", "washing machine water is stuck",
+    "washing machine does not drain", "water is not going out it is just standing there in the washing machine", "water is stuck inside my washing machine",
+    "washing machine is not throwing the water out", "washing machine is full of water and it is not emptying", "water is standing in the washing machine",
+    "the washing machine drain is not working", "dirty water is staying inside the washing machine", "my washer is not draining the water",
+    "after the wash the water does not go out of the machine",
+]
 steps = [
     { say = "Please switch the machine off at the wall. Then check that the drain hose at the back is not bent.", check = "Is it draining now?" },
     { say = "With the machine still off at the wall, please clean the small filter at the bottom front.", check = "Is it draining now?" },
@@ -37,7 +79,13 @@ steps = [
 
 [[guides]]
 id = "not_cooling"
-ask = ["my air conditioner is not cooling", "my ac is not cooling", "the ac is blowing warm air", "the air conditioner is not giving cold air"]
+ask = [
+    "my air conditioner is not cooling", "my ac is not cooling", "the ac is blowing warm air",
+    "the air conditioner is not giving cold air", "ac is on but there is no cooling", "ac is running but the room is not getting cold",
+    "my ac is not giving cooling", "only hot air is coming from the ac", "cooling is very less in my ac",
+    "only fan air is coming from the ac, no cooling", "my air conditioner has stopped cooling", "the ac does not cool the room",
+    "there is no cold air from the ac",
+]
 steps = [
     { say = "Please set it to cool mode at 24 degrees, and wait five minutes.", check = "Is it cooling now?" },
     { say = "Please switch it off, clean the front filter, and switch it on again.", check = "Is it cooling now?" },

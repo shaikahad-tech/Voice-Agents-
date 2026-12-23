@@ -42,6 +42,7 @@ class Business:
     about: str = ""  # what the business does and what can be asked, spoken when a caller asks
     phone: str = ""  # the number customers call, digits with country code
     whatsapp: str = ""  # WhatsApp's phone number ID
+    keep_days: dict = field(default_factory=dict)  # how long tickets and callbacks are kept, if not the usual time
 
     @property
     def approved(self) -> Approved:
@@ -70,7 +71,7 @@ class Settings:
     speech_key: str = field(default="", repr=False)
     speech_daily_rupees: float = 50.0  # Sarvam only: beyond this, new calls are told that the lines are busy
     prompt_version: str = "v5"
-    opening_version: str = "v10"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
+    opening_version: str = "v11"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
     llm_limits: str = "10,100,8000,200000"  # Groq's free tier: requests a minute and a day, tokens a minute and a day. 0 means no limit
     safe_calls: int = 0  # for tests: overrides the measured capacity
     open_sessions: bool = False  # for tests: web calls beside a phone or WhatsApp channel
@@ -163,7 +164,12 @@ def _extras(file, data) -> dict:
     phone, whatsapp = str(data.pop("phone", "")), str(data.pop("whatsapp", ""))
     if not re.fullmatch(r"(?:\d{10,15})?", phone) or not re.fullmatch(r"\d*", whatsapp):
         raise ConfigError(f"{file}: phone and whatsapp must be digits only, phone with its country code")
-    return {"about": about, "phone": phone, "whatsapp": whatsapp, "answers": answers, "guides": guides, "hours": hours, "closed": closed}
+    keep = data.pop("keep_days", {})
+    if not isinstance(keep, dict) or not set(keep) <= {"tickets", "callbacks"} or not all(
+            isinstance(n, int) and 1 <= n <= 1100 for n in keep.values()):
+        raise ConfigError(f"{file}: keep_days may set tickets and callbacks to whole numbers of days, such as {{ tickets = 90 }}")
+    return {"keep_days": keep,
+            "about": about, "phone": phone, "whatsapp": whatsapp, "answers": answers, "guides": guides, "hours": hours, "closed": closed}
 
 
 def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
@@ -177,7 +183,7 @@ def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
         more = _extras(path.name, data)
         if set(data) != {"id", "name", "facts"} or not all(isinstance(v, str) and v.strip() for v in data.values()):
             raise ConfigError(f"{path.name} must have id, name and facts, all non-empty text, "
-                              "and may have order_digits, about, answers, guides, hours, closed and sources")
+                              "and may have order_digits, about, answers, guides, hours, closed, keep_days and sources")
         if not re.fullmatch(r"[a-z0-9_-]{1,40}", data["id"]) or data["id"] in found:
             raise ConfigError(f"{path.name}: id must be unique and use only a-z, 0-9, - and _")
         if bad := planted(data["facts"]):

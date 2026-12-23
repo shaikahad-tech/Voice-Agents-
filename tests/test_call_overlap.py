@@ -158,3 +158,22 @@ def test_a_yes_over_the_first_half_of_a_question_saves_nothing(tmp_path):
         assert Store("mithila", rig.settings.data).open_requests()["tickets"] == [] and "?" in rows[1]["agent"]  # it asks again
 
     serve(tmp_path, t, ["I want to register a complaint", "yes raise it"], **NEW)
+
+
+def test_yes_then_no_wait_does_not_leave_the_wrong_number(tmp_path):
+    for i, pause in enumerate((0.6, 1.5)):  # before the next line is heard, and over it
+        async def t(rig, pause=pause):
+            store = Store("mithila", rig.settings.data)
+            store.setup()
+            async with Caller(rig.base, "mithila") as c:
+                await opened(c)
+                await c.ask(SPEECH)
+                await c.quiet()
+                c.voice.say(np.concatenate([SHORT, np.zeros(int(48000 * pause), "float32"), SHORT]))
+                await asyncio.sleep(pause + 3)
+                await c.quiet(1.5)
+            rows = [r for r in await rig.records() if r["kind"] in ("fixed_line", "reply")]
+            assert "whole number again" in rows[-1]["agent"], [(r["caller"], r["agent"]) for r in rows]
+
+        texts = ["where is my order number 457711", "yes that's right", "no wait that's wrong"]
+        serve(tmp_path / str(i), t, texts, opening_version="v10", prompt_version="v5")

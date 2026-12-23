@@ -44,13 +44,15 @@ from pipecat.turns.user_turn_strategies import UserTurnStrategies
 from pipecat.workers.runner import WorkerRunner
 
 from voice_agent.config import NUMBER_LINES, Business, Script, Settings, fill
-from voice_agent.desk import Act, Desk, Do, danger
+from voice_agent.desk import NAMES_ORDER, OLD_TICKET, WRITES, Act, Desk, Do, danger, refuses
 from voice_agent.guards import Shorten, asks_recording, offers_secret
 from voice_agent.limits import LlmGate
 from voice_agent.llm import make_llm
 from voice_agent.numbers import (
     PHONE,
     SAY,
+    STOP,
+    TAKES_BACK,
     Capture,
     Format,
     Kind,
@@ -326,6 +328,7 @@ class Call:
         self._turns, self._empties, self._line = 0, 0, ""
         self._tasks: list[asyncio.Task] = []
         self._worker, self._ended_early = None, None
+        self._just_said_yes: tuple[Kind, int, str] | None = None  # the kind of number, the turn and the number of the last yes
         self._confirmed: set[str] = set()  # numbers the caller has confirmed in this call
         self._show, self._capture, self.keypad = (lambda _: True) if keys else show, None, None
         self._finishing = False  # waiting for the rest of a number
@@ -481,6 +484,10 @@ class Call:
             self.phase = Phase.REPLYING
             self._spawn(self._say_made("repeat", self._last_said))
             return False
+        if self._capture and self._desk and self._desk.saves_without_number and refuses(self.heard):  # "please cancel", while a number is asked for
+            self._capture = None
+            self._close_keypad()
+            return await self._ask_desk()
         if self._capture:
             self._empties = 0
             complete = self._capture.step is Step.RETRY and self._whole_number(text)
@@ -492,6 +499,11 @@ class Call:
             self.errors.append("caller audio lost")
             self.say("say_again")
             return False
+        yes, self._just_said_yes = self._just_said_yes, None
+        if yes and self._turns - yes[1] <= 1 and TAKES_BACK.match(self.heard) and not (self._desk and self._desk.need in WRITES):
+            self._confirmed.discard(yes[2])
+            self._start_capture([(yes[0], None)])  # "yes... no wait, that's wrong": the yes was answered before the no
+            return False
         found = wanted(self.heard, damaged=gap) if self.script.captures_numbers else []
         if not self.heard and not found:
             self._empties += 1
@@ -499,6 +511,10 @@ class Call:
                 self.say("say_again")
             return False
         self._empties = 0
+        old_ticket = OLD_TICKET.search(self.heard) and not NAMES_ORDER.search(self.heard)
+        if found and self._desk and not self._desk.wants and old_ticket:  # a ticket's number is no order number
+            self._confirmed |= {h.digits for h in find(self.heard) if len(h.digits) == 4}
+            found = []
         if "secret_offered" in self.script.lines and offers_secret(self.heard):
             return self._reply_with("secret_offered")
         if "secret_offered" in self.script.lines and REMOVED in self.heard and not found:
@@ -552,17 +568,20 @@ class Call:
             self._context.add_message({"role": "user", "content": heard})
         self._hang_up_after = act.hang_up
         if act.do is Do.TEXT:
-            self._made[act.name] = act.text, self.audio[act.name]
+            text, sound = act.text, self.audio[act.name]
+            if act.before:
+                text, sound = f"{self.script.lines[act.before]} {text}", self.audio[act.before] + sound
+            self._made[act.name] = text, sound
             self.say(act.name)
         elif act.fields:
             self.phase = Phase.REPLYING
-            self._spawn(self._say_filled(act.name, act.fields))
+            self._spawn(self._say_filled(act.name, act.fields, act.after))
         else:
             self.say(act.name)
         return False
 
-    async def _say_filled(self, name, fields):
-        await self._say_made(name, fill(self.script.lines[name], **fields))
+    async def _say_filled(self, name, fields, after=""):
+        await self._say_made(name, " ".join(filter(None, (fill(self.script.lines[name], **fields), self.script.lines.get(after)))))
 
     async def _say_made(self, name, text):
         try:
@@ -654,7 +673,10 @@ class Call:
             "seconds": round(now() - self._capture_began, 1), "heard": self._replies}))
         self._got.append(None if gave_up else c.number)
         self._confirmed |= {c.number} - {""}
-        if gave_up:
+        self._just_said_yes = (c.kind, self._turns, c.number) if c.by == "voice" and not gave_up else None
+        if gave_up and self._desk and self._desk.saves_without_number and not STOP.search(self.heard):
+            self._after_number()  # they agreed to a ticket, which is saved without a number to call
+        elif gave_up:
             if self._desk:
                 self._desk.gave_up()
             self._context.add_message({"role": "user", "content": self._with_numbers()})
@@ -750,7 +772,8 @@ class Call:
         logger.warning("call %s: %s", self.id, self.errors[-1])
         if self.phase is Phase.REPLYING:
             if "called a tool" in self.errors[-1] and not self.said and not self._asked_twice and self._llm.allow(self.id):
-                self._asked_twice = True  # this model now and then asks for a tool it does not have. The same request mostly works the second time
+                self._asked_twice = True  # its tokens are never reported, so what this turn cost is not known
+                # this model now and then asks for a tool it does not have. The same request mostly works the second time
                 self._spawn(self._gate.push_frame(LLMContextFrame(context=self._context)))
                 return
             if not self.errors[-1].startswith("speech lost"):
@@ -1052,7 +1075,7 @@ class Call:
                  prompt=f"system.{self.settings.prompt_version}", simulated=self.settings.llm == "fake", errors=list(self.errors))
         if self._llm_started:
             t.model = self.settings.llm_model
-            if u:
+            if u and not self._asked_twice:
                 t.input_tokens, t.cached_tokens = u.prompt_tokens, u.cache_read_input_tokens or 0
                 t.output_tokens, t.reasoning_tokens = u.completion_tokens, u.reasoning_tokens or 0
                 t.rupees = self._costs.rupees(t.input_tokens, t.cached_tokens, t.output_tokens)

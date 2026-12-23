@@ -16,22 +16,65 @@ sources = ["help.txt"]
 
 [[answers]]
 id = "hours"
-ask = ["what are your timings", "when are you open", "when is support available", "are you open on sunday", "till what time are you open", "till what time in the evening are you there", "what time do you close", "how late are you open"]
+ask = [
+    "what are your timings", "when are you open", "when is support available",
+    "are you open on sunday", "till what time are you open", "till what time in the evening are you there",
+    "what time do you close", "how late are you open", "what is your timing",
+    "what are your working hours", "from what time to what time are you open", "what time do you open in the morning",
+    "you people are open till when in the night", "are you open on saturday", "sunday you are open or closed",
+    "is sunday a holiday for you", "do you work on sundays also", "what are the customer care timings",
+]
 say = "Our support line is open from 8 am to 10 pm, every day."
 
 [[answers]]
 id = "plans"
-ask = ["what plans do you have", "what are your internet plans", "how much is the internet", "monthly plan prices", "tell me about your plans"]
+ask = [
+    "what plans do you have", "what are your internet plans", "how much is the internet",
+    "monthly plan prices", "tell me about your plans", "how much per month",
+    "how much is it for one month", "what is the monthly charge", "which plans are there",
+    "what is the cheapest plan", "how much is the 300 mbps plan", "how much for wifi every month",
+    "what speeds do you have", "what are the plan rates", "what packages do you have",
+]
 say = "100 Mbps is 599 rupees a month, and 300 Mbps is 899 rupees. Both prices include tax."
 
 [[answers]]
 id = "due_date"
-ask = ["when is the bill due", "what is the last date for the bill", "bill due date"]
+ask = [
+    "when is the bill due", "what is the last date for the bill", "bill due date",
+    "what is the due date", "till which date can I pay", "what is the due date of the bill",
+    "bill last date is when", "which day of the month is the bill due", "on which date is the bill due",
+    "before which date should I pay", "what is the last date to pay", "bill is due on what date",
+]
 say = "Bills are due on the 10th of each month."
+
+[[answers]]
+id = "new_connection"
+ask = [
+    "how many days for a new connection", "how long does a new connection take", "is installation free",
+    "how much for a new connection", "what is the installation charge", "in how many days will you install the internet",
+    "new wifi connection takes how many days",
+]
+say = "A new connection takes 3 working days, and installation is free."
+
+[[answers]]
+id = "how_to_pay"
+ask = [
+    "how do I pay the bill", "how can I pay", "where do I pay the bill",
+    "can I pay by UPI", "can I pay by card", "how to pay the monthly bill",
+    "is there an app to pay the bill", "which payment do you accept",
+]
+say = "You can pay by UPI or card in the Tarangini app."
 
 [[guides]]
 id = "no_internet"
-ask = ["my internet is not working", "the internet is down", "no internet connection", "the wifi is not working", "my router is not working", "there is no network"]
+ask = [
+    "my internet is not working", "the internet is down", "no internet connection",
+    "the wifi is not working", "my router is not working", "there is no network",
+    "my connection has failed", "net is not coming", "the wifi is not coming",
+    "internet has stopped working", "my net is gone", "net is not working since morning",
+    "the broadband is down", "my internet is dead", "wifi is connected but there is no internet",
+    "internet is not coming at home",
+]
 steps = [
     { say = "Please check the power light on your router.", check = "Is it green, and is the internet working now?" },
     { say = "Please switch the router off, wait ten seconds, switch it on, and give it two minutes.", check = "Is the internet working now?" },

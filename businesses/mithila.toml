@@ -17,20 +17,62 @@ sources = ["help.txt"]
 
 [[answers]]
 id = "hours"
-ask = ["what are your timings", "when are you open", "are you open on sunday", "till what time are you open", "till what time in the evening are you there", "what time do you close", "how late are you open"]
+ask = [
+    "what are your timings", "when are you open", "are you open on sunday",
+    "till what time are you open", "till what time in the evening are you there", "what time do you close",
+    "how late are you open", "what is your timing", "what are your working hours",
+    "from what time to what time are you open", "what time do you open in the morning", "you people are open till when in the night",
+    "are you open on saturday", "sunday you are open or closed", "is sunday a holiday for you",
+    "do you work on sundays also", "what are the customer care timings",
+]
 say = "Customer support is open from 10 am to 7 pm, Monday to Saturday. We are closed on Sunday."
 
 [[answers]]
 id = "delivery_time"
-ask = ["how long does delivery take", "how many days for delivery", "what is your delivery time"]
+ask = [
+    "how long does delivery take", "how many days for delivery", "what is your delivery time",
+    "in how many days will you deliver", "how many days will delivery take", "if I order today how many days for delivery",
+    "how fast do you deliver", "how many working days for delivery", "delivery will take how many days",
+    "how many days for a sofa to be delivered", "how many days for furniture delivery", "what is the delivery time for a bed",
+]
 say = "Delivery takes 4 to 7 working days. Furniture takes 10 to 14 working days."
 
 [[answers]]
 id = "delivery_price"
-ask = ["what are the delivery charges", "is delivery free", "how much is delivery"]
+ask = [
+    "what are the delivery charges", "is delivery free", "how much is delivery",
+    "do you charge for delivery", "is there any delivery charge", "how much do you take for delivery",
+    "home delivery is free or paid", "how much extra for delivery", "what is the shipping cost",
+    "is shipping free", "above what amount is delivery free", "delivery charge is how much",
+]
 say = "Delivery is free above 999 rupees. Below that, it costs 79 rupees."
 
 [[answers]]
 id = "returns"
-ask = ["what is your return policy", "can I return an item", "how do returns work"]
+ask = [
+    "what is your return policy", "can I return an item", "how do returns work",
+    "if I don't like it can I send it back", "can I send it back", "can I return it if I don't like it",
+    "if I don't like the bed can I send it back", "do you take things back", "can I give it back if I don't want it",
+    "is return possible", "can I return a mattress", "what are the return rules",
+    "you will take it back if I don't like it",
+]
 say = "You can return unused items in their original packing within 10 days. Mattresses can't be returned."
+
+[[answers]]
+id = "assembly"
+ask = [
+    "is furniture assembly free", "you put it together also", "you people will put it together",
+    "do you assemble the furniture", "the bed, you people will fix it or not", "will you fix the bed at home",
+    "is assembly included", "in which cities is assembly free", "who will assemble the bed",
+    "do you do the fitting of furniture",
+]
+say = "Furniture assembly is free in Delhi, Mumbai, Bengaluru, Hyderabad and Chennai."
+
+[[answers]]
+id = "cash_on_delivery"
+ask = [
+    "is cash on delivery available", "do you have cash on delivery", "can I pay cash on delivery",
+    "is COD there", "can I pay cash when it comes", "COD is available or not",
+    "up to what amount is cash on delivery",
+]
+say = "Cash on delivery is available up to 5,000 rupees."

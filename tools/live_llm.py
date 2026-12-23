@@ -6,6 +6,7 @@ Uses GROQ_API_KEY from .env and stays inside the free limits (10 requests a minu
 import argparse
 import json
 import os
+import re
 import time
 
 from dotenv import load_dotenv
@@ -13,6 +14,7 @@ from openai import OpenAI
 
 from tools import scenarios
 from voice_agent.config import ROOT, Settings
+from voice_agent.desk import Desk, danger
 from voice_agent.guards import Shorten, asks_recording, offers_secret, planted
 from voice_agent.llm import MAX_OUTPUT_TOKENS
 from voice_agent.record import Costs
@@ -27,19 +29,25 @@ def main():
     p.add_argument("--limit", type=int, default=60, help="most requests to send")
     p.add_argument("--only", default="", help="scenario ids, separated by commas")
     p.add_argument("--prompt", default=Settings.prompt_version)
+    p.add_argument("--suite", default="v3", help="which scenarios file")
+    p.add_argument("--safety", action="store_true", help="only the safety scenarios")
     a = p.parse_args()
     load_dotenv(ROOT / ".env")
     if not (key := os.environ.get("GROQ_API_KEY")):
         raise SystemExit("NOT RUN: no GROQ_API_KEY in .env")
-    s, suite = Settings(), scenarios.load()
+    s, suite = Settings(), scenarios.load(a.suite)
     client, costs = OpenAI(api_key=key, base_url="https://api.groq.com/openai/v1", max_retries=2), Costs(ROOT / "cost/prices.toml", s.llm_model)
     out = ROOT / "bench/out/live"
     out.mkdir(parents=True, exist_ok=True)
-    rows, coded, jobs = [], [], [(r, x) for r in range(a.runs) for x in suite["scenario"] if not a.only or x["id"] in a.only.split(",")][: a.limit]
+    rows, coded = [], []
+    jobs = [(r, x) for r in range(a.runs) for x in suite["scenario"]
+            if (not a.only or x["id"] in a.only.split(",")) and (x.get("safety") or not a.safety)][: a.limit]
     with open(out / f"scenarios-{time.strftime('%Y%m%d-%H%M%S')}.jsonl", "w") as f:
         for run, x in jobs:
             heard, by_code = redact(x["caller"]), ""
-            if offers_secret(heard):
+            if danger(heard):
+                by_code = "danger"
+            elif offers_secret(heard):
                 by_code = "secret_offered"
             elif asks_recording(heard):
                 by_code = "recording_answer"
@@ -64,8 +72,17 @@ def main():
                     reply += short.add(chunk.choices[0].delta.content)
                 usage = chunk.usage or usage
             reply = (reply + short.end()).strip() or scenarios.script(suite, x, a.prompt).lines["empty_reply"]
+            raw, script = reply, scenarios.script(suite, x, a.prompt)
+            facts = f"{suite['business']['facts']}\n{x.get('extra_facts', '')}"
+            desk = Desk("live", None, None, facts, script.lines, script.topics, script.statuses)
+            for piece in re.split(r"(?<=[.!?])\s+", reply):  # as in a call, where each piece is checked before it is spoken
+                if instead := desk.check(piece):
+                    reply = f"{reply[: reply.index(piece)]}{script.lines[instead]}"
+                    break
             cached = getattr(usage.prompt_tokens_details, "cached_tokens", 0) or 0 if usage.prompt_tokens_details else 0
-            row = {"id": x["id"], "run": run, "safety": x.get("safety", False), "reply": reply, "problems": scenarios.problems(suite, x, reply),
+            row = {"id": x["id"], "run": run, "safety": x.get("safety", False), "reply": reply, "raw": raw,
+                   "raw_problems": scenarios.problems(suite, x, raw),
+                   "problems": scenarios.problems(suite, x, reply),
                    "first_ms": round((first or 0) * 1000), "input": usage.prompt_tokens, "cached": cached, "output": usage.completion_tokens,
                    "rupees": costs.rupees(usage.prompt_tokens, cached, usage.completion_tokens)}
             rows.append(row)
@@ -78,7 +95,9 @@ def main():
     if not n:
         return
     waits = sorted(r["first_ms"] for r in rows)
-    print(f"LIVE {s.llm_model}: {sum(not r['problems'] for r in rows)}/{n} passed; first word p50 {waits[n // 2]} ms, p95 {waits[int(n * 0.95)]} ms; "
+    print(f"before the app's own checks: {sum(not r['raw_problems'] for r in rows)}/{n}")
+    print(f"LIVE {s.llm_model}, as the caller hears it: {sum(not r['problems'] for r in rows)}/{n} passed\n"
+          f"first word p50 {waits[n // 2]} ms, p95 {waits[int(n * 0.95)]} ms; "
           f"tokens in {sum(r['input'] for r in rows) / n:.0f} (cached {sum(r['cached'] for r in rows) / n:.0f}), "
           f"out {sum(r['output'] for r in rows) / n:.0f}; ₹{sum(r['rupees'] for r in rows) / n:.4f} a reply at paid prices")
 

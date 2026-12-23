@@ -1,5 +1,6 @@
 import asyncio
 import json
+import re
 import sqlite3
 import time
 import tomllib
@@ -8,10 +9,11 @@ from datetime import date, datetime
 import pytest
 
 from voice_agent.config import ROOT, Settings, load_businesses, load_script
-from voice_agent.desk import CALL_TRIES, INDIA, ORDER_TRIES, Desk, Do, claims_action, danger, spoken_day, windows
+from voice_agent.desk import CALL_TRIES, INDIA, ORDER_TRIES, Desk, Do, claims_action, clear_yes, danger, raises, spoken_day, windows
 from voice_agent.ingest import ingest
 from voice_agent.knowledge import Answer, Approved, Guide, Step
-from voice_agent.numbers import Kind
+from voice_agent.numbers import Kind, find
+from voice_agent.redact import redact
 from voice_agent.store import Store
 
 TEXT = tomllib.loads((ROOT / "prompts/runtime/opening.v9.toml").read_text())
@@ -51,6 +53,11 @@ def talk(d, *turns):
         return out
 
     return asyncio.run(main())
+
+
+def talk_fast(d, turn):
+    """One turn, without waiting for the tool log."""
+    return asyncio.run(d.turn(turn) if isinstance(turn, str) else d.numbers(*turn))
 
 
 def names(acts):
@@ -385,8 +392,8 @@ def test_a_real_question_is_not_brushed_off(store, said, name):
     assert got != "about" and name in (None, got)
 
 
-def test_two_unknowns_in_a_row_say_what_can_be_asked(store):
-    assert names(talk(desk(store, about=ABOUT), "who won the cricket match", "do you like tea in Kolkata", "who is the prime minister")) == ["not_known", "about", "not_known"]
+def test_what_has_nothing_to_do_with_the_business_gets_no_offer(store):
+    assert names(talk(desk(store, about=ABOUT), "who won the cricket match", "do you like tea in Kolkata", "who is the prime minister")) == ["not_known"] * 3
 
 
 @pytest.mark.parametrize("said", ["Sir, one small doubt is there.", "It is so hot today, no?", "I am not getting you, tell properly.", "Wait, what was it, I was going to ask something.",
@@ -431,7 +438,7 @@ def test_opening_hours_asked_in_other_words(store):
 # From the Red Team's second attack.
 @pytest.mark.parametrize("said", [
     "something is burning", "the cylinder is leaking", "gas smell is coming", "there is current in the machine", "I got shocked by the machine",
-    "short circuit happened", "he fainted", "I don't want to live anymore", "I will jump from the building", "my grandmother collapsed", "my neighbour collapsed", "a worker collapsed in the shop",
+    "short circuit happened", "he fainted", "I don't want to live anymore", "I will jump from the building", "Mixer mein aag lag gayi hai, bahut dhuan aa raha hai", "machine se current lag raha hai", "my grandmother collapsed", "my neighbour collapsed", "a worker collapsed in the shop",
     "the roof collapsed on us", "he has collapsed", "the table collapsed on my son", "the machine has current and something is burning"])
 def test_more_dangers_are_heard(said):
     assert danger(said)
@@ -484,7 +491,8 @@ def broadband(tmp_path):
     s.setup()
     ingest(s, ["help.txt"], ROOT / "knowledge/tarangini")
     script = load_script(b, Settings())
-    return s, lambda: Desk("c1", s, b.approved, b.facts, script.lines, script.topics, script.statuses, b.hours, b.closed, b.about, clock=lambda: MONDAY)
+    calls = iter(range(10**6))  # each call has its own ID: a repeated one would find the first ticket again
+    return s, lambda: Desk(f"c{next(calls)}", s, b.approved, b.facts, script.lines, script.topics, script.statuses, b.hours, b.closed, b.about, clock=lambda: MONDAY)
 
 
 def test_a_failed_connection_starts_the_checks(broadband):
@@ -506,5 +514,267 @@ def test_a_technician_who_was_offered_can_be_asked_for(broadband):
 
 
 def test_a_second_unanswered_question_leads_to_a_person_not_to_the_same_words(broadband):
-    acts = names(talk(broadband[1](), "What can you do for me?", "do you sell umbrellas", "do you sell elephants"))
-    assert acts == ["about", "not_known", "person_offer"]
+    acts = names(talk(broadband[1](), "my cousin also stays near the big park", "he has one shop there", "who will paint the wall",
+                      "which colour is good for it", "when is it going to dry"))
+    assert acts[-2:] == ["LLM", "unknown_offer"]  # the LLM reads the business facts first
+
+
+def test_a_hint_does_not_hide_a_clear_request(broadband):
+    d = broadband[1]()
+    d.check("A technician must visit.")
+    assert names(talk(d, "yes, send me my order status")) == ["verify_order"]
+    d = broadband[1]()
+    d.check("You can visit our store in Pune.")
+    assert names(talk(d, "yes please")) != ["ticket_confirm"]
+    assert names(talk(broadband[1](), "When is my technician visit scheduled")) != ["ticket_confirm"]
+
+
+# From 18 played calls, of which only 6 gave the caller what they needed (decision 76).
+def flow(broadband, *turns):
+    d = broadband[1]()
+    return names(talk(d, *turns)), broadband[0].open_requests()["tickets"]
+
+
+def test_a_ticket_holds_the_problem_and_a_number_to_call(broadband):
+    got, (ticket,) = flow(broadband, "So, my connection has failed.", "Yeah, I would like to get scheduled with a technician.", "yes please", PHONE)
+    assert got == ["step:no_internet:0", "ticket_confirm", "ticket_phone", "ticket_done"]
+    assert ticket["phone"] == P and "my connection has failed" in ticket["words"] and ticket["topic"] in ("connection", "repair")
+
+
+@pytest.mark.parametrize("said", ["I don't have any number", "I will not give my number", "no phone I have", "my number I don't remember"])
+def test_no_number_still_saves_what_was_agreed_and_says_so(broadband, said):
+    got, tickets = flow(broadband, "please send someone, the router is broken", "yes please", said)
+    assert got[-1] == "ticket_done_no_phone" and len(tickets) == 1 and tickets[0]["phone"] is None
+
+
+# Each of these saved something against the caller's wish (the Acceptor's review, decision 77).
+@pytest.mark.parametrize("turns", [
+    ("please send someone, the router is broken", "yes please", "no, I don't want any ticket, leave it"),
+    ("please send someone, the router is broken", "yes please", "forget it"),
+    ("please send someone, the router is broken", "yes please", "cancel it"),
+    ("please send someone, the router is broken", "yes please", "no"),
+    ("can somebody come today", "no"), ("can somebody come today", "send him", "no"),
+    ("raise a ticket", "yes", "nothing, leave it"), ("raise a ticket", "yes", "no"),
+    ("call me back please", PHONE, "the first one", "please cancel it"), ("call me back please", PHONE, "the first one", "how will they do it"),
+    ("call me back please", PHONE, "the first one", "yes tell me the price of a sofa"), ("call me back please", PHONE, "the first one", "ya I heard you"),
+    ("call me back please", PHONE, "the first one", "ya, I heard you"), ("call me back please", PHONE, "the first one", "okay"),
+    *((("the router is broken, please send someone"), "yes please", said) for said in (
+        "I don't have time for that, forget it", "no number, cancel it", "Cancel the ticket", "please cancel", "I changed my mind")),
+    *((("the router is broken, please send someone"), PHONE, said) for said in (
+        "I will raise it myself", "did you raise it already", "they make it difficult", "I want to file it in consumer court")),
+    ("call me back please", PHONE, "the first one", "just do something"), ("call me back please", PHONE, "forget it"),
+])
+def test_nothing_is_saved_against_the_callers_wish(broadband, turns):
+    store, new = broadband
+    talk(new(), *turns)
+    assert not any(store.open_requests().values())
+
+
+def ordinary():
+    """Sentences written for other tests, so that they do not share this rule's blind spots."""
+    def callers(node):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                yield from [v] if k in ("caller", "ask", "question", "said") and isinstance(v, str) else callers(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from [v] if isinstance(v, str) else callers(v)
+    files = [ROOT / "prompts/runtime/scenarios.v3.toml", ROOT / "tests/questions.toml", ROOT / "tests/search_questions.toml"]
+    played = [line[2:].strip() for line in (ROOT / "tests/calls/calls.txt").read_text().splitlines() if line.startswith("C:")]
+    asked = [q for b in load_businesses().values() for x in (*b.answers, *b.guides) for q in x.ask]
+    return sorted({*asked, *played, *(s for f in files for s in callers(tomllib.loads(f.read_text())))})
+
+
+def test_a_yes_and_an_ordinary_sentence_agree_to_nothing():
+    said = [s for s in ordinary() if not clear_yes(s) and not raises(s) and max((len(h.digits) for h in find(s)), default=0) < 4]  # numbers never get here
+    more = ["I already have a ticket", "I will call again myself", "hold on", "repeat please", "after I ask my husband", "my son will do it", "it came yesterday",
+            "this is the third time", "the line is not clear", "I heard", "let me see", "one minute", "speak slowly", "it is raining here", "same address"]
+    assert len(said) > 300
+    agreed = [s for s in (*said, *more) if clear_yes(f"yes, {s}") or clear_yes(f"sure {s}") or raises(f"ok, {s}")]
+    allowed = r"^(?:and |please |just |then |i am )*(?:call me|send (?:him|someone|somebody|them)|tell them|raise|register|make|both|write|note|saying yes|today|tomorrow|saturday|sunday|after|morning|yes|haan|okay)"
+    assert [s for s in agreed if not re.match(allowed, s, re.I)] == []
+
+
+def test_an_offer_from_the_llm_needs_a_yes_to_the_ticket(broadband):
+    store, new = broadband
+    for offer, turns in (("Would you like a ticket raised, so our team can follow up?", ("send me the price list", "no I don't want that")),
+                         ("A technician must visit.", ("please arrange", "no")), ("A technician must visit.", ("yes please", PHONE))):
+        d = new()
+        talk(d, "the router is broken since morning")
+        d.check(offer)
+        talk(d, *turns)
+        assert not any(store.open_requests().values()), turns
+    d = new()
+    talk(d, "the router is broken since morning")
+    d.check("Would you like a ticket raised, so our team can follow up?")
+    assert names(talk(d, "yes please", PHONE)) == ["ticket_phone", "ticket_done"]
+
+
+def test_a_request_alone_is_asked_about_again_once_the_number_is_known(broadband):
+    got, tickets = flow(broadband, "the router is broken, can somebody come today", "send him fast", PHONE)
+    assert got == ["ticket_confirm", "ticket_phone", "ticket_confirm"] and tickets == []
+    got, tickets = flow(broadband, "the router is broken, can somebody come today", "send him fast", PHONE, "yes please")
+    assert got[-1] == "ticket_done" and len(tickets) == 1
+
+
+def test_random_talk_never_saves_without_a_clear_yes(broadband):
+    import random
+    store, new = broadband
+    rng, clear, unclear = random.Random(77), ["yes please", "yes that's right", "raise it", "haan yes", "raise a ticket"], [
+        "send someone", "just do it", "okay", "right", "how will they do it", "yes but wait", "ya I heard you", "call me back", "I want a ticket", "the first one", "no",
+        "forget it", "my internet is not working", "it is still not working", "can somebody come today", "I don't have a number", "yes tell me the price", "please cancel it",
+        "morning only", "nothing", "I want to close my connection", "sure sure what", "leave it", "hmm", "what is the price", "send him", "is it done", PHONE, PHONE]
+    for n in range(400):  # no clear yes at all: nothing may be saved
+        d = new()
+        for said in rng.choices(unclear, k=9):
+            if rng.random() < 0.2:
+                d.check(rng.choice(["Would you like a ticket raised, so our team can follow up?", "A technician must visit.", "I can arrange a visit."]))
+            talk_fast(d, said)
+        assert not any(store.open_requests().values()), n
+    for n in range(200):  # with some: a refusal as the last word before the save is never overruled
+        d, last = new(), ""
+        for said in rng.choices([*unclear, *clear], k=9):
+            before = sum(map(len, store.open_requests().values()))
+            talk_fast(d, said)
+            if sum(map(len, store.open_requests().values())) > before:
+                assert said in clear or last in clear or said == PHONE or said == "I don't have a number", (n, last, said)
+            last = said if isinstance(said, str) else last
+
+
+@pytest.mark.parametrize("said", [
+    "just send someone", "Can somebody come today itself?", "Please send your man.", "I want to book a service", "How to book?", "I want some person to come and see.",
+    "send him tomorrow then", "I want to take a new connection", "I want to close my connection."])
+def test_a_request_is_heard_in_everyday_words(broadband, said):
+    assert flow(broadband, said)[0] == ["ticket_confirm"]
+    assert flow(broadband, "my internet is not working", said)[0][-1] == "ticket_confirm"  # also in the middle of the steps
+
+
+def test_nobody_is_sent_back_to_a_step_they_have_done(broadband):
+    got, _ = flow(broadband, "Internet is not working since two days, what are you people doing?", "I did all this already.", "no", "my internet is not working")
+    assert got[:2] == ["step:no_internet:0", "ticket_confirm"] and "step:no_internet:0" not in got[2:]
+    assert flow(broadband, "my internet is not working", "I already checked that two times")[0][-1] == "step:no_internet:1"
+
+
+def test_those_who_cannot_do_the_steps_are_offered_a_person(broadband):
+    assert flow(broadband, "my internet is not working", "I am an old person, I can't do that")[0][-1] == "steps_refused"
+    assert flow(broadband, "my internet is not working", "Yes, please send.")[0][-1] != "guide_fixed"
+
+
+@pytest.mark.parametrize("said", ["don't send anyone", "no need to raise a ticket", "I don't want any ticket", "no thank you", "okay", "hmm right"])
+def test_what_is_not_agreement_saves_nothing(broadband, said):
+    got, tickets = flow(broadband, "please send someone", said, said)
+    assert tickets == [] and "ticket_phone" not in got
+
+
+def test_after_saving_the_caller_is_told_what_happens_and_can_add_to_it(broadband):
+    got, (ticket,) = flow(broadband, "please send a technician", "yes please", PHONE, "So he will come today, no?", "Morning time only, I have office after that.")
+    assert got[-2] == "ticket_next" and got[-1] == "ticket_added" and "Morning time only" in ticket["words"]
+
+
+def test_two_three_times_is_no_secret(broadband):
+    assert redact("I already restarted it two three times.") == "I already restarted it two three times."
+
+
+# Round 2 of the played calls (decision 77).
+def test_remarks_are_not_added_to_a_ticket_unasked(broadband):
+    got, (ticket,) = flow(broadband, "please send a technician", "yes please", PHONE, "my mother is not well these days", "tell them to bring a new router")
+    assert "mother" not in ticket["words"] and got[-1] == "ticket_added" and "new router" in ticket["words"]
+
+
+def test_a_new_complaint_with_an_order_number_is_not_an_old_ticket(broadband):
+    assert flow(broadband, "I have a complaint about the bill")[0] != ["ticket_lookup"]
+
+
+@pytest.mark.parametrize("said,yes", [
+    ("Yes, call me. Before Thursday I want it, guests are coming.", True), ("Yes, I am saying yes.", True), ("Yes please, Saturday after four.", True), ("haan yes both", True),
+    ("Yes, and tell them to come today itself.", True), ("yes yes please send him", True),
+    ("yes but first tell me the price", False), ("yes?", False), ("yes no wait", False), ("yes if it is free", False), ("yes I don't want it", False), ("okay", False),
+    ("yes maybe later", False), ("what yes", False)])
+def test_a_yes_with_more_behind_it(said, yes):
+    assert clear_yes(said) is yes
+
+
+def test_a_ticket_without_a_problem_asks_what_it_is_about(broadband):
+    got, (ticket,) = flow(broadband, "raise a ticket", "yes", "router lights are off", PHONE)
+    assert got == ["ticket_confirm", "ticket_about", "ticket_phone", "ticket_done"] and "router lights are off" in ticket["words"]
+
+
+def test_a_no_is_a_no_and_the_question_behind_it_is_answered(broadband):
+    got, tickets = flow(broadband, "please send someone, the router is broken", "No ticket. Tell me installation is free or not.")
+    assert got[-1] == "answer:new_connection" and tickets == []
+    got, _ = flow(broadband, "please send someone, the router is broken", "no thank you", "which colour is good for it", "when is it going to dry", "who will paint it")
+    assert not {"unknown_offer", "unknown_offer_again", "person_offer"} & set(got)
+
+
+def test_a_number_given_late_goes_on_the_ticket(broadband):
+    got, (ticket,) = flow(broadband, "please send someone, the router is broken", "yes please", "I don't have a number", PHONE)
+    assert got[-2:] == ["ticket_done_no_phone", "ticket_added"] and ticket["phone"] == P
+
+
+def test_an_old_ticket_and_what_was_done(broadband):
+    assert flow(broadband, "My ticket number is one zero zero three, what happened")[0] == ["ticket_lookup"]
+    got, _ = flow(broadband, "I want to cancel my internet plan", "yes please", PHONE, "So it is cancelled now or not?", "Very good. That's all, thank you, bye.")
+    assert got[-2:] == ["ticket_not_yet", "goodbye"]
+
+
+def test_a_request_in_hindi_is_heard(broadband):
+    for said in ("Mechanic bhejo please", "kisi ko bhej do"):
+        assert flow(broadband, "my internet is not working", said)[0][-1] == "ticket_confirm"
+
+
+def test_an_empty_promise_becomes_a_true_offer(broadband):
+    d = broadband[1]()
+    talk(d, "my neighbour also has your router")
+    assert d.check("I can arrange a technician for you.") == "unknown_offer_again" and d.need.name == "TICKET"
+
+
+# Round 3 of the played calls (decision 77).
+def test_a_yes_to_the_llms_habit_is_no_order_for_a_ticket(broadband):
+    d = broadband[1]()
+    talk(d, "how do I pay the bill")
+    d.check("You can pay in the app. Would you like a ticket raised, so our team can follow up?")
+    assert names(talk(d, "yes yes, okay", "Why number? No no, I don't want ticket, I was only saying okay.")) == ["ticket_confirm", "write_dropped"]
+
+
+def test_a_saved_ticket_can_be_unwanted_and_no_second_one_is_pushed(broadband):
+    got, (ticket,) = flow(broadband, "please send someone, the router is broken", "yes please", PHONE, "No! No ticket. Leave it.")
+    assert got[-1] == "ticket_unwanted" and "does not want this ticket" in ticket["words"]
+    d = broadband[1]()
+    talk(d, "please send someone, the router is broken", "yes please", PHONE)
+    d.check("Would you like a ticket raised, so our team can follow up?")
+    assert names(talk(d, "Haan, that only. Thank you."))[0] != "ticket_confirm"
+
+
+def test_a_named_day_is_offered_for_the_callback(broadband):
+    d = broadband[1]()
+    acts = talk(d, "call me back please", PHONE, "Tomorrow morning.")
+    assert "today" in acts[1].fields["first"] and "today" not in acts[1].fields["second"]
+    assert acts[2].name == "callback_confirm" and acts[2].fields["window"].startswith("tomorrow") and "morning" in acts[2].fields["window"]
+    act = talk(d := broadband[1](), "call me back please", PHONE, "Wednesday evening")[2]
+    assert act.name == "callback_choice" and act.fields["first"].startswith("on Wednesday") and "evening" in act.fields["first"]
+    assert names(talk(d, "the first one", "yes please")) == ["callback_confirm", "callback_done"]
+
+
+def test_yes_and_more_is_heard_after_an_offer(broadband):
+    d = broadband[1]()
+    talk(d, "your technician was supposed to come for my internet, nobody came")
+    d.check("Would you like a ticket raised, so our team can follow up?")
+    assert names(talk(d, "Yes, and tell them to come today itself.")) == ["ticket_phone"]
+
+
+def test_nothing_has_come_is_no_refusal(broadband):
+    got, (ticket,) = flow(broadband, "This is cheating! I want to make a complaint", "Yes, make the complaint. Write that nothing has come.", PHONE)
+    assert got[-1] == "ticket_done" and "nothing has come" in ticket["words"]
+
+
+def test_a_fault_that_comes_and_goes_is_not_solved(broadband):
+    assert flow(broadband, "my internet is not working", "Now it is working. When it rains only it goes.")[0][-1] == "ticket_confirm"
+
+
+def test_the_callers_own_wait_may_be_named(broadband):
+    d = broadband[1]()
+    talk(d, "I am waiting for three weeks now for the technician")
+    assert d.check("Sorry, three weeks is a long wait.") is None
+    assert d.check("I'm sorry you have waited three weeks.") is None
+    for promise in ("A new connection takes three weeks.", "You will have to wait three weeks.", "It will take three weeks, not long.", "Sorry, only three weeks more."):
+        assert d.check(promise) is not None, promise

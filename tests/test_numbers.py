@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from voice_agent.numbers import Capture, Format, Kind, Say, Step, answer, counted, find, groups, guessed, spoken, wanted, without_numbers
+from voice_agent.numbers import TAKES_BACK, Capture, Format, Kind, Say, Step, answer, counted, find, groups, guessed, spoken, wanted, without_numbers
 
 
 @pytest.mark.parametrize("text,digits", [
@@ -392,3 +392,10 @@ def test_records_keep_how_many_digits_were_heard_and_not_which():
         assert counted(harmless, every=False) == harmless
     line = "Sorry, please say the whole number again in one go, without double or triple."
     assert counted(line) == line
+
+
+def test_a_yes_can_be_taken_back():
+    for said in ("no wait", "No, that's wrong.", "wait no", "no no wait that's not right", "sorry no that's wrong", "wait, that's wrong"):
+        assert TAKES_BACK.match(said), said
+    for said in ("no", "wait", "no thank you", "no I don't have it", "no that's all", "no my phone number is 98450 12345", "that's right"):
+        assert not TAKES_BACK.match(said), said

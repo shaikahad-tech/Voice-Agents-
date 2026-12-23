@@ -21,6 +21,8 @@ SAME = {  # different words for one thing, and common mishearings
 ACCOUNT = re.compile(r"\b(?:my|our) (?:\w+ )?(?:order|bill|account|complaint|ticket|booking|refund|payment|delivery|parcel|repair|plan|visit|technician)\b", re.I)
 EARLIER = re.compile(r"\b(?:earlier|again|last time|you said|you told|same one|that one|the other one|instead)\b", re.I)
 NEGATED = re.compile(r"\b(?:not|no|never|without|except|\w+n't|dont|cannot)\b", re.I)
+QUESTION = re.compile(r"\b(?:what|when|where|which|who|how|is|are|do|does|can|will|should|tell me|or not)\b", re.I)
+TROUBLE = re.compile(r"\b(?:not|no|\w+n't|down|dead|fail\w*|stuck|stop\w*|problem|issue|warm|hot)\b", re.I)
 SERVE, LEAD = 0.72, 0.15  # how close a question must be to an approved one, and how far ahead of the next answer
 FOUND = 0.42  # share of the question's meaning a passage must hold; below it, the answer is "I don't know"
 
@@ -105,15 +107,24 @@ class Approved:
 
     def answer(self, question: str) -> Answer | None:
         """Only a clear match. Anything about this caller's own business, or with a twist the approved question lacks, is left alone."""
+        question = re.sub(r",?\s*\b(?:or (?:not|no)|no)\s*(?=\W*$)", "", question, flags=re.I)  # "is it free or not?", "you are open, no?"
         if ACCOUNT.search(question) or EARLIER.search(question) or question.count("?") > 1:
             return None
         found = self._best(question, self.answers)
+        if not found and "." in question or question.count("?") == 1:  # "The bed, you will fix it. Is assembly free?": the sentence that asks
+            parts = [p for p in re.split(r"(?<=[a-z][.!?])\s+", question) if len(terms(p)) >= 2 and (p.endswith("?") or QUESTION.search(p))]
+            found = found or next((f for p in reversed(parts) if (f := self._best(p, self.answers))), None)
         if found and NEGATED.search(question) and not any(NEGATED.search(a) for a in found.ask):
             return None
         return found
 
     def guide(self, problem: str) -> Guide | None:
-        return self._best(problem, self.guides)
+        if found := self._best(problem, self.guides):
+            return found
+        # "Internet is not working since two days, what are you people doing": the whole approved phrase is there, with more around it.
+        said = set(terms(problem))
+        held = [g for g in self.guides if TROUBLE.search(problem) and any(len(a := set(terms(ask))) >= 2 and a <= said for ask in g.ask)]
+        return held[0] if len(held) == 1 else None
 
 
 class Heard(Enum):
@@ -165,7 +176,7 @@ class GuideRun:
     at: int = 0
     failed: int = 0
     asked_person: bool = False
-    unclear: bool = False
+    unclear: int = 0  # replies in a row that could not be read
     tried: set[int] = field(default_factory=set)
 
     @property
@@ -175,7 +186,7 @@ class GuideRun:
     def next(self) -> str:
         """The current step did not help. Returns "step", "offer" (a person, after two failures) or "over"."""
         self.tried.add(self.at)
-        self.failed, self.unclear = self.failed + 1, False
+        self.failed, self.unclear = self.failed + 1, 0
         left = [i for i in range(len(self.guide.steps)) if i not in self.tried]
         if not left:
             return "over"

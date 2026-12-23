@@ -26,16 +26,16 @@ from voice_agent.numbers import find
 from voice_agent.server import create_app, quiet_logs
 from voice_agent.store import Store
 
-OTP, ORDER, PHONE, PAUSE_S = "482913", "457712", "9845012345", 0.95
-TURNS = [("otp", ["My O T P is four eight two nine one three."]), ("order", ["My order number is four five seven", "seven one two."]),
-         ("yes", [YES]), ("phone", ["My phone number is nine eight four five zero one", "two three four five."]), ("yes", [YES]),
+OTP, ORDER, PHONE, PAUSE_S = "730518", "618394", "8705512964", 0.95  # set by the Acceptor
+TURNS = [("otp", ["My O T P is seven three zero five one eight."]), ("order", ["My order number is six one eight", "three nine four."]),
+         ("yes", [YES]), ("phone", ["My phone number is eight seven zero five five one", "two nine six four."]), ("yes", [YES]),
          ("question", ["Can you tell me something about your sofas?"])]
 
 
 async def main(work: Path, port: int, voices):
     records = work / "turns.jsonl"
     records.unlink(missing_ok=True)
-    settings = Settings(port=port, records=records, data=work / "business")
+    settings = Settings(port=port, records=records, data=work / "business", keep_rejected_numbers=True)  # to see all that was heard and said
     store = Store("mithila", settings.data)
     store.setup()
     ingest(store, ["help.txt"], ROOT / "knowledge/mithila")
@@ -79,8 +79,10 @@ async def main(work: Path, port: int, voices):
             said = " ".join(r["agent"] for r in rows)
             if [g[:2] for g in got] != [("order", "confirmed"), ("phone", "confirmed")] or "on its way" not in said:
                 bad.append(f"{voice}: numbers {got}")
-            if any("dropped" in e or "interrupted" in e for r in rows for e in r["errors"]):
-                bad.append(f"{voice}: cut off")
+            for r in rows:  # the turn ended although the start of a number had been recognised
+                for h in find(r["caller"]) if r["kind"] != "capture" else ():
+                    if any(len(h.digits) < len(n) and n.startswith(h.digits) for n in (ORDER, PHONE)):
+                        bad.append(f"{voice}: cut off after {r['caller']!r}")
             if "keep that private" not in said:
                 bad.append(f"{voice}: the OTP warning was not given")
         async with httpx.AsyncClient() as http:

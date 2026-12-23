@@ -188,9 +188,9 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
         while True:
             if time.time() - tidied > 86400:
                 tidied = time.time()
-                for s in stores.values():
+                for b, s in stores.items():
                     try:
-                        await asyncio.to_thread(s.delete_expired)
+                        await asyncio.to_thread(s.delete_expired, businesses[b].keep_days)
                     except Unavailable:
                         metrics.alerts.once("old data could not be deleted")
             up = app.state.pool.ready()
