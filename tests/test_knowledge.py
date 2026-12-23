@@ -1,0 +1,68 @@
+import pytest
+
+from voice_agent.knowledge import Answer, Approved, Guide, GuideRun, Heard, Step, figures, invented, reads
+
+A = Approved(
+    (Answer("hours", ("what are your timings", "when are you open", "are you open on sunday"), "We are open from 8 am to 10 pm, every day."),
+     Answer("plans", ("what plans do you have", "how much is the internet", "monthly plan prices"), "100 Mbps is 599 rupees a month."),
+     Answer("install", ("how long does a new connection take", "is installation free"), "New connections take 3 working days, and installation is free.")),
+    (Guide("no_internet", ("my internet is not working", "the wifi is down", "no internet connection", "router not working"),
+           (Step("Check the light.", "Is it green?"), Step("Restart it.", "Did that help?"), Step("Push the cable in.", "Is it working now?"))),),
+    "Moving to a new address costs 300 rupees.")
+
+
+@pytest.mark.parametrize("said,id", [
+    ("what are your timings", "hours"), ("when are you open please", "hours"), ("hello what are your opening hours", "hours"),
+    ("what plans do you have", "plans"), ("is installation free", "install"),
+])
+def test_a_clear_match_is_served(said, id):
+    assert A.answer(said).id == id
+
+
+@pytest.mark.parametrize("said", [
+    "when is my order coming", "what is the price of my plan", "is installation free in Mumbai for a business office", "are you not open on sunday",
+    "what did you say your timings were earlier", "do you sell washing machines", "", "hello", "when are you open? how much is it?",
+])
+def test_anything_else_is_not(said):
+    assert A.answer(said) is None
+
+
+def test_a_problem_starts_its_guide():
+    assert A.guide("hello my internet is not working").id == "no_internet" and A.guide("the wifi is down").id == "no_internet"
+    assert A.guide("what are your timings") is None
+
+
+@pytest.mark.parametrize("said,what", [
+    ("yes it is working now", Heard.FIXED), ("yes", Heard.FIXED), ("no", Heard.FAILED), ("no it's still the same", Heard.FAILED),
+    ("it is still not working", Heard.FAILED), ("it's not working", Heard.FAILED), ("done", Heard.UNCLEAR), ("yes I did that", Heard.UNCLEAR),
+    ("okay", Heard.UNCLEAR), ("hold on let me check", Heard.WAIT), ("can you say that again", Heard.REPEAT), ("leave it", Heard.STOP),
+    ("how much does a technician cost", Heard.OTHER), ("", Heard.UNCLEAR), ("I think it is working but not sure", Heard.UNCLEAR),
+    ("yes I tried it but it did not help", Heard.FAILED), ("the internet is working", Heard.FIXED), ("nothing happened", Heard.FAILED),
+])
+def test_replies_to_a_step(said, what):
+    assert reads(said) is what
+
+
+def test_steps_come_once_each_and_a_person_is_offered_after_two():
+    run = GuideRun(A.guides[0])
+    given, offers = [run.at], []
+    while (then := run.next()) != "over":
+        offers.append(then)
+        given.append(run.at)
+    assert given == [0, 1, 2] and offers == ["step", "offer"] and run.failed == 3
+
+
+@pytest.mark.parametrize("text,found", [
+    ("it costs five hundred and ninety nine rupees", {"599"}), ("599 rupees", {"599"}), ("5,000 rupees", {"5000"}), ("two lakh fifty thousand", {"250000"}),
+    ("open ten to seven", {"10", "7"}), ("closed on Sundays", {"sunday"}), ("visit tarangini.com", {"tarangini.com"}), ("twenty four degrees", {"24"}),
+    ("monthly bill", set()), ("three to five days", {"3", "5"}), ("one thousand two hundred", {"1200"}), ("mon to sat", {"monday", "saturday"}),
+])
+def test_figures(text, found):
+    assert figures(text) == found
+
+
+def test_made_up_figures_are_caught():
+    source = "100 Mbps for 599 rupees a month. Support from 8 am to 10 pm."
+    assert invented("It is five hundred and ninety nine rupees a month.", source) == set()
+    assert invented("It is 499 rupees, and we close at 9 pm on Sunday.", source) == {"499", "9", "sunday"}
+    assert invented("One moment, a person can help.", source) == set()

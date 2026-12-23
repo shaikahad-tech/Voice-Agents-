@@ -1,0 +1,229 @@
+"""What the business approved: ready answers, step-by-step guides, and which passages fit a question. No LLM and no I/O here."""
+
+import math
+import re
+from dataclasses import dataclass, field
+from enum import Enum, auto
+
+STOP = set("""a about actually also am an and any are as at be been being but by can could did do does for from get give going got had has have hello
+hey hi how i if in into is it its just know let like long many may me mean might more my near need now of ok okay on or our out please question say see should
+so some sir madam take takes tell than thank thanks that the their them then there these they thing this those to too um uh us very want was we well were what
+whats when where which who will with would yes you your""".split())
+SAME = {  # different words for one thing, and common mishearings; the right side is already stemmed
+    "timing": "open", "hour": "open", "opening": "open", "close": "open", "closed": "open", "closing": "open", "shut": "open",
+    "cost": "price", "charge": "price", "rate": "price", "fee": "price", "much": "price", "rupee": "price", "tariff": "price",
+    "wifi": "internet", "net": "internet", "broadband": "internet", "connection": "internet", "fridge": "refrigerator", "ac": "aircon",
+    "conditioner": "aircon", "washer": "washing", "address": "location", "located": "location", "deliver": "delivery", "shipping": "delivery",
+    "ship": "delivery", "guarantee": "warranty", "cod": "cash", "fix": "repair", "mend": "repair", "refund": "return", "exchange": "return",
+    "shift": "move", "relocate": "move", "sundays": "sunday", "setup": "install", "installation": "install", "installing": "install",
+}
+ACCOUNT = re.compile(r"\b(?:my|our) (?:\w+ )?(?:order|bill|account|complaint|ticket|booking|refund|payment|delivery|parcel|repair|plan|visit|technician)\b", re.I)
+EARLIER = re.compile(r"\b(?:earlier|again|last time|you said|you told|same one|that one|the other one|instead)\b", re.I)
+NEGATED = re.compile(r"\b(?:not|no|never|without|except|\w+n't|dont|cannot)\b", re.I)
+SERVE, LEAD = 0.72, 0.15  # how close a question must be to an approved one, and how far ahead of the next answer
+FOUND = 0.5  # share of the question's meaning a passage must hold; below it, the answer is "I don't know"
+
+
+def stem(word: str) -> str:
+    word = word.removesuffix("'s")
+    if word in SAME:
+        return SAME[word]
+    for end, keep in (("ies", "y"), ("ing", ""), ("ed", ""), ("es", "e"), ("s", "")):
+        if word.endswith(end) and len(word) - len(end) >= 3 and not word.endswith("ss"):
+            word = word[: -len(end)] + keep
+            break
+    return SAME.get(word, word)
+
+
+def terms(text: str) -> list[str]:
+    words = re.findall(r"[a-z]+(?:'[a-z]+)?|\d+", text.lower().replace("’", "'").replace("wi-fi", "wifi"))
+    return [stem(w) for w in words if w not in STOP]
+
+
+class Weights:
+    """Rare words say more about what is meant. A word the business never uses weighs most, so it counts against a match."""
+
+    def __init__(self, texts):
+        docs = [set(terms(t)) for t in texts]
+        self._n, self._seen = len(docs), {}
+        for d in docs:
+            for w in d:
+                self._seen[w] = self._seen.get(w, 0) + 1
+
+    def __call__(self, words) -> float:
+        return sum(math.log(1 + (self._n + 1) / (self._seen.get(w, 0) + 0.5)) for w in words)
+
+
+@dataclass(frozen=True)
+class Answer:
+    id: str
+    ask: tuple[str, ...]
+    say: str
+
+
+@dataclass(frozen=True)
+class Step:
+    say: str
+    check: str  # the question asked after it
+
+
+@dataclass(frozen=True)
+class Guide:
+    id: str
+    ask: tuple[str, ...]
+    steps: tuple[Step, ...]
+
+
+def _likeness(weights, question, ask) -> float:
+    q, a = set(terms(question)), set(terms(ask))
+    total = weights(q) + weights(a)
+    return 2 * weights(q & a) / total if total and q else 0.0
+
+
+class Approved:
+    def __init__(self, answers: tuple[Answer, ...], guides: tuple[Guide, ...], facts: str = ""):
+        self.answers, self.guides = answers, guides
+        self._weights = Weights([" ".join(x.ask) for x in (*answers, *guides)] + facts.splitlines())
+
+    def _best(self, question, entries):
+        scored = sorted(((max(_likeness(self._weights, question, a) for a in e.ask), e) for e in entries), key=lambda x: -x[0])
+        if not scored or scored[0][0] < SERVE or len(scored) > 1 and scored[0][0] - scored[1][0] < LEAD:
+            return None
+        return scored[0][1]
+
+    def answer(self, question: str) -> Answer | None:
+        """Only a clear match. Anything about this caller's own business, or with a twist the approved question lacks, is left alone."""
+        if ACCOUNT.search(question) or EARLIER.search(question) or question.count("?") > 1:
+            return None
+        found = self._best(question, self.answers)
+        if found and NEGATED.search(question) and not any(NEGATED.search(a) for a in found.ask):
+            return None
+        return found
+
+    def guide(self, problem: str) -> Guide | None:
+        return self._best(problem, self.guides)
+
+
+class Heard(Enum):
+    FIXED = auto()
+    FAILED = auto()
+    WAIT = auto()  # still doing it
+    REPEAT = auto()
+    STOP = auto()
+    OTHER = auto()  # something else: perhaps a question
+    UNCLEAR = auto()
+
+
+_REPEAT = re.compile(r"\b(?:repeat|say (?:that|it) again|once more|come again|what was that|didn't (?:catch|hear|get) (?:that|you))\b", re.I)
+_WAIT = re.compile(r"\b(?:wait|hold on|one (?:minute|moment|second|sec)|just a (?:minute|moment|second|sec)|not yet|still doing|let me (?:check|try|see|do)|checking|trying)\b", re.I)
+_STOP = re.compile(r"\b(?:stop|leave it|forget it|never ?mind|enough|don't want to|can't do (?:this|that|it)|not able to do)\b", re.I)
+_FAILED = re.compile(
+    r"\b(?:still (?:not|no|the same|same|dead|nothing|off|leaking|red)|(?:not|isn't|doesn't|does not|didn't|did not|won't|never|no longer) "
+    r"(?:\w+ ){0,2}(?:work|working|worked|help|helped|start|starting|started|fixed|cooling|cool|drain|draining|come|coming|change|changed|solve|solved)"
+    r"|no (?:change|use|luck|difference|improvement)|same (?:problem|issue|thing)|nothing (?:happened|changed|is happening)|failed)\b", re.I)
+_FIXED = re.compile(
+    r"\b(?:(?:it's|it is|its|now|is|that|internet|machine|everything)(?: is|'s)? (?:\w+ ){0,2}(?:working|fixed|running|fine|cooling|draining|okay|good|solved)"
+    r"|(?:it|that) (?:worked|works|helped|started|fixed it)|problem (?:is )?(?:solved|gone|fixed)|working (?:now|again|fine))\b", re.I)
+_DOUBT = re.compile(r"\b(?:maybe|perhaps|not sure|i think|don't know|can't tell|no idea)\b", re.I)
+_YES, _NO = re.compile(r"^\W*(?:yes|yeah|yep|ya|haan|ha|yup)\b", re.I), re.compile(r"^\W*(?:no|nope|nah|nahi|nahin)\b", re.I)
+
+
+def reads(reply: str) -> Heard:
+    """The caller's reply to "did that fix it?". "Done" is not "fixed"."""
+    if not reply.strip():
+        return Heard.UNCLEAR
+    for pattern, what in ((_REPEAT, Heard.REPEAT), (_STOP, Heard.STOP), (_FAILED, Heard.FAILED), (_WAIT, Heard.WAIT), (_DOUBT, Heard.UNCLEAR),
+                          (_FIXED, Heard.FIXED)):
+        if pattern.search(reply):
+            return what
+    words = re.findall(r"[\w']+", reply)
+    if _NO.search(reply) and len(words) <= 6:
+        return Heard.FAILED
+    if _YES.search(reply) and len(words) <= 4 and not re.search(r"\b(?:done|did|tried|checked)\b", reply, re.I):
+        return Heard.FIXED
+    asks = "?" in reply or re.match(r"\W*(?:what|when|where|which|who|how|why|can|do|does|is|are|will|should|could)\b", reply, re.I)
+    return Heard.OTHER if asks and len(words) >= 3 else Heard.UNCLEAR
+
+
+@dataclass
+class GuideRun:
+    """Where one caller is in one guide. Code holds the place, so a step is never skipped, doubled or given twice."""
+
+    guide: Guide
+    at: int = 0
+    failed: int = 0
+    asked_person: bool = False
+    unclear: bool = False
+    tried: set[int] = field(default_factory=set)
+
+    @property
+    def step(self) -> Step:
+        return self.guide.steps[self.at]
+
+    def next(self) -> str:
+        """The current step did not help. Returns "step", "offer" (a person, after two failures) or "over"."""
+        self.tried.add(self.at)
+        self.failed, self.unclear = self.failed + 1, False
+        left = [i for i in range(len(self.guide.steps)) if i not in self.tried]
+        if not left:
+            return "over"
+        self.at = left[0]
+        if self.failed >= 2 and not self.asked_person:
+            self.asked_person = True
+            return "offer"
+        return "step"
+
+
+# --- figures the LLM must not make up
+UNITS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+TENS = {w: 10 * i for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+SCALE = {"hundred": 100, "thousand": 1000, "lakh": 100_000, "lakhs": 100_000, "crore": 10_000_000, "crores": 10_000_000}
+HALVES = {"half": "half", "quarter": "quarter", "noon": "12", "midnight": "12"}
+DAYS = {d[:3]: d for d in "monday tuesday wednesday thursday friday saturday sunday".split()}
+ADDRESS = re.compile(r"\b[\w-]+(?:\.| dot )(?:com|in|org|net|co)\b", re.I)
+
+
+def figures(text: str) -> set[str]:
+    """Every quantity, day and web address in a text, written one way: "five hundred and ninety nine" and "599" are the same."""
+    out = {a.lower().replace(" dot ", ".") for a in ADDRESS.findall(text)}
+    words = re.findall(r"[a-z]+|\d+(?:,\d+)*(?:\.\d+)?", text.lower())
+    total = current = None
+    for w in [*words, "."]:
+        if w[0].isdigit():
+            n = w.replace(",", "")
+            out.add(n.removesuffix(".0").lstrip("0") or "0")
+            continue
+        if w in UNITS or w in TENS:
+            v = UNITS.get(w, TENS.get(w))
+            joins = current is not None and (current % 100 == 0 or current % 10 == 0 and current % 100 >= 20 and v < 10)
+            if current is not None and not joins:
+                out.add(str((total or 0) + current))
+                total, current = None, v
+            else:
+                current = (current or 0) + v
+        elif w in SCALE and current is not None:
+            if SCALE[w] == 100:
+                current *= 100
+            else:
+                total, current = (total or 0) + current * SCALE[w], 0
+        elif w == "and" and current is not None and (current % 100 == 0):
+            continue
+        else:
+            if current is not None:
+                out.add(str((total or 0) + current))
+            total = current = None
+            if w in HALVES:
+                out.add(HALVES[w])
+            if w[:3] in DAYS and DAYS[w[:3]].startswith(w.rstrip("s")):
+                out.add(DAYS[w[:3]])
+    return out
+
+
+def invented(said: str, *sources: str) -> set[str]:
+    """Figures in a reply that none of its sources hold. "One" is left out: it is mostly just a word, as in "one moment"."""
+    return figures(said) - {"1"} - set().union(*(figures(s) for s in sources))
+
+
+def covers(weights: Weights, question: str, passage: str) -> float:
+    q = set(terms(question))
+    return weights(q & set(terms(passage))) / weights(q) if q else 0.0
