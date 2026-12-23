@@ -252,8 +252,8 @@ class Desk:
         if self._about and ABOUT.match(said):
             self._lost = 0
             return self._resume(Act(Do.TEXT, "about", text=self._about))
-        for pattern, name in ((LANGUAGE, "english_only"), (WHO, "who_am_i"), (LISTENING, "listening")):
-            if name in self._lines and pattern.search(said) and not (name == "listening" and len(said.split()) > 14):
+        for pattern, name in ((LANGUAGE, "english_only"), (WHO, "who_am_i")):
+            if name in self._lines and pattern.search(said):
                 return self._resume(line(name))
         if IS_HUMAN.search(said):
             return Act(Do.LLM)
@@ -267,6 +267,8 @@ class Desk:
             return self._ask_ticket(said)
         if UPSET.search(said):
             return self._offer_person(said)
+        if (m := LISTENING.search(said)) and len(said[m.end() :].split()) >= 3 and ASKS.search(said[m.end() :]):
+            said = said[m.end() :].strip(" ,.")  # "I have one question, what are your timings": the question is what counts
         if found := self._approved.answer(said):
             return self._resume(Act(Do.TEXT, f"answer:{found.id}", text=found.say))
         if not self.guide and (guide := self._approved.guide(said)):
@@ -288,6 +290,8 @@ class Desk:
             rows, self._weights = [], self._weights or Weights(self._facts.splitlines())
         good, in_facts = find_passages(self._weights, said, rows, self._facts.splitlines())
         self.passages = tuple(f"{r.section}: {r.text}" if r.section else r.text for r in good)
+        if not self.passages and not in_facts and "listening" in self._lines and LISTENING.search(said) and len(said.split()) <= 14:
+            return self._resume(line("listening"))  # they have not asked yet
         if not self.passages and not in_facts and (TALK.search(said) or not ASKS.search(said)):
             return Act(Do.LLM)
         if not self.passages and not in_facts:

@@ -14,7 +14,7 @@ from voice_agent.knowledge import Answer, Approved, Guide, Step
 from voice_agent.numbers import Kind
 from voice_agent.store import Store
 
-TEXT = tomllib.loads((ROOT / "prompts/runtime/opening.v6.toml").read_text())
+TEXT = tomllib.loads((ROOT / "prompts/runtime/opening.v9.toml").read_text())
 FACTS = "Repairs washing machines at home in Chennai. Open from 9 am to 8 pm, every day.\nA visit costs 350 rupees."
 APPROVED = Approved(
     (Answer("hours", ("what are your timings", "when are you open"), "We are open from 9 am to 8 pm, every day."),),
@@ -398,3 +398,16 @@ def test_ordinary_talk_is_not_met_with_i_dont_know(store, said):
 @pytest.mark.parametrize("said", ["who won the cricket match", "do you have parking", "till how many days can I return it", "how much is a new fridge in Kolkata"])
 def test_real_questions_without_an_answer_still_say_so(store, said):
     assert names(talk(desk(store, about=ABOUT), said)) == ["not_known"]
+
+
+@pytest.mark.parametrize("said,name", [
+    ("What is your good name?", "who_am_i"), ("Who is this? My neighbour gave me this number.", "who_am_i"), ("Hindi mein baat kar sakte ho?", "english_only"),
+    ("can you speak in Tamil", "english_only"), ("Sir, one small doubt is there.", "listening"), ("I just wanted to ask something", "listening"),
+])
+def test_answers_about_itself_never_change(store, said, name):
+    assert names(talk(desk(store, about=ABOUT), said)) == [name]
+
+
+def test_a_question_inside_the_opening_is_answered(store):
+    assert names(talk(desk(store, about=ABOUT), "I have one question what are your timings")) == ["answer:hours"]
+    assert names(talk(desk(store, about=ABOUT), "I wanted to ask something how much does gas refilling cost")) == ["LLM"]
