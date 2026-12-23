@@ -297,8 +297,30 @@ def causes(rows):
     return ", ".join(f"{k}: {n}" for k, n in sorted(count.items(), key=lambda x: -x[1])) or "none"
 
 
-def report(gate, misses, extra=()):
+def earlier(name):
+    m, rows = load_rows(name)
+    return ["## Earlier run", "", f"Seed {m['seed']}, commit {m['commit']}: {sum(map(passed, rows))} of {len(rows)} right by voice. It showed that a number misheard as too long was redacted and "
+            "never asked for again. That was fixed, so the gate above uses the fixed code and a new seed.", "", gate_table(rows), ""]
+
+
+def live():
+    """The same dialogues as real WebRTC calls, from tools/numbers_live.py."""
+    path = OUT / "live.jsonl"
+    if not path.exists():
+        return ["## Real WebRTC calls", "", "NOT RUN yet.", ""]
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    waits = [s["wait_s"] for r in rows for s in r["steps"]]
+    bad = [r for r in rows if not passed(r)]
+    return ["## Real WebRTC calls", "",
+            f"{len(rows)} dialogues over real calls, with Smart Turn and real timing. Order numbers have the length each business states, which the gate does not assume.", "",
+            f"- Right by voice: {len(rows) - len(bad)} of {len(rows)}. " + ("; ".join(f"{r['kind']} {r['truth']} ({r['condition']}): {r['by']}" for r in bad) or "None ended differently") + ".",
+            f"- Time to a finished number: median {np.median([r['seconds'] for r in rows]):.0f} s, longest {max(r['seconds'] for r in rows):.0f} s.",
+            f"- Wait for each answer: p50 {np.percentile(waits, 50):.2f} s, p95 {np.percentile(waits, 95):.2f} s.", ""]
+
+
+def report(gate, misses, first=None):
     meta, rows = load_rows(gate)
+    extra = [*live(), *(earlier(first) if first else [])]
     L = ["# Spoken numbers", "",
          f"SIMULATED. Seed {meta['seed']}, capture code at commit {meta['commit']}, speech to text {meta['stt']}. 200 order and 200 phone numbers, each on a clean 8 kHz phone "
          f"line and with traffic noise at {SNR_DB} dB. The callers are macOS `say` voices (Aman, Tara, Rishi).", "",
@@ -311,7 +333,7 @@ def report(gate, misses, extra=()):
     if (OUT / "pauses.jsonl").exists():
         L += ["## One recogniser stream per turn, before and after (decision 31)", "",
               "60 numbers a row, every digit said alone with 0.3 to 1 s between. 'Real voices' joins single digits from different real Indian speakers, so no real caller sounds like it; it is a stress test.",
-              "'After' is the first version of the change. The final read and wait added since (decisions 33 and 34) are in the gate above.", "",
+              "'Before' restarts the recogniser at every pause. 'After' keeps one stream and reads it a last time at the end.", "",
               "| Voices | Line | Before: exact | After: exact |", "|---|---|---|---|"]
         p = [json.loads(line) for line in (OUT / "pauses.jsonl").read_text().splitlines()]
         for source in dict.fromkeys(r["source"] for r in p):
@@ -327,7 +349,7 @@ def report(gate, misses, extra=()):
         right = sum(r["exact"] for r in v)
         L.append(f"| {c.replace('_', ' + ')} | {right} | {empty} | {len(v) - right - empty} |")
     L += ["", *extra, "## Raw files", "", *(f"- `{f.relative_to(ROOT)}` {hashlib.sha256(f.read_bytes()).hexdigest()}" for f in sorted(OUT.glob("*.jsonl"))
-                                            if f.stem in (gate, misses, "pauses", "live")), ""]
+                                            if f.stem in (gate, misses, first, "pauses", "live")), ""]
     REPORT.write_text("\n".join(L))
     print("wrote", REPORT.relative_to(ROOT))
 
@@ -337,6 +359,7 @@ def main():
     p.add_argument("what", choices=["run", "pauses", "report"])
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--gate", help="report: name of the gate run")
+    p.add_argument("--first", help="report: name of an earlier gate run to keep on record")
     p.add_argument("--gate-misses", help="report: name of the run with an inattentive caller")
     p.add_argument("--count", type=int, default=200, help="numbers of each kind")
     p.add_argument("--stt", default="nemotron-560ms")
@@ -345,7 +368,7 @@ def main():
     p.add_argument("--name", help="file name under bench/out/numbers")
     a = p.parse_args()
     if a.what == "report":
-        report(a.gate, a.gate_misses)
+        report(a.gate, a.gate_misses, a.first)
         return
     if a.what == "pauses":
         asyncio.run(pauses(a.seed, a.stt, a.workers))
