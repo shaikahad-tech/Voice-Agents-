@@ -45,7 +45,7 @@ class SarvamStream:
         self.pending = self.dropped = 0
         self.seconds = 0.0  # audio sent, which is what they bill
         self._out: asyncio.Queue = asyncio.Queue()
-        self._used = time.monotonic()
+        self._out.put_nowait(("open", 0, None))  # now, while the opening plays: a first "hello" is shorter than connecting can take
         self._sender = asyncio.create_task(self._send_all(), name=f"sarvam-{call_id}")
         pool.streams.add(self)
 
@@ -89,6 +89,7 @@ class SarvamStream:
             except TimeoutError:
                 if turn == self._turn:
                     self._lost = "Sarvam was too slow"
+                logger.warning("call %s: Sarvam gave no text within %s s", self.call_id, FINISH_S)
                 raise SpeechLost(f"no text within {FINISH_S} s") from None
         return " ".join(said)
 
@@ -126,12 +127,16 @@ class SarvamStream:
             try:
                 m = await asyncio.wait_for(self._out.get(), QUIET_CLOSE_S)
             except TimeoutError:
-                if self._ws and not self._waiting:
-                    await self._hang_up("quiet")
-                continue
+                if self._waiting:
+                    continue
+                await self._hang_up("quiet")
+                m = ("open", self._turn, None)  # and again at once, so that the next words find it ready
             what, turn, result = (m, self._turn, None) if isinstance(m, bytes) else m
             try:
-                if what == "start":
+                if what == "open":
+                    if not self._ws or self._ws.closed:
+                        await self._connect()
+                elif what == "start":
                     ear = None
                     if turn != self._turn:
                         continue  # held up by an outage, and that turn is over: nobody needs it, and it would cost money

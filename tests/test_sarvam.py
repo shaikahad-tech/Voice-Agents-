@@ -340,3 +340,32 @@ def test_connecting_while_the_caller_speaks_loses_nothing(monkeypatch):
         assert await s.so_far() == "all of it"
 
     use(monkeypatch, Fake(["all of it"]), t)
+
+
+def test_the_line_is_open_before_the_caller_speaks(monkeypatch):
+    """The owner's first word was lost: connecting took longer than the wait for a short "hello"."""
+    fake = Fake(["hello"])
+
+    async def t(pool):
+        s = pool.listen("c")
+        await asyncio.sleep(0.2)
+        assert len(fake.sockets) == 1 and fake.audio == 0
+        monkeypatch.setattr(sarvam, "FINISH_S", 0.1)
+        speak(s, 2)
+        assert await s.so_far() == "hello" and len(fake.sockets) == 1
+
+    use(monkeypatch, fake, t)
+
+
+def test_a_quiet_line_is_renewed_before_it_is_needed(monkeypatch):
+    monkeypatch.setattr(sarvam, "QUIET_CLOSE_S", 0.1)
+    fake = Fake(["yes"])
+
+    async def t(pool):
+        s = pool.listen("c")
+        await asyncio.sleep(0.35)
+        assert len(fake.sockets) >= 2 and not s._ws.closed
+        speak(s)
+        assert await s.so_far() == "yes"
+
+    use(monkeypatch, fake, t)

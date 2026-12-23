@@ -593,6 +593,21 @@ def test_nobody_waits_two_seconds_in_silence(tmp_path):
     serve(tmp_path, t)
 
 
+def test_a_tool_call_nobody_offered_is_asked_again_once(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "tarangini") as c:
+            await opened(c)
+            for errors in (1, 2):
+                await rig.llm(tool_errors=errors)
+                assert await c.ask(SPEECH) < 2
+                await c.quiet()
+        one, two = await rig.records("reply", 2)
+        assert one["agent"].startswith("I heard you say") and "called a tool" in one["errors"][0]
+        assert "had trouble answering" in two["agent"]
+
+    serve(tmp_path, t)
+
+
 def test_a_reply_that_never_comes_gets_a_filler_then_an_apology(tmp_path):
     async def t(rig):
         async with Caller(rig.base, "tarangini") as c:

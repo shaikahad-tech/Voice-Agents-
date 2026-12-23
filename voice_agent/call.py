@@ -347,6 +347,7 @@ class Call:
         self.replying = False
         if self._mouth:
             self._mouth.player.begin()
+        self._asked_twice = False
         self._number_turn = False  # a number was given or checked in this turn, so its record holds only confirmed ones
         self._filled, self._stopped = False, False  # _stopped: the rest of this LLM reply must not be spoken
 
@@ -748,6 +749,10 @@ class Call:
         self.errors.append(redact(str(error))[:200])
         logger.warning("call %s: %s", self.id, self.errors[-1])
         if self.phase is Phase.REPLYING:
+            if "called a tool" in self.errors[-1] and not self.said and not self._asked_twice and self._llm.allow(self.id):
+                self._asked_twice = True  # this model now and then asks for a tool it does not have. The same request mostly works the second time
+                self._spawn(self._gate.push_frame(LLMContextFrame(context=self._context)))
+                return
             if not self.errors[-1].startswith("speech lost"):
                 self._llm_failed(str(error))
             self.say("llm_failed")

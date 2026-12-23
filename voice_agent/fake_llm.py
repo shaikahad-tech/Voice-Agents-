@@ -12,7 +12,8 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
 app = FastAPI()
-control = {"delay_s": float(os.environ.get("VOICE_FAKE_DELAY_S", 0)), "token_s": 0.002, "fail_after": None, "status": 200, "reply": None}
+control = {"delay_s": float(os.environ.get("VOICE_FAKE_DELAY_S", 0)), "token_s": 0.002, "fail_after": None, "status": 200, "reply": None,
+           "tool_errors": 0}
 seen: list[dict] = []  # requests, for tests; bounded
 cached: set[str] = set()
 
@@ -39,6 +40,9 @@ async def chat(request: Request):
     del seen[:-500]
     now = dict(control)
     await asyncio.sleep(now["delay_s"])
+    if control["tool_errors"]:  # Groq answers this now and then, although no tool was offered
+        control["tool_errors"] -= 1
+        return JSONResponse({"error": {"message": "Tool choice is none, but model called a tool"}}, 400)
     if now["status"] != 200:
         return JSONResponse({"error": {"message": "the fake LLM was told to fail"}}, now["status"])
     system = next((m["content"] for m in body["messages"] if m["role"] == "system"), "")

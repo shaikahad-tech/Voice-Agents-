@@ -36,7 +36,7 @@ Everything is on `main`. **Not ready for real callers.**
 - Red Team, first attack on phases 3 to 6: 1 critical and 7 high findings, fixed (decision 62). Second attack, on 3823936: no critical, 6 high and 6 medium. The 6 high ones are fixed for every example it gave (decisions 71 to 73), not attacked again.
 - Phase 2: interruptions, silence, "hold on" and "say that again" work with stand-in speech. Preparing replies early is not built, so SPEC 8's latency is still missed.
 - Phone and WhatsApp have met only stand-ins. Live transfer is not built.
-- Full suite, 2026-12-23: all 945 tests passed on the code of decisions 70 to 74.
+- Full suite, 2026-12-23: all 951 tests passed on the code of decisions 70 to 75.
 - With callers who miss 5% of wrong read-backs, seed 219403 failed in 3 of 4 cells and seed 268815 in 2 of 4 (order numbers only). These runs are a reported risk, not the gate.
 - NOT RUN: soak test, live web calls placed by the team, the 31 LLM scenarios with system.v4, real callers.
 

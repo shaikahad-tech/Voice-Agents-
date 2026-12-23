@@ -17,6 +17,8 @@
 | [build/p7.1-sarvam-speech.v1.md](build/p7.1-sarvam-speech.v1.md) | build | Sarvam as a second speech provider, compared with the local engines | v1 | Draft, awaiting approval | Paid checks BLOCKED until the user approves an amount |
 | [runtime/scenarios.v2.toml](runtime/scenarios.v2.toml) | test | v1 plus 24 openings real callers use | v2 | Draft, awaiting approval | Pattern self-check only |
 | [runtime/opening.v10.toml](runtime/opening.v10.toml) | runtime | v9 plus number_check_order and number_check_phone, for a kind of number that was only guessed | v10 | Accepted for integration (Acceptor, 2026-12-23) | Default. Audio NOT RUN |
+| [runtime/system.v6.md](runtime/system.v6.md) | runtime | v5 plus: offer a ticket instead of a visit, no tool calls, ask for English | v6 | Waiting for the Acceptor | Not in use. Behaviour NOT RUN |
+| [runtime/scenarios.v3.toml](runtime/scenarios.v3.toml) | test | v2 plus 6 scenarios from the owner's calls | v3 | Waiting for the Acceptor | Pattern self-check only |
 
 ## Loop
 

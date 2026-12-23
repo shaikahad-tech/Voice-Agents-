@@ -7,7 +7,7 @@ from datetime import date, datetime
 
 import pytest
 
-from voice_agent.config import ROOT
+from voice_agent.config import ROOT, Settings, load_businesses, load_script
 from voice_agent.desk import CALL_TRIES, INDIA, ORDER_TRIES, Desk, Do, claims_action, danger, spoken_day, windows
 from voice_agent.ingest import ingest
 from voice_agent.knowledge import Answer, Approved, Guide, Step
@@ -474,3 +474,37 @@ def test_a_yes_to_half_a_question_saves_nothing(store):
 
     asyncio.run(t())
     assert store.open_requests()["tickets"] == []
+
+
+# The owner's own call on 2026-12-23, word for word.
+@pytest.fixture
+def broadband(tmp_path):
+    b = load_businesses()["tarangini"]
+    s = Store(b.id, tmp_path)
+    s.setup()
+    ingest(s, ["help.txt"], ROOT / "knowledge/tarangini")
+    script = load_script(b, Settings())
+    return s, lambda: Desk("c1", s, b.approved, b.facts, script.lines, script.topics, script.statuses, b.hours, b.closed, b.about, clock=lambda: MONDAY)
+
+
+def test_a_failed_connection_starts_the_checks(broadband):
+    for said in ("So, my connection has failed.", "my internet is down", "the wifi is dead"):
+        assert names(talk(broadband[1](), said)) == ["step:no_internet:0"], said
+
+
+def test_a_technician_who_was_offered_can_be_asked_for(broadband):
+    store, new = broadband
+    assert names(talk(new(), "Yeah, I would like to get scheduled with a technician.")) == ["ticket_confirm"]
+    for said in ("Can you please uh send.", "yes please", "please arrange it"):
+        d = new()
+        d.check("Let me know if you'd like a technician scheduled.")
+        assert names(talk(d, said)) == ["ticket_confirm"], said
+    d = new()
+    d.check("Let me know if you'd like a technician scheduled.")
+    assert names(talk(d, "no", "Can you please uh send.")) != ["LLM", "ticket_confirm"]  # only right after it was offered
+    assert store.open_requests()["tickets"] == []
+
+
+def test_a_second_unanswered_question_leads_to_a_person_not_to_the_same_words(broadband):
+    acts = names(talk(broadband[1](), "What can you do for me?", "do you sell umbrellas", "do you sell elephants"))
+    assert acts == ["about", "not_known", "person_offer"]

@@ -16,7 +16,7 @@ SAME = {  # different words for one thing, and common mishearings
     "conditioner": "aircon", "washer": "washing", "address": "location", "located": "location", "deliver": "delivery", "shipping": "delivery",
     "ship": "delivery", "guarantee": "warranty", "cod": "cash", "fix": "repair", "mend": "repair", "refund": "return", "exchange": "return",
     "shift": "move", "relocate": "move", "reschedule": "move", "postpone": "move", "paid": "pay", "payment": "pay", "bought": "buy", "broke": "broken", "upgrade": "faster",
-    "annual": "yearly", "year": "yearly", "genuine": "original", "pack": "packing", "damage": "broken", "slow": "slower", "refill": "gas", "filling": "gas", "sundays": "sunday", "setup": "install", "installation": "install", "installing": "install",
+    "annual": "yearly", "year": "yearly", "genuine": "original", "pack": "packing", "damage": "broken", "slow": "slower", "refill": "gas", "filling": "gas", "sundays": "sunday", "setup": "install", "failed": "work", "down": "work", "dead": "work", "installation": "install", "installing": "install",
 }
 ACCOUNT = re.compile(r"\b(?:my|our) (?:\w+ )?(?:order|bill|account|complaint|ticket|booking|refund|payment|delivery|parcel|repair|plan|visit|technician)\b", re.I)
 EARLIER = re.compile(r"\b(?:earlier|again|last time|you said|you told|same one|that one|the other one|instead)\b", re.I)

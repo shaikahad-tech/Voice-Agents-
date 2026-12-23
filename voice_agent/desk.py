@@ -54,7 +54,9 @@ PAYMENT = re.compile(
     r"|(?:deducted|debited)|paid (?:twice|two times)|double (?:payment|charge)|refund (?:not|hasn't|has not|still)|(?:where|when)(?:'s| is| will)?(?: \w+){0,3} (?:my )?refund)\b", re.I)
 LEGAL = re.compile(r"\b(?:consumer (?:court|forum)|court|lawyer|advocate|legal (?:action|notice)|sue|police(?: complaint)?)\b", re.I)
 TICKET = re.compile(
-    r"\b(?:(?:raise|register|file|log|lodge|make|create|open|put)(?: \w+){0,3} (?:complaint|ticket|request)|(?:book|schedule|arrange|send|need|want)(?: \w+){0,3} (?:technician|repair|engineer|mechanic|service visit|visit))\b", re.I)
+    r"\b(?:(?:raise|register|file|log|lodge|make|create|open|put)(?: \w+){0,3} (?:complaint|ticket|request)|(?:technician|engineer|mechanic|repair|visit)(?: \w+){0,2} (?:scheduled|booked|arranged|sent)|(?:book|scheduled?|arrange|send|need|want)(?: \w+){0,3} (?:technician|repair|engineer|mechanic|service visit|visit))\b", re.I)
+HINT = re.compile(r"\b(?:technician|engineer|mechanic|visit|ticket|someone|a person|arrange\w*|schedul\w*)\b", re.I)  # the LLM spoke of something only a person can do
+TAKES_UP = re.compile(r"\b(?:send|arrange|book|schedule|raise|do (?:it|that|so)|go ahead)\b", re.I)
 CALLBACK = re.compile(r"\b(?:call ?back|call me (?:back|later|tomorrow)|(?:ask|tell|have|get) (?:someone|somebody|them|a person) (?:to )?call)\b", re.I)
 STATUS = re.compile(
     r"\b(?:(?:where|when|status|track\w*|update)\b(?: \w+'?\w*){0,6} (?:order|parcel|package|delivery|shipment)|(?:order|parcel|package|delivery|shipment)(?: \w+'?\w*){0,5} (?:status|come|coming|arrive|arriving|reach|reached|delivered|shipped|late|delayed|track\w*)"
@@ -198,6 +200,7 @@ class Desk:
         self._order = self._phone = ""  # confirmed by the caller in this call; proves nothing yet
         self._verified: set[str] = set()
         self._failed, self._writes, self._pending, self._unclear = 0, 0, None, False
+        self._told_about, self._hinted, self._before = False, False, ""  # _hinted: the LLM has just spoken of a technician, a visit, a person
         self._about, self._lost = about, 0  # _lost: how many questions in a row had no answer
         self._unsure_write = None
         self._windows, self._window, self._words, self._topic = [], None, "", "other"
@@ -240,9 +243,13 @@ class Desk:
     async def turn(self, said: str, damaged=False) -> Act:
         """damaged: some of what they said was lost. said: the caller's redacted words, without an order or phone number (those are confirmed first, then given to numbers())."""
         self._sources.append(said)
+        hinted, self._hinted = self._hinted, False
+        before, self._before = self._before, said
         if danger(said):
             self._drop()
             return line("danger")
+        if hinted and not self.need and len(said.split()) <= 8 and answer(said) is not False and (answer(said) or TAKES_UP.search(said)):
+            return self._ask_ticket(f"{before} {said}".strip())  # "yes, please send": to what the LLM has just said a person can do
         if self.need and (act := await self._expected(said, damaged)):
             return act
         return await self._fresh(said)
@@ -262,7 +269,7 @@ class Desk:
         if BYE.match(said) and not self.guide:
             return line("goodbye", hang_up=True)
         if self._about and ABOUT.match(said):
-            self._lost = 0
+            self._lost, self._told_about = 0, True
             return self._resume(Act(Do.TEXT, "about", text=self._about))
         for pattern, name in ((LANGUAGE, "english_only"), (WHO, "who_am_i")):
             if name in self._lines and pattern.search(said):
@@ -308,7 +315,10 @@ class Desk:
             return Act(Do.LLM)
         if not self.passages and not in_facts:
             self._lost += 1
+            if self._told_about and self._lost % 2 == 0:
+                return self._offer_person(said)
             if self._about and self._lost % 2 == 0:  # twice in a row: say what can be asked, instead of the same sentence again
+                self._told_about = True
                 return self._resume(Act(Do.TEXT, "about", text=self._about))
             return self._resume(line("not_known"))
         self._lost = 0
@@ -318,6 +328,7 @@ class Desk:
         """Before a piece of an LLM reply is spoken: the line to say instead, if it holds a made-up figure or a false claim."""
         if claims_action(said):
             return "nothing_done"
+        self._hinted = self._hinted or HINT.search(said) is not None
         # What the caller claimed is no source: "my friend said I get 50 percent off". It may only be repeated as theirs.
         theirs = self._sources[-12:] if re.search(r"\byou (?:said|say|told|mentioned|asked)\b", said, re.I) else ()
         return "not_known" if invented(said, *self.passages, *theirs, self._facts) else None
