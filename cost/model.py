@@ -214,7 +214,8 @@ def by_hand(ch, prices, a, capacity):
     return [(what, sum_, eval(sum_, {"__builtins__": {}})) for what, sum_ in steps]  # the strings are built above from checked numbers
 
 
-def render(prices, a, capacity, cap_note):
+def render(prices, a, capacity, cap_note, on_server=True):
+    """on_server: capacity was measured on the kind of server that is priced. If not, no all-in verdict is given for it."""
     cells, verdicts = evaluate(prices, a, capacity)
     t, m = a["targets"], a["targets"]["all_in_minutes"]
     out = ["# Cost model", "", f"SIMULATED: prices are real and dated, usage is assumed. {cap_note}", "",
@@ -223,8 +224,10 @@ def render(prices, a, capacity, cap_note):
     body = []
     for ch in CHANNELS:
         c, v = cells[ch, m], verdicts[ch]
-        body.append([ch, rs(c["variable"]), t["variable"][ch], f"**{v['variable']}**", rs(c["all_in"]), t["all_in"][ch], f"**{v['all_in']}**", smallest_safe_calls(ch, prices, a) or "none"])
+        body.append([ch, rs(c["variable"]), t["variable"][ch], f"**{v['variable']}**", rs(c["all_in"]), t["all_in"][ch], f"**{v['all_in']}**" if on_server or not capacity else f"**UNKNOWN**; {v['all_in']} only if the server holds {capacity} calls", smallest_safe_calls(ch, prices, a) or "none"])
     out += table(["Channel", "Variable", "Limit", "Verdict", f"All-in at {m:,} min", "Limit", "Verdict", "Smallest safe_calls that passes all-in"], body)
+    if capacity and not on_server:
+        out += [f"**The all-in cost of a rented server is not known.** Every all-in figure below assumes that it holds the {capacity} calls measured on the laptop. An early Linux run in Docker, before the voice engine's eight-bit mode, could not hold 9 calls (decisions 47 and 48). While the Mac is the host there is no rent to pay, and that case is not modelled.", ""]
     out += ["`safe_calls` is the measured number of calls one server can hold; only 70% of it is used. It excludes voice activity detection and Smart Turn, and must be confirmed on the real server, whose 8 shared cores may be slower than the laptop.", ""]
     for ch in CHANNELS:
         for target in ("variable", "all_in"):
@@ -273,7 +276,7 @@ def main(argv=None):
         cap = json.loads(Path(args.capacity).read_text()) if Path(args.capacity).exists() else {}
         safe = cap.get("safe_calls")
         note = "Capacity has not been measured, so server cost is UNKNOWN." if safe is None else f"Capacity: {safe} safe calls per server, measured on {cap.get('hardware', 'an unnamed machine')}."
-        text, _ = render(prices, a, safe, note)
+        text, _ = render(prices, a, safe, note, isinstance(cap.get("linux"), dict))
     except (BadInput, tomllib.TOMLDecodeError, json.JSONDecodeError, KeyError) as e:
         raise SystemExit(f"bad input: {e}") from None
     Path(args.out).write_text(text)

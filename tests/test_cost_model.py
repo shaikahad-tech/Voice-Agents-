@@ -147,3 +147,10 @@ def test_caching_flip_is_measured_from_the_base_case():
     assert model.flip("web", "variable", "prompt caching", PRICES, A, SAFE) is None
     dear = edited(("llm", "groq_gpt_oss_20b", "input"), lambda e, f: e.update({f: 0.75}))
     assert model.flip("web", "variable", "prompt caching", dear, A, SAFE).endswith("% cached")
+
+
+def test_no_all_in_verdict_for_a_server_that_was_never_measured():
+    prices, a = model.load_prices(model.ROOT / "cost/prices.toml"), tomllib.loads((model.ROOT / "cost/assumptions.toml").read_text())
+    laptop, server = (model.render(prices, a, 9, "", on_server=s)[0] for s in (False, True))
+    assert laptop.count("**UNKNOWN**; PASS only if the server holds 9 calls") == 3 and "is not known" in laptop
+    assert "UNKNOWN" not in server
