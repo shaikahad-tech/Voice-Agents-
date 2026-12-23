@@ -4,10 +4,10 @@
 
 What remains, in order:
 
-1. Linux capacity of the chosen pair (running), then the all-in cost. The first Linux run failed at 9 calls and gave no safe number; the voice engine now runs in eight-bit mode there (decision 47).
+1. The all-in cost, at the macOS capacity of 9 calls. Linux capacity: NOT RUN to a result. The user dropped it on 2026-12-23 (decision 48).
 2. Latency on the current code, a few real calls.
 3. Acceptor verdicts on P0.2, P0.3, P1.1, P1.2 and P1.3. None given yet.
-4. Everything with the real LLM: NOT RUN. `.env` has no Groq key on disk.
+4. Everything with the real LLM: the first scenario run is under way. Live web calls: NOT RUN.
 5. Capacity of the speech models that decision 26 ruled out: NOT RUN. It cannot change the choice.
 
 Tests on real calls are kept to 5 calls each, at the user's request.
@@ -20,8 +20,8 @@ Result labels: LIVE (real services), SIMULATED (synthetic audio, fake providers,
 |---|---|---|---|
 | P0.0 | Repo, spec, skills check | done | 18/18 skills and 2/2 agents present |
 | P0.1 | Prices, limits, licences | done, not separately accepted | `cost/prices.toml`, `docs/licences.md` |
-| P0.2 | Speech benchmark | speech to text and voice chosen; 9 safe calls on macOS, Linux running | nemotron-560ms and pocket-native. `docs/evidence/p0.2-speech-benchmark.md` |
-| P0.3 | Cost model | built, waiting for Linux capacity | Variable cost within limits on every channel. All-in within limits only at the macOS capacity of 9 |
+| P0.2 | Speech benchmark | speech to text and voice chosen; 9 safe calls on macOS; Linux dropped by the user | nemotron-560ms and pocket-native. `docs/evidence/p0.2-speech-benchmark.md` |
+| P0.3 | Cost model | built | Variable cost within limits on every channel. All-in within limits at the macOS capacity of 9; UNKNOWN on a rented server |
 | P1.1 | Speech workers | built, reviewed by reading, fixes made | Fake-engine tests pass. Real-engine checks by the Acceptor NOT RUN |
 | P1.2 | Web call | built, reviewed by reading, fixes made | Real speech works over WebRTC with the fake LLM. SPEC 8 latency targets missed in an earlier run |
 | P1.3 | Spoken numbers | built, reviewed by reading, fixes made | `docs/evidence/p1.3-spoken-numbers.md`, SIMULATED. Gate passed on new seeds 640281 and 772903, after failing on 905518 and 318264 (decision 46). Real calls with a forced retry: 4 of 5; normal: 5 of 5 |
