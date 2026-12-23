@@ -178,15 +178,23 @@ class SarvamPool:
     """Create with `await SarvamPool.start(key, daily_rupees)`; always `await close()`."""
 
     @classmethod
-    async def start(cls, key: str, daily_rupees: float, prices: Path):
+    async def start(cls, key: str, daily_rupees: float, prices: Path, ledger: Path):
+        """ledger: a file that remembers what was spent today, so that a restart does not start the count again."""
         self = cls()
+        self._ledger = ledger
         self.headers, self.streams = {"api-subscription-key": key}, set()
         self.http = aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=30, connect=2))
         p = load_prices(prices)
         self._minute, self._thousand = inr(p, "speech", "sarvam_stt"), inr(p, "speech", "sarvam_bulbul_v4_flash")
         self.daily, self._day, self.spent, self.total = daily_rupees, "", 0.0, 0.0
+        try:
+            d = json.loads(ledger.read_text())
+            self._day, self.spent = str(d["day"]), float(d["rupees"])
+        except FileNotFoundError:
+            pass
         self._bad = {"stt": 0, "tts": 0}  # failures in a row
-        self.no_credit = False
+        self.no_credit, self._unpaid = False, 0.0
+        ledger.parent.mkdir(parents=True, exist_ok=True)
         return self
 
     # --- money
@@ -195,9 +203,19 @@ class SarvamPool:
             self._day, self.spent = day, 0.0
         self.spent += rupees
         self.total += rupees
+        part = self._ledger.with_suffix(".part")  # a few bytes, so it is written at once: a crash must not lose the count
+        part.write_text(json.dumps({"day": self._day, "rupees": round(self.spent, 4)}))
+        part.replace(self._ledger)
 
     def heard(self, seconds):
-        self._pay(seconds / 60 * self._minute)
+        self._unpaid += seconds
+        if self._unpaid >= 1:  # not a file write for every 100 ms
+            self._settle()
+
+    def _settle(self):
+        seconds, self._unpaid = self._unpaid, 0.0
+        if seconds:
+            self._pay(seconds / 60 * self._minute)
 
     @property
     def may_start(self) -> bool:
@@ -251,4 +269,5 @@ class SarvamPool:
 
     async def close(self):
         await asyncio.gather(*(s.close() for s in list(self.streams)), return_exceptions=True)
+        self._settle()
         await self.http.close()

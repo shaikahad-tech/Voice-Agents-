@@ -195,7 +195,8 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
         if settings.llm == "fake":
             fake = await asyncio.to_thread(FakeLlm)
             cfg = replace(settings, llm_url=fake.url)
-        pool = (await sarvam.SarvamPool.start(settings.speech_key, settings.speech_daily_rupees, ROOT / "cost/prices.toml") if paid
+        pool = (await sarvam.SarvamPool.start(settings.speech_key, settings.speech_daily_rupees, ROOT / "cost/prices.toml",
+                                               settings.data.parent / "sarvam-spend.json") if paid
                 else await SpeechPool.start(speech))
         recorder = Recorder(settings.records, metrics.turn, settings.keep_days)
         for s in stores.values():

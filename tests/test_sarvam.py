@@ -2,6 +2,8 @@
 
 import asyncio
 import json
+import tempfile
+import time
 from pathlib import Path
 
 import numpy as np
@@ -45,8 +47,8 @@ class Fake:
         return web.Response(status=self.status, body=b"\1\2" * 999 + b"\3" if self.status == 200 else b"{}")
 
 
-def use(monkeypatch, fake, test, daily=50):
-    async def main():
+def use(monkeypatch, fake, test, daily=50, folder=None):
+    async def main(folder):
         app = web.Application()
         app.router.add_get("/ears", fake.ears)
         app.router.add_post("/mouth", fake.mouth)
@@ -56,14 +58,18 @@ def use(monkeypatch, fake, test, daily=50):
         port = runner.addresses[0][1]
         monkeypatch.setattr(sarvam, "STT_URL", f"http://127.0.0.1:{port}/ears")
         monkeypatch.setattr(sarvam, "TTS_URL", f"http://127.0.0.1:{port}/mouth")
-        pool = await sarvam.SarvamPool.start("k", daily, Path("cost/prices.toml"))
+        pool = await sarvam.SarvamPool.start("k", daily, Path("cost/prices.toml"), folder / "spend.json")
         try:
             await test(pool)
         finally:
             await pool.close()
             await runner.cleanup()
 
-    asyncio.run(main())
+    if folder:
+        asyncio.run(main(folder))
+    else:
+        with tempfile.TemporaryDirectory() as made:
+            asyncio.run(main(Path(made)))
 
 
 def speak(s, pieces=5):
@@ -89,6 +95,7 @@ def test_a_turn_joins_its_pauses_and_silence_costs_nothing(monkeypatch):
         assert await s.so_far() == ""
         speak(s)
         assert await s.so_far() == "yes"
+        pool._settle()
         assert s.seconds < 1.5 + 3 * 0.7 and pool.spent == pytest.approx(s.seconds / 60 * 0.49, rel=0.01) and fake.audio > 0
 
     use(monkeypatch, fake, t)
@@ -179,3 +186,26 @@ def test_it_needs_a_key():
     with pytest.raises(ConfigError, match="SARVAM_API_KEY"):
         Settings.from_env({"VOICE_SPEECH": "sarvam"})
     assert "secret" not in repr(Settings.from_env({"VOICE_SPEECH": "sarvam", "SARVAM_API_KEY": "secret"}))
+
+
+def test_a_restart_does_not_reset_the_limit(monkeypatch, tmp_path):
+    async def spend(pool):
+        [p async for p in pool.speak("x" * 900)]
+        assert pool.may_start
+
+    async def over(pool):
+        assert pool.spent == pytest.approx(1.8) and pool.may_start
+        [p async for p in pool.speak("x" * 900)]
+        assert not pool.may_start
+
+    async def still(pool):
+        assert not pool.may_start
+
+    for test in (spend, over, still):
+        use(monkeypatch, Fake(), test, daily=2, folder=tmp_path)
+    (tmp_path / "spend.json").write_text(json.dumps({"day": "2020-01-01", "rupees": 99}))
+
+    async def new_day(pool):
+        assert pool.may_start and time.strftime("%Y") != "2020"
+
+    use(monkeypatch, Fake(), new_day, daily=2, folder=tmp_path)
