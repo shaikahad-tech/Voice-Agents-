@@ -143,7 +143,7 @@ def test_digits_nobody_named_are_removed(text):
 
 
 @pytest.mark.parametrize("text", [
-    "my order number is four eight two nine one three", "The Odoid is four seven four five", "It is odd a number double nine seven nine",
+    "my order number is four eight two nine one three", "The Odoid is four seven four five", "The Odda ID is one six one one one", "The audoid is seven five six five", "It is odd a number double nine seven nine",
     "four eight two nine one three", "it's four eight two nine one three", "four eight two nine one three is my order number",
     "the model number is seven three five one", "you can call me on nine eight four five zero one two three", "I waited three four days",
 ])

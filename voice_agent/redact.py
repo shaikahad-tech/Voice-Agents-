@@ -41,11 +41,11 @@ PASSWORD = re.compile(
 BARE_PASSWORD = re.compile(r"\bpass ?word\s+(?P<value>(?!(?:is|was|and|but|for|to|reset|not)\b)(?:[a-z]+ ?)?\d[^.!?\n]*)", re.I)
 # What an order or phone number is called, with the ways the engine mishears "order" (seen in the number gates). It counts only right before
 # the digits: in "my order audifi is 4829" the word that names the digits is the unknown one.
-_ORDER = (r"(?:order|od[aeio]\w{0,5}|odd a|p?od?der|odor|theodor\w*|ticket|invoice|booking|bill|complaint|customer|consumer|account|reference|docket|registration|tracking"
+_ORDER = (r"(?:order|od[aeio]\w{0,5}|odd[aeio]\w{0,3}|otto|odd a|p?od?der|odor|theodor\w*|ticket|invoice|booking|bill|complaint|customer|consumer|account|reference|docket|registration|tracking"
           r"|model|serial|flat|house|door|room|plot|floor|building|error|part|vehicle|car|bike|toll|version|warranty|policy|licen[cs]e)")
 _LINK = r"(?:\W+(?:is|was|it's|its|are|as|sir|madam|actually|here|the|a|and|number|no|id|iv|code|[a-z]{1,2}))*\W*$"
 NAMED = re.compile(
-    rf"(?:\b(?:{_ORDER}\W+(?:id\w*|iv|no|number|a number)|odoid|odid|(?:the|my|our|this|three|c) ?id|(?:my|the) number)"
+    rf"(?:\b(?:{_ORDER}\W+(?:id\w*|iv|no|number|a number)|\w{0,3}doid|odid|(?:the|my|our|this|three|c) ?id|(?:my|the) number)"
     rf"|(?<!for )(?<!for my )(?<!for the )(?<!for your )(?<!for this )(?<!on my )(?<!of my )(?<!about my )\b{_ORDER}"
     r"|(?<!on my )(?<!on the )(?<!to my )(?<!in my )(?<!from my )\b(?:phone|mobile|whats ?app|landline|contact)|\b(?:call(?:ing)?|reach|contact) me(?: on| at)?|\bcall(?: on)?"
     rf"|\b(?:pin ?code|postal code|zip code|area pin)|\bcard ending(?: in| with)?|\btesting){_LINK}", re.I)

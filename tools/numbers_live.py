@@ -6,6 +6,7 @@ Unlike the gate, this includes Smart Turn, real timing and the page's keypad mes
 import argparse
 import asyncio
 import json
+import os
 import random
 from pathlib import Path
 
@@ -111,7 +112,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--base", default="http://127.0.0.1:8700")
-    p.add_argument("--records", type=Path, default=Path("data/turns.jsonl"))
+    p.add_argument("--records", type=Path, default=Path(os.environ.get("VOICE_RECORDS", "data/turns.jsonl")))
     p.add_argument("--per-cell", type=int, default=10)
     p.add_argument("--callers", type=int, default=4)
     p.add_argument("--count", type=int, help="most calls to place")
