@@ -66,6 +66,8 @@ class FakeStt:
             return " ".join(map(str, s["heard"]))
         if s["text"] is None:
             s["text"], self.n = texts[max(self.n, 0) % len(texts)], self.n + 1
+        if isinstance(s["text"], list):  # one text for each read of the same turn; the last one stays
+            return s["text"].pop(0) if len(s["text"]) > 1 else s["text"][0]
         return s["text"]
 
 

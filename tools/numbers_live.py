@@ -36,13 +36,13 @@ async def said_next(records, call_id, seen):
     return None
 
 
-async def dialogue(base, records, business, kind, truth, voice, cond, sounds, background, seed):
+async def dialogue(base, records, business, kind, truth, voice, cond, sounds, background, seed, spoken):
     rng, steps, seen, value = random.Random(seed), [], 0, ""
     row = {"kind": kind.value, "truth": truth, "condition": cond, "business": business, "by": "", "accepted": None, "steps": steps}
     async with Caller(base, business, background=background if cond == "phone_noise" else None) as c:
         await c.hear(0)
         await c.quiet(1.2)
-        start, x, what = now(), sounds[voice, first_words(kind, truth, seed)], "first"
+        start, x, what = now(), sounds[voice, first_words(kind, spoken, seed)], "first"
         for _ in range(8):
             wait = await c.ask(up(x))
             await c.quiet(1.2)
@@ -74,7 +74,7 @@ async def dialogue(base, records, business, kind, truth, voice, cond, sounds, ba
     return row
 
 
-async def run(base, records, seed, per_cell, callers):
+async def run(base, records, seed, per_cell, callers, retry=False):
     rng, places = random.Random(seed), load_businesses()
     jobs = []
     for i in range(per_cell):
@@ -84,7 +84,7 @@ async def run(base, records, seed, per_cell, callers):
                 n = b.order_digits[0] if kind is Kind.ORDER else 10
                 truth = rng.choice("6789" if kind is Kind.PHONE else "123456789") + "".join(rng.choice("0123456789") for _ in range(n - 1))
                 jobs.append((b.id, kind, truth, SAY[len(jobs) % 3], cond, seed * 100 + len(jobs)))
-    sounds = say_all([(j[3], first_words(j[1], j[2], j[5])) for j in jobs] + [(v, t) for v in SAY for t in [*DIGITS, YES, NO]])
+    sounds = say_all([(j[3], first_words(j[1], j[2][:-1] if retry else j[2], j[5])) for j in jobs] + [(v, t) for v in SAY for t in [*DIGITS, YES, NO]])
     speech = np.concatenate([sounds[v, YES] for v in SAY])
     noise = sf.read(SRC / "noise/STRAFFIC/ch01.wav", dtype="float32")[0][: SR * 60]
     background = up(noise * np.sqrt(np.mean(speech**2) / np.mean(noise**2) / 10))  # 10 dB below the callers' speech
@@ -93,14 +93,14 @@ async def run(base, records, seed, per_cell, callers):
     async def caller():
         while todo:
             b, kind, truth, voice, cond, s = todo.pop(0)
-            rows.append(await dialogue(base, records, b, kind, truth, voice, cond, sounds, background, s))
+            rows.append(await dialogue(base, records, b, kind, truth, voice, cond, sounds, background, s, truth[:-1] if retry else truth))
             r = rows[-1]
             ok = r["by"] == "voice" and r["accepted"] == truth
             print("ok  " if ok else "FAIL", r["kind"], cond, truth, r["by"], r["seconds"], "s", len(r["steps"]), "turns", flush=True)
 
     await asyncio.gather(*(caller() for _ in range(callers)))
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "live.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    (OUT / ("live-retry.jsonl" if retry else "live.jsonl")).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     good = sum(r["by"] == "voice" and r["accepted"] == r["truth"] for r in rows)
     waits = [s["wait_s"] for r in rows for s in r["steps"]]
     print(f"{good}/{len(rows)} right by voice; time to a confirmed number p50 {np.median([r['seconds'] for r in rows]):.0f} s; "
@@ -114,8 +114,9 @@ def main():
     p.add_argument("--records", type=Path, default=Path("data/turns.jsonl"))
     p.add_argument("--per-cell", type=int, default=10)
     p.add_argument("--callers", type=int, default=4)
+    p.add_argument("--retry", action="store_true", help="leave a digit out of the first attempt, so that every call needs the spoken retry")
     a = p.parse_args()
-    asyncio.run(run(a.base, a.records, a.seed, a.per_cell, a.callers))
+    asyncio.run(run(a.base, a.records, a.seed, a.per_cell, a.callers, a.retry))
 
 
 if __name__ == "__main__":

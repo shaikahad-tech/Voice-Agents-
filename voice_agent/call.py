@@ -45,7 +45,7 @@ from pipecat.workers.runner import WorkerRunner
 
 from voice_agent.config import NUMBER_LINES, Business, Script, Settings
 from voice_agent.llm import make_llm
-from voice_agent.numbers import SAY, Capture, Format, Say, Step, groups, may_hold_number, wanted, without_numbers
+from voice_agent.numbers import SAY, Capture, Format, Kind, Say, Step, find, groups, may_hold_number, wanted, without_numbers
 from voice_agent.record import Costs, Recorder, Turn
 from voice_agent.redact import redact
 from voice_agent.speech.pool import OUT_RATE, SpeechPool
@@ -264,10 +264,24 @@ class Call:
 
     async def _finish_number(self):
         """Wait for the rest of a number that is being said slowly, then read the stream a last time (decision 34)."""
-        limit = now() + DIGITS_S
-        while self.phase is Phase.LISTENING and now() < limit and (self.caller_speaking or now() - self.speech_ended_at < DIGIT_PAUSE_S):
-            await asyncio.sleep(0.02)
-        await self._stt.read(final=True)
+        limit, turn = now() + DIGITS_S, self._stt.turn
+        while True:
+            while self.phase is Phase.LISTENING and now() < limit and (self.caller_speaking or now() - self.speech_ended_at < DIGIT_PAUSE_S):
+                await asyncio.sleep(0.02)
+            before = turn.text
+            await self._stt.read(final=True)
+            grew = turn.text is not None and turn.text != before
+            if not grew or not self._capture or self._whole_number(turn.text) or now() >= limit or self.phase is not Phase.LISTENING:
+                return
+            # A short digit does not trigger voice detection. New words prove that they are still speaking, so the wait starts again,
+            # and "One moment", which would mute them in the middle of the number, waits too.
+            self.speech_ended_at = now()
+
+    def _whole_number(self, text) -> bool:
+        """The text already holds a number of exactly the expected length, so there is nothing more to wait for."""
+        low, high = self.business.order_digits
+        kind = self._capture.kind
+        return (kind is Kind.PHONE or low == high) and any(Format(low, high).clean(kind, h.digits) for h in find(text))
 
     async def take_turn(self, context: LLMContext) -> bool:
         """The caller's turn is over. True sends it to the LLM."""

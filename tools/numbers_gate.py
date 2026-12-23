@@ -131,7 +131,10 @@ class Ear:
                         turn.add(text)
                 before = state
         if not self._restart and (capturing or may_hold_number(turn.text or "")):
-            turn.add(await self._stream.so_far(), final=True)
+            try:
+                turn.add(await self._stream.so_far(), final=True)
+            except SpeechLost:
+                turn.add(None)  # the call treats this as a damaged turn, so the test must too
         self._stream.next_turn()
         return (" ".join(filter(None, joined)), "" in joined) if self._restart else (turn.text, turn.gap)
 

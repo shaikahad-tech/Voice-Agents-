@@ -324,6 +324,18 @@ def test_the_keypad_takes_nothing_but_digits(tmp_path, bad):
     serve(tmp_path, t, ["my order number is 45", "4577"])
 
 
+def test_a_digit_too_short_for_voice_detection_does_not_end_the_number(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await says(c, 2)
+        said = [r["agent"] for r in await rig.records("fixed_line", 2)]
+        assert "right number of digits" in said[0] and said[1].startswith("I heard four five seven, seven one two")
+
+    # In the retry, two more digits turn up with no voice activity to announce them.
+    serve(tmp_path, t, ["my order number is 4577", ["4 5 7 7", "4 5 7 7 1", "4 5 7 7 1 2"]])
+
+
 def test_without_a_working_screen_the_caller_is_told_honestly(tmp_path):
     async def t(rig):
         async with Caller(rig.base, "mithila", screen=False) as c:
