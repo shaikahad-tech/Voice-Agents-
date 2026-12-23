@@ -232,12 +232,16 @@ def figures(text: str) -> set[str]:
 
 
 KINDS = {w: k for k, ws in {"money": "rupee rupees rs", "percent": "percent", "minute": "minute minutes", "hour": "hour hours", "day": "day days", "week": "week weeks",
-                            "month": "month months", "year": "year years", "speed": "mbps", "degree": "degree degrees", "visit": "visit visits"}.items() for w in ws.split()}
+                            "month": "month months", "year": "year years", "speed": "mbps", "degree": "degree degrees", "visit": "visit visits", "morning": "am", "evening": "pm"}.items() for w in ws.split()}
+
+
+MONEY_FIRST = re.compile(r"(?:\b(?:rs|inr)\b\.?|₹)\s*(\d+(?:,\d+)*)(?:\.0+)?", re.I)
+MONEY_FIRST_WORD = re.compile(r"\brupees (\d+(?:,\d+)*)(?! ?(?:rupees|rs)\b)", re.I)
 
 
 def measures(text: str) -> set[tuple[str, str]]:
-    """(figure, what it counts) for figures that are followed by a unit: "90 day warranty" is ("90", "day")."""
-    out = set()
+    """(figure, what it counts) for figures with a unit: "90 day warranty" is ("90", "day"), and "Rs. 90" is ("90", "money")."""
+    out = {(m[1].replace(",", "").lstrip("0") or "0", "money") for p in (MONEY_FIRST, MONEY_FIRST_WORD) for m in p.finditer(text)}
     for m in re.finditer(rf"\b({'|'.join(KINDS)})\b", text.lower()):
         near = text[: m.start()].split()[-7:]
         for k in range(len(near)):  # the longest run of number words right before the unit
@@ -246,6 +250,37 @@ def measures(text: str) -> set[tuple[str, str]]:
                 out.add((next(iter(n)), KINDS[m[1]]))
                 break
     return out
+
+
+CLAUSE = re.compile(r"(?<=[^\d\s])[.!?;]\s+|[!?;\n]|(?<=\d)[.]\s+(?=[A-Z])|,\s+|\b(?:but|while|whereas)\b", re.I)
+NOT_A_SUBJECT = set(map(stem, [*KINDS, *UNITS, *TENS, *SCALE, *"cost costs price take takes taking open close closed about around only just working up get yes sure otherwise else above below over under come comes arrive go send need want should".split()]))
+
+
+def _subject(text) -> set[str]:
+    return {w for w in terms(text) if w not in NOT_A_SUBJECT and not w.isdigit()}
+
+
+def _about_something_else(said: str, sources) -> set[str]:
+    """Figures that the sources give only for another subject: delivery takes 14 days there, and here returns are accepted within 14 days.
+
+    Two figures said together must belong together too: "300 Mbps is 599 rupees" is wrong if 599 is the price of 100 Mbps.
+    Lexical, so "delivery costs 999 rupees" still passes where delivery is free above 999.
+    """
+    known = [(measures(c), _subject(c)) for s in sources for line in s.splitlines() for c in re.split(r"(?<=[a-z])[.!?]\s+", line)]
+    parts = [measures(p) for s in sources for p in re.split(r"(?<=[a-z])[.!?]\s+|\n|,\s+|\band\b", s)]
+    bad = set()
+    for clause in filter(None, CLAUSE.split(said)):
+        subject, here = _subject(clause), measures(clause)
+        for a in here:
+            for b in here:
+                pairs = [p for p in parts if a in p and any(kind == b[1] for _, kind in p)]
+                if a[1] == "speed" != b[1] and pairs and not any(b in p for p in pairs):
+                    bad.add(b[0])
+        for m in here:
+            same = [found for found, words in known if words & subject and any(kind == m[1] for _, kind in found)]
+            if same and not any(m in found for found in same):  # the sources do give this subject such a figure, and it is another one
+                bad.add(m[0])
+    return bad
 
 
 def invented(said: str, *sources: str) -> set[str]:
@@ -258,7 +293,7 @@ def invented(said: str, *sources: str) -> set[str]:
     for n, kind in measures(said):
         if (n, kind) not in counted and (n == "1" or any(n == c for c, _ in counted)):
             bad.add(n)
-    return bad
+    return bad | _about_something_else(said, sources)
 
 
 UNKNOWN = 0.7  # in a search, how much a word that the business never uses counts against a match

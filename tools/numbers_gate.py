@@ -171,9 +171,9 @@ async def dialogue(ear, kind, truth, voice, cond, sounds, noise, seed, first, mi
     row["steps"][-1]["then"] = c.step.name.lower()
     if c.step is Step.DONE:
         row.update(accepted=c.number, by="voice", after="retry" if c.misses else "first")
-    elif c.step is Step.KEYPAD and c.keys(truth):  # a scripted entry is always right, so it never counts towards the gate
+    elif c.step is Step.KEYPAD and c.keys(truth) and (c.step is Step.DONE or c.turn("yes") is None):  # a scripted entry is always right, so it never counts towards the gate
         row.update(accepted=c.number, by="keypad", after="keypad")
-    return row | {"misses": c.misses, "exchanges": c.exchanges}
+    return row | {"as": c.kind.value, "misses": c.misses, "exchanges": c.exchanges}
 
 
 def git():
@@ -314,7 +314,7 @@ def load_rows(name):
 
 
 def passed(r):
-    return r["by"] == "voice" and r["accepted"] == r["truth"]
+    return r["by"] == "voice" and r["accepted"] == r["truth"] and r.get("as", r["kind"]) == r["kind"]  # older rows have no "as"
 
 
 def gate_table(rows):

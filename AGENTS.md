@@ -5,7 +5,10 @@
 - Use the installed Cursor skills and plugins where they fit the task.
 - Keep call test runs small, about 5 calls each, to protect provider limits. Do not repeat a 40-call run without asking.
 - Run heavy work, such as large accuracy tests and benchmarks, on the user's Kaggle instead of their Mac, which overheats. Keep only light work on the Mac.
+- Improve the product in repeated rounds of test, fix and retest, with dedicated subagents writing and choosing the prompts.
+- Spend at most ₹20 on Sarvam speech unless the user raises the limit.
 
 ## Learned Workspace Facts
 
-- To save or replace the Groq key, have the user run `sh tools/set_key.sh`. It opens a pop-up and writes `.env`, so the key never goes through the chat.
+- To save or replace a provider key, have the user run `sh tools/set_key.sh` for Groq or `sh tools/set_key.sh sarvam` for Sarvam. It opens a pop-up and writes `.env`, so the key never goes through the chat.
+- The GitHub repository is public, and the user wants it kept public. Check commits for keys, call records and personal details before a push, and push only when the user says so.

@@ -1,5 +1,6 @@
 import pytest
 
+from voice_agent.config import load_businesses
 from voice_agent.knowledge import Answer, Approved, Guide, GuideRun, Heard, Step, figures, invented, reads
 
 A = Approved(
@@ -72,3 +73,19 @@ def test_a_figure_counts_only_for_what_it_measures():
     source = "Repairs have a 90 day warranty. A visit costs 350 rupees."
     assert invented("A visit costs 90 rupees.", source) == {"90"} and invented("The warranty is one year.", source) == {"1"}
     assert invented("The warranty is ninety days, and a visit is three hundred and fifty rupees.", source) == set()
+
+
+# From the Red Team's second attack: the figure is the business's own, but for something else.
+@pytest.mark.parametrize("business,wrong,right", [
+    ("kaveriya", "A visit costs Rs. 90.", "A visit costs Rs. 350, and we waive it if you go ahead with the repair."),
+    ("kaveriya", "We are open until 9 pm.", "We're open from 9 am to 8 pm every day."),
+    ("mithila", "Returns are accepted within 14 days.", "Your sofa should come in 10 to 14 working days."),
+    ("mithila", "Returns are accepted within 7 days.", "Shipping is free over 999 rupees, otherwise it's 79 rupees."),
+    ("tarangini", "300 Mbps is 599 rupees.", "The 100 Mbps plan is 599 rupees a month, and 300 Mbps is 899."),
+])
+def test_a_figure_moved_to_another_subject_is_stopped(business, wrong, right):
+    b = load_businesses()[business]
+    sources = (b.facts, *(a.say for a in b.answers))
+    assert invented(wrong, *sources) and not invented(right, *sources)
+    for line in [x for s in sources for x in s.splitlines()]:
+        assert not invented(line, *sources), line

@@ -80,7 +80,7 @@ async function onServerMessage(e) {
   if (m.type !== "keypad") return;
   if (!m.open) { if (m.id === opening) closeKeypad(); return; }
   opening = m.id;
-  $("keypad-label").textContent = m.kind === "phone" ? "Enter your 10 digit phone number" : "Enter your order number";
+  $("keypad-label").textContent = m.kind === "phone" ? "Enter your 10 digit phone number" : m.kind === "order" ? "Enter your order number" : "Enter the full number";
   $("digits").value = $("wrong").textContent = "";
   $("keypad").hidden = false;
   $("digits").focus();

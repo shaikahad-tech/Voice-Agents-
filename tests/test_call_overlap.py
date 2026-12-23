@@ -8,6 +8,7 @@ import numpy as np
 from tests.test_call import SPEECH, Caller, now, opened, serve
 from tests.test_call_desk import agents, say
 from voice_agent import call as call_module
+from voice_agent.store import Store
 
 NEW = {"opening_version": "v8", "prompt_version": "v4"}
 LONG = "We repair all makes of machine and we have been here for years. Our people are trained and they carry the parts with them. Ask me anything."
@@ -143,3 +144,17 @@ def test_hold_on_and_say_that_again(tmp_path):
         assert got[0] == got[1] and "4 to 7 working days" in got[0] and got[2] == "Sure, take your time." and json.dumps(await rig.seen()) == "[]"
 
     serve(tmp_path, t, ["how long does delivery take", "can you say that again please", "one minute please"], **NEW)
+
+
+def test_a_yes_over_the_first_half_of_a_question_saves_nothing(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await c.ask(SPEECH)
+            await over(c, after=0.1)
+            await c.quiet(1.5)
+        rows = await rig.records("fixed_line", 3)
+        assert "interrupted by the caller" in rows[0]["errors"] and rows[1]["caller"] == "yes raise it"
+        assert Store("mithila", rig.settings.data).open_requests()["tickets"] == [] and "?" in rows[1]["agent"]  # it asks again
+
+    serve(tmp_path, t, ["I want to register a complaint", "yes raise it"], **NEW)

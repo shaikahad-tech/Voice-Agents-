@@ -135,16 +135,36 @@ GIVES_NUMBER = re.compile(
     rf"(?:{NAMES_NUMBER.pattern}|\b(?:call|reach) me)(?:\W+(?!card|aadha?ar|adhar|otp|pin|password|cvv)[\w']+){{0,3}}\W*\[removed\]", re.I)
 
 
-def counted(text: str) -> str:
-    """For the records: how many digits each number had, not the digits. An attempt that the caller rejected is nobody's number."""
-    for h in reversed(find(text)):
-        text = f"{text[: h.start]}[{len(h.digits)} digits]{text[h.end :]}"
+def counted(text: str, keep=(), every=True) -> str:
+    """How many digits each number had, not the digits, unless they are in keep. An attempt that the caller rejected is nobody's number.
+
+    every=False leaves prices and dates alone: only three or more digits said one by one go, Hindi ones too.
+    """
+    one_by_one = lambda h: sum(w in UNITS or w in HINDI or w in REPEAT or len(w) == 1 and w.isdigit() for w in words_in(text[h.start : h.end]))  # noqa: E731
+    runs = [h for h in find(text, loose=True) if len(h.digits) >= 3 and one_by_one(h) >= min(3, len(h.digits) - 1)]
+    if every:
+        runs += [h for h in find(text) if all(h.end <= r.start or h.start >= r.end for r in runs)]
+    for h in sorted(runs, key=lambda h: -h.start):
+        if h.digits not in keep:
+            text = f"{text[: h.start]}[{len(h.digits)} digits]{text[h.end :]}"
     return text
 
 
+IT_IS = re.compile(rf"\b(?:it'?s|it is|its|this is|this's|that'?s|that is)(?: actually| really)?(?: my| the| an?| our)? ({NAMES_NUMBER.pattern}|(?:phone|mobile)\b)", re.I)
+IS_NOT = re.compile(rf"\bnot (?:my |the |an? |our )?(?:{NAMES_NUMBER.pattern}|(?:phone|mobile)\b)", re.I)
+
+
+def named_kind(text: str) -> Kind | None:
+    """The kind the caller says that the number is: "it's my order number", "no, my order number is". Only mentioning an order says nothing."""
+    text = IS_NOT.sub(" ", text)
+    found = [m[1] for m in IT_IS.finditer(text)] or NO.search(text) and [m.group() for m in NAMES_NUMBER.finditer(text)] or []
+    kinds = {Kind.PHONE if PHONE.search(m) else Kind.ORDER for m in found}
+    return kinds.pop() if len(kinds) == 1 else None
+
+
 def guessed(kind: Kind, text: str) -> bool:
-    """Taken for a phone number only by its look. "Order" may have been misheard, and a digit lost."""
-    return kind is Kind.PHONE and not PHONE.search(text)
+    """Known only by its look: the caller never said this kind. The name may have been misheard, and a digit lost or added."""
+    return not (PHONE.search(text) if kind is Kind.PHONE else ORDER.search(text) or NAMES_NUMBER.search(text))
 
 
 def _something_else(text: str, h: Heard, kind: Kind) -> bool:
@@ -307,10 +327,13 @@ class Capture:
         self.kind, self.fmt, self._keypad, self.guessed = kind, fmt, keypad, guessed
         self.step, self.number = Step.CONFIRM, ""
         self.misses, self.exchanges, self._unclear, self._reminded, self.by = 0, 0, False, False, ""
+        self._told = False  # the caller has corrected the guess. It is still read back, and they can still change it
+        self._typed = False
 
     def _clean(self, digits: str) -> str | None:
-        """Too long for a phone number, a guessed one was an order number. A shorter one is more likely a phone number with a digit missing."""
-        if self.guessed:
+        """What fits decides again for a guess: too long for a phone number, it was an order number. Shorter, a digit may be missing.
+        A changed guess is always read back with its kind."""
+        if self.guessed and not self._told:
             fits = Kind.PHONE if self.fmt.clean(Kind.PHONE, digits) else Kind.ORDER if len(digits) > 10 else self.kind
             if self.fmt.clean(fits, digits):
                 self.kind = fits
@@ -329,7 +352,7 @@ class Capture:
         if self.misses < 2:
             self.step = Step.RETRY
             return why
-        if self._keypad:
+        if self._keypad and self.misses < 4:  # a typed number that was read back may be typed once more
             self.step = Step.KEYPAD
             return Say.KEYPAD
         self.step = Step.GAVE_UP
@@ -351,6 +374,12 @@ class Capture:
             return Say.KEYPAD
         if self.step is not Step.CONFIRM:
             return None
+        if self.guessed and (kind := named_kind(text)):
+            same = all(not h.damaged and h.digits == self.number for h in numbers)
+            if same or NO.search(text):  # "no, it's my order number", with or without a number
+                changed, self.kind, self._told = kind is not self.kind, kind, True
+                if changed and same:
+                    return self._offer(Heard(self.number, 0, 0, False), damaged)
         other = [h for h in numbers if h.damaged or self.fmt.clean(self.kind, h.digits) != self.number]
         if other and all(_something_else(text, h, self.kind) for h in other):
             return self._unsure()  # "yes, and my pin code is 560034": ask about this number again, never swap it
@@ -379,15 +408,19 @@ class Capture:
         return Say.YES_NO
 
     def _accept(self, by) -> None:
-        self.step, self.by = Step.DONE, by
+        self.step, self.by = Step.DONE, "keypad" if self._typed else by
 
     def keys(self, digits: str) -> bool:
-        """Digits typed on the keypad. False means they cannot be right and the keypad stays open."""
+        """Digits typed on the keypad. False means they cannot be right and the keypad stays open.
+        Typed digits need no read-back, unless the kind is a guess: then the step is CONFIRM again."""
         number = self._clean(digits) if self.step is Step.KEYPAD else None
         if number is None:
             return False
-        self.number = number
-        self._accept("keypad")
+        self.number, self._typed, self._unclear = number, True, False
+        if self.guessed:
+            self.step = Step.CONFIRM
+        else:
+            self._accept("keypad")
         return True
 
     def close(self) -> Say:

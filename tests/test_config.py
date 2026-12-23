@@ -97,3 +97,10 @@ def test_fixed_lines_are_short_enough_to_say():
         for b in BUSINESSES.values():
             for text in [*lines["opening"].values(), *lines["lines"].values()]:
                 assert len(text.replace("{business_name}", b.name).replace("{digits}", longest)) < 150
+
+
+def test_rejected_numbers_are_kept_only_where_nobody_real_can_call():
+    assert Settings.from_env({"VOICE_KEEP_REJECTED_NUMBERS": "on"}).keep_rejected_numbers
+    for more in ({"VOICE_PHONE": "on"}, {"VOICE_WHATSAPP": "on"}, {"VOICE_HOST": "0.0.0.0"}):
+        with pytest.raises(ConfigError, match="made-up"):
+            Settings.from_env({"VOICE_KEEP_REJECTED_NUMBERS": "on", **more})

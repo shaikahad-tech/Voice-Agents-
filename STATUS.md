@@ -30,13 +30,13 @@ Built ahead of phase 2 at the user's request not to wait. SIMULATED unless marke
 Everything is on `main`. **Not ready for real callers.**
 
 - Acceptor, second review by reading: P0.2 and P1.1 ACCEPT. P0.3, P1.2 and P1.3 ACCEPT ON CONDITION. Phases 2 to 6 are not reviewed by the Acceptor.
-- Number gate, seed 731904, on Kaggle: NOT PASSED. All four groups were above 95% with no wrong confirmation, but 1 of 1,796 turns was lost on the slow machine. It also exposed a bug, now fixed (decision 69), so a new seed is needed.
-- Still needed for phase 1: a clean gate run on a new seed, 3 real-speech calls, and the Acceptor's view of `docs/evidence/p1.2-latency.md`.
+- Number gate, seed 731904, on Kaggle: NOT PASSED. All four groups were above 95% with no wrong confirmation, but 1 of 1,796 turns was lost on the slow machine. It also exposed a bug, now fixed (decision 69), so a new seed is needed. The Acceptor set it: 584027, at least 192 of 200 in each group, at most 4 lost turns, after a wider comparison of Kaggle and the Mac.
+- Still needed for phase 1: that gate run, 3 real-speech calls, and latency of the default engines over 5 calls and 100 turns, timed from outside. The Acceptor found `docs/evidence/p1.2-latency.md` too small.
 - Sarvam AI can do the speech (decision 67). The local engines stay the default.
-- Red Team, first attack on phases 3 to 6: 1 critical and 7 high findings, fixed (decision 62), not attacked again.
+- Red Team, first attack on phases 3 to 6: 1 critical and 7 high findings, fixed (decision 62). Second attack, on 3823936: no critical, 6 high and 6 medium. The 6 high ones are fixed for every example it gave (decisions 71 to 73), not attacked again.
 - Phase 2: interruptions, silence, "hold on" and "say that again" work with stand-in speech. Preparing replies early is not built, so SPEC 8's latency is still missed.
 - Phone and WhatsApp have met only stand-ins. Live transfer is not built.
-- Full suite: 787 tests passed on e92b9c9. Later commits ran only the affected tests.
+- Full suite, 2026-12-23: 942 of 943 tests passed on the code of decisions 70 to 73; the last one was fixed and passes on its own.
 - With callers who miss 5% of wrong read-backs, seed 219403 failed in 3 of 4 cells and seed 268815 in 2 of 4 (order numbers only). These runs are a reported risk, not the gate.
 - NOT RUN: soak test, live web calls placed by the team, the 31 LLM scenarios with system.v4, real callers.
 

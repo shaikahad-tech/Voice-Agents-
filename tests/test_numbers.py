@@ -295,29 +295,85 @@ def test_no_sequence_of_replies_accepts_a_number_nobody_confirmed():
 
 
 # Heard on Kaggle, seed 731904: "order" misheard and one digit of eleven lost, so the rest looks like a phone number.
+def guess(text, fmt=None):
+    ((kind, h),) = wanted(text)
+    c = Capture(kind, fmt or Format(), True, guessed=guessed(kind, text))
+    return c, c.start(h)
+
+
 def test_an_order_number_that_looked_like_a_phone_number_can_still_be_given():
-    for keyed in (False, True):
-        text = "It is odd a number six six five nine eight nine seven two seven one"
-        ((kind, h),) = wanted(text)
-        c = Capture(kind, Format(), True, guessed=guessed(kind, text))
-        assert c.start(h) is Say.CHECK and c.turn("No, that's wrong") is Say.RETRY
-        if keyed:
+    for typed in (False, True):
+        c, say = guess("It is odd a number six six five nine eight nine seven two seven one")
+        assert say is Say.CHECK and c.guessed and c.kind is Kind.PHONE and c.turn("No, that's wrong") is Say.RETRY
+        if typed:
             assert c.turn("mumble") is Say.KEYPAD and c.keys("66659897271")
         else:
             assert c.turn("six six six five nine eight nine seven two seven one") is Say.CHECK
-            c.turn("yes")
-        assert (c.step, c.kind, c.number) == (Step.DONE, Kind.ORDER, "66659897271")
+        assert (c.step, c.kind, c.number) == (Step.CONFIRM, Kind.ORDER, "66659897271")  # read back with its new kind
+        c.turn("yes")
+        assert (c.step, c.kind, c.number, c.by) == (Step.DONE, Kind.ORDER, "66659897271", "keypad" if typed else "voice")
 
 
-def test_a_guessed_phone_number_stays_one_unless_it_is_too_long():
-    c = Capture(Kind.PHONE, Format(), True, guessed=True)
-    c.start(find("98450 12345")[0])
+def test_a_doubled_key_never_makes_an_order_number_out_of_a_phone_number():
+    c, _ = guess("98450 12345")
     c.turn("no")
-    assert c.turn("9845 01234") is Say.KEYPAD and c.kind is Kind.PHONE  # a digit short is not an order number
-    assert not c.keys("984501234") and c.keys("9845012345") and c.kind is Kind.PHONE
-    assert not guessed(Kind.PHONE, "my phone number is 98450 12345")
-    c = Capture(Kind.PHONE, Format(7, 7), True, guessed=True)  # this business has no order number that long
-    assert c.start(find("98450123456")[0]) is Say.WRONG_LENGTH and c.kind is Kind.PHONE
+    assert c.turn("9845 01234") is Say.KEYPAD and c.kind is Kind.PHONE  # a digit short: not an order number
+    assert not c.keys("984501234") and c.keys("98450123455") and c.step is Step.CONFIRM
+    assert c.turn("no") is Say.KEYPAD and c.keys("9845012345") and c.step is Step.CONFIRM and c.kind is Kind.PHONE
+    c.turn("yes")
+    assert (c.step, c.kind, c.number) == (Step.DONE, Kind.PHONE, "9845012345")
+
+
+def test_typing_ends_when_the_caller_keeps_saying_no():
+    c, _ = guess("98450 12345")
+    c.turn("no"), c.turn("mumble")
+    assert c.keys("9845012345") and c.turn("no") is Say.KEYPAD and c.keys("9845012345") and c.turn("no") is Say.GAVE_UP
+
+
+def test_a_retry_with_a_digit_too_many_can_go_back_to_a_phone_number():
+    c, _ = guess("98450 12345")
+    c.turn("no")
+    assert c.turn("9845 0123 455") is Say.CHECK and c.kind is Kind.ORDER
+    assert c.turn("no") is Say.KEYPAD and c.guessed  # so the screen asks for "the full number", not for an order number
+    assert c.keys("9845012345") and c.kind is Kind.PHONE
+
+
+def test_the_caller_can_correct_the_kind():
+    c, _ = guess("The ADID is 9845012345")
+    assert c.guessed and c.kind is Kind.PHONE
+    assert c.turn("no it's my order number") is Say.CHECK and (c.kind, c.number) == (Kind.ORDER, "9845012345")
+    c.turn("yes")
+    assert c.step is Step.DONE and c.kind is Kind.ORDER
+    c, _ = guess("98450 12345")
+    assert c.turn("No, my order number is 98450123456") is Say.CHECK and (c.kind, c.number) == (Kind.ORDER, "98450123456")
+    c, _ = guess("98450 12345")
+    assert c.turn("yes, and my order number is 457712") is Say.YES_NO and c.number == "9845012345"  # not a correction
+    c, _ = guess("4577 1234 5")
+    assert c.kind is Kind.ORDER and c.turn("yes") is None and c.step is Step.DONE
+
+
+def test_mentioning_an_order_changes_nothing():
+    for said in ("yes, I want to know where my order is", "it is about my order", "I am a customer", "yes what about my order number"):
+        c, _ = guess("98450 12345")
+        c.turn(said)
+        assert c.kind is Kind.PHONE and c.number == "9845012345", said
+
+
+def test_a_corrected_kind_can_be_corrected_back_and_is_still_read_back_when_typed():
+    c, _ = guess("98450 12345")
+    assert c.turn("it's my order number") is Say.CHECK and c.kind is Kind.ORDER
+    assert c.turn("no, it's my phone number") is Say.CHECK and c.kind is Kind.PHONE
+    assert c.turn("it's not a phone number, it's my order number") is Say.CHECK and c.kind is Kind.ORDER
+    c.turn("no"), c.turn("mumble")
+    assert c.step is Step.KEYPAD and c.keys("9845012345") and c.step is Step.CONFIRM and c.kind is Kind.ORDER
+
+
+def test_a_named_number_is_not_a_guess():
+    for text in ("my phone number is 98450 12345", "my order number is 98450123456", "The Oder ID is 45771"):
+        c, _ = guess(text)
+        assert not c.guessed
+    c, say = guess("98450 123456", Format(7, 7))  # this business has no order number that long
+    assert say is Say.WRONG_LENGTH
 
 
 @pytest.mark.parametrize("name", ["Oder", "odor", "Odder", "Deodor", "Peodor"])
@@ -330,3 +386,7 @@ def test_a_misheard_order_id_is_still_an_order_id(name):
 def test_records_keep_how_many_digits_were_heard_and_not_which():
     assert counted("no it's 98450 12346") == "no it's [10 digits]"
     assert counted("six six five nine") == "[4 digits]" and counted("yes that's right") == "yes that's right"
+    assert counted("457712 not 457711", {"457712"}) == "457712 not [6 digits]"
+    assert counted("char paanch saat") == counted("seven three zero", every=False) == "[3 digits]"
+    for harmless in ("100 Mbps for 599 rupees", "two thousand four hundred rupees", "from nine to five thirty", "15 December 2026", "I want to go too"):
+        assert counted(harmless, every=False) == harmless

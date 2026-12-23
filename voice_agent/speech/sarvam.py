@@ -5,6 +5,7 @@ nothing. A daily rupee limit stops new calls, never an active one.
 """
 
 import asyncio
+import fcntl
 import json
 import logging
 import time
@@ -27,7 +28,8 @@ CHUNK = 1600 * 2  # 100 ms, as the guide advises
 BEFORE_S = 0.6  # sound kept from before voice detection fires, which takes 0.2 s
 QUIET_CLOSE_S = 20  # they close a socket after 60 s without audio, so a quiet one is closed first and opened again when needed
 LOUD = 400  # a short digit may not trigger voice detection, but is louder than this
-BACKOFF_S = (0.2, 0.5, 1, 2, 5)
+BACKOFF_S = (0.2, 0.5, 1)
+TRY_AGAIN_S = 10  # after an outage, one call may find out whether they are back
 
 
 class SarvamStream:
@@ -38,7 +40,8 @@ class SarvamStream:
         self._before, self._buffer, self._turn = bytearray(), bytearray(), 0
         self._open, self._said, self._lost = False, [], None  # _open: an utterance is running
         self._ws, self._reader, self._opening = None, None, None
-        self._waiting: deque = deque()  # (turn, future) for each flush, oldest first
+        self._waiting: deque = deque()  # (turn, future) for each flush that was sent, oldest first
+        self._asked = None  # the newest future of this turn
         self.pending = self.dropped = 0
         self.seconds = 0.0  # audio sent, which is what they bill
         self._out: asyncio.Queue = asyncio.Queue()
@@ -50,7 +53,7 @@ class SarvamStream:
     def speech_started(self):
         if not self._open:
             self._open = True
-            self._out.put_nowait({"event": "speech_start"})
+            self._out.put_nowait(("start", self._turn, None))
             self._buffer[:0] = self._before
             self._before.clear()
 
@@ -76,26 +79,24 @@ class SarvamStream:
         if self._open:
             self._send_buffer(rest=True)
             self._open = False
-            turn, result = self._turn, asyncio.get_running_loop().create_future()
-            result.add_done_callback(lambda f: f.cancelled() or f.exception())  # it may fail after nobody waits any more
-            self._waiting.append((turn, result))
-            self._out.put_nowait({"event": "flush"})
+            self._asked = asyncio.get_running_loop().create_future()
+            self._asked.add_done_callback(lambda f: f.cancelled() or f.exception())  # it may fail after nobody waits any more
+            self._out.put_nowait(("flush", self._turn, self._asked))
+        turn, said = self._turn, self._said
+        if self._asked:
             try:
-                text = await asyncio.wait_for(asyncio.shield(result), FINISH_S)
+                await asyncio.wait_for(asyncio.shield(self._asked), FINISH_S)
             except TimeoutError:
                 if turn == self._turn:
                     self._lost = "Sarvam was too slow"
                 raise SpeechLost(f"no text within {FINISH_S} s") from None
-            if turn == self._turn and text:
-                self._said.append(text)
-        return " ".join(self._said)
+        return " ".join(said)
 
     def next_turn(self) -> None:
         if self._open:  # what is running belongs to the turn that is over
             self._open = False
-            self._waiting.append((self._turn, None))
-            self._out.put_nowait({"event": "flush"})
-        self._turn, self._said, self._lost = self._turn + 1, [], None
+            self._out.put_nowait(("flush", self._turn, None))
+        self._turn, self._said, self._lost, self._asked = self._turn + 1, [], None, None
         self._buffer.clear()
         self._before.clear()
 
@@ -107,6 +108,7 @@ class SarvamStream:
 
     # --- their socket
     async def _connect(self):
+        self._fail_waiting("Sarvam closed the connection")  # an answer the old one owed never comes
         for n in range(3):
             try:
                 self._ws = await self._pool.http.ws_connect(STT_URL, headers=self._pool.headers, timeout=aiohttp.ClientWSTimeout(ws_close=1))
@@ -119,6 +121,7 @@ class SarvamStream:
         raise SpeechLost("Sarvam cannot be reached")
 
     async def _send_all(self):
+        ear = None  # the connection that heard the start of this utterance. Another one must not hear its middle
         while True:
             try:
                 m = await asyncio.wait_for(self._out.get(), QUIET_CLOSE_S)
@@ -126,49 +129,80 @@ class SarvamStream:
                 if self._ws and not self._waiting:
                     await self._hang_up("quiet")
                 continue
+            what, turn, result = (m, self._turn, None) if isinstance(m, bytes) else m
             try:
-                if not self._ws or self._ws.closed:
-                    await self._connect()
-                if isinstance(m, bytes):
-                    if m:
-                        await self._ws.send_bytes(m)
-                        self.seconds += len(m) / 32000
-                        self._pool.heard(len(m) / 32000)
+                if what == "start":
+                    ear = None
+                    if turn != self._turn:
+                        continue  # held up by an outage, and that turn is over: nobody needs it, and it would cost money
+                    if not self._ws or self._ws.closed:
+                        await self._connect()
+                    ear = self._ws
+                    await ear.send_json({"event": "speech_start"})
+                elif not ear or ear is not self._ws or ear.closed:
+                    if what == "flush":
+                        self._fail(turn, result, "Sarvam connection lost")
+                    else:
+                        self.dropped += len(m)
+                elif what == "flush":
+                    self._waiting.append((turn, result))
+                    await ear.send_json({"event": "flush"})
                 else:
-                    await self._ws.send_json(m)
+                    await ear.send_bytes(m)
+                    self.seconds += len(m) / 32000
+                    self._pool.heard(len(m) / 32000)
             except (SpeechLost, aiohttp.ClientError, ConnectionError) as e:
-                self.dropped += len(m) if isinstance(m, bytes) else 0
+                ear, ws, self._ws = None, self._ws, None
                 self._break(f"Sarvam connection lost ({type(e).__name__})")
+                if ws:
+                    await ws.close()  # a late answer from it must not reach a later turn
 
     async def _read(self, ws):
         async for m in ws:
             if m.type is not aiohttp.WSMsgType.TEXT:
                 continue
-            d = json.loads(m.data)
-            if d.get("event") == "transcript.final":
+            try:
+                d = json.loads(m.data)
+                final = d.get("event") == "transcript.final"
+                text = d["text"].strip() if final else ""
+            except (ValueError, KeyError, AttributeError):
+                logger.error("call %s: Sarvam sent something unreadable", self.call_id)
+                break
+            if ws is not self._ws:
+                return  # a connection that was given up
+            if final:
                 self._pool.worked("stt")
                 if self._waiting:
-                    _, result = self._waiting.popleft()
+                    turn, result = self._waiting.popleft()
+                    if turn == self._turn and text:
+                        self._said.append(text)
                     if result and not result.done():
-                        result.set_result(d.get("text", "").strip())
+                        result.set_result(None)
             elif d.get("event") == "error":
                 logger.error("call %s: Sarvam reports %s", self.call_id, d.get("code"))  # this call's trouble, not everyone's
                 if d.get("status_code") in (401, 402, 403, 429) or d.get("code") == "invalid_subscription_key":
                     self._pool.failed("stt", d.get("status_code") or 401)
-                if d.get("is_fatal"):
+                if d.get("is_fatal") or self._waiting:  # it may stand in for a text. Losing a turn is safer than shifting all later ones by one
                     break
         if ws is self._ws:
             if ws.close_code in (1003, 1011):  # over the limit or a bad key, and trouble on their side
                 self._pool.failed("stt", ws.close_code)
+            self._ws = None
             self._break("Sarvam closed the connection")
+        await ws.close()
+
+    def _fail(self, turn, result, why):
+        if result and not result.done():
+            result.set_exception(SpeechLost(why))
+        if turn == self._turn:  # words of this turn are gone. What had been read before is safe
+            self._lost = self._lost or why
+
+    def _fail_waiting(self, why):
+        while self._waiting:
+            self._fail(*self._waiting.popleft(), why)
 
     def _break(self, why):
-        while self._waiting:
-            turn, result = self._waiting.popleft()
-            if result and not result.done():
-                result.set_exception(SpeechLost(why))
-            if turn == self._turn:  # words of this turn are gone. What had been read before is safe
-                self._lost = self._lost or why
+        self._fail_waiting(why)
         if self._open:
             self._lost = self._lost or why
 
@@ -194,26 +228,36 @@ class SarvamPool:
         self.http = aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=30, connect=2))
         p = load_prices(prices)
         self._minute, self._thousand = inr(p, "speech", "sarvam_stt"), inr(p, "speech", "sarvam_bulbul_v4_flash")
-        self.daily, self._day, self.spent, self.total = daily_rupees, "", 0.0, 0.0
-        try:
-            d = json.loads(ledger.read_text())
-            self._day, self.spent = str(d["day"]), float(d["rupees"])
-        except FileNotFoundError:
-            pass
-        self._bad = {"stt": 0, "tts": 0}  # failures in a row
-        self.no_credit, self._unpaid = False, 0.0
+        self.daily, self._day, self.spent, self.total, self._saved = daily_rupees, "", 0.0, 0.0, True
+        self._bad, self._bad_at = {"stt": 0, "tts": 0}, {"stt": 0.0, "tts": 0.0}  # failures in a row, and when the last one was
+        self.no_credit, self._unpaid, self._unsaved = False, 0.0, 0.0
         ledger.parent.mkdir(parents=True, exist_ok=True)
+        self._pay(0)
         return self
 
     # --- money
     def _pay(self, rupees):
+        """Added to what the file holds, because another server may be spending from it too. Written at once: a crash must not lose the count."""
         if (day := time.strftime("%Y-%m-%d")) != self._day:
             self._day, self.spent = day, 0.0
         self.spent += rupees
         self.total += rupees
-        part = self._ledger.with_suffix(".part")  # a few bytes, so it is written at once: a crash must not lose the count
-        part.write_text(json.dumps({"day": self._day, "rupees": round(self.spent, 4)}))
-        part.replace(self._ledger)
+        self._unsaved += rupees
+        try:
+            with open(self._ledger.with_suffix(".lock"), "w") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                try:
+                    d = json.loads(self._ledger.read_text())
+                    before = float(d["rupees"]) if d["day"] == day else 0.0
+                except FileNotFoundError:
+                    before = 0.0
+                part = self._ledger.with_suffix(".part")
+                part.write_text(json.dumps({"day": day, "rupees": round(before + self._unsaved, 4)}))
+                part.replace(self._ledger)
+                self.spent, self._unsaved, self._saved = before + self._unsaved, 0.0, True
+        except (OSError, ValueError, KeyError, TypeError) as e:  # calls go on, but no new one starts until the count can be kept
+            logger.error("the record of what Sarvam cost cannot be kept in %s (%s)", self._ledger, type(e).__name__)
+            self._saved = False
 
     def heard(self, seconds):
         self._unpaid += seconds
@@ -227,8 +271,9 @@ class SarvamPool:
 
     @property
     def may_start(self) -> bool:
-        """False once the day's limit is reached or the credit is gone. Calls that are running go on."""
-        return not self.no_credit and (time.strftime("%Y-%m-%d") != self._day or self.spent < self.daily)
+        """False once the day's limit is reached, the credit is gone or the count cannot be kept. Calls that are running go on."""
+        self._pay(0)
+        return not self.no_credit and self._saved and self.spent < self.daily
 
     # --- health
     def worked(self, kind):
@@ -236,11 +281,12 @@ class SarvamPool:
 
     def failed(self, kind, why):
         self._bad[kind] += 1
+        self._bad_at[kind] = time.monotonic()
         self.no_credit |= why == 402
         logger.error("Sarvam %s failed: %s", kind, why)
 
     def ready(self) -> dict[str, tuple[int, int]]:
-        return {k: (int(n < 3), 1) for k, n in self._bad.items()}
+        return {k: (int(n < 3 or time.monotonic() - self._bad_at[k] > TRY_AGAIN_S), 1) for k, n in self._bad.items()}
 
     def healthy(self) -> bool:
         return all(up for up, _ in self.ready().values())
@@ -258,7 +304,8 @@ class SarvamPool:
         try:
             async with self.http.post(TTS_URL, headers=self.headers, json=body) as r:
                 if r.status != 200:
-                    self.failed("tts", r.status)
+                    if r.status in (401, 402, 403, 429) or r.status >= 500:  # anything else is about this one text
+                        self.failed("tts", r.status)
                     raise SpeechLost(f"Sarvam answered {r.status}")
                 self._pay(len(text) / 1000 * self._thousand)
                 pieces = r.content.iter_any().__aiter__()

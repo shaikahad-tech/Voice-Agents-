@@ -70,7 +70,7 @@ class Settings:
     speech_key: str = field(default="", repr=False)
     speech_daily_rupees: float = 50.0  # Sarvam only: beyond this, new calls are told that the lines are busy
     prompt_version: str = "v5"
-    opening_version: str = "v9"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
+    opening_version: str = "v10"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
     llm_limits: str = "10,100,8000,200000"  # Groq's free tier: requests a minute and a day, tokens a minute and a day. 0 means no limit
     safe_calls: int = 0  # for tests: overrides the measured capacity
     open_sessions: bool = False  # for tests: web calls beside a phone or WhatsApp channel
@@ -79,6 +79,7 @@ class Settings:
     whatsapp: bool = False  # WhatsApp Business Calling. UNVERIFIED: see docs/channels.md
     interruptions: bool = True  # off: the caller is not heard while the agent speaks, as in phase 1
     record_audio: bool = False
+    keep_rejected_numbers: bool = False  # for tests with made-up numbers only: records also hold numbers the caller did not confirm
     max_call_s: int = 600
     warn_before_s: int = 60
     keep_days: int = 30  # how long turn records, which hold what callers said, are kept
@@ -95,7 +96,8 @@ class Settings:
                            ("DRAIN_S", int), ("KEEP_DAYS", int),
                            ("TOKENS_PER_MINUTE", int), ("RECORDS", Path), ("DATA", Path),
                            ("LLM_LIMITS", str), ("SAFE_CALLS", int),
-                           ("SPEECH_DAILY_RUPEES", float), ("PHONE", _on), ("WHATSAPP", _on), ("INTERRUPTIONS", _on)):
+                           ("SPEECH_DAILY_RUPEES", float), ("PHONE", _on), ("WHATSAPP", _on), ("INTERRUPTIONS", _on),
+                           ("KEEP_REJECTED_NUMBERS", _on)):
             if raw := env.get(f"VOICE_{name}"):
                 try:
                     kw[name.lower()] = cast(raw)
@@ -122,6 +124,8 @@ class Settings:
             raise ConfigError("VOICE_SPEECH is sarvam but SARVAM_API_KEY is empty")
         if s.keep_days < 1:
             raise ConfigError("VOICE_KEEP_DAYS must be at least 1")
+        if s.keep_rejected_numbers and (s.phone or s.whatsapp or not s.loopback):
+            raise ConfigError("VOICE_KEEP_REJECTED_NUMBERS is for tests with made-up numbers. It cannot be used where real people can call")
         if not 0 < s.warn_before_s < s.max_call_s:
             raise ConfigError("VOICE_WARN_BEFORE_S must be between 0 and VOICE_MAX_CALL_S")
         return s

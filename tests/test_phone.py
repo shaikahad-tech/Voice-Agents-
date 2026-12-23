@@ -187,3 +187,13 @@ def test_it_does_not_start_unchecked():
     with pytest.raises(ValueError):
         asyncio.run(phone.hang_up(phone.Account("a", "b", "c", {}), ""))
     assert np.abs(SPEECH).max() > 1000
+
+
+def test_the_spending_limit_holds_for_phone_calls_too(tmp_path, monkeypatch):
+    async def t(rig, plivo, caller):
+        monkeypatch.setattr(type(rig.app.state.pool), "may_start", False, raising=False)
+        c = caller()
+        assert not await c.dial()
+        assert not rig.app.state.calls and rig.app.state.admission.calls == 0
+
+    phone_test(tmp_path, monkeypatch, t)

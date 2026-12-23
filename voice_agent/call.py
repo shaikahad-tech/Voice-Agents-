@@ -88,7 +88,7 @@ OVERTIME_S = 15.0  # past the time limit, a call that never pauses is cut off
 GROUP_PAUSE_S = 0.25  # between groups of digits, so a caller can follow them
 # Lines the LLM never sees.
 PRIVATE = {"order_status", "order_status_no_day", "ticket_done", "callback_phone", "callback_choice", "callback_confirm", "callback_done", "repeat",
-           "keypad_open_phone", "keypad_wrong_phone"}
+           "keypad_open_phone", "keypad_wrong_phone", "number_check_order", "number_check_phone"}
 REFERENCE = "<reference>"
 SILENCE_S, HOLD_S = 8.0, 30.0  # quiet before checking in, and after the caller asked to wait
 SECOND_S = 4.0  # a second sound this soon after the first means it, even if no word was made out
@@ -316,7 +316,7 @@ class Call:
         self.settings, self._recorder, self._costs = settings, recorder, costs
         self.phase, self.caller_speaking = Phase.CONNECTING, False
         self.replying = False  # sound of an LLM reply has reached the player
-        self._over, self._over_ended, self._second, self._early_yes = False, 0.0, False, False
+        self._over, self._over_ended, self._second, self._early_yes, self._half_asked = False, 0.0, False, False, False
         self._carry, self._raw, self._reopened, self._stopping = "", "", 0, None
         self._silences, self._patience, self._checked_in, self._last_said = 0, SILENCE_S, False, ""
         self.speech_ended_at = self._turn_ended = now()
@@ -325,6 +325,7 @@ class Call:
         self._turns, self._empties, self._line = 0, 0, ""
         self._tasks: list[asyncio.Task] = []
         self._worker, self._ended_early = None, None
+        self._confirmed: set[str] = set()  # numbers the caller has confirmed in this call
         self._show, self._capture, self.keypad = (lambda _: True) if keys else show, None, None
         self._finishing = False  # waiting for the rest of a number
         self._listening_since = 0.0  # when the agent last fell silent
@@ -345,6 +346,7 @@ class Call:
         self.replying = False
         if self._mouth:
             self._mouth.player.begin()
+        self._number_turn = False  # a number was given or checked in this turn, so its record holds only confirmed ones
         self._filled, self._stopped = False, False  # _stopped: the rest of this LLM reply must not be spoken
 
     def mark(self, name):
@@ -439,12 +441,14 @@ class Call:
         elif self.phase is not Phase.LISTENING or not turn.heard_from:
             return False  # not our turn to listen, or left over from pauses inside a turn that has already been answered
         self.mark("turn")
+        half_asked, self._half_asked = self._half_asked, False
         self._turn_ended = self.speech_ended_at  # speech over the reply moves the other one
         self._turns += 1
         self._raw = " ".join((text or "").split())
         # Bare digits are an answer only if we had just asked for a number.
         asked = self._capture is not None or self._desk is not None and self._desk.wants is not None
         self.heard = redact(" ".join((text or "").split()), asked=asked)
+        self._number_turn = self._capture is not None
         checked, self._checked_in = self._checked_in, False
         if self.heard:
             self._silences, self._patience = 0, SILENCE_S
@@ -495,8 +499,10 @@ class Call:
                 found = [(self._desk.wants, found[0][1])]
             self._start_capture(found)
             return False
+        if self.script.captures_numbers:
+            self.heard = counted(self.heard, self._known_numbers, every=False)  # digits that led nowhere are for nobody, the LLM included
         if self._desk:
-            return await self._ask_desk(damaged=gap)
+            return await self._ask_desk(damaged=gap or half_asked)
         self._answer(self.heard)
         return True
 
@@ -610,20 +616,22 @@ class Call:
         self._capture_says(self._capture.start(heard))
 
     def _capture_says(self, say: Say | None):
-        c = self._capture
+        c, self._number_turn = self._capture, True
         if c.step is Step.DONE:
             self._number_done()
         elif c.step is Step.GAVE_UP:
             self._number_done(gave_up=True)
         elif say is Say.KEYPAD and not self.keypad:
             self.keypad = Keypad(secrets.token_hex(8), now())
-            if not self._show({"type": "keypad", "open": True, "id": self.keypad.id, "kind": c.kind.value}):
+            if not self._show({"type": "keypad", "open": True, "id": self.keypad.id, "kind": "number" if c.guessed else c.kind.value}):
                 self._keypad_failed("the page cannot be reached")
             elif self._phone_keys:
                 self.keypad_shown(self.keypad.id)
             # Otherwise the line waits until the page says that the keypad is on screen.
         elif say:
             name = "keypad_open_phone" if say is Say.KEYPAD and self._phone_keys else say.value
+            if say is Say.CHECK and c.guessed and f"{name}_{c.kind.value}" in self.script.lines:
+                name = f"{name}_{c.kind.value}"
             self.say(name, tuple(groups(c.kind, c.number)) if say is Say.CHECK else ())
 
     def _number_done(self, gave_up=False):
@@ -634,6 +642,7 @@ class Call:
             "type": c.kind.value, "result": "gave_up" if gave_up else "confirmed", "by": c.by, "misses": c.misses, "exchanges": c.exchanges,
             "seconds": round(now() - self._capture_began, 1), "heard": self._replies}))
         self._got.append(None if gave_up else c.number)
+        self._confirmed |= {c.number} - {""}
         if gave_up:
             if self._desk:
                 self._desk.gave_up()
@@ -703,7 +712,11 @@ class Call:
             return "accepted"
         if self._capture and self._capture.keys(digits):
             self._begin()
-            self._number_done()
+            if self._capture.step is Step.CONFIRM:  # its kind is a guess, so it is read back
+                self._close_keypad()
+                self._capture_says(Say.CHECK)
+            else:
+                self._number_done()
             return "accepted"
         self.keypad.wrong += 1
         if self.keypad.wrong < KEYPAD_TRIES:
@@ -850,11 +863,11 @@ class Call:
     def line_audio(self, name, digit_groups) -> bytes:
         if name == "opening" and self._busy:
             return self.audio["busy"]
-        if name != "number_check":
+        if not name.startswith("number_check"):
             return self._made[name][1] if name in self._made else self.audio[name]
         pause = b"\0\0" * int(OUT_RATE * GROUP_PAUSE_S)
         read = pause.join(b"".join(self.audio[f"digit_{d}"] for d in g) for g in digit_groups)
-        return self.audio["number_check_before"] + pause + read + pause + self.audio["number_check_after"]
+        return self.audio[f"{name}_before"] + pause + read + pause + self.audio[f"{name}_after"]
 
     def line_starting(self, name, digit_groups):
         if name == "opening":
@@ -953,11 +966,13 @@ class Call:
         if text is None:
             text = ""  # lost: not a word can be relied on
         heard = player.heard()
-        if self.phase is Phase.LINE and self._line == Say.CHECK.value:
+        if self.phase is Phase.LINE and self._line.startswith(Say.CHECK.value):
             cut = corrects(text, said)
             self._early_yes = self._early_yes or not cut and answer(text) is True
         else:
-            cut = meaning(text, said, "?" in heard and player.left_s < ASKED_S, self._second) is not Over.GO_ON
+            asked = "?" in heard and player.left_s < ASKED_S
+            cut = meaning(text, said, asked, self._second) is not Over.GO_ON
+            self._half_asked = cut and not asked and "?" in said  # a yes to half a question agrees to nothing
         if cut:
             self._cut_in()
         else:
@@ -998,6 +1013,10 @@ class Call:
         self._stopping = asyncio.create_task(self._gate.push_frame(InterruptionFrame()))
 
     # --- records
+    @property
+    def _known_numbers(self):
+        return self._confirmed | {"112"}  # the emergency number is no secret
+
     def _record(self, kind):
         m, u = self.marks, self.usage
         ms = {}
@@ -1008,7 +1027,11 @@ class Call:
                       ("total", self._turn_ended, m.get("playing"))]
             ms = {n: round((b - a) * 1000, 1) for n, a, b in points if a is not None and b is not None}
             ms["speech_wait"] = round(m.get("tts_wait", 0.0) * 1000, 1)
-        t = Turn(self.id, self.business.id, self.channel, self._turns, kind, caller=self.heard, agent=redact(" ".join(self.said), agent=True), ms=ms,
+        caller, agent = self.heard, redact(" ".join(self.said), agent=True)
+        if not self.settings.keep_rejected_numbers:
+            caller = counted(caller, self._known_numbers, every=self._number_turn)
+            agent = counted(agent, self._known_numbers) if self._number_turn else agent
+        t = Turn(self.id, self.business.id, self.channel, self._turns, kind, caller=caller, agent=agent, ms=ms,
                  prompt=f"system.{self.settings.prompt_version}", simulated=self.settings.llm == "fake", errors=list(self.errors))
         if self._llm_started:
             t.model = self.settings.llm_model

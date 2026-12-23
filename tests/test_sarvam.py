@@ -21,9 +21,11 @@ class Fake:
     """Each utterance's text is the next one in `texts`. Without speech_start, audio is ignored, as the real one does."""
 
     def __init__(self, texts=(), status=200, delay=0.0):
-        self.texts, self.status, self.delay, self.said, self.sockets, self.audio = list(texts), status, delay, [], [], 0
+        self.texts, self.status, self.delay, self.said, self.sockets, self.audio, self.down = list(texts), status, delay, [], [], 0, False
 
     async def ears(self, request):
+        if self.down:
+            return web.Response(status=503)
         assert request.headers["api-subscription-key"] == "k"
         ws = web.WebSocketResponse()
         await ws.prepare(request)
@@ -41,8 +43,9 @@ class Fake:
                 on = True
             elif event == "flush" and on:
                 on = False
+                text = self.texts.pop(0)
                 await asyncio.sleep(self.delay)
-                await ws.send_json({"event": "transcript.final", "text": self.texts.pop(0)})
+                await ws.send_json(text if isinstance(text, dict) else {"event": "transcript.final", "text": text})
         return ws
 
     async def mouth(self, request):
@@ -129,6 +132,7 @@ def test_words_of_a_dropped_turn_never_reach_the_next(monkeypatch):
     async def t(pool):
         s = pool.listen("c")
         speak(s)
+        await asyncio.sleep(0.05)  # on its way already
         s.next_turn()
         speak(s)
         assert await s.so_far() == "new"
@@ -150,7 +154,6 @@ def test_a_lost_connection_is_a_lost_turn_and_then_heals(monkeypatch):
         with pytest.raises(SpeechLost):
             await s.so_far()  # still the same, damaged turn
         s.next_turn()
-        fake.texts = ["the old answer, too late", "fine"]
         await asyncio.sleep(0.3)
         speak(s)
         assert await s.so_far() == "fine"
@@ -222,3 +225,118 @@ def test_a_restart_does_not_reset_the_limit(monkeypatch, tmp_path):
         assert pool.may_start and time.strftime("%Y") != "2020"
 
     use(monkeypatch, Fake(), new_day, daily=2, folder=tmp_path)
+
+
+# From the Red Team's second attack.
+def test_after_an_outage_every_turn_gets_its_own_words(monkeypatch):
+    monkeypatch.setattr(sarvam, "BACKOFF_S", (0.05, 0.05, 0.05))
+    fake = Fake(["first", "second", "third"])
+
+    async def t(pool):
+        s = pool.listen("c")
+        fake.down = True
+        for _ in range(2):
+            speak(s)
+            with pytest.raises(SpeechLost):
+                await s.so_far()
+            s.next_turn()
+            speak(s)  # said during the outage, and over before it ends
+            s.next_turn()
+        await asyncio.sleep(0.3)
+        fake.down = False
+        for text in ("first", "second", "third"):
+            speak(s)
+            assert await s.so_far() == text
+            s.next_turn()
+
+    use(monkeypatch, fake, t)
+
+
+@pytest.mark.parametrize("odd", [
+    {"event": "transcript.final", "text": None}, {"event": "transcript.final"}, {"event": "error", "code": "strange", "is_fatal": False}])
+def test_an_odd_message_costs_one_turn_and_no_more(monkeypatch, odd):
+    async def t(pool):
+        s = pool.listen("c")
+        speak(s)
+        with pytest.raises(SpeechLost):
+            await s.so_far()
+        for text in ("yes", "no"):
+            s.next_turn()
+            speak(s)
+            assert await s.so_far() == text
+
+    use(monkeypatch, Fake([odd, "yes", "no"]), t)
+
+
+def test_a_second_read_waits_for_the_same_words(monkeypatch):
+    async def t(pool):
+        s = pool.listen("c")
+        speak(s)
+        assert await asyncio.gather(s.so_far(), s.so_far()) == ["one two", "one two"]
+
+    use(monkeypatch, Fake(["one two"], delay=0.1), t)
+
+
+def test_an_outage_ends_without_a_restart(monkeypatch):
+    monkeypatch.setattr(sarvam, "TRY_AGAIN_S", 0.2)
+
+    async def t(pool):
+        for _ in range(3):
+            pool.failed("stt", 503)
+        assert not pool.healthy()
+        await asyncio.sleep(0.25)
+        assert pool.healthy()  # one call may try
+        pool.failed("stt", 503)
+        assert not pool.healthy()  # and it was too early
+
+    use(monkeypatch, Fake(), t)
+
+
+def test_one_text_they_refuse_does_not_close_the_lines(monkeypatch):
+    async def t(pool):
+        for _ in range(4):
+            with pytest.raises(SpeechLost):
+                [p async for p in pool.speak("hello")]
+        assert pool.healthy()
+
+    use(monkeypatch, Fake(status=400), t)
+
+
+def test_a_count_that_cannot_be_kept_stops_new_calls_and_deafens_nobody(monkeypatch, tmp_path):
+    async def t(pool):
+        s = pool.listen("c")
+        ledger, pool._ledger = pool._ledger, tmp_path / "gone" / "spend.json"
+        speak(s, 15)
+        assert await s.so_far() == "one"
+        assert not pool.may_start and pool.healthy()
+        pool._ledger = ledger
+        assert pool.may_start and json.loads(ledger.read_text())["rupees"] > 0  # nothing was forgotten
+        ledger.write_text("")
+        assert not pool.may_start
+
+    use(monkeypatch, Fake(["one"]), t, folder=tmp_path)
+
+
+def test_two_servers_share_one_limit(monkeypatch, tmp_path):
+    async def t(pool):
+        other = await sarvam.SarvamPool.start("k", 3, Path("cost/prices.toml"), tmp_path / "spend.json")
+        try:
+            [p async for p in pool.speak("x" * 900)]
+            [p async for p in other.speak("x" * 900)]
+            assert not pool.may_start and not other.may_start and pool.spent == pytest.approx(3.6)
+        finally:
+            await other.close()
+
+    use(monkeypatch, Fake(), t, daily=3, folder=tmp_path)
+
+
+def test_connecting_while_the_caller_speaks_loses_nothing(monkeypatch):
+    async def t(pool):
+        s = pool.listen("c")
+        s.speech_started()
+        for _ in range(10):
+            s.feed(LOUD)
+            await asyncio.sleep(0.02)
+        assert await s.so_far() == "all of it"
+
+    use(monkeypatch, Fake(["all of it"]), t)

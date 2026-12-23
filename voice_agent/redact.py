@@ -50,6 +50,9 @@ NAMED = re.compile(
     r"|(?<!on my )(?<!on the )(?<!to my )(?<!in my )(?<!from my )\b(?:phone|mobile|whats ?app|landline|contact)|\b(?:call(?:ing)?|reach|contact) me(?: on| at)?|\bcall(?: on)?"
     rf"|\b(?:pin ?code|postal code|zip code|area pin)|\bcard ending(?: in| with)?|\btesting){_LINK}", re.I)
 # "my order number which I got yesterday from your shop is 4829"
+# "the bank sent me the number", "it came on whatsapp": what arrives like that is an OTP, unless it is plainly called an order or phone number
+ARRIVED = re.compile(r"\b(?:bank|sent|came|received|message|sms|text)\b", re.I)
+CALLED = re.compile(rf"\b(?:{_ORDER}|phone|mobile|whats ?app|contact)\W+(?:id|no|number)\b|\b(?:call(?:ing)?|reach|contact) me\b", re.I)
 NAMED_FAR = re.compile(rf"\b{_ORDER} (?:number|id|no)\b,? (?:which|that|from|for|on|given|written|printed|you)\b(?:\W+[\w']+){{0,10}}\W*$", re.I)
 SPENT = re.compile(r"\b(?:paid|pay|paying|cost|costs|price|worth|spent|charged|bought (?:it |this )?for|bill of|amount(?: of| is)?)(?: (?:is|was|me|about|around|only|rupees|rs))*\W*$", re.I)
 BESIDE = WITH_NUMBER | set("no not actually sorry correct right wrong its it's full whole again then said say saying number numbers digits digit i have got mean meant but and or".split())
@@ -99,7 +102,8 @@ def _unnamed(text, start, end, digits, beside=WITH_NUMBER) -> bool:
     if not 3 <= n <= 11 or not apart and (n < 4 or DATE.fullmatch(digits) or n == 4 and digits[:2] in ("19", "20")):
         return False
     before, after = text[:start], text[end:]
-    if NAMED.search(before) or NAMED_FAR.search(before) or IS_MY_PHONE.match(after) or re.match(r"\W*(?:is|that's|that is) my (?:order|ticket|bill|complaint)", after, re.I):
+    arrived = ARRIVED.search(before) and not CALLED.search(before) and n < 10
+    if not arrived and NAMED.search(before) or NAMED_FAR.search(before) or IS_MY_PHONE.match(after) or re.match(r"\W*(?:is|that's|that is) my (?:order|ticket|bill|complaint)", after, re.I):
         return False
     if not apart and (SPENT.search(before) or re.match(r"\W*(?:rupees?|rs|percent|mbps|days?|years?|months?|hours?|minutes?|pieces?|degrees?|kg|km|litres?)\b", after, re.I)):
         return False

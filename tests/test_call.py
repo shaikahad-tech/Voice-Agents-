@@ -51,7 +51,8 @@ def serve(tmp_path, test, texts=("hello there",), speech=None, **settings):
             port = s.getsockname()[1]
         # Written for calls without a desk. tests/test_call_desk.py covers calls with one.
         versions = {"opening_version": "v5", "prompt_version": "v3", **settings}
-        rig.settings = Settings(port=port, speech="fake", records=tmp_path / "turns.jsonl", data=tmp_path / "business", **versions)
+        rig.settings = Settings(port=port, speech="fake", records=tmp_path / "turns.jsonl", data=tmp_path / "business",
+                                **{"keep_rejected_numbers": True, **versions})  # the tests check what was read back
         rig.app = create_app(rig.settings, SpeechConfig(stt_options={"texts": list(texts)}, **(speech or {})))
         rig.base = f"http://127.0.0.1:{port}"
         rig.server = uvicorn.Server(uvicorn.Config(rig.app, port=port, log_level="error"))
@@ -333,7 +334,7 @@ def test_an_order_number_first_taken_for_a_phone_number_is_reported_as_an_order(
 
     texts = ["It is odd a number six six five nine eight nine seven two seven one", "no that's wrong",
              "six six six five nine eight nine seven two seven one", "yes", "9845012345", "yes"]
-    serve(tmp_path, t, texts, opening_version="v9", prompt_version="v5")
+    serve(tmp_path, t, texts, opening_version="v10", prompt_version="v5")
 
 
 def test_two_misses_open_the_keypad_and_it_accepts_only_the_right_input(tmp_path):
@@ -366,6 +367,32 @@ def test_two_misses_open_the_keypad_and_it_accepts_only_the_right_input(tmp_path
         assert row["capture"]["heard"] == ["no that's wrong", "[4 digits]"]
 
     serve(tmp_path, t, ["where is my order number 457711", "no that's wrong", "4577", "hello"])
+
+
+def test_records_hold_only_numbers_that_were_confirmed(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await says(c, 4)
+        rows = await rig.records("reply")
+        kept = json.dumps(await rig.records())
+        assert "457711" not in kept and "seven one one" not in kept and "[6 digits]" in kept
+        assert rows[0]["caller"] == "where is my order number 457712"
+
+    serve(tmp_path, t, ["where is my order number 457711", "no that's wrong", "4 5 7 7 1 2", "yes that's right"], keep_rejected_numbers=False)
+
+
+def test_digits_that_lead_nowhere_are_not_kept(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await says(c, 3)
+        kept = json.dumps([*await rig.records("fixed_line", 3), *await rig.seen()])
+        assert "seven three" not in kept and "eight nine" not in kept and "[3 digits]" in kept
+
+    texts = ["It is odd a number seven three zero", "my order number is four five eight nine one two",
+             "no the machine is on fire four five eight nine one two"]
+    serve(tmp_path, t, texts, keep_rejected_numbers=False, opening_version="v10", prompt_version="v5")
 
 
 @pytest.mark.parametrize("bad", ["45771a", "４５７７１２", "-45771", "457 712"])

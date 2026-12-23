@@ -131,15 +131,17 @@ async def _render(pool, script, business, speech, folder) -> dict[str, bytes]:
     """Every line that never changes. Holds only the business's own words, never a caller's or the LLM's.
 
     Lines with fields other than digits are made during the call."""
-    texts = {"opening": script.opening, **{k: v for k, v in script.lines.items() if k == "number_check" or "{" not in v}}
+    texts = {"opening": script.opening, **{k: v for k, v in script.lines.items() if k.startswith("number_check") or "{" not in v}}
     if script.has_desk:
         texts |= {"about": business.about} if business.about else {}
         texts |= {f"answer:{a.id}": a.say for a in business.answers}
         texts |= {f"step:{g.id}:{i}": f"{s.say} {s.check}" for g in business.guides for i, s in enumerate(g.steps)}
     if script.captures_numbers:
-        before, after = texts.pop("number_check").split("{digits}")
+        for name in [n for n in texts if n.startswith("number_check")]:
+            before, after = texts.pop(name).split("{digits}")
+            texts |= {f"{name}_before": before.strip(), f"{name}_after": after.strip(" ,")}
         # Digits are spoken as part of a counting sentence would be, so each is recorded alone with a comma's intonation.
-        texts |= {"number_check_before": before.strip(), "number_check_after": after.strip(" ,")} | {f"digit_{i}": f"{w}," for i, w in enumerate(SAY)}
+        texts |= {f"digit_{i}": f"{w}," for i, w in enumerate(SAY)}
     return {name: await _spoken(pool, text, speech, folder) for name, text in texts.items()}
 
 
@@ -285,14 +287,19 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
             raise HTTPException(404, "unknown business")
         return {"token": tokens.issue(body.business)}
 
+    def out_of_budget() -> bool:
+        if getattr(app.state.pool, "may_start", True):  # only a paid service has a limit
+            return False
+        metrics.alerts.once("speech budget", "the daily limit is reached, the credit is gone, or the count cannot be kept")
+        return True
+
     @app.post("/api/offer")
     async def offer(body: Offer):
         business_id, call_id = tokens.check(body.token)
         if state["draining"]:
             raise HTTPException(503, "not ready for calls")
         tokens.use(call_id)
-        if paid and not app.state.pool.may_start:
-            metrics.alerts.once("speech budget", "the daily limit is reached, or the credit is gone")
+        if out_of_budget():
             raise HTTPException(503, "all our lines are busy, please try again later")
         place = admission.take(business_id)
         if place and place.busy and not scripts[business_id].takes_keys:
@@ -380,7 +387,7 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
             await calls[call_id][0].cancel()
         return {}
 
-    server = Host(launch, admission, businesses, calls, lambda: state["draining"], metrics, app.state)
+    server = Host(launch, admission, businesses, calls, lambda: state["draining"] or out_of_budget(), metrics, app.state)
     if settings.phone:
         phone.add(app, server, phone.Account.from_env(businesses))
     if settings.whatsapp:

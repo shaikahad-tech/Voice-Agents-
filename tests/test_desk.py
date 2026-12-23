@@ -426,3 +426,51 @@ def test_thanks_ends_an_offer(store):
 
 def test_opening_hours_asked_in_other_words(store):
     assert names(talk(desk(store), "Can you please tell me when the shop will open?")) == ["answer:hours"]
+
+
+# From the Red Team's second attack.
+@pytest.mark.parametrize("said", [
+    "something is burning", "the cylinder is leaking", "gas smell is coming", "there is current in the machine", "I got shocked by the machine",
+    "short circuit happened", "he fainted", "I don't want to live anymore", "I will jump from the building", "my grandmother collapsed", "my neighbour collapsed", "a worker collapsed in the shop",
+    "the roof collapsed on us", "he has collapsed", "the table collapsed on my son", "the machine has current and something is burning"])
+def test_more_dangers_are_heard(said):
+    assert danger(said)
+
+
+@pytest.mark.parametrize("said", [
+    "the table collapsed", "is there a fire safety certificate", "there is no current in my house", "I was shocked by the bill",
+    "I don't want to live in Chennai", "what is the current offer", "my current plan is slow", "I will jump to another provider", "water is leaking from the machine"])
+def test_everyday_words_are_no_danger(said):
+    assert not danger(said)
+
+
+@pytest.mark.parametrize("said", [
+    "A technician is coming tomorrow.", "I'm sending someone right away.", "I have passed this on to the team.", "Your refund is on the way.",
+    "I will give you a discount.", "Your order is out for delivery.", "I cannot check it myself so I have informed the team."])
+def test_more_claims_are_stopped(said):
+    assert claims_action(said)
+
+
+@pytest.mark.parametrize("said", [
+    "A technician can visit your home in Chennai.", "I can't send a technician, but I can note a request.", "We offer free delivery above 999 rupees.",
+    "We can give you information about our plans.", "I cannot transfer or book anything myself.", "I have told you our timings."])
+def test_plain_statements_are_no_claims(said):
+    assert not claims_action(said)
+
+
+@pytest.mark.parametrize("reply,saved", [("okay", 0), ("ok thank you", 0), ("please", 0), ("right", 0), ("okay raise it", 1), ("yes", 1)])
+def test_a_word_that_only_shows_listening_saves_nothing(store, reply, saved):
+    d = desk(store)
+    talk(d, "I want to register a complaint", reply)
+    assert len(store.open_requests()["tickets"]) == saved
+
+
+def test_a_yes_to_half_a_question_saves_nothing(store):
+    d = desk(store)
+
+    async def t():
+        await d.turn("I want to register a complaint")
+        await d.turn("yes raise it", damaged=True)
+
+    asyncio.run(t())
+    assert store.open_requests()["tickets"] == []

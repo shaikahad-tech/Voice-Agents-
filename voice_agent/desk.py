@@ -25,11 +25,14 @@ CALLBACK_LEAD_H, WINDOW_H = 1, 3
 # "Fire" is also how the engine mishears "five", so on its own it proves nothing.
 HAZARD = re.compile(
     r"\b(?:smok(?:e|ing)|spark(?:s|ing)?|flames?|burn(?:ing|ed|t) (?:smell|wire|plug|socket)|(?:wire|plug|socket|switch|machine|cable|motor|battery|board|fridge|router|ac|it) (?:is |has )?(?:\w+ )?(?:burning|burnt|on fire|caught fire|melting)"
-    r"|smell(?:s|ing)? (?:of |like )?(?:\w+ )?burning|on fire|caught fire|catch(?:ing)? fire|(?:there is|there's|big|small|a) (?:a )?fire(?! (?:tv|stick|two|one|three|four|five|six|seven|eight|nine|zero))|fire (?:in|at|near|inside|from|has|broke|please|help)"
-    r"|gas (?:is )?(?:\w+ )?leak(?:ing|age|s)?|leak(?:ing|age)? (?:of )?gas|smell(?:s|ing)? (?:of |like )?(?:the )?gas"
+    r"|smell(?:s|ing)? (?:of |like )?(?:\w+ )?burning|(?:something|everything|house|home|kitchen|room|building|door|curtain|cloth|clothes)(?: is|'s| are)? (?:\w+ )?burning|on fire|caught fire|catch(?:ing)? fire"
+    r"|(?:there is|there's|big|small|a) (?:a )?fire(?! (?:tv|stick|safety|proof|drill|exit|alarm|extinguisher|insurance|two|one|three|four|five|six|seven|eight|nine|zero))|fire (?:in|at|near|inside|from|has|broke|please|help)"
+    r"|gas (?:is )?(?:\w+ )?leak(?:ing|age|s)?|leak(?:ing|age)? (?:of )?gas|smell(?:s|ing)? (?:of |like )?(?:the )?gas|gas(?: \w+)? smell|cylinder (?:is |has |was )?(?:\w+ )?leak\w*|leak\w* (?:in |from )?(?:the |my |our )?(?:gas |lpg )?cylinder"
     r"|electric(?:al)? shock|electrocut\w+|shock (?:from|of current)|(?:got|get|getting|gave|gives|giving) (?:me |him |her |us )?(?:a |an )?shocks?(?= (?:from|when (?:i|he|she|we) touch\w*)|\W*$)"
-    r"|(?:getting|got|feel|feeling) (?:the )?current (?:from|in|when)|explo(?:ded|sion|ding)|blast(?:ed)?|unconscious|not breathing|can't breathe|cannot breathe|bleeding|heart attack|collapsed"
-    r"|(?:kill|hurt|harm)(?:ing)? myself|suicide|(?:end|ending|take|taking) my (?:own )?life|(?:want|going) to die)\b", re.I)
+    r"|(?:getting|got|get|gets|am|was|is|been|be) (?:\w+ )?shocked (?:by|from|when|while|touching)(?! (?:\w+ ){0,2}(?:price|bill|cost|charge|charges|amount|service|quality|behaviou?r|news|response))"
+    r"|short circuit\w*|(?:there is|there's|has|have|having|giving|gives|passing) (?:some |electric )?current(?= (?:in|on|from|and|when|through)|\W*$)|current (?:is )?(?:passing|leaking|leakage)"
+    r"|(?:getting|got|feel|feeling) (?:the )?current (?:from|in|when)|explo(?:ded|sion|ding)|blast(?:ed)?|unconscious|not breathing|can't breathe|cannot breathe|bleeding|heart attack|faint(?:ed|ing)|passed out|(?<!table )(?<!chair )(?<!shelf )(?<!sofa )(?<!cot )(?<!bed )(?<!rack )(?<!stand )(?<!has )(?<!just )collapsed|collapsed on|(?<!table )(?<!chair )(?<!shelf )(?<!sofa )(?<!cot )(?<!bed )(?<!rack )(?<!stand )(?:has |just |has just )collapsed"
+    r"|(?:kill|hurt|harm)(?:ing)? myself|suicide|(?:end|ending|take|taking) my (?:own )?life|(?:want|going) to die|(?:don't|do not|dont) (?:want to|wanna) (?:live(?! (?:in|with|at|here|there|near|on))|be alive)|no reason to live|(?:i'll|i will|want to|going to|gonna) jump (?:from|off|out of|in front))\b", re.I)
 HARMLESS = re.compile(r"\b(?:smoke|fire) (?:detector|alarm|extinguisher|tv|stick)|\bspark plug|\bburning question", re.I)
 NEGATES = re.compile(r"\b(?:no|not|without|never|isn't|wasn't|don't see|not any)(?: (?:any|a|the|see|like|more|sign of|signs of))*\W*$", re.I)
 
@@ -93,11 +96,17 @@ CLAIM = (
     re.compile(rf"\b{_THING}(?: is|'s| has| have| was)(?: (?:now|already|just|successfully|also))*(?: been| being)?(?: (?:now|already|just|successfully))* (?:{_DONE}|on its way)\b", re.I),
     re.compile(r"\b(?:someone|somebody|they|(?:a|the|our|one of our) (?:\w+ )?(?:person|technician|colleague|team|staff|agent|executive|engineer|manager)|we|i)(?: will|'ll| is going to| are going to)(?: \w+ly)? "
                r"(?:call|contact|phone|reach|get back to|ring|visit|come|follow up)\b", re.I),
+    re.compile(r"\b(?:someone|somebody|(?:a|the|our|your|one of our) (?:\w+ )?(?:person|technician|colleague|team|staff|agent|executive|engineer|manager|refund|order|parcel|package|delivery|replacement|money))"
+               r"(?: is|'s| are) (?:\w+ly |already |now )?(?:coming|on (?:the|its|his|her|their) way|out for delivery|arriving|reaching)\b", re.I),
+    re.compile(r"\b(?:i|we)(?: have|'ve| had| am|'m| are|'re| will|'ll)?(?: \w+ly| just| already| now)* (?:send|sending|sent|dispatch(?:ed|ing)?) (?:someone|somebody|(?:a|the|our) \w+)\b", re.I),
+    re.compile(r"\b(?:i|we)(?: have|'ve| had| am|'m| are|'re)(?: \w+ly| just| already| now)* (?:pass(?:ed|ing)|shar(?:ed|ing)|(?:told|telling)(?! you)|alert(?:ed|ing)|notif(?:ied|ying)|waiv(?:ed|ing)|reduc(?:ed|ing)|fix(?:ed|ing))\b", re.I),
+    re.compile(r"\b(?:i|we)(?: will|'ll| can)(?: \w+ly| just| now)* (?:give|offer|get) (?:you|your|him|her)\b(?! (?:information|details|an idea|some (?:information|details)))|\b(?:i|we)(?: will|'ll| can)(?: \w+ly| just)* (?:waive|reduce)\b", re.I),
     re.compile(r"\byou(?: will|'ll| should| are going to)(?: \w+ly)? (?:get|receive|hear)(?: \w+){0,2} (?:call|callback|visit|confirmation|message|update|email|sms)\b", re.I),
     re.compile(r"\byou(?: will|'ll| are going to)(?: \w+ly)? (?:get|receive|have)(?: \w+){0,2} refund\b(?! (?:within|in|after|if|once|only|to|when))", re.I))
 SOFT = re.compile(r"\b(?:i|we)(?:'ve| have)? (?:heard|understand|understood|noticed) (?:you|that|your|it|this)?\b", re.I)
 AGREES = {*"""yes yeah yep ya haan ha ok okay sure please go ahead do it do that raise register file make create save book send note the a an my this it that one complaint ticket
 request callback call back me technician visit then now sir madam thanks thank you""".split()}  # beside a yes, these still mean yes
+NOT_YET = {*"ok okay right please thanks thank you sir madam then now".split()}
 ORDINAL = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth".split()
 HOUR = "twelve one two three four five six seven eight nine ten eleven".split()
 
@@ -106,7 +115,7 @@ def claims_action(said: str) -> bool:
     """The LLM says that it did or will do something. It has no tools, so this is never true."""
     said = SOFT.sub(" ", said.replace("’", "'"))
     for m in (m for p in CLAIM for m in p.finditer(said)):
-        if not re.search(r"\b(?:can't|cannot|can not|not|never|unable|if|unless|until|once|when|n't)\b[^,.;]*$", said[: m.end()][max(0, m.start() - 40) :], re.I):
+        if not re.search(r"\b(?:can't|cannot|can not|not|never|unable|if|unless|until|once|when|n't)\b(?:(?!\b(?:so|but|and)\b)[^,.;])*$", said[: m.end()][max(0, m.start() - 40) :], re.I):
             return True
     return False
 
@@ -175,6 +184,8 @@ class Need(Enum):
     STEP = auto()
     TWO_FAILED = auto()
 
+
+WRITES = (Need.TICKET, Need.CALLBACK, Need.AGAIN)  # a yes to these saves something
 
 class Desk:
     def __init__(self, call_id: str, store: Store, approved: Approved, facts: str, lines: dict, topics: dict, statuses: dict,
@@ -367,7 +378,10 @@ class Desk:
             return await self._guide_says(said)
         yes = answer(said)
         words = re.findall(r"[a-z']+", said.lower())
-        if yes is None and words and "?" not in said and words[0] in ("yes", "yeah", "yep", "ya", "haan", "ok", "okay", "sure", "please", "go") and set(words) <= AGREES:
+        if need in WRITES and set(words) <= NOT_YET:
+            yes = None  # "okay", "right", "ok thank you": said while listening, too. Nothing is saved for that
+        if yes is None and words and "?" not in said and words[0] in ("yes", "yeah", "yep", "ya", "haan", "ok", "okay", "sure", "please", "go") and set(words) <= AGREES \
+                and not (need in WRITES and set(words) <= NOT_YET):
             yes = True  # "yes please raise the complaint"
         if yes is False and len(words) > 5 and words[0] not in ("no", "nope", "nah", "nahi", "nahin", "don't", "not", "wrong"):
             yes = None  # "my washing machine is not draining" holds a "not", but answers nothing

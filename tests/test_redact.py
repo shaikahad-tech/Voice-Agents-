@@ -187,3 +187,9 @@ def test_the_agents_own_words_are_not_the_callers():
                                   "Lysin is one five one two two zero two five"])
 def test_codes_that_look_like_dates_or_order_letters(text):
     assert "[removed]" in redact(text) and "[removed]" in redact(text, asked=True)
+
+
+@pytest.mark.parametrize("said", ["the bank sent me the number {}", "it came on whatsapp {}", "message on phone is {}"])
+def test_digits_that_arrived_in_a_message_are_removed(said):
+    d = "four eight two nine one three"
+    assert "nine" not in redact(said.format(d)) and d in redact(f"I received a message, my order number is {d}")
