@@ -125,6 +125,33 @@ def test_unconfirmed_digits_are_taken_out(text, left):
     assert without_numbers(text).rstrip(" ,") == left
 
 
+@pytest.mark.parametrize("text,digits", [  # heard by the real engine when "order" was said
+    ("The Odoid is four seven four five", "4745"), ("It is odd a number double nine seven nine", "9979"),
+    ("Three ID is seven double nine three", "7993"), ("Theodori ID is seven eight seven three nine seven two three", "78739723"),
+])
+def test_a_spelled_out_number_counts_even_when_its_name_was_misheard(text, digits):
+    assert [(k, h.digits) for k, h in wanted(text)] == [(Kind.ORDER, digits)]
+
+
+@pytest.mark.parametrize("text", [
+    "the model number is seven three five one", "the serial number is four four one nine two", "error code one zero four two",
+    "my flat number is one two zero four", "call one eight zero zero",
+    "my pincode is five six zero zero three four", "my card ends in four seven one nine", "it was bought in two zero two four",
+    "it costs one two zero zero rupees",
+])
+def test_other_spelled_out_numbers_are_not_order_numbers(text):
+    assert wanted(text) == []
+
+
+def test_a_spelled_out_phone_number_with_a_missing_word():
+    assert wanted("You can call me four four one nine five six eight two")[0][0] is Kind.PHONE
+
+
+def test_a_scrap_of_a_number_is_asked_for_again():
+    assert wanted("Zero nine seven") == [(Kind.ORDER, None)]
+    assert wanted("two") == [] and wanted("I want three") == []
+
+
 def test_two_numbers_in_one_turn():
     got = wanted("order number 45771 and my phone number is 98450 12345")
     assert [(k, h.digits) for k, h in got] == [(Kind.ORDER, "45771"), (Kind.PHONE, "9845012345")]

@@ -324,7 +324,8 @@ class Call:
         self.heard = redact(" ".join((text or "").split()))
         if self._capture:
             self._empties = 0
-            self._capture_says(self._capture.turn(self.heard, damaged=text is None or gap and not (self._capture.step is Step.RETRY and self._whole_number(text))))
+            complete = self._capture.step is Step.RETRY and self._whole_number(text)
+            self._capture_says(self._capture.turn(self.heard, damaged=text is None or gap and not complete))
             return False
         if text is None:
             self.errors.append("caller audio lost")

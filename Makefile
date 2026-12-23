@@ -12,7 +12,7 @@ bench-numbers:
 	uv run python -m tools.numbers_gate run --seed $(SEED)
 
 numbers-report:
-	uv run python -m tools.numbers_gate report --gate gate-905518 --gate-misses gate-318264-misses --first gate-260412 gate-780113
+	uv run python -m tools.numbers_gate report --gate gate-640281 --gate-misses gate-772903-misses --first gate-260412 gate-780113 gate-905518
 
 # Needs `make serve` running in another terminal. Speaks to all three businesses and times the replies.
 test-call:

@@ -152,6 +152,18 @@ def without_numbers(text: str) -> str:
     return " ".join(text.replace("[removed]", " ").split())
 
 
+OTHER_ID = re.compile(  # spelled out too, but never an order number
+    r"\b(?:model|serial|flat|house|door|room|plot|floor|building|error|card|part|vehicle|car|bike|toll|version|testing"
+    r"|warranty|policy|gst|pan|licen[cs]e|passport)\b|\bcall$", re.I)
+
+
+def _spelled(piece: str) -> int:
+    """How many digits were said one at a time. People spell out an ID that way, but not a price, a year or a flat number."""
+    words = _words(piece)
+    alone = [w in UNITS or w in SOUNDS_LIKE or len(w) == 1 and w.isdigit() for w in words]
+    return sum(ok * REPEAT.get(before, 1) for ok, before in zip(alone, ["", *words], strict=False))
+
+
 def may_hold_number(text: str) -> bool:
     """Worth a moment's wait for more digits."""
     return NAMES_NUMBER.search(text) is not None or any(len(h.digits) > 1 or h.damaged for h in find(text))
@@ -181,7 +193,12 @@ def wanted(text: str, damaged=False) -> list[tuple[Kind, Heard | None]]:
             out[-1] = (out[-1][0], None)  # more of the same number, heard apart
             continue
         alone = set(_words(text[: h.start] + " " + after)) <= WITH_NUMBER
-        if not (named or order or looks_phone or alone) or not named and len(h.digits) < 4 and not (h.damaged and order):
+        spelled = _spelled(text[h.start : h.end])
+        if alone and spelled == 3:  # "zero nine seven" as a whole answer: most of a longer number was missed
+            out.append((Kind.ORDER, None))
+            continue
+        spelled_id = spelled >= 4 and not OTHER_ID.search(near)
+        if not (named or order or looks_phone or alone or spelled_id) or not named and len(h.digits) < 4 and not (h.damaged and order):
             continue
         # "call me about my order on 98450 12345": the order is only mentioned, and the number is a phone number.
         by_name = phone and (not order or phone.end() > order.end()) or IS_MY_PHONE.match(after)
