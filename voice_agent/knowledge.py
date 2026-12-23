@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass, field
 from enum import Enum, auto
 
-STOP = set("""a about actually also am an and any are as at be been being but by can could did do does for from get give going got had has have hello happen happens
+STOP = set("""a about actually also am an and any are as at be been being but by can could did do does for from get give going got had has have hello happen happens shop store office company business
 hey hi how i if in into is it its just know let like long many may me mean might more my near need now of ok okay on or our out people please question say see should
 so some sir madam take takes tell than thank thanks that the their them then there these they thing this those to too um uh us very want was we well were what
 whats when where which who will with would yes you your""".split())

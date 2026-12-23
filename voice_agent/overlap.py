@@ -9,10 +9,10 @@ BACK = set("""ah aha acha achha accha alright fine good great haan ha han hmm hm
 yup i see got it sir madam""".split())
 HOLD = re.compile(
     r"^\W*(?:(?:ok|okay|yes|yeah|please|sorry|no|uh|um)\W+)*(?:(?:hold on|hang on|wait|one (?:minute|moment|second|sec)|just a (?:minute|moment|second|sec)|give me a (?:minute|moment|second|sec)"
-    r"|two minutes|let me (?:check|see|find it|look))\W*)+(?:(?:please|sir|madam|let me (?:check|see))\W*)*$", re.I)
+    r"|two minutes|let me (?:check|see|find it|look))\W*)+(?:(?:please|sir|madam|let me (?:check|see|find|look|get|go)(?: (?!if\b|whether\b)\w+){0,7})\W*)*$", re.I)
 AGAIN = re.compile(
     r"^\W*(?:(?:sorry|pardon|what|please|excuse me|can you|could you|will you|once|i didn't (?:hear|get|catch) (?:that|you))\W+)*"
-    r"(?:(?:repeat|say) (?:that|it|this)(?: (?:again|once more|one more time))?|repeat|come again|say again|what did you say|pardon|once more)\W*(?:(?:please|sir|madam)\W*)*$", re.I)
+    r"(?:(?:repeat|say) (?:that|it|this)(?: (?:again|once more|one more time))?|repeat|come again|say again|what did you say|pardon|once more)\W*(?:(?:please|sir|madam|slowly|more slowly|slower|loudly|louder|clearly|a bit|little)\W*)*$", re.I)
 
 
 # A sentence that stops on one of these is going on: "my order is", "I want to", "and".

@@ -68,6 +68,7 @@ ABOUT = re.compile(
     r"|(?:how|who) (?:can|do|are) you(?: guys)?(?: (?:help|assist|do))?(?: me)?|what(?:'s| is) up|what(?:'s| is) this(?: (?:company|business|shop|store|number|about))?"
     r"|what(?:'s| is) your (?:business|company|work|shop|store|service|services)|(?:about|tell me about) (?:yourself|your (?:business|company|shop|store|services|products)|you)"
     r"|(?:i need|need|can you) (?:some )?help(?: me)?|help(?: me)?)\W*(?:(?:sir|madam|please|then|now|exactly|bro|man)\W*)*$", re.I)
+THANKS = re.compile(r"^\W*(?:(?:ok|okay|no|great|good|oh)\W+)*(?:thanks?|thank you)\b(?!.*\b(?:but|please|yes)\b)", re.I)
 WHO = re.compile(r"\b(?:your (?:good |full )?name|who (?:is|are) (?:this|you|speaking|there)|(?:whom|who) am i (?:speaking|talking)|what should i call you)\b", re.I)
 LANGUAGE = re.compile(
     r"\b(?:(?:speak|talk|say|know|understand|in|have|support)(?: \w+){0,3} (?:hindi|tamil|telugu|kannada|malayalam|marathi|bengali|bangla|gujarati|punjabi|urdu|odia)"
@@ -368,6 +369,11 @@ class Desk:
         words = re.findall(r"[a-z']+", said.lower())
         if yes is None and words and "?" not in said and words[0] in ("yes", "yeah", "yep", "ya", "haan", "ok", "okay", "sure", "please", "go") and set(words) <= AGREES:
             yes = True  # "yes please raise the complaint"
+        if yes is False and len(words) > 5 and words[0] not in ("no", "nope", "nah", "nahi", "nahin", "don't", "not", "wrong"):
+            yes = None  # "my washing machine is not draining" holds a "not", but answers nothing
+        if THANKS.match(said) and need in (Need.PERSON, Need.TWO_FAILED):
+            self._drop()  # "thank you, that solved it": they no longer need what was offered
+            return line("guide_fixed") if re.search(r"\b(?:solved|fixed|works|working|sorted)\b", said, re.I) else None
         if yes and damaged:
             yes = None  # part of the reply was lost, and it may have been a "no"
         if need is Need.TWO_FAILED:

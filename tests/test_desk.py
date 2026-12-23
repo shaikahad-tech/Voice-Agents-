@@ -411,3 +411,18 @@ def test_answers_about_itself_never_change(store, said, name):
 def test_a_question_inside_the_opening_is_answered(store):
     assert names(talk(desk(store, about=ABOUT), "I have one question what are your timings")) == ["answer:hours"]
     assert names(talk(desk(store, about=ABOUT), "I wanted to ask something how much does gas refilling cost")) == ["LLM"]
+
+
+def test_a_not_in_a_new_problem_is_not_a_no(store):
+    got = names(talk(desk(store), "Please send the repair person in the morning.", "My washing machine is not draining the water properly."))
+    assert got == ["ticket_confirm", "step:drain:0"]
+    assert names(talk(desk(store, "c2"), "please send a technician", "no I don't want that now thank you"))[1] == "write_cancelled"
+    assert names(talk(desk(store, "c3"), "please send a technician", "not now"))[1] == "write_cancelled"
+
+
+def test_thanks_ends_an_offer(store):
+    assert names(talk(desk(store), "the money was deducted twice", "Thank you that solved my problem."))[1] == "guide_fixed"
+
+
+def test_opening_hours_asked_in_other_words(store):
+    assert names(talk(desk(store), "Can you please tell me when the shop will open?")) == ["answer:hours"]

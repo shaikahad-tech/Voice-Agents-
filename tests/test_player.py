@@ -103,17 +103,17 @@ def test_over_a_number_being_read_back():
         assert corrects(bad, said)
 
 
-@pytest.mark.parametrize("said", ["hold on", "one minute please", "wait let me check", "ok one second", "just a moment sir"])
+@pytest.mark.parametrize("said", ["hold on", "one minute please", "wait let me check", "ok one second", "just a moment sir", "Hold on, let me check the back of the device."])
 def test_hold_on(said):
     assert HOLD.match(said)
 
 
-@pytest.mark.parametrize("said", ["can you repeat that", "say that again please", "sorry what did you say", "pardon", "repeat"])
+@pytest.mark.parametrize("said", ["can you repeat that", "say that again please", "sorry what did you say", "pardon", "repeat", "Could you repeat that slowly please?"])
 def test_say_that_again(said):
     assert AGAIN.match(said)
 
 
-@pytest.mark.parametrize("said", ["wait for the technician", "one minute ago it stopped", "repeat order please", "I said hold on to my order"])
+@pytest.mark.parametrize("said", ["wait for the technician", "one minute ago it stopped", "repeat order please", "I said hold on to my order", "hold on do you repair fridges"])
 def test_neither(said):
     assert not HOLD.match(said) and not AGAIN.match(said)
 
