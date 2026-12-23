@@ -329,7 +329,7 @@ def test_without_a_working_screen_the_caller_is_told_honestly(tmp_path):
         async with Caller(rig.base, "mithila", screen=False) as c:
             await opened(c)
             await says(c, 1)
-            assert await c.ask(SPEECH) < 3
+            assert await c.ask(SPEECH) < 2.05
             await c.quiet()
         assert await rig.seen() == []
         rows = await rig.records()
@@ -360,6 +360,71 @@ def test_secrets_said_during_capture_are_still_removed(tmp_path):
         assert "4532" not in kept and "482913" not in kept and "[removed]" in kept
 
     serve(tmp_path, t, [ORDER, "my card number is 4532015112830366", "the otp is 482913"])
+
+
+def test_unconfirmed_digits_never_reach_the_llm(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await says(c, 3)
+            await rig.records("reply")
+        (request,) = await rig.seen()
+        last = request["messages"][-1]["content"]
+        assert "457712" in last and "4577 " not in last + " " and "45771 " not in last
+
+    # too short, so the retry is asked for at once; then the right number, then yes
+    serve(tmp_path, t, ["my order number is 4577", "4 5 7 7 1 2", "yes that's right"])
+
+
+def test_nobody_waits_two_seconds_in_silence(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "tarangini") as c:
+            await opened(c)
+            await rig.llm(delay_s=1.35)
+            c.voice.say(SPEECH)
+            while c.voice.talking:
+                await asyncio.sleep(0.01)
+            end = c.voice.spoke_until
+            assert await c.hear(end) - end < 2.05
+            await c.quiet(1.2)
+        (row,) = await rig.records("reply")
+        assert row["errors"] == [] and row["agent"].startswith("I heard you say") and "One moment" not in row["agent"]
+        if "filler" in row["ms"]:
+            assert row["ms"]["filler"] < row["ms"]["total"]  # the answer's own time is not hidden by it
+
+    serve(tmp_path, t)
+
+
+def test_a_reply_that_never_comes_gets_a_filler_then_an_apology(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "tarangini") as c:
+            await opened(c)
+            await rig.llm(delay_s=20)
+            assert await c.ask(SPEECH) < 2.05
+            await c.quiet(1.5)
+        (row,) = await rig.records("reply")
+        assert "had trouble answering" in row["agent"] and "reply timed out" in row["errors"]
+
+    serve(tmp_path, t)
+
+
+def test_words_said_just_before_a_reply_do_not_spoil_the_next_number(tmp_path):
+    async def t(rig):
+        async with Caller(rig.base, "mithila") as c:
+            await opened(c)
+            await rig.llm(delay_s=0.9)
+            c.voice.say(SPEECH)
+            while c.voice.talking:
+                await asyncio.sleep(0.01)
+            await asyncio.sleep(0.55)
+            c.voice.say(SPEECH[:36000])  # goes on just as the reply is being made
+            await c.hear(now())
+            await c.quiet(1.2)
+            await says(c)
+            await rig.records("fixed_line")
+        assert "I heard four five seven, seven one two" in (await rig.records("fixed_line"))[-1]["agent"]
+
+    serve(tmp_path, t, ["what time do you open", ORDER, ORDER, ORDER])
 
 
 def test_the_old_opening_file_switches_capture_off(tmp_path):

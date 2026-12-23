@@ -20,7 +20,7 @@ from pipecat.services.tts_service import TTSService
 from pipecat.utils.text.base_text_aggregator import Aggregation, BaseTextAggregator, TextType
 from pipecat.utils.time import time_now_iso8601
 
-from voice_agent.speech.pool import FINISH_S, OUT_RATE, SpeechLost, SpeechPool, SttStream
+from voice_agent.speech.pool import FINISH_S, OUT_RATE, SpeechLost, SpeechPool, SttStream, TurnText
 
 # What the transcript frame carries. Pipecat ends a turn only once it has text, so every pause must send some; the words
 # themselves go to on_text, because each pause gives the whole turn so far and Pipecat would join the versions together.
@@ -28,14 +28,23 @@ HEARD = "\ue000"  # private use: no speech engine can produce it
 
 
 class PoolSTT(STTService):
-    """on_text(text) gets the whole turn so far, or None if any of it was lost."""
+    """Keeps the caller's turn so far in `turn`. on_text() is called each time it grows."""
 
     def __init__(self, stream: SttStream, on_text):
         super().__init__(ttfs_p99_latency=FINISH_S, settings=STTSettings(model="pool", language=None))
-        self._stream, self._on_text, self._deaf = stream, on_text, False
+        self._stream, self._on_text, self._deaf, self.turn = stream, on_text, False, TurnText()
 
     def next_turn(self):
         self._stream.next_turn()
+        self.turn = TurnText()  # a new object: a read that is still under way adds to the old one
+
+    async def read(self, final=False):
+        turn = self.turn
+        try:
+            turn.add(await self._stream.so_far(), final)
+        except SpeechLost:
+            turn.add(None)
+        self._on_text()
 
     async def process_frame(self, frame: Frame, direction: FrameDirection):
         if isinstance(frame, UserMuteStartedFrame):
@@ -59,10 +68,7 @@ class PoolSTT(STTService):
             self.create_task(self._read(), "stt-read")  # audio keeps flowing while the last chunk is flushed
 
     async def _read(self):
-        try:
-            self._on_text(await self._stream.so_far())
-        except SpeechLost:
-            self._on_text(None)
+        await self.read()
         if not self._user_speaking:  # if they went on, this is only part of it and must not end the turn
             self.request_finalize()
             self.confirm_finalize()

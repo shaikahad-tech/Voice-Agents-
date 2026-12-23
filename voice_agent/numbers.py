@@ -18,11 +18,16 @@ WORD = re.compile(r"[a-z]+(?:'[a-z]+)?|[0-9]+", re.I)  # not \\d, which also mat
 SAY = list(UNITS)[:10]
 
 MONEY = re.compile(r"^\W*(?:rupees?|rs|lakhs?|crores?|thousand|hundred|percent|days?|years?|months?|minutes?|hours?|am|pm|mbps|degrees?)\b", re.I)
+MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december"
+WHEN = re.compile(rf"\b(?:{MONTHS}|in|since|at|from|by|around|till|until|before|after|between|year)\W*$", re.I)  # a year or a time follows
 BEFORE_OTHER = re.compile(r"(?:₹|\b(?:rs|rupees|pin ?code|postal code|date|on the|year|card ending)(?:\s+(?:is|was|number))*)\W*$", re.I)
 PHONE = re.compile(r"\b(?:phone|mobile|whats ?app|call(?:ing)? me|contact|reach me)\b", re.I)
 ORDER = re.compile(r"\b(?:order|booking|ticket|invoice|complaint|customer|account|reference)\b", re.I)
-NO = re.compile(r"\b(?:no|nope|nah|nahi|nahin|wrong|incorrect|not|isn't|galat)\b", re.I)
-YES = re.compile(r"\b(?:yes|yeah|yep|yup|ya|haan|han|haa|correct|right|exactly|perfect|sahi|okay|ok)\b", re.I)
+NO = re.compile(r"\b(?:no|nope|nah|nahi|nahin|wrong|incorrect|not|galat|never|\w+n't)\b", re.I)
+YES = {*"yes yeah yep yup ya haan han haa correct right exactly perfect sahi okay ok".split()}
+# Words that may stand beside a yes. Anything else, such as "but", "think" or a digit, makes the reply unclear, never a yes.
+WITH_YES = YES | {
+    *"that's thats that is it's its it this the number my all please thank thanks you sir madam ma'am ji hai absolutely sure fine good".split()}
 
 
 @dataclass(frozen=True)
@@ -33,8 +38,8 @@ class Heard:
     damaged: bool = False  # part of it was plainly lost, such as "double" with no digit after it
 
 
-def find(text: str) -> list[Heard]:
-    """Every spoken or written number, in order."""
+def find(text: str, soft=True) -> list[Heard]:
+    """Every spoken or written number, in order. soft: whether words that sound like digits may count."""
     words = [(m.start(), m.end(), m.group().lower()) for m in WORD.finditer(text)]
     word = lambda k: words[k][2] if k < len(words) else ""  # noqa: E731
     solid = lambda w: w.isdigit() or w in UNITS or w in TEENS or w in TENS or w in REPEAT  # noqa: E731
@@ -47,9 +52,11 @@ def find(text: str) -> list[Heard]:
             k += 1
         return k == len(words) or solid(word(k))
 
+    alike = SOUNDS_LIKE if soft else {}
+
     out, i = [], 0
     while i < len(words):
-        if not solid(word(i)) and not (only_digits and word(i) in SOUNDS_LIKE):
+        if not solid(word(i)) and not (only_digits and word(i) in alike):
             i += 1
             continue
         digits, damaged, j, last = "", False, i, i
@@ -58,7 +65,7 @@ def find(text: str) -> list[Heard]:
             if w.isdigit():
                 digits += w
             elif w in REPEAT:
-                d = nxt if nxt.isdigit() else UNITS.get(nxt) or SOUNDS_LIKE.get(nxt)
+                d = nxt if nxt.isdigit() else UNITS.get(nxt) or alike.get(nxt)
                 if d:
                     digits += d[0] * REPEAT[w] + d[1:]
                     j += 1
@@ -72,8 +79,8 @@ def find(text: str) -> list[Heard]:
                 follows = nxt in UNITS and UNITS[nxt] != "0"
                 digits += TENS[w] + (UNITS[nxt] if follows else "0")
                 j += follows
-            elif w in SOUNDS_LIKE and (digits or only_digits) and goes_on(j + 1):
-                digits += SOUNDS_LIKE[w]
+            elif w in alike and (digits or only_digits) and goes_on(j + 1):
+                digits += alike[w]
             elif w in FILLER and digits and goes_on(j + 1):
                 j += 1
                 continue
@@ -109,7 +116,17 @@ NAMES_NUMBER = re.compile(
     r"\b(?:order|oder|odor|booking|ticket|invoice|complaint|customer|account|reference|phone|mobile|contact)(?: id| no| number| num)\b", re.I)
 
 
-GIVES_NUMBER = re.compile(rf"(?:{NAMES_NUMBER.pattern}|\b(?:call|reach) me)(?: is| on| at|:)?\W*\[removed\]", re.I)
+GIVES_NUMBER = re.compile(
+    rf"(?:{NAMES_NUMBER.pattern}|\b(?:call|reach) me)(?:\W+(?!card|aadha?ar|adhar|otp|pin|password|cvv)[\w']+){{0,3}}\W*\[removed\]", re.I)
+
+
+def without_numbers(text: str) -> str:
+    """The sentence with anything that may be part of the number taken out."""
+    named = NAMES_NUMBER.search(text)
+    for h in reversed(find(text)):
+        if len(h.digits) > 2 or (named and h.start > named.start()):
+            text = text[: h.start] + text[h.end :]
+    return " ".join(text.replace("[removed]", " ").split())
 
 
 def may_hold_number(text: str) -> bool:
@@ -120,11 +137,14 @@ def may_hold_number(text: str) -> bool:
 def wanted(text: str, damaged=False) -> list[tuple[Kind, Heard | None]]:
     """The order and phone numbers a caller has just given (decisions 29 and 32). None instead of a number: named, but not usable."""
     out = []
-    for h in find(text):
+    # Sound-alikes count only once the caller is known to be giving a number: "open from nine to five thirty" is not one.
+    for h in find(text, soft=bool(ORDER.search(text) or PHONE.search(text))):
         before, after = text[: h.start], text[h.end :]
         near = " ".join(before.split()[-8:])
         phone, order = PHONE.search(near), ORDER.search(near)
         if MONEY.match(after) or BEFORE_OTHER.search(before):
+            continue
+        if len(h.digits) < 10 and WHEN.search(before) and not NAMES_NUMBER.search(near):
             continue
         if len(h.digits) < 4 and not h.damaged and not NAMES_NUMBER.search(near):
             continue
@@ -144,10 +164,11 @@ def wanted(text: str, damaged=False) -> list[tuple[Kind, Heard | None]]:
 
 
 def answer(text: str) -> bool | None:
-    """Yes, no, or None when it is not clear. Anything negative wins: "that's not right" is a no."""
+    """Yes, no, or None when it is not clear. A doubtful yes is not a yes."""
     if NO.search(text):
         return False
-    return True if YES.search(text) else None
+    words = [w.lower() for w in re.findall(r"[\w']+", text.replace("’", "'"))]
+    return True if YES & set(words) and set(words) <= WITH_YES else None
 
 
 def groups(kind: Kind, digits: str) -> list[str]:
@@ -242,13 +263,15 @@ class Capture:
             return None
         if said:  # "no, it's 4 4 7 1": a correction, which uses up the spoken retry
             same = self.fmt.clean(self.kind, said.digits) == self.number and not said.damaged and not damaged
-            if same and answer(text) is not False:
+            if same and not NO.search(text):
                 return self._accept("voice")
             if self.misses:
                 return self._miss(Say.RETRY)
             self.misses = 1
             return self._offer(said, damaged)
         reply = answer(text)
+        if reply and damaged:
+            reply = None  # part of what they said was lost, and it may have been the part that mattered
         if reply:
             return self._accept("voice")
         if reply is None and not self._unclear:

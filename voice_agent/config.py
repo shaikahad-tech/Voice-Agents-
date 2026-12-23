@@ -48,7 +48,7 @@ class Settings:
     llm_key: str = field(default="", repr=False)
     speech: str = "measured"  # the models chosen in P0.2, or "fake"
     prompt_version: str = "v1"
-    opening_version: str = "v2"  # v1 has no number lines, which switches number capture off
+    opening_version: str = "v3"  # v1 has no number lines, which switches number capture off
     record_audio: bool = False
     max_call_s: int = 600
     warn_before_s: int = 60

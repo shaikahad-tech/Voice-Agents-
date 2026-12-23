@@ -6,14 +6,14 @@ When a number could be either a phone number or an Aadhaar number, it is removed
 
 import re
 
+from voice_agent.numbers import FILLER, SOUNDS_LIKE
+
 REMOVED = "[removed]"
 UNITS = "zero one two three four five six seven eight nine".split()
 ONE_DIGIT = {*UNITS, "oh", "nought"}
 TWO_DIGITS = {*"ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(),
               *"twenty thirty forty fifty sixty seventy eighty ninety".split()}
 REPEAT = {"double": 2, "triple": 3}
-SOUNDS_LIKE = {"to", "too", "for", "ate", "o", "won", "tree"}  # misheard digits, counted only between real ones
-FILLER = {"uh", "um", "umm", "hmm", "and", "then", "ah", "er", "space", "dash", "hyphen"}
 
 WORD = re.compile(r"[a-z]+|\d+", re.I)
 CODE = (r"\b(?:o\W?t\W?p|one[\s-]time (?:password|code|pin)|(?:m|upi|atm|card)?[\s-]?pin(?: number)?|pass ?code|c\W?v\W?v"
@@ -27,6 +27,13 @@ LONG_SECRET = re.compile(r"\b(?:a+dh?a+r|adhar|aadhar|credit card|debit card|car
 PHONE = re.compile(r"\b(?:phone|mobile|whats ?app|call|contact|landline|reach me)\b", re.I)
 OTHER_NUMBER = re.compile(r"\b(?:order|ticket|invoice|booking|phone|mobile|account|bill|complaint|rupees|amount)\b", re.I)
 AFTER = re.compile(rf"^\W*(?:is|was|as)?\s*(?:my|the|your|that)?\s*(?:{CODE})", re.I)
+
+
+def _goes_on(words, k):
+    """Misheard digits and fillers count only when a real digit follows them."""
+    while k < len(words) and (words[k][2] in SOUNDS_LIKE or words[k][2] in FILLER):
+        k += 1
+    return k < len(words) and (words[k][2].isdigit() or words[k][2] in ONE_DIGIT or words[k][2] in TWO_DIGITS or words[k][2] in REPEAT)
 
 
 def _runs(text):
@@ -46,7 +53,7 @@ def _runs(text):
                 digits += "??"
             elif w in REPEAT and (nxt in ONE_DIGIT or nxt.isdigit() or nxt in SOUNDS_LIKE):
                 digits += "?" * (REPEAT[w] - 1)
-            elif digits and (w in SOUNDS_LIKE or w in FILLER) and (nxt.isdigit() or nxt in ONE_DIGIT or nxt in TWO_DIGITS or nxt in REPEAT):
+            elif digits and (w in SOUNDS_LIKE or w in FILLER) and _goes_on(words, j + 1):
                 digits += "?" if w in SOUNDS_LIKE else ""
                 j += 1
                 continue

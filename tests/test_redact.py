@@ -11,6 +11,8 @@ GONE = [
     "Aadhar number two three four five six seven eight nine zero one two three",
     "two three four five. six seven eight nine, uh, zero one two three",  # split by a pause
     "two three for five six seven ate nine zero one to three",  # misheard digits
+    "My Aadhaar is two three four five six it nine zero one two three four",  # "it" for eight
+    "two three foot five six seven eat nine zero one fire three",
     "adhar number is 2345 6789 01",
     "my aadhaar number is triple four double five six seven eight nine one two",
     "The OTP is 482913",
@@ -58,7 +60,7 @@ def test_secrets_are_removed(text):
     assert "[removed]" in out
     left = out.replace("[removed]", "").lower()
     assert not any(c.isdigit() for c in left), out
-    for word in ("tiger", "hunter", "four", "five", "eight"):
+    for word in ("tiger", "hunter", "four", "five", "eight", "seven", "nine"):
         assert word not in left, out
 
 

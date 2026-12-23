@@ -11,3 +11,4 @@
 | [runtime/scenarios.v1.toml](runtime/scenarios.v1.toml) | test | 31 scored scenarios for the system prompt | v1 | Approved for integration 2026-12-23 | Pattern self-check only |
 | [build/p1.3-spoken-numbers.v1.md](build/p1.3-spoken-numbers.v1.md) | build | Read-back, digit retry and keypad for order and phone numbers | v1 | APPROVED 2026-12-23 | In progress |
 | [runtime/opening.v2.toml](runtime/opening.v2.toml) | runtime | v1 plus the number and keypad lines; the default | v2 | Approved for integration 2026-12-23 | Audio NOT RUN |
+| [runtime/opening.v3.toml](runtime/opening.v3.toml) | runtime | v2 plus "One moment." and a clearer wrong-length line; the default | v3 | Awaiting approval | Audio NOT RUN |

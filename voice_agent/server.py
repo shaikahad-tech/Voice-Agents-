@@ -193,9 +193,17 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
             logger.warning("call %s could not be set up: %s", call_id, type(e).__name__)
             await connection.disconnect()
             raise HTTPException(400, "the call could not be set up") from None
+
+        def show(message) -> bool:
+            channel = connection._data_channel  # Pipecat drops messages silently when this is not open
+            if not channel or channel.readyState != "open":
+                return False
+            connection.send_app_message(message)
+            return True
+
         transport = SmallWebRTCTransport(webrtc_connection=connection, params=TransportParams(audio_in_enabled=True, audio_out_enabled=True))
         call = Call(call_id, "web", businesses[business_id], scripts[business_id], app.state.audio[business_id], app.state.cfg, app.state.pool,
-                    app.state.recorder, costs, show=connection.send_app_message)
+                    app.state.recorder, costs, show=show)
 
         async def run():
             try:

@@ -10,21 +10,24 @@ import hashlib
 import json
 import random
 import subprocess
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
+import pyarrow.parquet as pq
 import soundfile as sf
 from pipecat.audio.vad.silero import SileroVADAnalyzer
 from pipecat.audio.vad.vad_analyzer import VADParams, VADState
 from scipy.stats import beta
 
-from bench.audio import SAY, SNR_DB, SR, add_noise, build, g711
+from bench.audio import SAY, SNR_DB, SR, _embedded, add_noise, build, g711
 from bench.audio import load as clip
 from bench.pins import SRC
+from bench.score import errors, exact, normalise
 from bench.texts import DIGITS, speak_digits
 from voice_agent.config import ROOT
-from voice_agent.numbers import Capture, Format, Kind, Say, Step, find, wanted
+from voice_agent.numbers import Capture, Format, Kind, Say, Step, find, may_hold_number, wanted
 from voice_agent.redact import redact
 from voice_agent.speech.pool import SpeechConfig, SpeechLost, SpeechPool, TurnText
 
@@ -106,8 +109,8 @@ class Ear:
         self._vad = SileroVADAnalyzer(sample_rate=SR, params=VADParams())
         self._vad.set_sample_rate(SR)
 
-    async def hear(self, x):
-        """(whole turn or None, whether part of it gave no words)."""
+    async def hear(self, x, capturing=False):
+        """(whole turn or None, whether part of it gave no words). Like the call, it reads a last time only when a number may be involved."""
         pcm, turn, before, joined = (np.clip(x, -1, 1) * 32767).astype("int16").tobytes(), TurnText(), VADState.QUIET, []
         for k in range(0, len(pcm), FRAME):
             piece = pcm[k : k + FRAME]
@@ -127,7 +130,7 @@ class Ear:
                     else:
                         turn.add(text)
                 before = state
-        if not self._restart:
+        if not self._restart and (capturing or may_hold_number(turn.text or "")):
             turn.add(await self._stream.so_far(), final=True)
         self._stream.next_turn()
         return (" ".join(filter(None, joined)), "" in joined) if self._restart else (turn.text, turn.gap)
@@ -143,7 +146,7 @@ async def dialogue(ear, kind, truth, voice, cond, sounds, noise, seed, first, mi
     row = {"kind": kind.value, "truth": truth, "voice": voice.split()[0], "condition": cond, "first": first, "steps": [], "accepted": None, "by": "", "after": ""}
 
     async def turn(x, what):
-        text, gap = await ear.hear(line(x))
+        text, gap = await ear.hear(line(x), capturing=what != "first")
         heard = redact(text or "")
         row["steps"].append({"said": what, "heard": heard, "damaged": text is None or gap})
         return heard, text is None or gap
@@ -225,7 +228,7 @@ async def pauses(seed, stt, workers, count=60):
         while todo:
             k, (source, n, x), cond, restart = todo.pop(0)
             ear = Ear(pool, f"pause-{w}", restart)
-            text, damaged = await ear.hear(on_the_line(x, cond, noise, np.random.default_rng(seed * 1000 + k)))
+            text, damaged = await ear.hear(on_the_line(x, cond, noise, np.random.default_rng(seed * 1000 + k)), capturing=True)
             await ear.close()
             found = max(find(text or ""), key=lambda h: len(h.digits), default=None)
             rows.append({"source": source, "condition": cond, "before": restart, "truth": n, "heard": text, "damaged": damaged,
@@ -234,7 +237,7 @@ async def pauses(seed, stt, workers, count=60):
     await asyncio.gather(*(worker(w) for w in range(workers * 2)))
     await pool.close()
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "pauses.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    (OUT / "pauses.jsonl").write_text(json.dumps({"meta": True, "seed": seed, "commit": git()}) + "\n" + "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     for source in dict.fromkeys(r["source"] for r in rows):
         for cond in CONDITIONS:
             for before in (True, False):
@@ -242,6 +245,56 @@ async def pauses(seed, stt, workers, count=60):
                 wrong_and_sure = sum(not r["exact"] and not r["damaged"] for r in v)
                 print(f"{source:28}{cond:12}{'restart at pause' if before else 'one stream':18} exact {100 * np.mean([r['exact'] for r in v]):3.0f}%  "
                       f"wrong but not flagged {wrong_and_sure}/{len(v)}")
+
+
+async def digits(stt, workers):
+    """Every real single digit in the CC0 test set."""
+    pool = await SpeechPool.start(SpeechConfig(stt=stt, stt_workers=workers, stt_threads=2))
+    noise = sf.read(SRC / "noise/STRAFFIC/ch01.wav", dtype="float32")[0]
+    todo = [(i, r["label"], cond) for i, r in enumerate(pq.read_table(SRC / "digits/test.parquet", columns=["label"]).to_pylist()) for cond in CONDITIONS]
+    cells = pq.read_table(SRC / "digits/test.parquet", columns=["audio"])["audio"].to_pylist()
+    rows = [{"meta": True, "commit": git()}]
+
+    async def worker(w):
+        while todo:
+            i, label, cond = todo.pop(0)
+            x = _embedded(cells[i])
+            loud = np.flatnonzero(np.abs(x) > np.abs(x).max() * 0.05)
+            x = x[loud[0] : loud[-1] + 1] / np.abs(x).max() * 0.5
+            ear = Ear(pool, f"digit-{w}")
+            text, _ = await ear.hear(on_the_line(x, cond, noise, np.random.default_rng(i)), capturing=True)
+            await ear.close()
+            heard = " ".join(h.digits for h in find(text or ""))
+            rows.append({"clip": i, "condition": cond, "said": label, "heard": text or "", "right": heard == "".join(normalise(label))})
+
+    await asyncio.gather(*(worker(w) for w in range(workers * 2)))
+    await pool.close()
+    (OUT / "digits.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+
+
+def engine(stt, threads=2):
+    """Decision 31 changed how the last words are pushed out of the recogniser. The same clips both ways, one at a time."""
+    from voice_agent.speech.engines import make_stt
+
+    e, rows = make_stt(stt, threads), [{"meta": True, "commit": git()}]
+    clips = [i for i in build() if i["source"] == "say"][::2]
+    for n, i in enumerate(clips):
+        for cond in CONDITIONS:
+            for keep in ((False, True) if n % 2 else (True, False)):
+                x, s = clip(i, cond)[: i["eos"] + SR // 5], e.open()  # voice detection reacts 0.2 s after the last word
+                for k in range(0, len(x), 1280):
+                    e.feed(s, x[k : k + 1280])
+                t0 = time.perf_counter()
+                e.flush_silence(s)
+                if not keep:
+                    s.input_finished()
+                e.run([s])
+                text = e.text(s)
+                ms = (time.perf_counter() - t0) * 1000
+                wrong, words = errors(i["text"], text)
+                rows.append({"clip": i["id"], "condition": cond, "open": keep, "heard": text, "wrong": wrong, "words": words,
+                             "exact": exact(i["kind"], i["expect"], text), "ms": round(ms, 1)})
+    (OUT / "engine.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
 
 
 # --- the report
@@ -297,10 +350,19 @@ def causes(rows):
     return ", ".join(f"{k}: {n}" for k, n in sorted(count.items(), key=lambda x: -x[1])) or "none"
 
 
-def earlier(name):
-    m, rows = load_rows(name)
-    return ["## Earlier run", "", f"Seed {m['seed']}, commit {m['commit']}: {sum(map(passed, rows))} of {len(rows)} right by voice. It showed that a number misheard as too long was redacted and "
-            "never asked for again. That was fixed, so the gate above uses the fixed code and a new seed.", "", gate_table(rows), ""]
+WHY = {
+    "gate-260412": "It showed that a number misheard as too long was redacted and never asked for again.",
+    "gate-780113": "Before the Acceptor's review, which found by reading that a doubtful reply such as \"I don't think that's right\" confirmed a number, "
+                   "and that dates could start capture. These callers only give clear answers, so the gate could not have shown it.",
+}
+
+
+def earlier(names):
+    out = ["## Earlier runs", "", "Each led to a fix, and every fix needed a new seed. All are kept here.", ""]
+    for name in names:
+        m, rows = load_rows(name)
+        out += [f"Seed {m['seed']}, commit {m['commit']}: {sum(map(passed, rows))} of {len(rows)} right by voice. {WHY.get(name, '')}", "", gate_table(rows), ""]
+    return out
 
 
 def live():
@@ -318,7 +380,7 @@ def live():
             f"- Wait for each answer: p50 {np.percentile(waits, 50):.2f} s, p95 {np.percentile(waits, 95):.2f} s.", ""]
 
 
-def report(gate, misses, first=None):
+def report(gate, misses, first=()):
     meta, rows = load_rows(gate)
     extra = [*live(), *(earlier(first) if first else [])]
     L = ["# Spoken numbers", "",
@@ -334,32 +396,45 @@ def report(gate, misses, first=None):
         L += ["## One recogniser stream per turn, before and after (decision 31)", "",
               "60 numbers a row, every digit said alone with 0.3 to 1 s between. 'Real voices' joins single digits from different real Indian speakers, so no real caller sounds like it; it is a stress test.",
               "'Before' restarts the recogniser at every pause. 'After' keeps one stream and reads it a last time at the end.", "",
-              "| Voices | Line | Before: exact | After: exact |", "|---|---|---|---|"]
-        p = [json.loads(line) for line in (OUT / "pauses.jsonl").read_text().splitlines()]
+              "| Voices | Line | Before: exact | After: exact | After: wrong, and not noticed as damaged |", "|---|---|---|---|---|"]
+        m, *p = [json.loads(line) for line in (OUT / "pauses.jsonl").read_text().splitlines()]
+        L.insert(-3, f"Seed {m['seed']}, commit {m['commit']}.")
         for source in dict.fromkeys(r["source"] for r in p):
             for cond in CONDITIONS:
                 pick = [[r["exact"] for r in p if (r["source"], r["condition"], r["before"]) == (source, cond, b)] for b in (True, False)]
-                L.append(f"| {source} | {cond.replace('_', ' + ')} | {100 * np.mean(pick[0]):.0f}% | {100 * np.mean(pick[1]):.0f}% |")
+                missed = sum(not r["exact"] and not r["damaged"] for r in p if (r["source"], r["condition"], r["before"]) == (source, cond, False))
+                L.append(f"| {source} | {cond.replace('_', ' + ')} | {100 * np.mean(pick[0]):.0f}% | {100 * np.mean(pick[1]):.0f}% | {missed} of {len(pick[1])} |")
+        L += ["", "A number that is wrong but not noticed as damaged gets read back, so only the caller's 'no' stops it.", ""]
+    if (OUT / "engine.jsonl").exists():
+        m, *r = [json.loads(line) for line in (OUT / "engine.jsonl").read_text().splitlines()]
+        L += ["## What reading without closing the stream costs (P1.3 item 22)", "", f"Commit {m['commit']}. The P0.2 number and sentence clips, 8 kHz. One clip at a time for the timing.", "",
+              "| Line | Stream closed: words wrong | Stream kept open: words wrong | Closed: exact | Open: exact | Closed: p50 / p95 ms | Open: p50 / p95 ms |", "|---|---|---|---|---|---|---|"]
+        for c in CONDITIONS:
+            side = [[x for x in r if x["condition"] == c and x["open"] is o] for o in (False, True)]
+            L.append(f"| {c.replace('_', ' + ')} | " + " | ".join(
+                [f"{100 * sum(x['wrong'] for x in v) / sum(x['words'] for x in v):.1f}%" for v in side] + [f"{100 * np.mean([x['exact'] for x in v]):.0f}%" for v in side]
+                + [f"{np.percentile([x['ms'] for x in v], 50):.0f} / {np.percentile([x['ms'] for x in v], 95):.0f}" for v in side]) + " |")
         L.append("")
-    single = [json.loads(line) for c in CONDITIONS for line in (ROOT / f"bench/out/full/accuracy-{meta['stt']}-{c}.jsonl").read_text().splitlines()]
-    L += ["## Real single digits, one word per clip", "", "80 clips from real Indian speakers (CC0), from the P0.2 benchmark.", "", "| Line | Right | Nothing heard | Wrong |", "|---|---|---|---|"]
-    for c in CONDITIONS:
-        v = [r for r in single if r["condition"] == c and r["kind"] == "digit"]
-        empty = sum(not r["heard"].strip() for r in v)
-        right = sum(r["exact"] for r in v)
-        L.append(f"| {c.replace('_', ' + ')} | {right} | {empty} | {len(v) - right - empty} |")
+    if (OUT / "digits.jsonl").exists():
+        m, *r = [json.loads(line) for line in (OUT / "digits.jsonl").read_text().splitlines()]
+        L += ["## Real single digits, one word per clip", "", f"Every clip of the CC0 test set, real Indian speakers, through the product's voice detection and stream. Commit {m['commit']}.", "",
+              "| Line | Clips | Right | Nothing heard | Wrong |", "|---|---|---|---|---|"]
+        for c in CONDITIONS:
+            v = [x for x in r if x["condition"] == c]
+            empty, right = sum(not x["heard"] for x in v), sum(x["right"] for x in v)
+            L.append(f"| {c.replace('_', ' + ')} | {len(v)} | {right} | {empty} | {len(v) - right - empty} |")
     L += ["", *extra, "## Raw files", "", *(f"- `{f.relative_to(ROOT)}` {hashlib.sha256(f.read_bytes()).hexdigest()}" for f in sorted(OUT.glob("*.jsonl"))
-                                            if f.stem in (gate, misses, first, "pauses", "live")), ""]
+                                            if f.stem in (gate, misses, *first, "pauses", "live", "engine", "digits")), ""]
     REPORT.write_text("\n".join(L))
     print("wrote", REPORT.relative_to(ROOT))
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("what", choices=["run", "pauses", "report"])
+    p.add_argument("what", choices=["run", "pauses", "digits", "engine", "report"])
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--gate", help="report: name of the gate run")
-    p.add_argument("--first", help="report: name of an earlier gate run to keep on record")
+    p.add_argument("--first", nargs="*", default=[], help="report: names of earlier gate runs to keep on record")
     p.add_argument("--gate-misses", help="report: name of the run with an inattentive caller")
     p.add_argument("--count", type=int, default=200, help="numbers of each kind")
     p.add_argument("--stt", default="nemotron-560ms")
@@ -369,6 +444,12 @@ def main():
     a = p.parse_args()
     if a.what == "report":
         report(a.gate, a.gate_misses, a.first)
+        return
+    if a.what == "digits":
+        asyncio.run(digits(a.stt, a.workers))
+        return
+    if a.what == "engine":
+        engine(a.stt)
         return
     if a.what == "pauses":
         asyncio.run(pauses(a.seed, a.stt, a.workers))

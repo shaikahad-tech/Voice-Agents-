@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from voice_agent.numbers import Capture, Format, Kind, Say, Step, answer, find, groups, spoken, wanted
+from voice_agent.numbers import Capture, Format, Kind, Say, Step, answer, find, groups, spoken, wanted, without_numbers
 
 
 @pytest.mark.parametrize("text,digits", [
@@ -54,7 +54,8 @@ def test_a_caller_giving_a_number_starts_capture(text, kind, digits):
 
 @pytest.mark.parametrize("text", [
     "I need two for my flat", "I paid 2400 rupees", "it cost rs 5000", "my pin code is 560034", "it stopped on the 12", "I have waited 1500 days",
-    "the card ending 4521", "my internet is not working", "two or three times",
+    "I ordered it in December 2025", "are you open from nine to five thirty", "it broke in 2024", "come at 10 30", "since 2019 I am a customer",
+    "between 9 30 and 10 30", "the card ending 4521", "my internet is not working", "two or three times",
 ])
 def test_other_numbers_do_not(text):
     assert wanted(text) == []
@@ -63,6 +64,9 @@ def test_other_numbers_do_not(text):
 @pytest.mark.parametrize("text,yes", [
     ("yes", True), ("Yes, that's right.", True), ("haan correct", True), ("ok", True), ("no", False), ("no that's wrong", False),
     ("that's not right", False), ("that is not correct", False), ("", None), ("hmm", None), ("what", None),
+    ("I don't think that's right", False), ("that can't be right", False), ("yes that's wrong", False), ("isn't that right", False),
+    ("yes, but the last digit is two", None), ("maybe that's right", None), ("I think that's right", None), ("almost correct", None),
+    ("right, one more thing", None), ("yes that is right thank you", True), ("haan ji sahi hai", True),
 ])
 def test_yes_and_no(text, yes):
     assert answer(text) is yes
@@ -77,15 +81,27 @@ def test_a_named_number_that_was_not_heard_properly_still_starts_capture():
 
 
 @pytest.mark.parametrize("text,kind", [
-    ("It is order number [removed]", Kind.ORDER), ("You can call me on [removed]", Kind.PHONE), ("My mobile number is [removed]", Kind.PHONE)])
+    ("It is order number [removed]", Kind.ORDER), ("You can call me on [removed]", Kind.PHONE), ("My mobile number is [removed]", Kind.PHONE),
+    ("The order ID is to [removed]", Kind.ORDER)])
 def test_a_number_misheard_so_long_that_it_was_redacted_is_asked_for_again(text, kind):
     assert wanted(text) == [(kind, None)]
 
 
 @pytest.mark.parametrize("text", ["my card number is [removed]", "aadhaar [removed]", "the otp is [removed]", "[removed]",
-                                  "my order number is wrong and my card is [removed]"])
+                                  "my order number is wrong and my card is [removed]", "order number, card [removed]"])
 def test_a_real_secret_is_never_asked_for_again(text):
     assert wanted(text) == []
+
+
+def test_a_named_number_may_still_look_like_a_year():
+    assert wanted("my order number is 2025")[0][1].digits == "2025"
+
+
+@pytest.mark.parametrize("text,left", [
+    ("my phone number is 98450", "my phone number is"), ("where is my order, order number four five double", "where is my order, order number"),
+    ("I bought two chairs, my order number is 45", "I bought two chairs, my order number is"), ("order ID is to [removed]", "order ID is to")])
+def test_unconfirmed_digits_are_taken_out(text, left):
+    assert without_numbers(text).rstrip(" ,") == left
 
 
 def test_two_numbers_in_one_turn():
@@ -173,6 +189,12 @@ def test_silence_is_never_a_yes(reply):
     c, _ = start()
     assert c.turn(reply) is Say.YES_NO and c.step is Step.CONFIRM
     assert c.turn(reply) is Say.RETRY and c.number == ""
+
+
+def test_a_yes_with_something_lost_is_asked_again():
+    c, _ = start()
+    assert c.turn("yes that's right", damaged=True) is Say.YES_NO and c.step is Step.CONFIRM
+    assert c.turn("yes that's right") is None and c.step is Step.DONE
 
 
 def test_wrong_length_skips_the_read_back():

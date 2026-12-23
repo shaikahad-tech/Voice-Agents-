@@ -181,7 +181,7 @@ async def measure(base, clips, turns, callers, businesses):
                 left -= 1
                 n += 1
                 wait = await c.ask(clips[(left * 7) % len(clips)])
-                rows.append({"call": c.call_id, "turn": n, "wait": None if wait is None else float(wait)})
+                rows.append({"call": c.call_id, "turn": n, "wait": None if wait is None else float(wait), "heard_at": time.time()})
                 await c.quiet(1.2)
 
     await asyncio.gather(*(one(i) for i in range(callers)))
@@ -194,20 +194,28 @@ def summary(rows, records):
     for r in records:
         if r["kind"] in ("reply", "fixed_line"):
             said.setdefault(r["call_id"], []).append(r)
+
+    def answer_to(r):
+        """The first thing the server finished saying after this caller first heard it. Matching by time, a lost turn shifts nothing."""
+        return next((x for x in said.get(r["call"], []) if x["at"] > r["heard_at"] - 0.5), None)
+
     ms = lambda v, q: f"{np.percentile(v, q) * 1000:.0f}"  # noqa: E731
-    pairs = [(r, said[r["call"]][r["turn"] - 1]) for r in rows if r["wait"] is not None and len(said.get(r["call"], [])) >= r["turn"]]
+    pairs = [(r, x) for r in rows if r["wait"] is not None and (x := answer_to(r))]
     llm = [(r["wait"], x["ms"]) for r, x in pairs if x["kind"] == "reply" and not x["errors"]]
     if not llm:
         return "no turn was answered by the LLM"
-    waits = [w for w, _ in llm]
+    first = [w for w, _ in llm]
+    waits = [w + (m["total"] - m["filler"]) / 1000 if "filler" in m else w for w, m in llm]  # to the answer itself, not to "One moment"
     stages = {k: float(np.median([m[k] for _, m in llm])) for k in ("end_of_turn", "llm", "speech", "playout", "total")}
     slow, fixed, failed = sum(w > 2 for w in waits), sum(x["kind"] == "fixed_line" for _, x in pairs), sum(bool(x["errors"]) for _, x in pairs)
     return "\n".join([
-        f"- Answered by the LLM: {len(llm)} turns. Heard after p50 {ms(waits, 50)} ms, p95 {ms(waits, 95)} ms, longest {ms(waits, 100)} ms. "
+        f"- Answered by the LLM: {len(llm)} turns. Answer heard after p50 {ms(waits, 50)} ms, p95 {ms(waits, 95)} ms, longest {ms(waits, 100)} ms. "
         f"Over 2 s: {slow}.",
+        f"- First sound of any kind, counting 'One moment': p50 {ms(first, 50)} ms, p95 {ms(first, 95)} ms, longest {ms(first, 100)} ms. "
+        f"'One moment' was needed in {sum('filler' in m for _, m in llm)} turns.",
         f"- Answered by a fixed line: {fixed}. Failed replies: {failed}. Nothing heard: {sum(r['wait'] is None for r in rows)}.",
         "- Median stages seen by the server, ms: " + ", ".join(f"{k.replace('_', ' ')} {v:.0f}" for k, v in stages.items())
-        + f". Outside minus server total: {np.median([w * 1000 - m['total'] for w, m in llm]):.0f}."])
+        + f". Outside minus server total: {np.median([w * 1000 - m.get('filler', m['total']) for w, m in llm]):.0f}."])
 
 
 def main():
