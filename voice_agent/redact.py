@@ -106,8 +106,8 @@ def _unnamed(text, start, end, digits, beside=WITH_NUMBER) -> bool:
     return not set(words_in(before + " " + after)) <= beside
 
 
-def redact(text: str, asked=False) -> str:
-    """asked: the agent has just asked for an order or phone number, so bare digits are the answer."""
+def redact(text: str, asked=False, agent=False) -> str:
+    """agent: these are the agent's own words, where "one one two" and a number being read back are meant. asked: the agent has just asked for an order or phone number, so bare digits are the answer."""
     secret = _mentions_secret(text)
     risky = secret or LONG_SECRET.search(text) is not None
     for pattern in (PASSWORD, BARE_PASSWORD):
@@ -126,10 +126,10 @@ def redact(text: str, asked=False) -> str:
     else:
         gone = [h for g in _together(text, runs) if sum(len(x.digits) for x in g) >= 12 for h in g]
         beside = BESIDE if asked else WITH_NUMBER  # asked: "no, it's 4 5 7" is an answer, but "the audifi is 4 5 7" still is not
-        gone += [h for h in runs if h not in gone and _unnamed(text, h.start, h.end, h.digits, beside)]
+        gone += [h for h in runs if not agent and h not in gone and _unnamed(text, h.start, h.end, h.digits, beside)]
     for h in sorted(gone, key=lambda h: -h.start):
         text = text[: h.start] + REMOVED + text[h.end :]
-    if not asked:
+    if not asked and not agent:
         text = PAIRS.sub(lambda m: REMOVED if _unnamed(text, m.start(), m.end(), "0" * 2 * len(re.findall(r"(?:^|\W)(?:\w+(?:ty|teen)|ten|eleven|twelve)", m[0]))) else m[0], text)
     text = re.sub(r"\[removed\](?:\W+\[removed\])+", REMOVED, text)
     return re.sub("\ue200", lambda _: kept.pop(), text)

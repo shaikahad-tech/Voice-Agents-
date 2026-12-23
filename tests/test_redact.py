@@ -175,3 +175,9 @@ def test_named_numbers_are_not_over_removed(text):
 @pytest.mark.parametrize("text", ["no it's four five seven seven one two", "four five seven seven one two", "sorry four five seven seven one two", "nine eight four five zero one two three four"])
 def test_answers_are_kept(text):
     assert redact(text, asked=True) == text
+
+
+def test_the_agents_own_words_are_not_the_callers():
+    for text in ("call emergency services on one one two now", "I heard four five seven, seven one two, is that right?"):
+        assert redact(text, agent=True) == text
+    assert "0366" not in redact("the card is 4532 0151 1283 0366", agent=True)

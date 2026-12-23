@@ -474,7 +474,7 @@ class Call:
 
     async def _speakable(self, text, _type):
         """The last look at each piece of an LLM reply. A made-up figure or a false claim ends the reply, and code says something true."""
-        text = redact(text, asked=True)
+        text = redact(text, agent=True)
         if self._stopped:
             return ""
         if self._desk and self.phase is Phase.REPLYING and (instead := self._desk.check(text)):
@@ -808,7 +808,7 @@ class Call:
                       ("total", self.speech_ended_at, m.get("playing"))]
             ms = {n: round((b - a) * 1000, 1) for n, a, b in points if a is not None and b is not None}
             ms["speech_wait"] = round(m.get("tts_wait", 0.0) * 1000, 1)
-        t = Turn(self.id, self.business.id, self.channel, self._turns, kind, caller=self.heard, agent=redact(" ".join(self.said), asked=True), ms=ms,
+        t = Turn(self.id, self.business.id, self.channel, self._turns, kind, caller=self.heard, agent=redact(" ".join(self.said), agent=True), ms=ms,
                  prompt=f"system.{self.settings.prompt_version}", simulated=self.settings.llm == "fake", errors=list(self.errors))
         if self._llm_started:
             t.model = self.settings.llm_model
