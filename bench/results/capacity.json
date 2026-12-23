@@ -30,5 +30,10 @@
   "excluded": [
     "vad",
     "smart_turn"
-  ]
+  ],
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "cores": 10
+  }
 }

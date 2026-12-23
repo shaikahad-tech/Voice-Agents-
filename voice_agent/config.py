@@ -59,7 +59,10 @@ class Settings:
     llm_key: str = field(default="", repr=False)
     speech: str = "measured"  # the models chosen in P0.2, or "fake"
     prompt_version: str = "v4"
-    opening_version: str = "v6"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
+    opening_version: str = "v7"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
+    llm_limits: str = "10,100,8000,200000"  # Groq's free tier: requests a minute and a day, tokens a minute and a day. 0 means no limit
+    safe_calls: int = 0  # for tests: overrides the measured capacity
+    operator_key: str = field(default="", repr=False)  # opens /metrics from another machine
     record_audio: bool = False
     max_call_s: int = 600
     warn_before_s: int = 60
@@ -73,7 +76,7 @@ class Settings:
         kw = {}
         for name, cast in (("HOST", str), ("PORT", int), ("LLM", str), ("LLM_MODEL", str), ("LLM_REASONING", str), ("SPEECH", str),
                            ("PROMPT_VERSION", str), ("OPENING_VERSION", str), ("MAX_CALL_S", int), ("WARN_BEFORE_S", int), ("DRAIN_S", int),
-                           ("TOKENS_PER_MINUTE", int), ("RECORDS", Path), ("DATA", Path)):
+                           ("TOKENS_PER_MINUTE", int), ("RECORDS", Path), ("DATA", Path), ("LLM_LIMITS", str), ("SAFE_CALLS", int)):
             if raw := env.get(f"VOICE_{name}"):
                 try:
                     kw[name.lower()] = cast(raw)
@@ -83,11 +86,17 @@ class Settings:
             if len(secret) < 32:
                 raise ConfigError("VOICE_SESSION_SECRET must be at least 32 characters")
             kw["session_secret"] = secret.encode()
+        if key := env.get("VOICE_OPERATOR_KEY"):
+            if len(key) < 24:
+                raise ConfigError("VOICE_OPERATOR_KEY must be at least 24 characters")
+            kw["operator_key"] = key
         s = cls(**kw, llm_key=env.get("GROQ_API_KEY", ""))
         if s.llm not in ("fake", "groq"):
             raise ConfigError(f"VOICE_LLM must be fake or groq, not {s.llm!r}")
         if s.llm == "groq" and not s.llm_key:
             raise ConfigError("VOICE_LLM is groq but GROQ_API_KEY is empty")
+        if not re.fullmatch(r"\d+,\d+,\d+,\d+", s.llm_limits):
+            raise ConfigError("VOICE_LLM_LIMITS must be four whole numbers separated by commas")
         if s.speech not in ("measured", "fake"):
             raise ConfigError(f"VOICE_SPEECH must be measured or fake, not {s.speech!r}")
         if not 0 < s.warn_before_s < s.max_call_s:
@@ -165,6 +174,11 @@ class Script:
         return "not_known" in self.lines
 
     @property
+    def takes_keys(self) -> bool:
+        """It has the lines for a callback request made only with keys."""
+        return "busy" in self.lines
+
+    @property
     def captures_numbers(self) -> bool:
         return "number_check" in self.lines
 
@@ -173,6 +187,8 @@ NUMBER_LINES = {"number_check", "number_yes_no", "number_retry", "number_wrong_l
 
 
 CALL_FIELDS = {f: "{" + f + "}" for f in ("digits", "status", "day", "topic", "first", "second", "window")}  # filled during the call
+KEYS_LINES = set("""busy speech_failed callback_keys_phone callback_keys_screen callback_no_keys callback_keys_wrong callback_keys_saved
+callback_keys_failed callback_keys_none""".split())
 DESK_LINES = set("""danger not_known info_unavailable person_offer guide_unclear guide_waiting guide_fixed guide_two_failed lookup_wait verify_order
 verify_phone verify_failed verify_locked order_status order_status_no_day ticket_confirm ticket_done callback_phone callback_choice callback_confirm
 callback_done write_cancelled write_failed write_unknown write_gave_up nothing_done goodbye""".split())
@@ -184,6 +200,7 @@ def load_script(business: Business, settings: Settings, folder: Path = ROOT / "p
     disclosure = "recorded" if settings.record_audio else "transcribed"
     say = lambda text, **more: fill(text, business_name=business.name, call_notice=fixed["call_notice"][disclosure], **more)  # noqa: E731
     need = {"say_again", "llm_failed", "time_warning", "time_up"} | (NUMBER_LINES if NUMBER_LINES & set(fixed["lines"]) else set())
+    need |= KEYS_LINES if "busy" in fixed["lines"] else set()
     need |= DESK_LINES | NUMBER_LINES if "not_known" in fixed["lines"] else set()
     missing = need - set(fixed["lines"])
     if missing:

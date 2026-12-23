@@ -41,6 +41,10 @@ class SpeechLost(Exception):
     """The turn or reply is damaged: audio was dropped, or its worker died, stalled or was not free in time."""
 
 
+class WorkerDied(SpeechLost):
+    pass
+
+
 class State(Enum):
     STARTING = "starting"
     WARM = "warm"
@@ -354,6 +358,8 @@ class SttStream:
         """What was heard so far belongs to a finished turn. The worker opens a fresh engine stream for what comes next."""
         self._buffer.clear()
         self._turn, self._sent, self._lost = self._turn + 1, False, None
+        if self._worker.state in (State.DEAD, State.STARTING):  # the next turn goes to a healthy worker, if there is one
+            self._worker, self.pending = self._pool._pick(), 0
 
     def _text(self, turn, text):
         for entry in self._waiting:
@@ -407,8 +413,12 @@ class SpeechPool:
         self._id += 1
         return self._id
 
+    def ready(self) -> dict[str, tuple[int, int]]:
+        """Workers able to work, and how many there should be, for each kind."""
+        return {k: (sum(w.state in (State.WARM, State.BUSY) for w in ws), len(ws)) for k, ws in (("stt", self._stt), ("tts", self._tts))}
+
     def healthy(self) -> bool:
-        return all(w.state in (State.WARM, State.BUSY) for w in [*self._stt, *self._tts])
+        return all(up == of for up, of in self.ready().values())
 
     async def _watchdog(self):
         while True:
@@ -418,8 +428,12 @@ class SpeechPool:
 
     # speech to text
     def listen(self, call_id: str) -> SttStream:
-        load = {w: sum(s._worker is w for s in self._streams.values()) for w in self._stt}
-        return SttStream(self, call_id, min(self._stt, key=load.get))
+        return SttStream(self, call_id, self._pick())
+
+    def _pick(self) -> _Worker:
+        """The least loaded worker that is up, or any if none is."""
+        up = [w for w in self._stt if w.state in (State.WARM, State.BUSY)] or self._stt
+        return min(up, key=lambda w: sum(s._worker is w for s in self._streams.values()))
 
     def _stt_message(self, worker, msg):
         if msg[0] == "text":
@@ -438,7 +452,23 @@ class SpeechPool:
 
     # text to speech
     async def speak(self, text: str, timing: dict | None = None) -> AsyncIterator[bytes]:
-        """24 kHz mono 16-bit PCM. Closing the iterator stops the work. timing receives wait_s, the time spent waiting for a worker."""
+        """24 kHz mono 16-bit PCM. Closing the iterator stops the work. timing receives wait_s, the time spent waiting for a worker.
+
+        If the worker dies before anything was heard, another one says it. After that, words would be repeated.
+        """
+        heard = False
+        try:
+            async for pcm in self._speak(text, timing):
+                heard = True
+                yield pcm
+            return
+        except WorkerDied:
+            if heard:
+                raise
+        async for pcm in self._speak(text, timing):
+            yield pcm
+
+    async def _speak(self, text: str, timing: dict | None) -> AsyncIterator[bytes]:
         t0 = time.monotonic()
         worker = await self._free_worker()
         if timing is not None:
@@ -493,7 +523,7 @@ class SpeechPool:
     def _tts_dead(self, worker):
         for r in self._replies.values():
             if r.worker is worker:
-                r.audio.put_nowait(SpeechLost(f"speech worker {worker.name} died"))
+                r.audio.put_nowait(WorkerDied(f"speech worker {worker.name} died"))
 
     async def close(self):
         self._watch.cancel()

@@ -8,6 +8,7 @@ import json
 import logging
 import re
 import secrets
+import shutil
 import sys
 import time
 from collections import deque
@@ -17,7 +18,7 @@ from dataclasses import replace
 import uvicorn
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from loguru import logger as pipecat_log
 from pipecat.transports.base_transport import TransportParams
 from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
@@ -28,7 +29,10 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from voice_agent.call import Call
 from voice_agent.config import ROOT, ConfigError, Settings, load_businesses, load_script
 from voice_agent.desk import Desk
+from voice_agent.limits import Admission, LlmGate, safe_calls
 from voice_agent.llm import FakeLlm
+from voice_agent.metrics import Metrics
+from voice_agent.metrics import page as metrics_html
 from voice_agent.numbers import SAY
 from voice_agent.record import Costs, Recorder
 from voice_agent.speech.pool import SpeechConfig, SpeechPool
@@ -114,6 +118,9 @@ async def _render(pool, script, business) -> dict[str, bytes]:
     return {name: b"".join([pcm async for pcm in pool.speak(text)]) for name, text in texts.items()}
 
 
+MAX_VARIABLE = {"web": 0.10, "whatsapp": 0.10, "phone": 0.50}  # rupees a minute, SPEC 6
+
+
 def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAPI:
     businesses = load_businesses()
     scripts = {b.id: load_script(b, settings) for b in businesses.values()}
@@ -122,8 +129,25 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
     costs = Costs(ROOT / "cost/prices.toml", settings.llm_model)
     speech = speech or SpeechConfig() if settings.speech == "fake" else SpeechConfig.from_capacity(ROOT / "bench/results/capacity.json")
     tokens = Tokens(settings.session_secret, settings.token_seconds, settings.tokens_per_minute)
+    safe, why = (settings.safe_calls or 100, "") if settings.speech == "fake" else safe_calls(ROOT / "bench/results/capacity.json")
+    admission = Admission(settings.safe_calls or safe)
+    limits = [int(n) for n in settings.llm_limits.split(",")] if settings.llm == "groq" else []
+    gate, metrics = LlmGate(*limits), Metrics(MAX_VARIABLE)
     calls: dict[str, tuple[Call, asyncio.Task]] = {}
     state = {"draining": False}
+
+    async def watch(app):
+        while True:
+            up = app.state.pool.ready()
+            for kind in up.values():
+                if kind[0] < kind[1]:
+                    admission.workers(*min(up.values(), key=lambda k: k[0] / k[1]))
+                    break
+            else:
+                admission.workers(1, 1)
+            free = shutil.disk_usage(ROOT).free / 1e9
+            metrics.watch(admission, gate, (sum(k[0] for k in up.values()), sum(k[1] for k in up.values())), free, app.state.recorder.dropped)
+            await asyncio.sleep(1)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -132,17 +156,22 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
             fake = await asyncio.to_thread(FakeLlm)
             cfg = replace(settings, llm_url=fake.url)
         pool = await SpeechPool.start(speech)
-        recorder = Recorder(settings.records)
+        recorder = Recorder(settings.records, metrics.turn)
         for s in stores.values():
             await asyncio.to_thread(s.setup)
         audio = {b: await _render(pool, s, businesses[b]) for b, s in scripts.items()}
-        for name, value in {"pool": pool, "recorder": recorder, "audio": audio, "cfg": cfg, "fake": fake, "calls": calls}.items():
+        for name, value in {"pool": pool, "recorder": recorder, "audio": audio, "cfg": cfg, "fake": fake, "calls": calls,
+                            "admission": admission, "gate": gate, "metrics": metrics}.items():
             setattr(app.state, name, value)
+        if why:
+            metrics.alerts.once("capacity unknown", f"{why}; only {admission.limit} call at a time is admitted")
+        watching = asyncio.create_task(watch(app), name="metrics-watch")
         logger.warning("ready on http://%s:%d", settings.host, settings.port)
         try:
             yield
         finally:
             state["draining"] = True
+            watching.cancel()
             if calls:
                 logger.warning("waiting up to %d s for %d active calls", settings.drain_s, len(calls))
                 await asyncio.wait([t for _, t in calls.values()], timeout=settings.drain_s)
@@ -171,7 +200,27 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
     @app.get("/health")
     async def health():
         ok = app.state.pool.healthy() and not state["draining"]
-        return JSONResponse({"ready": ok, "active_calls": len(calls), "records_dropped": app.state.recorder.dropped}, 200 if ok else 503)
+        return JSONResponse({"alive": True, "ready": ok, "full": admission.calls >= admission.limit, "active_calls": len(calls),
+                             "records_dropped": app.state.recorder.dropped}, 200 if ok else 503)
+
+    @app.get("/metrics")
+    async def metrics_page(request: Request):
+        given = request.headers.get("authorization", "").removeprefix("Bearer ")
+        by_key = settings.operator_key and hmac.compare_digest(given.encode(), settings.operator_key.encode())
+        here = settings.loopback and request.client and request.client.host in ("127.0.0.1", "::1")
+        if not by_key and not here:
+            raise HTTPException(403, "metrics are only for the operator")
+        waiting = app.state.recorder._queue.qsize()
+        return HTMLResponse(metrics_html({
+            "Now": {"active calls": admission.calls, "limit": admission.limit, "safe calls measured": admission.safe, "busy calls": admission.busy,
+                    "refused since start": admission.refused, "LLM breaker": gate.state, "LLM breaker opened": gate.trips,
+                    "turns answered without the LLM because of limits or failure": gate.turned_away,
+                    "speech workers": {k: f"{up} of {of}" for k, (up, of) in app.state.pool.ready().items()}, "records waiting": waiting,
+                    "records dropped": app.state.recorder.dropped, "disk free": f"{shutil.disk_usage(ROOT).free / 1e9:.1f} GB",
+                    "figures are": "SIMULATED: stand-in LLM" if settings.llm == "fake" else "from the real LLM"},
+            "Alerts now": metrics.alerts.active, "Time to the reply, last 15 minutes": metrics.latency(),
+            "LLM cost at paid prices, last 15 minutes": metrics.llm_cost(),
+            "Recent alerts": [{**r, "at": time.strftime("%d %b %H:%M:%S", time.localtime(r["at"]))} for r in reversed(metrics.alerts.recent)]}))
 
     @app.get("/api/businesses")
     async def list_businesses():
@@ -191,9 +240,24 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
     @app.post("/api/offer")
     async def offer(body: Offer):
         business_id, call_id = tokens.check(body.token)
-        if state["draining"] or not app.state.pool.healthy():
+        if state["draining"]:
             raise HTTPException(503, "not ready for calls")
         tokens.use(call_id)
+        place = admission.take(business_id)
+        if place and place.busy and not scripts[business_id].takes_keys:
+            place.release()
+            place = None
+        if not place:
+            metrics.alerts.once("call refused", f"{admission.calls} calls, {admission.busy} busy calls")
+            raise HTTPException(503, "all our lines are busy, please try again in a few minutes")
+        try:
+            return await connect(body, business_id, call_id, place)
+        except BaseException:
+            if call_id not in calls:
+                place.release()
+            raise
+
+    async def connect(body, business_id, call_id, place):
         audio = re.search(r"^m=audio [1-9].*?(?=^m=|\Z)", body.sdp, re.M | re.S)
         # The WebRTC library accepts anything. A call that cannot carry sound both ways could never play the opening.
         if not audio or re.search(r"^a=(?:sendonly|recvonly|inactive)", audio[0], re.M):
@@ -222,7 +286,7 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
         desk = script.has_desk and Desk(call_id, stores[b.id], approved[b.id], b.facts, script.lines, script.topics, script.statuses,
                                         b.hours, b.closed)
         call = Call(call_id, "web", b, script, app.state.audio[business_id], app.state.cfg, app.state.pool,
-                    app.state.recorder, costs, show=show, desk=desk or None)
+                    app.state.recorder, costs, show=show, desk=desk or None, gate=gate, busy=place.busy)
 
         async def run():
             try:
@@ -231,6 +295,7 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
                 logger.exception("call %s failed", call_id)
             finally:
                 calls.pop(call_id, None)
+                place.release()
                 await connection.disconnect()  # a call hung up before it began never reaches Pipecat's own clean-up
 
         call.connection = connection

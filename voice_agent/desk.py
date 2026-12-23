@@ -386,6 +386,22 @@ class Desk:
             return self._offer_person(said)
         return await self._status(given=True)
 
+    def llm_down(self, said) -> Act:
+        """The LLM cannot be asked. What code answers still works; this turn is not one of those."""
+        return self._offer_person(said)
+
+    async def save_keyed_callback(self, phone) -> bool:
+        """From the keypad alone, when nobody can be heard: the next free window, and no confirmation by voice."""
+        start, end, _ = windows(datetime.fromtimestamp(self._clock(), INDIA), self._hours, self._closed)[0]
+        key = f"{self._id}:callback:keys"
+        try:
+            return await self._tool("schedule_callback", {}, self._store.add_callback, key, phone, start.timestamp(), end.timestamp(), "entered on the keypad")
+        except Unavailable:
+            try:
+                return await self._tool("find_write", {}, self._store.callback, key)
+            except Unavailable:
+                return False
+
     async def _status(self, given=False) -> Act:
         """Order number and registered phone together prove who is calling (decision 52). Caller ID never does."""
         if self._order in self._verified and self._order:

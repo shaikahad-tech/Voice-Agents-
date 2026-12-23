@@ -47,6 +47,7 @@ from pipecat.workers.runner import WorkerRunner
 from voice_agent.config import NUMBER_LINES, Business, Script, Settings, fill
 from voice_agent.desk import DANGER, SAFE, Act, Desk, Do
 from voice_agent.guards import Shorten, asks_recording, offers_secret
+from voice_agent.limits import LlmGate
 from voice_agent.llm import make_llm
 from voice_agent.numbers import SAY, Capture, Format, Kind, Say, Step, find, groups, may_hold_number, wanted, without_numbers
 from voice_agent.record import Costs, Recorder, Turn
@@ -73,6 +74,7 @@ REFERENCE = "<reference>"
 KEYPAD_SHOWN_S = 1.2  # the page must confirm the keypad is on screen; the line that announces it waits for that
 KEYPAD_S = 60.0  # finding a bill and typing ten digits
 KEYPAD_TRIES = 3  # entries of the wrong length before giving up
+SPEECH_GONE_S = 6.0  # no worker of a kind for this long: stop trying to talk
 OPENING_S = 5.0  # an opening that has not started by now cannot be played
 
 
@@ -118,6 +120,15 @@ class Muted(BaseUserMuteStrategy):
 
     async def process_frame(self, frame: Frame) -> bool:
         return self._call.phase not in (Phase.LISTENING, Phase.REPLYING) or self._call.speaking
+
+
+class Deaf(FrameProcessor):
+    """A busy call plays lines and takes keys. What the caller says goes nowhere."""
+
+    async def process_frame(self, frame: Frame, direction: FrameDirection):
+        await super().process_frame(frame, direction)
+        if not isinstance(frame, InputAudioRawFrame):
+            await self.push_frame(frame, direction)
 
 
 class FillGaps(FrameProcessor):
@@ -195,6 +206,7 @@ class Mouth(FrameProcessor):
                     call.usage = d.value
         elif isinstance(frame, LLMFullResponseEndFrame):
             call.llm_done = True
+            call._llm_worked()
         elif isinstance(frame, BotStartedSpeakingFrame) and direction is FrameDirection.UPSTREAM:
             call.playback_started()
         elif isinstance(frame, BotStoppedSpeakingFrame) and direction is FrameDirection.UPSTREAM:
@@ -247,13 +259,15 @@ class ReplyText(FrameProcessor):
 
 class Call:
     def __init__(self, call_id: str, channel: str, business: Business, script: Script, audio: dict[str, bytes],
-                 settings: Settings, pool: SpeechPool, recorder: Recorder, costs: Costs, show=None, desk: Desk | None = None):
+                 settings: Settings, pool: SpeechPool, recorder: Recorder, costs: Costs, show=None, desk: Desk | None = None,
+                 gate: LlmGate | None = None, busy=False):
         """show(message) sends a small message to the caller's screen, and says whether it could. Without it there is no keypad."""
+        self._busy, self._keys_only, self._llm, self._asked_llm, self._speech_seen = busy, False, gate or LlmGate(), False, now()
         self.id, self.channel, self.business, self.script, self.audio = call_id, channel, business, script, audio
         self.settings, self._recorder, self._costs = settings, recorder, costs
         self.phase, self.speaking, self.caller_speaking = Phase.CONNECTING, False, False
         self.speech_ended_at = now()
-        self._stream = pool.listen(call_id)
+        self._stream = None if busy else pool.listen(call_id)
         self._pool = pool
         self._turns, self._empties, self._line, self._line_begun = 0, 0, "", False
         self._tasks: list[asyncio.Task] = []
@@ -266,7 +280,7 @@ class Call:
         if desk:
             desk._waiting = self._looking_up
         self._then = None  # what to do once the current line has been heard
-        self._stt = PoolSTT(self._stream, self._on_text)
+        self._stt = None if busy else PoolSTT(self._stream, self._on_text)
         self._begin()
 
     # --- what the current reply is made of
@@ -396,7 +410,11 @@ class Call:
         self.marks["turn"] = now()  # the reply's own time limit starts here
         if self.phase is not before:
             return False  # the call ended, or ran out of time, during a lookup
-        if act.do is Do.LLM:
+        if act.do is Do.LLM and not self._llm.allow():
+            self.errors.append("the LLM is unavailable")
+            act = self._desk.llm_down(heard)
+        elif act.do is Do.LLM:
+            self._asked_llm = True
             if act.passages:
                 self._context.add_message({"role": "user", "content": f"{REFERENCE}\n" + "\n".join(act.passages) + "\n</reference>"})
             self._answer(heard)
@@ -444,6 +462,16 @@ class Call:
         self._context.add_message({"role": "user", "content": self.heard})
         self.say(line)
         return False
+
+    def _llm_worked(self):
+        if self._asked_llm:
+            self._asked_llm = False
+            self._llm.worked(self.usage.total_tokens if self.usage else 0)
+
+    def _llm_failed(self, why):
+        if self._asked_llm:
+            self._asked_llm = False
+            self._llm.failed(why)
 
     def nothing_said(self):
         if self.phase is Phase.REPLYING and not self.errors:
@@ -537,14 +565,20 @@ class Call:
         if not self.keypad.shown:
             self.keypad.shown = True
             self._begin()
-            self.say(Say.KEYPAD.value)
+            self.say("callback_keys_screen" if self._keys_only else Say.KEYPAD.value)
         return True
 
     def keypad_digits(self, opening: str, digits: str) -> str:
         """'accepted', 'wrong' (try again) or 'closed'."""
-        if not self._capture or not self.keypad or self.keypad.id != opening or not self.keypad.shown:
+        if not (self._capture or self._keys_only) or not self.keypad or self.keypad.id != opening or not self.keypad.shown:
             return "closed"
-        if self._capture.keys(digits):
+        if self._keys_only and (phone := Format().clean(Kind.PHONE, digits)):
+            self._close_keypad()
+            self._begin()
+            self.phase, self._at_desk, self.marks["turn"] = Phase.REPLYING, True, now()
+            self._spawn(self._save_keys(phone))
+            return "accepted"
+        if self._capture and self._capture.keys(digits):
             self._begin()
             self._number_done()
             return "accepted"
@@ -555,6 +589,9 @@ class Call:
         return "closed"
 
     def _keypad_failed(self, why):
+        if self._keys_only:
+            self._end_keys("callback_keys_none" if self.keypad.shown else "callback_no_keys")
+            return
         self._begin()
         self.errors.append(f"keypad: {why}")
         self._capture.close()
@@ -565,7 +602,36 @@ class Call:
         self.errors.append(redact(str(error))[:200])
         logger.warning("call %s: %s", self.id, self.errors[-1])
         if self.phase is Phase.REPLYING:
+            if not self.errors[-1].startswith("speech lost"):
+                self._llm_failed(str(error))
             self.say("llm_failed")
+
+    # --- a callback request made with keys alone: when all lines are busy, or speech has failed
+    def _ask_for_keys(self):
+        self._keys_only, self._capture = True, None
+        self._close_keypad()
+        self.keypad = Keypad(secrets.token_hex(8), now())
+        self.phase = Phase.LISTENING
+        if not self._show or not self._show({"type": "keypad", "open": True, "id": self.keypad.id, "kind": "phone"}):
+            self._end_keys("callback_no_keys")
+
+    def _end_keys(self, line):
+        self._close_keypad()
+        self._begin()
+        self._at_desk, self._hang_up_after = False, True
+        self.say(line)
+
+    async def _save_keys(self, phone):
+        saved = self._desk is not None and await self._desk.save_keyed_callback(phone)
+        if self.phase is Phase.REPLYING:
+            self._end_keys("callback_keys_saved" if saved else "callback_keys_failed")
+
+    async def _speech_gone(self):
+        self.errors.append("no speech worker")
+        await self._gate.push_frame(InterruptionFrame())
+        self.speaking = False
+        self._capture = None
+        self.say("speech_failed", then=self._ask_for_keys)
 
     async def _watch(self):
         """Ends a reply that has gone quiet, and enforces the call's time limit."""
@@ -573,6 +639,13 @@ class Call:
         while self.phase is not Phase.ENDING:
             await asyncio.sleep(0.05)
             t = now()
+            if not self._busy and all(up for up, _ in self._pool.ready().values()):
+                self._speech_seen = t
+            elif (not self._busy and self.script.takes_keys and not self._keys_only and t - self._speech_seen > SPEECH_GONE_S
+                  and self.phase in (Phase.LISTENING, Phase.REPLYING)):
+                self._keys_only = True
+                await self._speech_gone()
+                continue
             waiting = self.phase is Phase.REPLYING and not self._at_desk or self.phase is Phase.LISTENING and (
                 self._finishing and not self._capture or self.keypad and not self.keypad.shown)
             if waiting and not self._filled and not self.play_until and not self.caller_speaking and t - self.speech_ended_at > FILLER_S:
@@ -593,6 +666,7 @@ class Call:
                 quiet = t > self.play_until + STALL_S if self.play_until else t > self.marks["turn"] + REPLY_S
                 if quiet and not (self.llm_done and self.speaking):
                     self.errors.append("reply timed out")
+                    self._llm_failed("timed out")
                     await self._gate.push_frame(InterruptionFrame())
                     self.speaking = False
                     self.say("llm_failed")
@@ -617,6 +691,8 @@ class Call:
         self._spawn(self._gate.push_frame(PlayLine(line=name, groups=digit_groups)))
 
     def line_audio(self, name, digit_groups) -> bytes:
+        if name == "opening" and self._busy:
+            return self.audio["busy"]
         if name != "number_check":
             return self._made[name][1] if name in self._made else self.audio[name]
         pause = b"\0\0" * int(OUT_RATE * GROUP_PAUSE_S)
@@ -624,7 +700,10 @@ class Call:
         return self.audio["number_check_before"] + pause + read + pause + self.audio["number_check_after"]
 
     def line_starting(self, name, digit_groups):
-        text = self.script.opening if name == "opening" else self._made[name][0] if name in self._made else self.script.lines[name]
+        if name == "opening":
+            text = self.script.lines["busy"] if self._busy else self.script.opening
+        else:
+            text = self._made[name][0] if name in self._made else self.script.lines[name]
         if digit_groups:
             text = text.replace("{digits}", ", ".join(" ".join(SAY[int(d)] for d in g) for g in digit_groups))
         self.said.append(text)
@@ -647,6 +726,8 @@ class Call:
         if self.phase is Phase.OPENING:
             self._record("opening")
             self.phase = Phase.LISTENING
+            if self._busy:
+                self._ask_for_keys()
         elif self.phase is Phase.LINE and self._line_begun:
             self._record("reply" if self._llm_started else "fixed_line")
             then, self._then = self._then, None
@@ -708,15 +789,24 @@ class Call:
             await self._worker.cancel()
 
     async def run(self, transport):
-        s = self.settings
         self._context = LLMContext()
+        self._gate, self._mouth = Gate(self), Mouth(self)
+        if self._busy:
+            self._worker = PipelineWorker(Pipeline([transport.input(), Deaf(), self._gate, self._mouth, transport.output()]),
+                                          idle_timeout_secs=None, enable_rtvi=False,
+                                          params=PipelineParams(audio_in_sample_rate=16000, audio_out_sample_rate=OUT_RATE))
+        else:
+            await self._talking_pipeline(transport)
+        await self._serve(transport)
+
+    async def _talking_pipeline(self, transport):
+        s = self.settings
         # Loading these takes tens of milliseconds, which other calls would hear.
         smart_turn, vad = await asyncio.to_thread(lambda: (LocalSmartTurnAnalyzerV3(params=SmartTurnParams(stop_secs=PAUSE_S)), SileroVADAnalyzer()))
         turns = UserTurnStrategies(start=[VADUserTurnStartStrategy(enable_interruptions=False)],
                                    stop=[TurnAnalyzerUserTurnStopStrategy(turn_analyzer=smart_turn)])
         pair = LLMContextAggregatorPair(self._context, user_params=LLMUserAggregatorParams(
             vad_analyzer=vad, user_turn_strategies=turns, user_mute_strategies=[Muted(self)]))
-        self._gate, self._mouth = Gate(self), Mouth(self)
         self._worker = PipelineWorker(
             Pipeline([
                 transport.input(), FillGaps(), self._stt, pair.user(), self._gate,
@@ -726,6 +816,9 @@ class Call:
             params=PipelineParams(audio_in_sample_rate=16000, audio_out_sample_rate=OUT_RATE, enable_metrics=True, enable_usage_metrics=True),
             enable_rtvi=False,  # it would let the browser put text into the conversation
             idle_timeout_secs=None)  # the time limit here ends quiet calls; Pipecat's would end every call on the runner
+
+    async def _serve(self, transport):
+        s = self.settings
 
         @transport.event_handler("on_client_connected")
         async def connected(_t, _c):
@@ -748,7 +841,10 @@ class Call:
             last, self.phase = self._ended_early or self.phase, Phase.ENDING
             watch.cancel()
             await asyncio.gather(watch, *self._tasks, return_exceptions=True)
-            await self._stream.close()
+            if self._stream:
+                await self._stream.close()
+            if self._asked_llm:
+                self._llm.abandoned()
             if last in (Phase.CONNECTING, Phase.OPENING):
                 self.errors.append("the opening was not heard to the end")
                 self._record("opening")
@@ -757,7 +853,7 @@ class Call:
                 self._record("reply" if self._llm_started else "fixed_line")
             self._begin()
             self.marks.clear()
-            if self._stream.dropped:
+            if self._stream and self._stream.dropped:
                 self.errors.append(f"{self._stream.dropped} bytes of caller audio dropped")
             self._recorder.add(Turn(self.id, self.business.id, self.channel, self._turns, "call_end", ms={"length": round((now() - began) * 1000)},
                                     simulated=s.llm == "fake", errors=list(self.errors)))

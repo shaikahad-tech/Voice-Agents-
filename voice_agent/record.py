@@ -53,12 +53,14 @@ class Costs:
 
 
 class Recorder:
-    def __init__(self, path: Path):
-        self.path, self.dropped = path, 0
+    def __init__(self, path: Path, on_add=None):
+        self.path, self.dropped, self._on_add = path, 0, on_add
         self._queue: asyncio.Queue = asyncio.Queue(MAX_WAITING)
         self._task = asyncio.create_task(self._write(), name="recorder")
 
     def add(self, turn: Turn):
+        if self._on_add:
+            self._on_add(turn)
         try:
             self._queue.put_nowait(turn)
         except asyncio.QueueFull:

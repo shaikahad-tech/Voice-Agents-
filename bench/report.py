@@ -122,6 +122,12 @@ def spread(v):
     return f"{ms(float(np.median(v)))} ({ms(min(v))}-{ms(max(v))})"
 
 
+def host_now():
+    from voice_agent.limits import host
+
+    return host()
+
+
 def capacity_json(out, linux):
     chosen = (rows(out, "chosen") or [None])[-1]
     sides = {}
@@ -139,7 +145,8 @@ def capacity_json(out, linux):
         "stt_processes_threads": chosen and chosen["stt_layout"], "tts_processes_threads": chosen and chosen["tts_layout"],
         "safe_calls": min(s["safe_calls"] for s in sides.values()) if sides else None,
         "macos": sides.get("macos"), "linux": sides.get("linux", "NOT RUN"),
-        "hardware": "Apple M5 laptop, 10 cores, 16 GB (stand-in for the server)", "label": "SIMULATED", "excluded": ["vad", "smart_turn"]}
+        "hardware": "Apple M5 laptop, 10 cores, 16 GB (stand-in for the server)", "label": "SIMULATED",
+        "host": host_now(), "excluded": ["vad", "smart_turn"]}
     (ROOT / "bench/results/capacity.json").write_text(json.dumps(data, indent=2) + "\n")
     return data
 
