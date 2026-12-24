@@ -5,7 +5,7 @@ import numpy as np
 
 from voice_agent.server import _spoken
 from voice_agent.speech.pool import OUT_RATE
-from voice_agent.speech.sound import GAP_S, Level, best_take, close_gaps, level, likeness, sentences
+from voice_agent.speech.sound import GAP_S, Level, best_take, close_gaps, digits_heard, level, likeness, sentences
 
 
 def test_fixed_lines_are_made_once_and_never_go_stale(tmp_path):
@@ -93,3 +93,10 @@ def test_the_clearest_take_is_kept():
     assert asyncio.run(best_take(pool, "Shall I raise a ticket?")) == takes["b"]
     assert next(order, None) is None  # none was clear enough to stop early
     assert likeness("It costs 1,500 rupees", "It costs one thousand five hundred rupees") == 1
+
+
+def test_a_group_run_together_as_a_compound_number_is_not_taken_for_the_digits():
+    """The ear-check exists for exactly this: a group read as "ninety eight four" is not nine eight four."""
+    assert digits_heard("nine eight four") == "984"
+    assert digits_heard("ninety eight four") == "84"  # it would have passed as 984 before the words were anchored
+    assert digits_heard("someone said nineteen") == ""  # "one" inside a word is no digit

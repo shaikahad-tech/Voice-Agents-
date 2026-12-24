@@ -7,7 +7,6 @@ A second ear (Whisper, on a GPU where there is one) only measures: it is not par
 import argparse
 import json
 import os
-import re
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -15,18 +14,11 @@ from pathlib import Path
 import numpy as np
 
 from voice_agent.numbers import SAY, Kind, groups
+from voice_agent.speech.sound import digits_heard as digits_of
 
 RATE = 24000
 PAUSE_S = 0.25
-WORD = re.compile(rf"\d|{'|'.join(SAY)}", re.I)
 _engines: dict = {}
-
-
-def digits_of(text: str) -> str:
-    out = []
-    for w in WORD.findall(text.lower()):
-        out.append(w if w.isdigit() else str(SAY.index(w)))
-    return "".join(out)
 
 
 def _voice():

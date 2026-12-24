@@ -1,0 +1,210 @@
+{"text": "what papers do we need for admission, tell me step by step", "intent": "admission_papers"}
+{"text": "we have a planned admission next week, what should we prepare", "intent": "admission_papers"}
+{"text": "admission ke liye kaun kaun se papers chahiye", "intent": "admission_papers"}
+{"text": "guide me through the admission paperwork", "intent": "admission_papers"}
+{"text": "what is the full checklist for admitting the patient", "intent": "admission_papers"}
+{"text": "admission ku papers em teesukuravali", "intent": "admission_papers"}
+{"text": "my wife has a planned surgery, what documents do we carry", "intent": "admission_papers"}
+{"text": "tell me everything we have to bring for the admission", "intent": "admission_papers"}
+{"text": "admission ki tayari me kya kya lagega", "intent": "admission_papers"}
+{"text": "the doctor gave an admission note, what next and what papers", "intent": "admission_papers"}
+{"text": "please list the documents needed at the admission counter", "intent": "admission_papers"}
+{"text": "planned admission ka procedure aur papers bataiye", "intent": "admission_papers"}
+{"text": "what do we need if we want cashless at admission", "intent": "admission_papers"}
+{"text": "step by step what to do for getting admitted", "intent": "admission_papers"}
+{"text": "admission papers checklist please", "intent": "admission_papers"}
+{"text": "we are coming for admission tomorrow, guide us", "intent": "admission_papers"}
+{"text": "admission process papers tho cheppandi", "intent": "admission_papers"}
+{"text": "what all should be ready before we reach for admission", "intent": "admission_papers"}
+{"text": "which papers are must for an admission in your hospital", "intent": "admission_papers"}
+{"text": "explain the admission formalities from the start", "intent": "admission_papers"}
+{"text": "ok ok, what papers do we need for admission, tell me step by step", "intent": "admission_papers"}
+{"text": "sorry to disturb you, we have a planned admission next week, what should we prepare", "intent": "admission_papers"}
+{"text": "admission ke liye kaun kaun se papers chahiye just tell me that much", "intent": "admission_papers"}
+{"text": "my son told me to ask, guide me through the admission paperwork", "intent": "admission_papers"}
+{"text": "quickly tell me, what is the full checklist for admitting the patient, i am in a hurry", "intent": "admission_papers"}
+{"text": "arre admission ku papers em teesukuravali", "intent": "admission_papers"}
+{"text": "haan my wife has a planned surgery, what documents do we carry na", "intent": "admission_papers"}
+{"text": "tell me everything we have to bring for the admission and nothing else, thank you", "intent": "admission_papers"}
+{"text": "listen, admission ki tayari me kya kya lagega", "intent": "admission_papers"}
+{"text": "yes hello, the doctor gave an admission note, what next and what papers", "intent": "admission_papers"}
+{"text": "how do i get my bill explained step by step", "intent": "bill_question"}
+{"text": "guide me on asking about the bill", "intent": "bill_question"}
+{"text": "bill samjhne ke liye kya karna hoga", "intent": "bill_question"}
+{"text": "what should i carry when i come to ask about the bill", "intent": "bill_question"}
+{"text": "explain the process to question a bill item", "intent": "bill_question"}
+{"text": "bill gurinchi adagadam ela", "intent": "bill_question"}
+{"text": "step by step what to do at the billing counter", "intent": "bill_question"}
+{"text": "i want an item wise print, how do i get it", "intent": "bill_question"}
+{"text": "bill ke baare me poochne ka tareeka batao", "intent": "bill_question"}
+{"text": "who do i meet and what do i take to clarify the bill", "intent": "bill_question"}
+{"text": "tell me the steps to get the bill checked", "intent": "bill_question"}
+{"text": "bill question ku process cheppandi", "intent": "bill_question"}
+{"text": "walk me through getting the billing doubt cleared", "intent": "bill_question"}
+{"text": "what is the full procedure to review my hospital bill", "intent": "bill_question"}
+{"text": "bill clarification ke liye step by step bataiye", "intent": "bill_question"}
+{"text": "how do i meet the billing manager about my bill", "intent": "bill_question"}
+{"text": "guide me, i want to question two items in the bill", "intent": "bill_question"}
+{"text": "what do i need before going to the billing counter", "intent": "bill_question"}
+{"text": "explain how a bill doubt is sorted out at your hospital", "intent": "bill_question"}
+{"text": "bill lo doubt unte em cheyyali step by step", "intent": "bill_question"}
+{"text": "how do i get my bill explained step by step and nothing else, thank you", "intent": "bill_question"}
+{"text": "listen, guide me on asking about the bill", "intent": "bill_question"}
+{"text": "yes hello, bill samjhne ke liye kya karna hoga", "intent": "bill_question"}
+{"text": "what should i carry when i come to ask about the bill i am noting it down", "intent": "bill_question"}
+{"text": "my daughter asked me to find out, explain the process to question a bill item", "intent": "bill_question"}
+{"text": "i am calling from kukatpally, bill gurinchi adagadam ela", "intent": "bill_question"}
+{"text": "step by step what to do at the billing counter that is all i want to know", "intent": "bill_question"}
+{"text": "umm i want an item wise print, how do i get it", "intent": "bill_question"}
+{"text": "see, bill ke baare me poochne ka tareeka batao", "intent": "bill_question"}
+{"text": "who do i meet and what do i take to clarify the bill tell fast please, the battery is low", "intent": "bill_question"}
+{"text": "how do we start the cashless process", "intent": "cashless_desk"}
+{"text": "step by step what to do for cashless treatment", "intent": "cashless_desk"}
+{"text": "cashless kaise shuru karte hai", "intent": "cashless_desk"}
+{"text": "guide me through the insurance desk procedure", "intent": "cashless_desk"}
+{"text": "what is the process at the insurance desk", "intent": "cashless_desk"}
+{"text": "cashless ki ela modalu pettali", "intent": "cashless_desk"}
+{"text": "we want to use the insurance, what are the steps", "intent": "cashless_desk"}
+{"text": "cashless ke liye kya karna padega pehle", "intent": "cashless_desk"}
+{"text": "explain how the cashless request is sent", "intent": "cashless_desk"}
+{"text": "what does the insurance desk do with our papers", "intent": "cashless_desk"}
+{"text": "take me through the cashless formalities", "intent": "cashless_desk"}
+{"text": "insurance desk lo em jarugutundi", "intent": "cashless_desk"}
+{"text": "we have a policy, what is the step by step at your hospital", "intent": "cashless_desk"}
+{"text": "cashless process ka pura tareeka batao", "intent": "cashless_desk"}
+{"text": "how does the hospital raise the cashless request", "intent": "cashless_desk"}
+{"text": "what do we give the insurance desk and what happens then", "intent": "cashless_desk"}
+{"text": "first step for using mediclaim at your hospital", "intent": "cashless_desk"}
+{"text": "please explain the cashless procedure fully", "intent": "cashless_desk"}
+{"text": "insurance desk ki process cheppandi step by step", "intent": "cashless_desk"}
+{"text": "how is a cashless claim started at admission", "intent": "cashless_desk"}
+{"text": "umm how do we start the cashless process", "intent": "cashless_desk"}
+{"text": "see, step by step what to do for cashless treatment", "intent": "cashless_desk"}
+{"text": "cashless kaise shuru karte hai tell fast please, the battery is low", "intent": "cashless_desk"}
+{"text": "one doubt only, guide me through the insurance desk procedure", "intent": "cashless_desk"}
+{"text": "what is the process at the insurance desk can you repeat it slowly, i am old", "intent": "cashless_desk"}
+{"text": "sir, cashless ki ela modalu pettali", "intent": "cashless_desk"}
+{"text": "madam we want to use the insurance, what are the steps", "intent": "cashless_desk"}
+{"text": "hello, cashless ke liye kya karna padega pehle", "intent": "cashless_desk"}
+{"text": "explain how the cashless request is sent please tell me", "intent": "cashless_desk"}
+{"text": "one minute sir, what does the insurance desk do with our papers", "intent": "cashless_desk"}
+{"text": "i have come to the hospital, where do i go", "intent": "find_block"}
+{"text": "which block should i go to when i reach", "intent": "find_block"}
+{"text": "i am standing at the gate, now what", "intent": "find_block"}
+{"text": "main gate se andar aake kahan jana hai", "intent": "find_block"}
+{"text": "can you guide me inside the hospital, i am lost", "intent": "find_block"}
+{"text": "ekkadiki vellali hospital lo", "intent": "find_block"}
+{"text": "where is the help desk in your hospital", "intent": "find_block"}
+{"text": "i don't know which department, who will tell me when i come", "intent": "find_block"}
+{"text": "hospital me ghus ke kaunse taraf jaana hai", "intent": "find_block"}
+{"text": "first time coming, please tell me step by step where to go", "intent": "find_block"}
+{"text": "my mother is old, guide us from the gate", "intent": "find_block"}
+{"text": "where do i ask for directions inside", "intent": "find_block"}
+{"text": "i reached the hospital gate, which way for the opd", "intent": "find_block"}
+{"text": "hospital lo enduku ekkada adagali", "intent": "find_block"}
+{"text": "please tell me the way from the entrance to the clinics", "intent": "find_block"}
+{"text": "andar jaane ke baad kya karna hai", "intent": "find_block"}
+{"text": "we are at the entrance, what is the first thing to do", "intent": "find_block"}
+{"text": "can you tell me how to find the right block step by step", "intent": "find_block"}
+{"text": "i am confused inside the hospital, help me find the department", "intent": "find_block"}
+{"text": "guide me, i am at the main gate now", "intent": "find_block"}
+{"text": "hello, i have come to the hospital, where do i go", "intent": "find_block"}
+{"text": "which block should i go to when i reach please tell me", "intent": "find_block"}
+{"text": "one minute sir, i am standing at the gate, now what", "intent": "find_block"}
+{"text": "main gate se andar aake kahan jana hai, can you check and tell", "intent": "find_block"}
+{"text": "excuse me, can you guide me inside the hospital, i am lost", "intent": "find_block"}
+{"text": "we are coming tomorrow, ekkadiki vellali hospital lo", "intent": "find_block"}
+{"text": "i am on the way there now, where is the help desk in your hospital", "intent": "find_block"}
+{"text": "actually i don't know which department, who will tell me when i come", "intent": "find_block"}
+{"text": "hospital me ghus ke kaunse taraf jaana hai? sorry i could not hear properly", "intent": "find_block"}
+{"text": "ok ok, first time coming, please tell me step by step where to go", "intent": "find_block"}
+{"text": "how do i see my report on the website step by step", "intent": "online_report"}
+{"text": "guide me to open the report online", "intent": "online_report"}
+{"text": "online report kaise kholte hai batao", "intent": "online_report"}
+{"text": "what do i type on the website to see the report", "intent": "online_report"}
+{"text": "explain how to check the report on the internet", "intent": "online_report"}
+{"text": "online report ela open cheyyali", "intent": "online_report"}
+{"text": "my son is in the us, how can he open the report online", "intent": "online_report"}
+{"text": "step by step for downloading the lab report", "intent": "online_report"}
+{"text": "website pe report kaise dekhe, pura batao", "intent": "online_report"}
+{"text": "i opened the website but i don't know what to do next", "intent": "online_report"}
+{"text": "tell me the steps to view the report on your site", "intent": "online_report"}
+{"text": "report online chuseyyadam ela, step by step", "intent": "online_report"}
+{"text": "which boxes do i fill on the report page", "intent": "online_report"}
+{"text": "walk me through the online report page", "intent": "online_report"}
+{"text": "online report nikalne ka tareeka bataiye", "intent": "online_report"}
+{"text": "how to use the hospital website for reports", "intent": "online_report"}
+{"text": "if the report does not open online what do i do", "intent": "online_report"}
+{"text": "guide me through checking the result on the website", "intent": "online_report"}
+{"text": "explain the online report process for an old man like me", "intent": "online_report"}
+{"text": "what numbers to enter to view the report online", "intent": "online_report"}
+{"text": "actually how do i see my report on the website step by step", "intent": "online_report"}
+{"text": "guide me to open the report online? sorry i could not hear properly", "intent": "online_report"}
+{"text": "ok ok, online report kaise kholte hai batao", "intent": "online_report"}
+{"text": "sorry to disturb you, what do i type on the website to see the report", "intent": "online_report"}
+{"text": "explain how to check the report on the internet just tell me that much", "intent": "online_report"}
+{"text": "my son told me to ask, online report ela open cheyyali", "intent": "online_report"}
+{"text": "quickly tell me, my son is in the us, how can he open the report online, i am in a hurry", "intent": "online_report"}
+{"text": "arre step by step for downloading the lab report", "intent": "online_report"}
+{"text": "haan website pe report kaise dekhe, pura batao na", "intent": "online_report"}
+{"text": "i opened the website but i don't know what to do next and nothing else, thank you", "intent": "online_report"}
+{"text": "how do i apply for a copy of the case sheet step by step", "intent": "records_copy"}
+{"text": "what is the procedure to get my old records", "intent": "records_copy"}
+{"text": "case sheet copy ka pura process batao", "intent": "records_copy"}
+{"text": "guide me through getting the medical records copy", "intent": "records_copy"}
+{"text": "what form do i fill for the case sheet", "intent": "records_copy"}
+{"text": "records copy ki process cheppandi", "intent": "records_copy"}
+{"text": "step by step how to get the hospital file copy", "intent": "records_copy"}
+{"text": "records ki copy ke liye kya karna hoga shuru se", "intent": "records_copy"}
+{"text": "tell me the full procedure at the medical records office", "intent": "records_copy"}
+{"text": "i need the case sheet for insurance, explain the steps", "intent": "records_copy"}
+{"text": "what do i do first to get a duplicate file", "intent": "records_copy"}
+{"text": "case sheet copy ela apply cheyyali", "intent": "records_copy"}
+{"text": "the whole process for taking a records copy please", "intent": "records_copy"}
+{"text": "purani file nikalwane ka tareeka bataiye", "intent": "records_copy"}
+{"text": "walk me through the records request", "intent": "records_copy"}
+{"text": "how many steps to get the old case sheet", "intent": "records_copy"}
+{"text": "explain how to collect the case sheet copy", "intent": "records_copy"}
+{"text": "procedure for medical records copy from start to finish", "intent": "records_copy"}
+{"text": "what to do at the records office, step by step", "intent": "records_copy"}
+{"text": "guide me, i want my father's old case sheet", "intent": "records_copy"}
+{"text": "arre how do i apply for a copy of the case sheet step by step", "intent": "records_copy"}
+{"text": "haan what is the procedure to get my old records na", "intent": "records_copy"}
+{"text": "case sheet copy ka pura process batao and nothing else, thank you", "intent": "records_copy"}
+{"text": "listen, guide me through getting the medical records copy", "intent": "records_copy"}
+{"text": "yes hello, what form do i fill for the case sheet", "intent": "records_copy"}
+{"text": "records copy ki process cheppandi i am noting it down", "intent": "records_copy"}
+{"text": "my daughter asked me to find out, step by step how to get the hospital file copy", "intent": "records_copy"}
+{"text": "i am calling from kukatpally, records ki copy ke liye kya karna hoga shuru se", "intent": "records_copy"}
+{"text": "tell me the full procedure at the medical records office that is all i want to know", "intent": "records_copy"}
+{"text": "umm i need the case sheet for insurance, explain the steps", "intent": "records_copy"}
+{"text": "this is our first visit, what do we do", "intent": "register_new"}
+{"text": "how do i register as a new patient step by step", "intent": "register_new"}
+{"text": "naya card kaise banwaye, pura process batao", "intent": "register_new"}
+{"text": "what is the procedure to make a hospital card", "intent": "register_new"}
+{"text": "we have never come before, tell us what to do first", "intent": "register_new"}
+{"text": "kottaga vastunnam, em cheyyali", "intent": "register_new"}
+{"text": "how is the new patient file opened", "intent": "register_new"}
+{"text": "pehli baar aa rahe hai, kya karna hoga", "intent": "register_new"}
+{"text": "tell me the steps to get the hospital number", "intent": "register_new"}
+{"text": "my father is coming first time, guide me through registration", "intent": "register_new"}
+{"text": "what is the first step at the counter for a new patient", "intent": "register_new"}
+{"text": "step by step registration process please", "intent": "register_new"}
+{"text": "new patient ga register ela avvali", "intent": "register_new"}
+{"text": "we want to make the card tomorrow, what is the procedure", "intent": "register_new"}
+{"text": "registration kaise hoti hai shuru se bataiye", "intent": "register_new"}
+{"text": "walk me through making the hospital card", "intent": "register_new"}
+{"text": "what details do they ask when making a new card", "intent": "register_new"}
+{"text": "guide me on opening a new file at your hospital", "intent": "register_new"}
+{"text": "first visit procedure, please explain fully", "intent": "register_new"}
+{"text": "how to become a registered patient there", "intent": "register_new"}
+{"text": "i am calling from kukatpally, this is our first visit, what do we do", "intent": "register_new"}
+{"text": "how do i register as a new patient step by step that is all i want to know", "intent": "register_new"}
+{"text": "umm naya card kaise banwaye, pura process batao", "intent": "register_new"}
+{"text": "see, what is the procedure to make a hospital card", "intent": "register_new"}
+{"text": "we have never come before, tell us what to do first tell fast please, the battery is low", "intent": "register_new"}
+{"text": "one doubt only, kottaga vastunnam, em cheyyali", "intent": "register_new"}
+{"text": "how is the new patient file opened can you repeat it slowly, i am old", "intent": "register_new"}
+{"text": "sir, pehli baar aa rahe hai, kya karna hoga", "intent": "register_new"}
+{"text": "madam tell me the steps to get the hospital number", "intent": "register_new"}
+{"text": "hello, my father is coming first time, guide me through registration", "intent": "register_new"}

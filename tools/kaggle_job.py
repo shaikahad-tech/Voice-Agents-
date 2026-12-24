@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from pathlib import Path
 
 from voice_agent.config import ROOT
@@ -49,8 +50,10 @@ print("commit under test", (W / "COMMIT").read_text().strip(), flush=True)
 sh(sys.executable, "-m", "pip", "install", "-q", "uv")
 sh("uv", "venv", "--python", "3.12", W / "venv")
 P = W / "venv/bin/python"
-sh("uv", "pip", "install", "-q", "--python", P, "pocket-tts==4.0.1", "sherpa-onnx", "onnxruntime", "numpy", "scipy",
-   "soundfile", "soxr", "torch", "--torch-backend=cpu")
+# The versions the Mac runs, so the voice here is the voice callers hear; tokenizers below 0.23 has no get_vocab_size for pocket-tts.
+sh("uv", "pip", "install", "-q", "--python", P, "pocket-tts==4.0.1", "tokenizers==0.23.3", "torch==2.16.0", "numpy==2.5.5",
+   "sherpa-onnx", "onnxruntime", "scipy", "soundfile", "soxr", "--torch-backend=cpu")
+sh("uv", "pip", "freeze", "--python", P)
 name = "sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25"
 arc = W / "m.tar.bz2"
 urllib.request.urlretrieve(f"https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/{name}.tar.bz2", arc)
@@ -97,6 +100,18 @@ def bundle(work: Path) -> Path:
     return out
 
 
+def wait_for_dataset(minutes=20):
+    """A kernel started before its data is ready finds nothing, so wait for Kaggle to finish with the upload."""
+    for _ in range(minutes * 4):
+        said = subprocess.run([KAGGLE, "datasets", "status", f"{USER}/{DATASET}"], capture_output=True, text=True).stdout.lower()
+        if "ready" in said:
+            return
+        if "error" in said:
+            raise SystemExit(f"the upload failed: {said.strip()}")
+        time.sleep(15)
+    raise SystemExit("the upload is still not ready after 20 minutes")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("name", help="the kernel's name, which must be new each run")
@@ -124,6 +139,7 @@ def main():
         first = "ready" not in seen.stdout.lower()
         up = [KAGGLE, "datasets", "create" if first else "version", "-p", data] + ([] if first else ["-m", a.name])
         subprocess.run(up + (["-r", "skip"] if first else []), check=True)
+        wait_for_dataset()
         subprocess.run([KAGGLE, "kernels", "push", "-p", kernel], check=True)
     print(f"watch it with: {KAGGLE} kernels status {USER}/{a.name}")
     print(f"read it with:  {KAGGLE} kernels output {USER}/{a.name} -p <folder>")

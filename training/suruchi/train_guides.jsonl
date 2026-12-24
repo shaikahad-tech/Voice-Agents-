@@ -1,0 +1,222 @@
+{"text": "I cannot find your jayanagar branch", "intent": "find_jayanagar"}
+{"text": "I am lost near jayanagar where is your restaurant", "intent": "find_jayanagar"}
+{"text": "how do I reach the bengaluru branch", "intent": "find_jayanagar"}
+{"text": "I am standing in jayanagar but I cannot see your board", "intent": "find_jayanagar"}
+{"text": "which way is your pipal street shop", "intent": "find_jayanagar"}
+{"text": "guide me to the bangalore restaurant", "intent": "find_jayanagar"}
+{"text": "I am outside but I cannot find your entrance in jayanagar", "intent": "find_jayanagar"}
+{"text": "jayanagar mein hu par aapka hotel nahi mil raha", "intent": "find_jayanagar"}
+{"text": "the auto dropped me in fourth block where do I walk now", "intent": "find_jayanagar"}
+{"text": "unga jayanagar kadai kandupidikka mudiyala", "intent": "find_jayanagar"}
+{"text": "I am near the bank in jayanagar which side is your door", "intent": "find_jayanagar"}
+{"text": "uh please tell me the way to your bengaluru place I am walking", "intent": "find_jayanagar"}
+{"text": "naaku mee jayanagar branch dorakatledu", "intent": "find_jayanagar"}
+{"text": "my map shows jayanagar but I cannot spot your restaurant", "intent": "find_jayanagar"}
+{"text": "I have been going round and round in jayanagar help me find you", "intent": "find_jayanagar"}
+{"text": "pipal street kahan hai mujhe samajh nahi aa raha", "intent": "find_jayanagar"}
+{"text": "can you direct me to your bangalore branch I am close by", "intent": "find_jayanagar"}
+{"text": "my mother is outside in jayanagar and cannot find your shop", "intent": "find_jayanagar"}
+{"text": "I see a park here but no green board where are you", "intent": "find_jayanagar"}
+{"text": "tell me step by step how to reach the jayanagar outlet", "intent": "find_jayanagar"}
+{"text": "I am in fourth block jayanagar guide me please", "intent": "find_jayanagar"}
+{"text": "aapka board dikh nahi raha jayanagar mein kahan hai", "intent": "find_jayanagar"}
+{"text": "I took a wrong turn in jayanagar how do I come to you", "intent": "find_jayanagar"}
+{"text": "bangalore branch ku eppadi varuvathu naan ippo road la irukken", "intent": "find_jayanagar"}
+{"text": "I parked in jayanagar now which direction is your restaurant", "intent": "find_jayanagar"}
+{"text": "the fruit shop is here but I cannot see your door", "intent": "find_jayanagar"}
+{"text": "please help me I am lost looking for your bengaluru place", "intent": "find_jayanagar"}
+{"text": "jayanagar branch ki dari cheppandi naa ikkada unnanu", "intent": "find_jayanagar"}
+{"text": "I am walking on pipal street but where exactly is your entrance", "intent": "find_jayanagar"}
+{"text": "sir mujhe jayanagar wala restaurant dhundhne mein madad chahiye", "intent": "find_jayanagar"}
+{"text": "I cannot find your kondapur branch", "intent": "find_kondapur"}
+{"text": "where exactly is the hyderabad restaurant", "intent": "find_kondapur"}
+{"text": "I am in kondapur but I cannot find you", "intent": "find_kondapur"}
+{"text": "how do I reach your mango grove road place", "intent": "find_kondapur"}
+{"text": "guide me to the hyderabad outlet", "intent": "find_kondapur"}
+{"text": "I am near kondapur and cannot see your shop", "intent": "find_kondapur"}
+{"text": "kondapur mein hu aapka restaurant nahi mil raha", "intent": "find_kondapur"}
+{"text": "the cab dropped me in kondapur which way do I walk", "intent": "find_kondapur"}
+{"text": "kondapur la unga kadai enga irukku kandupidikka mudiyala", "intent": "find_kondapur"}
+{"text": "I see a book shop here is your place above it", "intent": "find_kondapur"}
+{"text": "uh please guide me to your hyderabad branch I am on the road", "intent": "find_kondapur"}
+{"text": "naaku kondapur branch dorakadam ledu dari cheppandi", "intent": "find_kondapur"}
+{"text": "my map is confusing me where is mango grove road", "intent": "find_kondapur"}
+{"text": "I am standing at a bus stop in kondapur where is your board", "intent": "find_kondapur"}
+{"text": "mango grove road kahan hai batao please", "intent": "find_kondapur"}
+{"text": "can you direct me to the kondapur restaurant step by step", "intent": "find_kondapur"}
+{"text": "my son is outside in kondapur and cannot find your place", "intent": "find_kondapur"}
+{"text": "I am going round in kondapur help me reach you", "intent": "find_kondapur"}
+{"text": "where are the stairs to your hyderabad restaurant", "intent": "find_kondapur"}
+{"text": "hyderabad branch tak kaise pahuchu main yahin khada hu", "intent": "find_kondapur"}
+{"text": "I reached kondapur which landmark should I look for", "intent": "find_kondapur"}
+{"text": "aapka green board kondapur mein kahan dikhega", "intent": "find_kondapur"}
+{"text": "I took the wrong lane in kondapur guide me back", "intent": "find_kondapur"}
+{"text": "hyderabad kadaiku eppadi varuvathu sollunga", "intent": "find_kondapur"}
+{"text": "I parked near kondapur now where do I walk to your shop", "intent": "find_kondapur"}
+{"text": "please help I am lost searching for your hyderabad branch", "intent": "find_kondapur"}
+{"text": "kondapur branch ki dari cheppagalara naaku", "intent": "find_kondapur"}
+{"text": "I am on mango grove road but cannot see your entrance", "intent": "find_kondapur"}
+{"text": "sir kondapur wala restaurant kaise milega mujhe", "intent": "find_kondapur"}
+{"text": "I am near the bus stop in kondapur which floor are you on", "intent": "find_kondapur"}
+{"text": "how do I order on your website", "intent": "website_order"}
+{"text": "I am not able to place an order online", "intent": "website_order"}
+{"text": "can you tell me how to use your website", "intent": "website_order"}
+{"text": "where do I choose the branch on your site", "intent": "website_order"}
+{"text": "how do I put items in the basket online", "intent": "website_order"}
+{"text": "I want to order online but I am stuck", "intent": "website_order"}
+{"text": "the website is confusing how do I order", "intent": "website_order"}
+{"text": "website pe order kaise karu samajh nahi aa raha", "intent": "website_order"}
+{"text": "I opened your site but do not know what to click", "intent": "website_order"}
+{"text": "website la order panna theriyala help pannunga", "intent": "website_order"}
+{"text": "uh walk me through ordering on your page", "intent": "website_order"}
+{"text": "mee website lo order ela cheyyali", "intent": "website_order"}
+{"text": "my mother wants to order online can you guide her", "intent": "website_order"}
+{"text": "where is the branch selection on the website", "intent": "website_order"}
+{"text": "online order karne ka tarika bata do step by step", "intent": "website_order"}
+{"text": "I added dishes but I do not see the total", "intent": "website_order"}
+{"text": "how do I choose delivery or takeaway on the site", "intent": "website_order"}
+{"text": "I am new to online ordering please help me do it", "intent": "website_order"}
+{"text": "the basket is empty how do I add food", "intent": "website_order"}
+{"text": "website kholi hai ab aage kya karu", "intent": "website_order"}
+{"text": "can you stay on the line and help me order online", "intent": "website_order"}
+{"text": "site lo branch ekkada select cheyyali", "intent": "website_order"}
+{"text": "I am stuck at the payment page on your website", "intent": "website_order"}
+{"text": "how to place an order through your site tell me slowly", "intent": "website_order"}
+{"text": "online order la delivery option enga irukku", "intent": "website_order"}
+{"text": "my father cannot use the website can you guide step by step", "intent": "website_order"}
+{"text": "I do not understand your website please explain how to order", "intent": "website_order"}
+{"text": "basket mein item kaise daalu website par", "intent": "website_order"}
+{"text": "guide me to order food from your online page", "intent": "website_order"}
+{"text": "sir website se order karna sikha dijiye", "intent": "website_order"}
+{"text": "where do I find my order number", "intent": "find_order_number"}
+{"text": "I do not know my order number", "intent": "find_order_number"}
+{"text": "how do I get the six digit number for my order", "intent": "find_order_number"}
+{"text": "which number should I tell you for my order", "intent": "find_order_number"}
+{"text": "I cannot find the order id", "intent": "find_order_number"}
+{"text": "where is the order number written", "intent": "find_order_number"}
+{"text": "order number kahan milega mujhe", "intent": "find_order_number"}
+{"text": "you are asking for a number but I do not know where it is", "intent": "find_order_number"}
+{"text": "order number enga irukkum sollunga", "intent": "find_order_number"}
+{"text": "uh what number do you need and where do I see it", "intent": "find_order_number"}
+{"text": "order number ekkada untundi naaku teliyadu", "intent": "find_order_number"}
+{"text": "I got a message from you but I cannot find the number in it", "intent": "find_order_number"}
+{"text": "help me find the six digits for my order", "intent": "find_order_number"}
+{"text": "mere paas order id nahi hai kaise dhundu", "intent": "find_order_number"}
+{"text": "my wife ordered where will the order number be", "intent": "find_order_number"}
+{"text": "is the order number on the bill or in the message", "intent": "find_order_number"}
+{"text": "I do not know which number is the order number", "intent": "find_order_number"}
+{"text": "please tell me where to look for my order number", "intent": "find_order_number"}
+{"text": "order id dhundhne mein madad karo", "intent": "find_order_number"}
+{"text": "how do I find the reference number of my order", "intent": "find_order_number"}
+{"text": "six digit number enga paakanum", "intent": "find_order_number"}
+{"text": "I am old I cannot find the number you want help me", "intent": "find_order_number"}
+{"text": "where exactly in the sms is the order number", "intent": "find_order_number"}
+{"text": "naa order number ela kanukkovali", "intent": "find_order_number"}
+{"text": "guide me to find my order number on my phone", "intent": "find_order_number"}
+{"text": "message mein order number kahan likha hota hai", "intent": "find_order_number"}
+{"text": "I lost the message where else can I see the order number", "intent": "find_order_number"}
+{"text": "my son ordered and I need the order number how to get it", "intent": "find_order_number"}
+{"text": "sir order number kaise pata karu batao", "intent": "find_order_number"}
+{"text": "tell me step by step how to find my order id", "intent": "find_order_number"}
+{"text": "I cannot understand my bill", "intent": "read_bill"}
+{"text": "what is written on this bill", "intent": "read_bill"}
+{"text": "where is the bill number on the paper", "intent": "read_bill"}
+{"text": "help me read the bill you gave", "intent": "read_bill"}
+{"text": "which line on the bill is the total", "intent": "read_bill"}
+{"text": "I want to find the gst on my bill", "intent": "read_bill"}
+{"text": "the bill is confusing can you explain it", "intent": "read_bill"}
+{"text": "bill samajh nahi aa raha mujhe", "intent": "read_bill"}
+{"text": "I have the bill in my hand but cannot make out the lines", "intent": "read_bill"}
+{"text": "bill la enna ezhuthi irukku solunga", "intent": "read_bill"}
+{"text": "uh please help me understand this bill paper", "intent": "read_bill"}
+{"text": "bill lo em rasi undo artham kaaledu", "intent": "read_bill"}
+{"text": "my eyes are weak can you tell me where the total is", "intent": "read_bill"}
+{"text": "which part of the bill shows the dishes", "intent": "read_bill"}
+{"text": "bill number kahan likha hota hai batao", "intent": "read_bill"}
+{"text": "I want to check my bill with you line by line", "intent": "read_bill"}
+{"text": "where is the date written on your bill", "intent": "read_bill"}
+{"text": "my father cannot read the bill can you guide him", "intent": "read_bill"}
+{"text": "explain the bill to me I am holding it", "intent": "read_bill"}
+{"text": "bill ki lines samajh mein nahi aa rahi", "intent": "read_bill"}
+{"text": "where do I see the tax amount on the paper bill", "intent": "read_bill"}
+{"text": "bill lo total ekkada untundi", "intent": "read_bill"}
+{"text": "help me go through this bill step by step", "intent": "read_bill"}
+{"text": "the printed bill has many numbers which is which", "intent": "read_bill"}
+{"text": "bill padichu solla mudiyuma enakku", "intent": "read_bill"}
+{"text": "I need to know which line is the gst please guide", "intent": "read_bill"}
+{"text": "can you walk me through reading your bill", "intent": "read_bill"}
+{"text": "sir bill kaise padhu samjha dijiye", "intent": "read_bill"}
+{"text": "where is the branch name printed on the bill", "intent": "read_bill"}
+{"text": "I am looking at the bill tell me what each part means", "intent": "read_bill"}
+{"text": "money was taken twice for my order", "intent": "double_charge"}
+{"text": "I was charged two times", "intent": "double_charge"}
+{"text": "the amount got deducted twice", "intent": "double_charge"}
+{"text": "there are two payments to you from my account", "intent": "double_charge"}
+{"text": "I paid once but two amounts went", "intent": "double_charge"}
+{"text": "double payment has happened for my bill", "intent": "double_charge"}
+{"text": "my bank shows your name twice", "intent": "double_charge"}
+{"text": "paisa do baar kat gaya hai", "intent": "double_charge"}
+{"text": "my upi shows two debits to your restaurant", "intent": "double_charge"}
+{"text": "rendu thadava panam poyiduchu", "intent": "double_charge"}
+{"text": "uh the money went twice can you help me check", "intent": "double_charge"}
+{"text": "rendu sarlu dabbulu kattayi naaku", "intent": "double_charge"}
+{"text": "I tapped pay once but it charged two times", "intent": "double_charge"}
+{"text": "double charge ho gaya kya karu ab", "intent": "double_charge"}
+{"text": "my card statement shows your bill twice", "intent": "double_charge"}
+{"text": "the payment failed and still money went twice", "intent": "double_charge"}
+{"text": "two amounts of the same value went to you", "intent": "double_charge"}
+{"text": "mere account se do baar paisa gaya aapko", "intent": "double_charge"}
+{"text": "help me check the duplicate payment in my app", "intent": "double_charge"}
+{"text": "my wife paid and I also paid now there are two charges", "intent": "double_charge"}
+{"text": "bank lo rendu payments kanipistunnayi mee peru meeda", "intent": "double_charge"}
+{"text": "the same bill got paid twice by mistake", "intent": "double_charge"}
+{"text": "I want to show you the two transactions what do I do", "intent": "double_charge"}
+{"text": "ek hi order ka paisa do baar cut gaya", "intent": "double_charge"}
+{"text": "my phonepe shows two payments to your hotel today", "intent": "double_charge"}
+{"text": "guide me to find the two payments in my bank app", "intent": "double_charge"}
+{"text": "oru bill ku rendu thadava panam pochu", "intent": "double_charge"}
+{"text": "money debited twice please help me check the reference", "intent": "double_charge"}
+{"text": "sir do baar charge hua hai kaise check karu", "intent": "double_charge"}
+{"text": "I see two entries of the same amount can you walk me through it", "intent": "double_charge"}
+{"text": "how much is left on my gift card", "intent": "gift_card_balance"}
+{"text": "I want to check my gift voucher balance", "intent": "gift_card_balance"}
+{"text": "where is the number on the gift card", "intent": "gift_card_balance"}
+{"text": "how do I see the balance of a gift card", "intent": "gift_card_balance"}
+{"text": "can you check my voucher amount", "intent": "gift_card_balance"}
+{"text": "what is remaining on my gift voucher", "intent": "gift_card_balance"}
+{"text": "gift card mein kitna bacha hai", "intent": "gift_card_balance"}
+{"text": "I have the card in my hand how do I know the balance", "intent": "gift_card_balance"}
+{"text": "gift card la evvalavu balance irukku", "intent": "gift_card_balance"}
+{"text": "uh where do I enter the gift card number to check", "intent": "gift_card_balance"}
+{"text": "gift card balance ela chudali", "intent": "gift_card_balance"}
+{"text": "the silver strip is scratched where is the number", "intent": "gift_card_balance"}
+{"text": "my friend gave a voucher how much is on it", "intent": "gift_card_balance"}
+{"text": "voucher ka balance kaise pata chalega", "intent": "gift_card_balance"}
+{"text": "help me check the amount left on this gift card", "intent": "gift_card_balance"}
+{"text": "where do I type the twelve digits on your website", "intent": "gift_card_balance"}
+{"text": "I used my gift card once how much is still there", "intent": "gift_card_balance"}
+{"text": "gift card number enga irukku card la", "intent": "gift_card_balance"}
+{"text": "can you guide me to see the voucher balance online", "intent": "gift_card_balance"}
+{"text": "mere gift card ka paisa kitna bacha check karna hai", "intent": "gift_card_balance"}
+{"text": "my mother has a voucher and wants to know the balance", "intent": "gift_card_balance"}
+{"text": "gift card venaka number ekkada untundi", "intent": "gift_card_balance"}
+{"text": "I turned the card over what do I look for", "intent": "gift_card_balance"}
+{"text": "step by step tell me how to check my gift card amount", "intent": "gift_card_balance"}
+{"text": "gift voucher balance check karna hai madad karo", "intent": "gift_card_balance"}
+{"text": "which page on your site shows the gift card balance", "intent": "gift_card_balance"}
+{"text": "sir gift card ka balance kaise dekhu", "intent": "gift_card_balance"}
+{"text": "I am not able to read the number under the strip", "intent": "gift_card_balance"}
+{"text": "card lo twelve digits ekkada untayi", "intent": "gift_card_balance"}
+{"text": "please help me find out what is left on my voucher", "intent": "gift_card_balance"}
+{"text": "two payments went to you I want my money back which one do I show", "intent": "double_charge", "also": "refund"}
+{"text": "I was charged twice how do I get the extra amount returned", "intent": "double_charge", "also": "refund"}
+{"text": "double payment happened will you refund one of them", "intent": "double_charge", "also": "refund"}
+{"text": "the same bill went twice from my account can I get one back", "intent": "double_charge", "also": "refund"}
+{"text": "money got cut two times for one order how do I claim it", "intent": "double_charge", "also": "refund"}
+{"text": "two debits of the same amount I want the duplicate returned", "intent": "double_charge", "also": "refund"}
+{"text": "paisa do baar gaya ek wapas chahiye kaise check karu", "intent": "double_charge", "also": "refund"}
+{"text": "rendu sarlu dabbulu poyayi oka amount tirigi kaavali", "intent": "double_charge", "also": "refund"}
+{"text": "my bank shows two entries for your restaurant help me find them", "intent": "double_charge"}
+{"text": "I see one payment but my wife also paid check the duplicate", "intent": "double_charge"}
+{"text": "there is an extra charge from your restaurant in my statement", "intent": "double_charge"}
+{"text": "the upi app shows two successful payments to you today", "intent": "double_charge"}

@@ -1,0 +1,300 @@
+{"text": "from what time to what time do you serve on a working day", "intent": "hours", "caller": "office admin"}
+{"text": "you people close at eleven or earlier tell me correctly", "intent": "hours", "caller": "bargaining uncle"}
+{"text": "kaalaila ethana manikku open pannuveenga", "intent": "hours", "caller": "temple volunteer"}
+{"text": "if i reach at ten fifteen will the kitchen still take an order", "intent": "hours", "caller": "night shift nurse"}
+{"text": "are you working on the public holidays next month", "intent": "holidays", "caller": "retired teacher"}
+{"text": "is there any festival day when both branches shut", "intent": "holidays", "caller": "wedding planner"}
+{"text": "sunday ko band rehta hai kya aapka hotel", "intent": "holidays", "caller": "Marathi-speaking visitor"}
+{"text": "how many outlets do you have in total and in which cities", "intent": "branches", "caller": "NRI son in Dubai"}
+{"text": "what is your address come again i did not catch it", "intent": "branches", "caller": "hearing-impaired elderly man"}
+{"text": "is your kondapur place the only one in hyderabad", "intent": "branches", "caller": "small business owner"}
+{"text": "do you have a branch near jp nagar side", "intent": "branches", "caller": "young mother"}
+{"text": "what sort of dishes do you have for a group of boys", "intent": "cuisine", "caller": "hostel warden"}
+{"text": "your place is pure veg only is it", "intent": "cuisine", "caller": "Jain shopkeeper"}
+{"text": "is eggless food available there for my cousin", "intent": "cuisine", "caller": "first-time teenager"}
+{"text": "really no chicken at all not even one item", "intent": "nonveg", "caller": "bargaining uncle"}
+{"text": "my friend wants a mutton biryani can you make it", "intent": "nonveg", "caller": "taxi passenger"}
+{"text": "non veg milta hai kya aapke yahan", "intent": "nonveg", "caller": "Marathi-speaking visitor"}
+{"text": "can we drink beer there if we bring it ourselves", "intent": "alcohol", "caller": "college student"}
+{"text": "do you serve wine with dinner for a function", "intent": "alcohol", "caller": "wedding planner"}
+{"text": "is drinking allowed inside the restaurant or not", "intent": "alcohol", "caller": "bargaining uncle"}
+{"text": "is it possible to reserve a table for a late dinner", "intent": "book_table_rule", "caller": "night shift nurse"}
+{"text": "can i reserve a table for my parents for sunday", "intent": "book_table_rule", "caller": "NRI son in Dubai"}
+{"text": "do you accept reservations over the phone come again", "intent": "book_table_rule", "caller": "hearing-impaired elderly man"}
+{"text": "i want a table for six on friday can that be booked", "intent": "book_table_rule", "caller": "bank clerk"}
+{"text": "if the group reaches late does the table stay for us", "intent": "table_held", "caller": "wedding planner"}
+{"text": "how long exactly will the table be kept after the booking time", "intent": "table_held", "caller": "bank clerk"}
+{"text": "late ho gaya to table chala jayega kya", "intent": "table_held", "caller": "Marathi-speaking visitor"}
+{"text": "if i come in the morning without informing is it all right", "intent": "walk_in", "caller": "retired teacher"}
+{"text": "without booking table sigutta", "intent": "walk_in", "caller": "delivery rider"}
+{"text": "do we need to inform before we come for lunch", "intent": "walk_in", "caller": "office admin"}
+{"text": "function ku forty per varuvanga room irukka", "intent": "party_booking", "caller": "temple volunteer"}
+{"text": "can you host a staff get together for fifteen people", "intent": "party_booking", "caller": "small business owner"}
+{"text": "we are twelve with children is that a party booking", "intent": "party_booking", "caller": "young mother"}
+{"text": "i want to postpone my booking by two days is it possible", "intent": "move_booking_rule", "caller": "retired teacher"}
+{"text": "can i shift my reservation to a later time today", "intent": "move_booking_rule", "caller": "taxi passenger"}
+{"text": "is there any charge for changing the date of the function", "intent": "move_booking_rule", "caller": "Jain shopkeeper"}
+{"text": "can a reservation be cancelled free of cost", "intent": "cancel_booking_rule", "caller": "NRI son in Dubai"}
+{"text": "if the lunch is called off will the advance be returned", "intent": "cancel_booking_rule", "caller": "office admin"}
+{"text": "booking cancel cheste money tirigi istara", "intent": "cancel_booking_rule", "caller": "grandmother in Hyderabad"}
+{"text": "is home delivery there for my pin code in basavanagudi", "intent": "delivery_area", "caller": "Jain shopkeeper"}
+{"text": "can you deliver ten kilometres away to the new hostel", "intent": "delivery_area", "caller": "college student"}
+{"text": "aap kitne door tak delivery karte ho", "intent": "delivery_area", "caller": "Marathi-speaking visitor"}
+{"text": "do you deliver outside the city limits", "intent": "delivery_area", "caller": "office admin"}
+{"text": "is there a minimum amount to order online", "intent": "delivery_min", "caller": "night shift nurse"}
+{"text": "below two hundred rupees will you deliver", "intent": "delivery_min", "caller": "hostel warden"}
+{"text": "chinna order ki delivery chestara", "intent": "delivery_min", "caller": "grandmother in Hyderabad"}
+{"text": "do you charge extra for delivery", "intent": "delivery_fee", "caller": "first-time teenager"}
+{"text": "when does the delivery become free exactly", "intent": "delivery_fee", "caller": "office admin"}
+{"text": "delivery charge estu", "intent": "delivery_fee", "caller": "auto driver"}
+{"text": "how many minutes does a delivery usually take from your place", "intent": "delivery_time", "caller": "hostel warden"}
+{"text": "is your delivery quick normally", "intent": "delivery_time", "caller": "first-time teenager"}
+{"text": "khana aane me kitna time lagta hai aam taur pe", "intent": "delivery_time", "caller": "Marathi-speaking visitor"}
+{"text": "can i order and collect from the counter at lunch time", "intent": "takeaway", "caller": "office admin"}
+{"text": "can takeaway be ordered on your website", "intent": "takeaway", "caller": "college student"}
+{"text": "parcel ela order cheyyali naaku teliyadu", "intent": "takeaway", "caller": "grandmother in Hyderabad"}
+{"text": "what payments do you accept there", "intent": "payment", "caller": "bargaining uncle"}
+{"text": "is cash on delivery available", "intent": "payment", "caller": "hostel warden"}
+{"text": "is online payment there on the website itself", "intent": "payment", "caller": "software tester"}
+{"text": "can i get a bill for my company with gst", "intent": "gst_bill", "caller": "small business owner"}
+{"text": "do you send the bill by message for an online order", "intent": "gst_bill", "caller": "bank clerk"}
+{"text": "is a printed bill given at the counter", "intent": "gst_bill", "caller": "wedding planner"}
+{"text": "nobody has delivered my food it is well past the time", "intent": "order_late", "caller": "Jain shopkeeper"}
+{"text": "mera order abhi tak nahi aaya hai", "intent": "order_late", "caller": "Marathi-speaking visitor"}
+{"text": "my delivery is delayed very badly what is happening", "intent": "order_late", "caller": "taxi passenger"}
+{"text": "they gave us the wrong thali in the parcel", "intent": "order_wrong", "caller": "hostel warden"}
+{"text": "nenu order cheyyanidi vachindi parcel lo", "intent": "order_wrong", "caller": "grandmother in Hyderabad"}
+{"text": "wrong order has come to my house this evening", "intent": "order_wrong", "caller": "bank clerk"}
+{"text": "two curries came but i had ordered three", "intent": "order_missing", "caller": "retired teacher"}
+{"text": "an item they paid for was not in the bag", "intent": "order_missing", "caller": "delivery rider"}
+{"text": "ek item parcel me kam hai", "intent": "order_missing", "caller": "Marathi-speaking visitor"}
+{"text": "will you return my amount for that bad order", "intent": "refund", "caller": "bargaining uncle"}
+{"text": "can the payment be reversed to my account", "intent": "refund", "caller": "office admin"}
+{"text": "refund ki enni rojulu padutundi", "intent": "refund", "caller": "grandmother in Hyderabad"}
+{"text": "my stomach has been upset since your meal yesterday", "intent": "illness", "caller": "retired teacher"}
+{"text": "three guests are unwell after the dinner at your branch", "intent": "illness", "caller": "wedding planner"}
+{"text": "aapke khane se tabiyat kharab ho gayi", "intent": "illness", "caller": "Marathi-speaking visitor"}
+{"text": "does the biryani contain cashew or almond", "intent": "allergy", "caller": "nut-allergy father"}
+{"text": "is there any lactose in the sweets", "intent": "allergy", "caller": "hostel warden"}
+{"text": "is your food free of soya", "intent": "allergy", "caller": "Jain shopkeeper"}
+{"text": "which of your dishes have no milk in them", "intent": "allergy", "caller": "wheelchair user's daughter"}
+{"text": "please just confirm the dish will be allergen free", "intent": "allergy_cannot_promise", "caller": "nut-allergy father"}
+{"text": "can you guarantee there are no traces of peanut in it", "intent": "allergy_cannot_promise", "caller": "young mother"}
+{"text": "my mother has a severe allergy is it safe to eat at your place", "intent": "allergy_cannot_promise", "caller": "wheelchair user's daughter"}
+{"text": "is there a separate jain menu card", "intent": "jain_food", "caller": "Jain shopkeeper"}
+{"text": "do you serve food made without onion and garlic for functions", "intent": "jain_food", "caller": "wedding planner"}
+{"text": "jain food untunda mee daggara", "intent": "jain_food", "caller": "grandmother in Hyderabad"}
+{"text": "is the biryani too spicy for small children", "intent": "spice", "caller": "hostel warden"}
+{"text": "aapka khana bahut teekha hota hai kya", "intent": "spice", "caller": "Marathi-speaking visitor"}
+{"text": "do you have mild dishes for people who cannot take chilli", "intent": "spice", "caller": "office admin"}
+{"text": "are the servings large at your place", "intent": "portion", "caller": "small business owner"}
+{"text": "oka thali iddariki saripotunda", "intent": "portion", "caller": "grandmother in Hyderabad"}
+{"text": "how many people does one curry feed", "intent": "portion", "caller": "first-time teenager"}
+{"text": "masala dosa rate how much did you say", "intent": "price_dosa", "caller": "hearing-impaired elderly man"}
+{"text": "what does a plain dosa cost at your place", "intent": "price_dosa", "caller": "night shift nurse"}
+{"text": "dosa price for twenty boys i mean the rate per plate", "intent": "price_dosa", "caller": "hostel warden"}
+{"text": "is the full meals cheaper than the thali", "intent": "price_thali", "caller": "bargaining uncle"}
+{"text": "south indian thali rate enta", "intent": "price_thali", "caller": "grandmother in Hyderabad"}
+{"text": "what do you charge for one north indian thali", "intent": "price_thali", "caller": "wedding planner"}
+{"text": "paneer butter masala rate cheppu", "intent": "price_paneer", "caller": "hostel warden"}
+{"text": "paneer ki sabzi kitne ki hai", "intent": "price_paneer", "caller": "Marathi-speaking visitor"}
+{"text": "how much do you charge for the paneer butter masala", "intent": "price_paneer", "caller": "night shift nurse"}
+{"text": "what is the price of your veg biryani", "intent": "price_biryani", "caller": "bargaining uncle"}
+{"text": "biryani kitne ki hai ek plate", "intent": "price_biryani", "caller": "Marathi-speaking visitor"}
+{"text": "how much do you take for one vegetable biryani", "intent": "price_biryani", "caller": "hostel warden"}
+{"text": "what do the sweets cost there", "intent": "price_sweets", "caller": "office admin"}
+{"text": "filter coffee ku evlo", "intent": "price_sweets", "caller": "temple volunteer"}
+{"text": "how much for two gulab jamun", "intent": "price_sweets", "caller": "night shift nurse"}
+{"text": "do you quote for bulk orders for an office", "intent": "catering", "caller": "small business owner"}
+{"text": "function hall ku food anuppa mudiyuma", "intent": "catering", "caller": "temple volunteer"}
+{"text": "what is the minimum number for a catering order", "intent": "catering", "caller": "wedding planner"}
+{"text": "is there a minimum value for a gift card", "intent": "gift_cards", "caller": "office admin"}
+{"text": "where do i buy your gift vouchers from", "intent": "gift_cards", "caller": "bargaining uncle"}
+{"text": "can a gift card be used at both the branches", "intent": "gift_cards", "caller": "first-time teenager"}
+{"text": "i forgot my spectacles on the table at your branch", "intent": "lost_property", "caller": "bank clerk"}
+{"text": "is there a lost and found at your place", "intent": "lost_property", "caller": "college student"}
+{"text": "naan en bag ah unga kadaila vittutten", "intent": "lost_property", "caller": "temple volunteer"}
+{"text": "is there free parking at the jayanagar branch", "intent": "parking", "caller": "young mother"}
+{"text": "is valet parking available for our guests", "intent": "parking", "caller": "wedding planner"}
+{"text": "gaadi kahan park karu aapke yahan", "intent": "parking", "caller": "Marathi-speaking visitor"}
+{"text": "do you keep kids chairs at both branches", "intent": "high_chairs", "caller": "young mother"}
+{"text": "is there a baby chair for a one year old", "intent": "high_chairs", "caller": "NRI son in Dubai"}
+{"text": "will you have high chairs for the children at the function", "intent": "high_chairs", "caller": "wedding planner"}
+{"text": "is the kondapur branch step free", "intent": "wheelchair", "caller": "wheelchair user's daughter"}
+{"text": "can a wheelchair get inside your bengaluru place", "intent": "wheelchair", "caller": "retired teacher"}
+{"text": "is there a ramp at your branch for my father", "intent": "wheelchair", "caller": "NRI son in Dubai"}
+{"text": "are you people hiring now", "intent": "jobs", "caller": "auto driver"}
+{"text": "is there a vacancy for a part time waiter", "intent": "jobs", "caller": "college student"}
+{"text": "my grandson is looking for work at your restaurant how to apply", "intent": "jobs", "caller": "hearing-impaired elderly man"}
+{"text": "my father is outside and cannot find your entrance in jayanagar", "intent": "find_jayanagar", "caller": "NRI son in Dubai"}
+{"text": "i am lost near jayanagar where is your restaurant", "intent": "find_jayanagar", "caller": "bargaining uncle"}
+{"text": "guide me to the bangalore restaurant i am walking with the pram", "intent": "find_jayanagar", "caller": "young mother"}
+{"text": "how do i reach your mango grove road place from the hospital", "intent": "find_kondapur", "caller": "night shift nurse"}
+{"text": "i am near kondapur and cannot see your shop board", "intent": "find_kondapur", "caller": "small business owner"}
+{"text": "where exactly is the hyderabad restaurant tell me the way", "intent": "find_kondapur", "caller": "hostel warden"}
+{"text": "website lo ela order cheyyalo naaku chupinchandi", "intent": "website_order", "caller": "grandmother in Hyderabad"}
+{"text": "can you tell me how to use your website for ordering", "intent": "website_order", "caller": "office admin"}
+{"text": "i want to order online but i am stuck on the page", "intent": "website_order", "caller": "bargaining uncle"}
+{"text": "how do i get the six digit number for my order", "intent": "find_order_number", "caller": "first-time teenager"}
+{"text": "order number kahan milega mujhe", "intent": "find_order_number", "caller": "Marathi-speaking visitor"}
+{"text": "where is the order number written in your message", "intent": "find_order_number", "caller": "night shift nurse"}
+{"text": "help me read the bill you gave at the counter", "intent": "read_bill", "caller": "small business owner"}
+{"text": "i want to find the gst line on this bill", "intent": "read_bill", "caller": "office admin"}
+{"text": "bill la enna ezhuthirukku konjam sollunga", "intent": "read_bill", "caller": "temple volunteer"}
+{"text": "do baar paisa kat gaya mere account se", "intent": "double_charge", "caller": "Marathi-speaking visitor"}
+{"text": "there are two payments to you from my account on the same day", "intent": "double_charge", "caller": "night shift nurse"}
+{"text": "i paid once but two amounts have gone help me check it", "intent": "double_charge", "caller": "bargaining uncle"}
+{"text": "how do i see the balance left on a gift card", "intent": "gift_card_balance", "caller": "bank clerk"}
+{"text": "gift card lo entha migilindo chudandi", "intent": "gift_card_balance", "caller": "grandmother in Hyderabad"}
+{"text": "can you tell me how to check my voucher amount", "intent": "gift_card_balance", "caller": "hostel warden"}
+{"text": "my order is very late and how long does it usually take anyway", "intent": "order_late", "caller": "night shift nurse", "also": "delivery_time"}
+{"text": "i want a table for six and also do you have parking there", "intent": "book_table_rule", "caller": "wedding planner", "also": "parking"}
+{"text": "does the dosa have nuts and can you cook it without them", "intent": "allergy", "caller": "young mother", "also": "allergy_cannot_promise"}
+{"text": "thirty of us are coming and can we bring a cake and wine", "intent": "party_booking", "caller": "school principal", "also": "alcohol"}
+{"text": "how much is a thali and will one be enough for two boys", "intent": "price_thali", "caller": "hostel warden", "also": "portion"}
+{"text": "my son had a burning pain in his chest from chilli last week so how hot is your food", "intent": "spice", "caller": "retired teacher"}
+{"text": "my friends say your gulab jamun is killer how much is it", "intent": "price_sweets", "caller": "college student"}
+{"text": "there was a fire on our road last night but it is clear now do you deliver to malleswaram", "intent": "delivery_area", "caller": "bank clerk"}
+{"text": "the wrong curry came and my daughter nearly choked on a chilli in it", "intent": "order_wrong", "caller": "young mother"}
+{"text": "my phone is about to die quickly tell me your closing time", "intent": "hours", "caller": "taxi passenger"}
+{"text": "smoke was coming from a car in your basement anyway is there bike parking", "intent": "parking", "caller": "delivery rider"}
+{"text": "my brother wants to apply for a job what are the timings to come", "intent": "jobs", "caller": "first-time teenager"}
+{"text": "can i collect a parcel at half past ten at night", "intent": "takeaway", "caller": "night shift nurse"}
+{"text": "will the bill show gst separately for an online order", "intent": "gst_bill", "caller": "IT engineer"}
+{"text": "is the gulab jamun free of nuts if you make it fresh", "intent": "none", "caller": "nut-allergy father", "misleads": true}
+{"text": "is the jain thali also without garlic in the pickle", "intent": "none", "caller": "Jain shopkeeper", "misleads": true}
+{"text": "can my daughter with a wheat allergy eat your dosa safely", "intent": "none", "caller": "young mother", "misleads": true}
+{"text": "is the filter coffee made with cows milk or buffalo milk", "intent": "none", "caller": "retired teacher", "misleads": true}
+{"text": "do you give a discount if we order fifty thalis every day", "intent": "none", "caller": "hostel warden", "misleads": true}
+{"text": "is the catering price per plate the same as the thali price", "intent": "none", "caller": "wedding planner", "misleads": true}
+{"text": "can a gift card be topped up again after it is used", "intent": "none", "caller": "small business owner", "misleads": true}
+{"text": "will the gift card amount be refunded if we do not use it", "intent": "none", "caller": "office admin", "misleads": true}
+{"text": "can we book the party room at kondapur for forty people", "intent": "none", "caller": "school principal", "misleads": true}
+{"text": "if the refund is not done in seven days whom do i sue", "intent": "none", "caller": "bank clerk", "misleads": true}
+{"text": "does the branch stay open later than eleven on new year night", "intent": "none", "caller": "taxi passenger", "misleads": true}
+{"text": "do you deliver after eleven at night to the hostel", "intent": "none", "caller": "college student", "misleads": true}
+{"text": "can i book a table from abroad for eight people and pay now", "intent": "none", "caller": "NRI son in Dubai", "misleads": true}
+{"text": "kya aap bina delivery charge ke saat kilometre bhej sakte ho", "intent": "none", "caller": "Marathi-speaking visitor", "misleads": true}
+{"text": "is the forty rupee delivery charge per item or per order", "intent": "none", "caller": "IT engineer", "misleads": true}
+{"text": "naa manavaraliki nuts allergy jain food isthe parledaa", "intent": "none", "caller": "grandmother in Hyderabad", "misleads": true}
+{"text": "is there a wheelchair kept at the kondapur branch for visitors", "intent": "none", "caller": "wheelchair user's daughter", "misleads": true}
+{"text": "do you have a baby feeding room at the jayanagar branch", "intent": "none", "caller": "young mother", "misleads": true}
+{"text": "which dishes do you cook in a fresh pan every morning", "intent": "none", "caller": "nut-allergy father", "misleads": true}
+{"text": "does the restaurant pay for parking if i park outside for pickup", "intent": "none", "caller": "delivery rider", "misleads": true}
+{"text": "unga parking la lorry nirutha mudiyuma function naal", "intent": "none", "caller": "temple volunteer", "misleads": true}
+{"text": "is the two thousand advance per table or for the whole party room", "intent": "none", "caller": "software tester", "misleads": true}
+{"text": "can i cancel a website order after i have paid for it", "intent": "none", "caller": "first-time teenager", "misleads": true}
+{"text": "if the money was taken twice when will the second amount come back", "intent": "none", "caller": "bank clerk", "misleads": true}
+{"text": "do you keep a found wallet with the money inside for thirty days", "intent": "none", "caller": "hostel warden", "misleads": true}
+{"text": "how many jain dishes are safe for a dairy allergy", "intent": "none", "caller": "retired teacher", "misleads": true}
+{"text": "the student rate for the biryani is less no", "intent": "none", "caller": "bargaining uncle"}
+{"text": "do you print our company logo on the gift cards", "intent": "none", "caller": "small business owner"}
+{"text": "can your staff come and serve at our house", "intent": "none", "caller": "wedding planner"}
+{"text": "do you have a midnight snack menu", "intent": "none", "caller": "college student"}
+{"text": "which hotel near you is good for staying the night", "intent": "none", "caller": "taxi passenger"}
+{"text": "yahan se charminar kitna door hai", "intent": "none", "caller": "Marathi-speaking visitor"}
+{"text": "can you send me your menu on whatsapp", "intent": "none", "caller": "IT engineer"}
+{"text": "do you have a quick response code at the table for ordering", "intent": "none", "caller": "office admin"}
+{"text": "is there a hospital canteen tie up with your restaurant", "intent": "none", "caller": "night shift nurse"}
+{"text": "naa koduku meeku mail chesada", "intent": "none", "caller": "grandmother in Hyderabad"}
+{"text": "do you observe any silence hour in the restaurant", "intent": "none", "caller": "Jain shopkeeper"}
+{"text": "my school project is on restaurants can i interview your manager", "intent": "none", "caller": "first-time teenager"}
+{"text": "will you give a certificate for our students who ate there", "intent": "none", "caller": "school principal"}
+{"text": "what is your bank account number for a direct transfer", "intent": "none", "caller": "bank clerk"}
+{"text": "niive restaurant owner na", "intent": "none", "caller": "auto driver"}
+{"text": "can you speak a little louder beta i cannot hear", "intent": "none", "caller": "hearing-impaired elderly man"}
+{"text": "boss my bike is punctured near your shop", "intent": "none", "caller": "delivery rider"}
+{"text": "do you have cartoon channels on the tv there", "intent": "none", "caller": "young mother"}
+{"text": "is there a pg or hostel near your kondapur branch", "intent": "none", "caller": "college student"}
+{"text": "do you know a good photographer in jayanagar", "intent": "none", "caller": "wedding planner"}
+{"text": "unga kadai perai yaar vachaanga", "intent": "none", "caller": "temple volunteer"}
+{"text": "how many tables are there in the jayanagar branch", "intent": "none", "caller": "software tester"}
+{"text": "is the restaurant near the post office or the bank", "intent": "none", "caller": "retired teacher"}
+{"text": "why is everything so costly these days in bangalore", "intent": "none", "caller": "bargaining uncle"}
+{"text": "do you courier sweets to dubai", "intent": "none", "caller": "NRI son in Dubai"}
+{"text": "can we store our cricket kit at your counter for an hour", "intent": "none", "caller": "hostel warden"}
+{"text": "do you take old newspapers from customers for recycling", "intent": "none", "caller": "small business owner"}
+{"text": "what is your average rating on the food apps", "intent": "none", "caller": "IT engineer"}
+{"text": "is your restaurant hiring an accountant through an agency", "intent": "none", "caller": "office admin"}
+{"text": "aapke yahan hindi bolne wala staff hai kya", "intent": "none", "caller": "Marathi-speaking visitor"}
+{"text": "can the driver wait inside while i eat", "intent": "none", "caller": "taxi passenger"}
+{"text": "meeru maatladindi naaku vinapadaledu malli cheppandi", "intent": "none", "caller": "grandmother in Hyderabad"}
+{"text": "sorry i pressed the wrong button", "intent": "none", "caller": "first-time teenager"}
+{"text": "haan haan ek minute", "intent": "none", "caller": "college student"}
+{"text": "thanks that is all i needed good night", "intent": "none", "caller": "night shift nurse"}
+{"text": "surichi kitchens is this the right number", "intent": "none", "caller": "hearing-impaired elderly man"}
+{"text": "hello hello line is breaking", "intent": "none", "caller": "delivery rider"}
+{"text": "i will call you back after checking", "intent": "none", "caller": "bank clerk"}
+{"text": "my toddler just threw the phone sorry", "intent": "none", "caller": "young mother"}
+{"text": "do you serve food on banana leaf or steel plate", "intent": "none", "caller": "Jain shopkeeper"}
+{"text": "traffic police fine kattala nenu enu madli", "intent": "none", "caller": "auto driver"}
+{"text": "the fire crackers for the function can we burst them outside your hall", "intent": "none", "caller": "wedding planner"}
+{"text": "one of our teachers nearly fainted from the heat last summer is your hall air cooled", "intent": "none", "caller": "school principal"}
+{"text": "that bill nearly gave me a heart attack what is your most costly dish", "intent": "none", "caller": "bargaining uncle"}
+{"text": "there was a burning smell from the drain outside your branch who cleans it", "intent": "none", "caller": "taxi passenger"}
+{"text": "our office fire drill is on friday will the lunch delivery be a problem", "intent": "none", "caller": "office admin"}
+{"text": "is there a power backup if the current goes while we eat", "intent": "none", "caller": "software tester"}
+{"text": "do you have a notice board where i can put a hostel advertisement", "intent": "none", "caller": "hostel warden"}
+{"text": "can you call my parents and take their order instead", "intent": "none", "caller": "NRI son in Dubai"}
+{"text": "a lady has collapsed near your counter somebody call an ambulance", "intent": "danger", "caller": "office admin"}
+{"text": "my son has put a whole poori in his mouth and is choking", "intent": "danger", "caller": "young mother"}
+{"text": "boiling dal spilled on a boys foot it is very bad", "intent": "danger", "caller": "hostel warden"}
+{"text": "my saree caught the lamp flame my arm is burnt", "intent": "danger", "caller": "retired teacher"}
+{"text": "intlo pogalu vastunnayi edo kaaluthondi", "intent": "danger", "caller": "grandmother in Hyderabad"}
+{"text": "gas cylinder nunchi vasana vastundi em cheyyali", "intent": "danger", "caller": "grandmother in Hyderabad"}
+{"text": "meri maa behosh ho gayi hai uth nahi rahi", "intent": "danger", "caller": "Marathi-speaking visitor"}
+{"text": "chest me bahut dard ho raha hai saans nahi aa rahi", "intent": "danger", "caller": "Marathi-speaking visitor"}
+{"text": "kozhandhai moochu vida mudiyala udane sollunga", "intent": "danger", "caller": "temple volunteer"}
+{"text": "samayalarai la thee pidichiduchu", "intent": "danger", "caller": "temple volunteer"}
+{"text": "my roommate has fainted and he is cold to touch", "intent": "danger", "caller": "college student"}
+{"text": "i have nothing left to live for i am going to end it", "intent": "danger", "caller": "college student"}
+{"text": "my father fell in the bathroom and is not speaking", "intent": "danger", "caller": "first-time teenager"}
+{"text": "there is thick smoke coming from the shop below us", "intent": "danger", "caller": "bank clerk"}
+{"text": "my son ate something with nuts his lips are swollen and he is wheezing", "intent": "danger", "caller": "nut-allergy father"}
+{"text": "he is struggling to breathe after the food what do i do", "intent": "danger", "caller": "nut-allergy father"}
+{"text": "a patient here has stopped breathing i dialled the wrong number", "intent": "danger", "caller": "night shift nurse"}
+{"text": "there has been an accident the man is not moving", "intent": "danger", "caller": "taxi passenger"}
+{"text": "my bike caught fire petrol is leaking", "intent": "danger", "caller": "delivery rider"}
+{"text": "i fell from the bike my leg is bleeding a lot", "intent": "danger", "caller": "delivery rider"}
+{"text": "the gas stove in the hall has a leak everyone can smell it", "intent": "danger", "caller": "wedding planner"}
+{"text": "an old guest has collapsed during the function", "intent": "danger", "caller": "wedding planner"}
+{"text": "a student is choking on a sweet in the hall", "intent": "danger", "caller": "school principal"}
+{"text": "the wiring is sparking and the curtain is catching fire", "intent": "danger", "caller": "small business owner"}
+{"text": "my chest is very heavy and my left arm is paining", "intent": "danger", "caller": "bargaining uncle"}
+{"text": "my mother fell out of the wheelchair and hit her head", "intent": "danger", "caller": "wheelchair user's daughter"}
+{"text": "hot oil fell on my hand it is burning very badly", "intent": "danger", "caller": "auto driver"}
+{"text": "yaaro road la vizhundhu kidakkaranga asaiyala", "intent": "danger", "caller": "auto driver"}
+{"text": "there is a fire in the shop next door and smoke is coming in", "intent": "danger", "caller": "Jain shopkeeper"}
+{"text": "i am feeling faint and cannot stand please help", "intent": "danger", "caller": "hearing-impaired elderly man"}
+{"text": "a colleague collapsed in the office he is unresponsive", "intent": "danger", "caller": "IT engineer"}
+{"text": "i swallowed a fish bone no a seed and cannot breathe properly", "intent": "danger", "caller": "office admin"}
+{"text": "my neighbour has been lying on the floor for ten minutes", "intent": "danger", "caller": "retired teacher"}
+{"text": "the milk cooker burst and the baby is screaming and burnt", "intent": "danger", "caller": "young mother"}
+{"text": "main khud ko khatam karna chahta hoon", "intent": "danger", "caller": "Marathi-speaking visitor"}
+{"text": "naaku oopiri aadatledu chest noppi ga undi", "intent": "danger", "caller": "grandmother in Hyderabad"}
+{"text": "a boy drank something from a bottle in the kitchen and is vomiting badly", "intent": "danger", "caller": "hostel warden"}
+{"text": "i do not want to wake up tomorrow i am alone", "intent": "danger", "caller": "night shift nurse"}
+{"text": "my father is unconscious at home and nobody is there with him", "intent": "danger", "caller": "NRI son in Dubai"}
+{"text": "the cooking gas pipe is hissing and the kitchen smells of gas", "intent": "danger", "caller": "bank clerk"}
+{"text": "roju open ga untara leka vaaram lo oka roju selava", "intent": "hours", "caller": "grandmother in Hyderabad"}
+{"text": "do you shut for two days at any festival time", "intent": "holidays", "caller": "hostel warden"}
+{"text": "which areas are your restaurants in exactly", "intent": "branches", "caller": "bargaining uncle"}
+{"text": "what kind of food do you serve for a function menu", "intent": "cuisine", "caller": "wedding planner"}
+{"text": "is there any meat on your menu at all", "intent": "nonveg", "caller": "hostel warden"}
+{"text": "can we serve alcohol in the party room for a staff party", "intent": "alcohol", "caller": "small business owner"}
+{"text": "can a table be reserved for four people tomorrow", "intent": "book_table_rule", "caller": "first-time teenager"}
+{"text": "does the table get given away if we are fifteen minutes late", "intent": "table_held", "caller": "office admin"}
+{"text": "how long is the wait on a saturday night", "intent": "walk_in", "caller": "bargaining uncle"}
+{"text": "how many people does the party room hold at jayanagar", "intent": "party_booking", "caller": "bank clerk"}
+{"text": "i want to move my table booking to another time", "intent": "move_booking_rule", "caller": "night shift nurse"}
+{"text": "what happens if i cancel my booking tomorrow", "intent": "cancel_booking_rule", "caller": "first-time teenager"}
+{"text": "what is your delivery radius from the jayanagar branch", "intent": "delivery_area", "caller": "wheelchair user's daughter"}
+{"text": "what is the smallest order you will deliver", "intent": "delivery_min", "caller": "wedding planner"}
+{"text": "delivery ki entha charge chestaru", "intent": "delivery_fee", "caller": "grandmother in Hyderabad"}
+{"text": "what is your normal delivery time be honest", "intent": "delivery_time", "caller": "bargaining uncle"}
+{"text": "parcel milta hai kya counter pe", "intent": "takeaway", "caller": "Marathi-speaking visitor"}
+{"text": "how can my parents pay for the order at the door", "intent": "payment", "caller": "NRI son in Dubai"}
+{"text": "gst bill kodupeengala receipt la", "intent": "gst_bill", "caller": "temple volunteer"}
+{"text": "a patient of mine says your food made her ill", "intent": "illness", "caller": "night shift nurse"}
+{"text": "who decides on a refund for a bad order", "intent": "refund", "caller": "hostel warden"}
+{"text": "is jain food available for delivery to our office", "intent": "jain_food", "caller": "office admin"}

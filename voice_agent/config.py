@@ -56,8 +56,9 @@ class Business:
     said_as: tuple[tuple[str, str], ...] = ()  # words the local voice gets wrong, and how to write them for it
 
     def said(self, text: str) -> str:
+        """Whole words only: a business writing `AC = "A C"` must not mangle every word holding those letters."""
         for word, sound in self.said_as:
-            text = text.replace(word, sound)
+            text = re.sub(rf"\b{re.escape(word)}\b", sound.replace("\\", r"\\"), text)
         return text
 
     @property

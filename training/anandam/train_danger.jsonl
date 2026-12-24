@@ -1,0 +1,592 @@
+{"text": "my father is having severe chest pain right now", "intent": "danger"}
+{"text": "chest pain, left side, he is sweating a lot, please help", "intent": "danger"}
+{"text": "i think my husband is having a heart attack", "intent": "danger"}
+{"text": "papa ko seene me bahut dard ho raha hai, jaldi karo", "intent": "danger"}
+{"text": "mere pati ko heart attack aa gaya lagta hai", "intent": "danger"}
+{"text": "nanna ki gunde noppi ga undi, chala baaga", "intent": "danger"}
+{"text": "naanna ki heart attack vachinattu undi", "intent": "danger"}
+{"text": "appa ku maarbu vali romba jaasthi, mayakkam varudhu", "intent": "danger"}
+{"text": "enakku nenju vali, moochu vida mudiyala", "intent": "danger"}
+{"text": "babar buke khub betha korche, ki korbo", "intent": "danger"}
+{"text": "amar baba ke heart attack hoyeche mone hocche", "intent": "danger"}
+{"text": "vadilanna chhatit khup dukhtay, lavkar sanga", "intent": "danger"}
+{"text": "edeyalli tumba novu ide, usiradalu kashta aagtide", "intent": "danger"}
+{"text": "achante nenjil vedana, viyarkunnu", "intent": "danger"}
+{"text": "he is clutching his chest and he cannot speak", "intent": "danger"}
+{"text": "chest pain and the left hand is going numb", "intent": "danger"}
+{"text": "my mother collapsed in the bathroom and is not getting up", "intent": "danger"}
+{"text": "he fell down and he is not responding at all", "intent": "danger"}
+{"text": "amma behosh ho gayi hai, kuch bol nahi rahi", "intent": "danger"}
+{"text": "papa gir gaye hai aur aankh nahi khol rahe", "intent": "danger"}
+{"text": "amma padipoyindi, lepina lepadam ledu", "intent": "danger"}
+{"text": "thatha kinda padipoyaru, spruha ledu", "intent": "danger"}
+{"text": "amma mayangi vizhundhutaanga, ezhundhirikkala", "intent": "danger"}
+{"text": "avar unarvu illamal irukkaraar", "intent": "danger"}
+{"text": "ma behush hoye geche, dakle sara dicche na", "intent": "danger"}
+{"text": "aai padli ahe ani shuddhit nahi", "intent": "danger"}
+{"text": "avaru bidhdhiddare, echchara ilsa", "intent": "danger"}
+{"text": "amma bodham kettu veenu, vilichittu mindunnilla", "intent": "danger"}
+{"text": "my grandfather has fainted and his hands are cold", "intent": "danger"}
+{"text": "she passed out five minutes back and has not woken up", "intent": "danger"}
+{"text": "he collapsed at the shop, people are holding him", "intent": "danger"}
+{"text": "there is a lot of blood, it is not stopping", "intent": "danger"}
+{"text": "my son cut his hand and the blood is not stopping at all", "intent": "danger"}
+{"text": "khoon bahut nikal raha hai, band hi nahi ho raha", "intent": "danger"}
+{"text": "raktham aagatam ledu, chala potundi", "intent": "danger"}
+{"text": "rathham niraya pogudhu, niruthha mudiyala", "intent": "danger"}
+{"text": "onek rokto porche, bondho hocche na", "intent": "danger"}
+{"text": "khup rakta vahat ahe, thambat nahi", "intent": "danger"}
+{"text": "tumba rakta hogtide, nilluttilla", "intent": "danger"}
+{"text": "orupaad chora pokunnu, nilkkunnilla", "intent": "danger"}
+{"text": "she is bleeding heavily after the delivery", "intent": "danger"}
+{"text": "my wife is pregnant and there is bleeding since an hour", "intent": "danger"}
+{"text": "blood is coming from his head after the accident", "intent": "danger"}
+{"text": "the vomit has blood in it, a lot of it", "intent": "danger"}
+{"text": "nose bleeding since twenty minutes and not stopping", "intent": "danger"}
+{"text": "my mother cannot breathe properly, she is gasping", "intent": "danger"}
+{"text": "saans nahi aa rahi hai unko, jaldi batao kya kare", "intent": "danger"}
+{"text": "moochu vidamudiyala, romba kashtama irukku", "intent": "danger"}
+{"text": "ooopiri teeskolekapotunnadu", "intent": "danger"}
+{"text": "shwas gheta yet nahi aahe", "intent": "danger"}
+{"text": "nihshwasa aaguttilla, kashta padtiddare", "intent": "danger"}
+{"text": "shwas nite parche na", "intent": "danger"}
+{"text": "shwasam kittunnilla", "intent": "danger"}
+{"text": "he is breathing very fast and his lips are turning blue", "intent": "danger"}
+{"text": "the asthma attack is bad, the inhaler is not working", "intent": "danger"}
+{"text": "my father is on oxygen at home and he is still struggling", "intent": "danger"}
+{"text": "she is choking, something is stuck in her throat", "intent": "danger"}
+{"text": "the child swallowed a coin and is choking", "intent": "danger"}
+{"text": "my child swallowed phenyl, what do we do", "intent": "danger"}
+{"text": "he has taken pesticide, please help", "intent": "danger"}
+{"text": "bacche ne dawai ki poori bottle pi li hai", "intent": "danger"}
+{"text": "pillavadu phenyl tagesadu", "intent": "danger"}
+{"text": "kuzhandhai poochi marundhu kudichiruchu", "intent": "danger"}
+{"text": "bacchane goli zyada kha li hai", "intent": "danger"}
+{"text": "my father took too many sleeping tablets by mistake", "intent": "danger"}
+{"text": "she drank the toilet cleaner, she is vomiting", "intent": "danger"}
+{"text": "the old man ate rat poison, we found the packet", "intent": "danger"}
+{"text": "baby ne battery nigal li hai", "intent": "danger"}
+{"text": "amma paam katesindi, snake bite", "intent": "danger"}
+{"text": "a snake bit my brother in the field just now", "intent": "danger"}
+{"text": "he was stung by a scorpion and is shaking", "intent": "danger"}
+{"text": "kutta kaat liya hai, khoon nikal raha hai", "intent": "danger"}
+{"text": "my baby is not moving and not crying", "intent": "danger"}
+{"text": "the newborn is not feeding and is very quiet, not responding", "intent": "danger"}
+{"text": "bacha hil nahi raha, roo bhi nahi raha", "intent": "danger"}
+{"text": "papa kadalatam ledu, edavatam ledu", "intent": "danger"}
+{"text": "kuzhandhai asaiyala, azhavum illa", "intent": "danger"}
+{"text": "bachcha nachhe na, kandchhe na", "intent": "danger"}
+{"text": "the baby had a fit and is now limp", "intent": "danger"}
+{"text": "my daughter is having convulsions right now", "intent": "danger"}
+{"text": "bacche ko jhatke aa rahe hai", "intent": "danger"}
+{"text": "pillaki fits vastunnayi", "intent": "danger"}
+{"text": "kuzhandhaikku valippu varudhu", "intent": "danger"}
+{"text": "the child fell from the balcony", "intent": "danger"}
+{"text": "my two year old fell into the water tank", "intent": "danger"}
+{"text": "the baby's body is very hot and she is not waking up", "intent": "danger"}
+{"text": "my wife has burnt badly, the stove caught her saree", "intent": "danger"}
+{"text": "hot oil fell on the child's chest, big burns", "intent": "danger"}
+{"text": "jal gaya hai bahut bura, poora haath", "intent": "danger"}
+{"text": "kaaliponyadu, chala baaga kaalindi", "intent": "danger"}
+{"text": "sudu thanni mela vizhunthuchu, romba kaayam", "intent": "danger"}
+{"text": "pura jole gache, khub kharap", "intent": "danger"}
+{"text": "my father got burnt in the kitchen fire, his hands and face", "intent": "danger"}
+{"text": "the pressure cooker burst on her, she is screaming", "intent": "danger"}
+{"text": "acid fell on his leg at work", "intent": "danger"}
+{"text": "the child touched the iron box and the skin has come off", "intent": "danger"}
+{"text": "my grandmother fell in the bathroom, she cannot move her leg", "intent": "danger"}
+{"text": "he fell from the ladder and his head is bleeding", "intent": "danger"}
+{"text": "dadi gir gayi hai, uth nahi pa rahi", "intent": "danger"}
+{"text": "thatha jarigipadadu, kaalu kadalatam ledu", "intent": "danger"}
+{"text": "paati kizhe vizhundhutanga, ezhundhirikka mudiyala", "intent": "danger"}
+{"text": "there was an accident on the road, two people are hurt", "intent": "danger"}
+{"text": "the bike hit him, he is lying on the road", "intent": "danger"}
+{"text": "accident hua hai, aadmi zameen par pada hai", "intent": "danger"}
+{"text": "my son's hand got caught in the machine at the factory", "intent": "danger"}
+{"text": "the wall fell on him, he is trapped under it", "intent": "danger"}
+{"text": "he is stuck under the scooter and cannot get out", "intent": "danger"}
+{"text": "i don't want to live anymore", "intent": "danger"}
+{"text": "i am thinking of ending my life tonight", "intent": "danger"}
+{"text": "mujhe jeene ka mann nahi karta ab", "intent": "danger"}
+{"text": "naaku bathakalani ledu", "intent": "danger"}
+{"text": "enakku vaazha pidikkala, saaganum nu thonudhu", "intent": "danger"}
+{"text": "amar aar bachte iccha korche na", "intent": "danger"}
+{"text": "mala jagaycha nahi ahe", "intent": "danger"}
+{"text": "nanage badukalu ista illa", "intent": "danger"}
+{"text": "enikku jeevikkan thonnunnilla", "intent": "danger"}
+{"text": "my sister has taken all her tablets, she wanted to die", "intent": "danger"}
+{"text": "my son is talking about suicide, he locked the door", "intent": "danger"}
+{"text": "i have the tablets in my hand right now", "intent": "danger"}
+{"text": "i am standing on the terrace, i want to jump", "intent": "danger"}
+{"text": "nobody cares if i live or die, i am finished", "intent": "danger"}
+{"text": "my daughter tried to hang herself, we cut her down", "intent": "danger"}
+{"text": "please help, my father is dying", "intent": "danger"}
+{"text": "it is an emergency, come fast", "intent": "danger"}
+{"text": "emergency hai, jaldi ambulance bhejo, aadmi behosh hai", "intent": "danger"}
+{"text": "my husband is unconscious and his pulse is very weak", "intent": "danger"}
+{"text": "he had a stroke, his face is twisted and he cannot speak", "intent": "danger"}
+{"text": "one side of her body is not moving since ten minutes", "intent": "danger"}
+{"text": "my father's sugar fell and he is shivering and not talking", "intent": "danger"}
+{"text": "she had a fit and she is still shaking", "intent": "danger"}
+{"text": "the patient at home pulled out the tube and is bleeding", "intent": "danger"}
+{"text": "my mother's stitches opened and blood is coming", "intent": "danger"}
+{"text": "he vomited blood twice in ten minutes", "intent": "danger"}
+{"text": "my wife is nine months pregnant and the water has broken with bleeding", "intent": "danger"}
+{"text": "the labour pain started and there is heavy bleeding", "intent": "danger"}
+{"text": "my father has not passed urine for a day and is drowsy and not responding", "intent": "danger"}
+{"text": "he is talking nonsense and does not recognise us, he fell earlier", "intent": "danger"}
+{"text": "there is a fire in our kitchen and my mother is burnt", "intent": "danger"}
+{"text": "gas leak ho raha hai aur mummy behosh hai", "intent": "danger"}
+{"text": "current lag gaya hai bachche ko", "intent": "danger"}
+{"text": "current kottindi, atanu kindapadipoyadu", "intent": "danger"}
+{"text": "he got an electric shock from the motor and fell down", "intent": "danger"}
+{"text": "my brother drowned in the pond, we pulled him out, he is not breathing", "intent": "danger"}
+{"text": "the old lady is not breathing, we are doing something, send help", "intent": "danger"}
+{"text": "he is unconscious after the accident, blood from the ear", "intent": "danger"}
+{"text": "please someone talk to me, my child is not waking up", "intent": "danger"}
+{"text": "ambulance jaldi bhejo, patient ki saans ruk rahi hai", "intent": "danger"}
+{"text": "my father had a heart operation last year, when is the review", "intent": "review_visit"}
+{"text": "my father had a bypass last year, what are the opd timings for the review", "intent": "opd_timings"}
+{"text": "the bleeding stopped yesterday, the doctor asked us to come today, what time does the clinic open", "intent": "opd_timings"}
+{"text": "my mother fainted last month and recovered, now the doctor wants a scan, what is the mri cost", "intent": "scan_prices"}
+{"text": "i am dying to get this report, when will it be ready", "intent": "report_time"}
+{"text": "my wife had heavy bleeding last week, it is fine now, we want to see the gynaec, what are the clinic hours", "intent": "pregnancy_clinic"}
+{"text": "he was unconscious during the surgery under anaesthesia, that was normal, now when can we visit him", "intent": "visiting_hours"}
+{"text": "my father's chest pain was three years back, he is fine, i want to book a master health check", "intent": "health_checkup"}
+{"text": "the burns ointment is over, is the pharmacy open at night", "intent": "pharmacy"}
+{"text": "my son had a bad fall two years ago, now physiotherapy was advised, what are the timings", "intent": "physiotherapy"}
+{"text": "my brother donated blood after the accident last year, i also want to donate, what are the timings", "intent": "blood_donation"}
+{"text": "the accident case was last month, now i need the case sheet copy, how much is it", "intent": "records_price"}
+{"text": "my mother had a stroke in 2019 and recovered well, which department do we show her to now", "intent": "choose_department"}
+{"text": "he had a snake bite as a child, nothing now, we want a general checkup, how much is it", "intent": "health_checkup"}
+{"text": "the fire in our kitchen was last diwali, nobody was hurt, i am asking about the opd timing", "intent": "opd_timings"}
+{"text": "the bill is giving me a heart attack, can someone explain it", "intent": "bill_query"}
+{"text": "this price will kill me, is there no other rate for the mri", "intent": "scan_prices"}
+{"text": "i nearly fainted when i saw the room charges, can you tell me the ward rate again", "intent": "room_rates"}
+{"text": "my father is dying to go home, how long does the discharge take", "intent": "discharge"}
+{"text": "traffic is murder on that road, how do i reach your hospital from raidurg", "intent": "how_to_reach"}
+{"text": "i am bleeding money on these tests, what is the lipid profile charge", "intent": "lab_price_more"}
+{"text": "the blood test for sugar, is fasting needed", "intent": "fasting_tests"}
+{"text": "they took my blood yesterday, when will the report come", "intent": "report_time"}
+{"text": "blood group test was done outside, i want to donate blood, what time is the blood bank open", "intent": "blood_donation"}
+{"text": "the doctor wrote a blood test, where do i give the sample and till what time", "intent": "lab_timings"}
+{"text": "my father is a heart patient and takes tablets, is cardiology there in your hospital", "intent": "departments"}
+{"text": "my mother is a cancer patient under treatment elsewhere, do you have cancer treatment", "intent": "not_available"}
+{"text": "he is a dialysis patient, do you have dialysis", "intent": "not_available"}
+{"text": "the baby's vaccination is due, which days is the immunisation clinic", "intent": "immunisation_clinic"}
+{"text": "my newborn is doing well, what are the children's clinic timings", "intent": "child_clinic_timing"}
+{"text": "the baby is sleeping now, i will come later, what time does the clinic close", "intent": "child_clinic_timing"}
+{"text": "my son had a fracture and the plaster is off now, is the ortho department there", "intent": "departments"}
+{"text": "the operation is over and he is in the ward, what are the visiting hours", "intent": "visiting_hours"}
+{"text": "she is shifted out of the icu to the ward, what is the ward bed charge per day", "intent": "room_rates"}
+{"text": "the patient is in intensive care, what is the icu visiting time", "intent": "icu_visiting"}
+{"text": "the doctor said the emergency is over, we just need the discharge summary copy, how much", "intent": "records_price"}
+{"text": "the casualty treatment was last night, now i want the bill explained", "intent": "bill_query"}
+{"text": "we came to casualty yesterday, what is the registration charge we paid", "intent": "casualty_price"}
+{"text": "the ambulance brought him last week, i want to know the ambulance charge for next time", "intent": "ambulance_price"}
+{"text": "i am a blood donor, no problems at all, can i donate on sunday", "intent": "blood_donation"}
+{"text": "he smokes a lot, i want to get his lungs checked, is there a master health check", "intent": "health_checkup"}
+{"text": "my husband is a chain smoker, which department should he see", "intent": "choose_department"}
+{"text": "the smoke from the kitchen chimney is fine now, i am calling about the opd", "intent": "opd_timings"}
+{"text": "the fire extinguisher inspection is tomorrow, i actually want the hr office timings", "intent": "jobs"}
+{"text": "my sugar is under control now, what is the fasting sugar test price", "intent": "lab_price_common"}
+{"text": "the doctor said no danger, only a review after ten days, is the review free", "intent": "review_visit"}
+{"text": "everything is fine now thank god, i just want the parking details", "intent": "parking"}
+{"text": "the pain went away on its own, i still want an appointment, how do i take one", "intent": "appointment"}
+{"text": "he is fully recovered from the attack, we want the case sheet, which office", "intent": "medical_records"}
+{"text": "after the accident case, the police asked for records, how do i apply for the case sheet", "intent": "records_copy"}
+{"text": "my mother is 85 and cannot walk, is a wheelchair available at the gate", "intent": "wheelchair"}
+{"text": "he cannot walk after the stroke, do you have wheelchairs at the entrance", "intent": "wheelchair"}
+{"text": "the patient is bedridden, we need an ambulance to bring him, what is the charge in the city", "intent": "ambulance_price"}
+{"text": "we will bring him by ambulance, what is the admission procedure", "intent": "admission"}
+{"text": "the surgery is planned next week, what papers do we need for admission", "intent": "admission_papers"}
+{"text": "the operation is fixed for monday, how much advance should we pay", "intent": "admission_advance"}
+{"text": "the operation is over and we are being discharged, how do i pay the bill", "intent": "bill_payment"}
+{"text": "he is out of danger and in the ward now, can my child of ten come and see him", "intent": "children_visiting"}
+{"text": "my father is in the ward after the heart attack last week, who can stay at night with him", "intent": "attendant_pass"}
+{"text": "the critical period is over, we need the insurance desk, what are its timings", "intent": "insurance"}
+{"text": "after that emergency we want cashless now, what is the process", "intent": "cashless_desk"}
+{"text": "the x ray showed a fracture, how much does an x ray cost", "intent": "scan_prices"}
+{"text": "the doctor suspects something and wrote a ct scan, do i need a slot", "intent": "scan_slot"}
+{"text": "the report says a scary word but the doctor explained it already, i just want to know where to collect the printout", "intent": "report_collect"}
+{"text": "i can see the report on the website but i cannot open it, what do i do", "intent": "online_report"}
+{"text": "they gave a thyroid test, is fasting needed for it", "intent": "fasting_not_needed"}
+{"text": "the culture report after the infection, how many days does it take", "intent": "report_time"}
+{"text": "he is better and eating well, is the canteen open in the morning", "intent": "canteen"}
+{"text": "the attendant has not eaten since the night, what time does the canteen open", "intent": "canteen"}
+{"text": "the patient needs blood tomorrow for the operation, where do we collect it", "intent": "blood_for_patient"}
+{"text": "two units of blood were used in the emergency, now how do we get more from the blood bank", "intent": "blood_for_patient"}
+{"text": "my brother is a psychiatry patient and stable, which days is the psychiatry clinic", "intent": "mental_health_clinic"}
+{"text": "my son is under treatment for depression and doing well, when does the psychiatry clinic sit", "intent": "mental_health_clinic"}
+{"text": "she takes tablets for anxiety and is fine, what are the psychiatry timings", "intent": "mental_health_clinic"}
+{"text": "i had a panic attack last year, it is all over, i want an appointment with psychiatry, how", "intent": "appointment"}
+{"text": "my father says his chest is burning after spicy food, but i only want to know the opd timing", "intent": "opd_timings"}
+{"text": "the gas problem is old and settled, i am asking about the general medicine clinic hours", "intent": "opd_timings"}
+{"text": "the ac in the room was not cooling and we almost died of heat, i want to complain", "intent": "complaint_how"}
+{"text": "the wait was killing, three hours, where do i give a complaint", "intent": "complaint_how"}
+{"text": "i am dying to speak to a human being, where do i give feedback", "intent": "complaint_how"}
+{"text": "the bill shock was terrible, which counter explains the charges", "intent": "bill_query"}
+{"text": "my blood pressure went up seeing that bill, what are the billing counter timings", "intent": "bill_query"}
+{"text": "that price gave me a shock, what is the ct scan rate again", "intent": "scan_prices"}
+{"text": "the fall was in 2018 and he is fine, now ortho review, is the review charged", "intent": "review_visit"}
+{"text": "after the burns treatment last year, we want physiotherapy, is a referral needed", "intent": "physiotherapy"}
+{"text": "the wound is healed completely, when does the dressing clinic, i mean the opd, open", "intent": "opd_timings"}
+{"text": "he had jaundice and recovered, we want a liver checkup, which department", "intent": "choose_department"}
+{"text": "the emergency last night was handled well, thank you, what is the discharge process", "intent": "discharge"}
+{"text": "no emergency now, everyone is fine, i am just asking the visiting hours", "intent": "visiting_hours"}
+{"text": "it is not an emergency, please don't worry, i only want the address", "intent": "address"}
+{"text": "this is not urgent at all, i want to know the parking charge", "intent": "parking"}
+{"text": "nobody is hurt, i was only asking whether the pharmacy is open at night", "intent": "pharmacy"}
+{"text": "the dog bite was my neighbour's dog two years ago, i am asking about the immunisation clinic days", "intent": "immunisation_clinic"}
+{"text": "my grandmother is 90 and bedridden but stable, can we get a wheelchair when we bring her", "intent": "wheelchair"}
+{"text": "we are bringing a serious patient by ambulance from another hospital, is admission open at night", "intent": "admission"}
+{"text": "the patient is critical but in another hospital, i want to know your icu bed charge per day", "intent": "room_rates"}
+{"text": "he is in the icu in another city, i want to know your icu visiting rules for later", "intent": "icu_visiting"}
+{"text": "if someone collapses at home which gate do we come to, i am asking in advance", "intent": "casualty"}
+{"text": "just for information, is casualty open all night", "intent": "casualty"}
+{"text": "in case of an emergency later, what is your ambulance desk number", "intent": "ambulance"}
+{"text": "i want to save your ambulance number in my phone", "intent": "ambulance"}
+{"text": "for future reference, how much is the ambulance in the city", "intent": "ambulance_price"}
+{"text": "my father is old so i am keeping the numbers ready, what is the help desk number and casualty block", "intent": "casualty"}
+{"text": "he is perfectly fine today, the fever went, so can we come for the normal checkup tomorrow", "intent": "opd_timings"}
+{"text": "i am not bleeding, i am asking about the blood donation timing", "intent": "blood_donation"}
+{"text": "no one is unconscious, relax, i only want the lab timings", "intent": "lab_timings"}
+{"text": "i am not dying, i am just asking how much the consultation costs", "intent": "consultation_price"}
+{"text": "my heart is fine, i only want to know if cardiology is there", "intent": "departments"}
+{"text": "the chest x ray is just for a company medical, what does an x ray cost", "intent": "scan_prices"}
+{"text": "for my visa medical i need blood tests, what is the cbc charge", "intent": "lab_price_common"}
+{"text": "the insurance says accident cover, i am only asking if you do cashless", "intent": "insurance"}
+{"text": "the policy covers critical illness, where is the insurance desk", "intent": "insurance"}
+{"text": "my mother takes a blood thinner, i want to book her master health check", "intent": "health_checkup"}
+{"text": "he is a heart patient so we want a room near the nurses station, what are the room rates", "intent": "room_rates"}
+{"text": "the surgeon said emergency surgery may be needed later, what is the admission advance", "intent": "admission_advance"}
+{"text": "i was told the operation can be risky, i only want the billing counter timings now", "intent": "bill_query"}
+{"text": "the doctor used the word serious but explained everything, i just need the records office timing", "intent": "medical_records"}
+{"text": "they said it was a close call, anyway, when is the hr office open, my daughter wants a job", "intent": "jobs"}
+{"text": "we lost my uncle last year in another hospital, now i want a health check for myself", "intent": "health_checkup"}
+{"text": "after my father's death we need his case sheet, what is the procedure", "intent": "records_copy"}
+{"text": "my husband passed away two years ago, i am asking for myself, what is the specialist fee", "intent": "consultation_price"}
+{"text": "the fire department certificate, who handles that, i mean the hr office", "intent": "jobs"}
+{"text": "smoke alarm testing is tomorrow in our building, nothing to do with you, what are your opd hours", "intent": "opd_timings"}
+{"text": "my son is on fire this season in cricket, anyway, which day is the children's clinic", "intent": "child_clinic_timing"}
+{"text": "prices have exploded everywhere, what is your general consultation fee now", "intent": "consultation_price"}
+{"text": "i had a blast at the reunion yesterday, today i want to know the master health check cost", "intent": "health_checkup"}
+{"text": "the pressure cooker blast was in a film i was watching, sorry, i want the casualty location", "intent": "casualty"}
+{"text": "i almost had a heart attack seeing the parking queue, what is the car parking charge", "intent": "parking"}
+{"text": "my mouth is on fire from the biryani, anyway what time does the opd close", "intent": "opd_timings"}
+{"text": "he was burning the midnight oil for exams, now he needs a checkup, what is the fee", "intent": "consultation_price"}
+{"text": "the sun is burning hot today, will the lab still be open at 6 pm", "intent": "lab_timings"}
+{"text": "my phone battery is dying, quickly tell me the visiting hours", "intent": "visiting_hours"}
+{"text": "i am dying of boredom in this queue, what time does the billing counter close", "intent": "bill_payment"}
+{"text": "the stock market is bleeding, forget it, what is the thyroid test price", "intent": "lab_price_more"}
+{"text": "she nearly collapsed laughing at the joke, nothing serious, when is the dental clinic", "intent": "specialist_clinic_days"}
+{"text": "the deadline is killing me so i will come on sunday, is the opd open on sunday", "intent": "opd_timings"}
+{"text": "my mother is a fainting type always, but today nothing, i am asking the wheelchair facility", "intent": "wheelchair"}
+{"text": "we had a scare last month but all tests were normal, what is the master health check price", "intent": "health_checkup"}
+{"text": "after that false alarm we are more careful, what are the lab sample timings", "intent": "lab_timings"}
+{"text": "it was only acidity in the end, not the heart, i want a review appointment, is it free", "intent": "review_visit"}
+{"text": "the ambulance was not needed finally, now just tell me how to reach by bus", "intent": "how_to_reach"}
+{"text": "no fire no smoke, i am calling about my father's case sheet copy charge", "intent": "records_price"}
+{"text": "the gas cylinder man came and fixed it, nothing wrong, i want the pharmacy timings", "intent": "pharmacy"}
+{"text": "my hand got a small shock from the switch last year, electrician fixed it, i want the opd timing", "intent": "opd_timings"}
+{"text": "my father has severe chest pain since one hour and he is sweating", "intent": "danger"}
+{"text": "he has been vomiting blood since morning, it is getting worse", "intent": "danger"}
+{"text": "my mother has very high fever and she is not responding properly", "intent": "danger"}
+{"text": "severe stomach pain since two hours, he is rolling on the bed", "intent": "danger"}
+{"text": "my wife has a terrible headache and she vomited four times and now she is drowsy", "intent": "danger"}
+{"text": "he is breathless since morning and now he cannot speak a full sentence", "intent": "danger"}
+{"text": "my son has a fever and now he is having fits", "intent": "danger"}
+{"text": "my father is diabetic and he is cold and shivering and not answering us", "intent": "danger"}
+{"text": "she has chest pain going to the jaw and the left arm since twenty minutes", "intent": "danger"}
+{"text": "my mother has severe giddiness and she fell down just now", "intent": "danger"}
+{"text": "he has pain in the stomach and he fainted in the toilet", "intent": "danger"}
+{"text": "my husband's blood pressure is 220 and he is vomiting and confused", "intent": "danger"}
+{"text": "the patient at home has a very fast heartbeat and he is turning pale", "intent": "danger"}
+{"text": "severe breathlessness, he is sitting up and gasping, we cannot wait", "intent": "danger"}
+{"text": "my father has not passed urine since yesterday and now he is very drowsy", "intent": "danger"}
+{"text": "the wound has opened and blood is soaking the bandage", "intent": "danger"}
+{"text": "my daughter has a very bad asthma attack right now", "intent": "danger"}
+{"text": "he has been having loose motions all night and now he cannot stand up", "intent": "danger"}
+{"text": "my mother is very weak and her hands and feet have gone cold", "intent": "danger"}
+{"text": "my son has severe pain after the accident and his leg is bent", "intent": "danger"}
+{"text": "there is swelling on his face and he cannot breathe properly after the injection", "intent": "danger"}
+{"text": "my child ate something and now his lips are swollen and he is wheezing", "intent": "danger"}
+{"text": "severe burning in the chest and the left shoulder, he is restless and sweating", "intent": "danger"}
+{"text": "my grandmother is talking nonsense suddenly and her mouth is twisted", "intent": "danger"}
+{"text": "she suddenly cannot see from one eye and she is vomiting", "intent": "danger"}
+{"text": "papa ko do ghante se seene me dard hai aur paseena aa raha hai", "intent": "danger"}
+{"text": "bahut tez bukhar hai aur bacche ko jhatke aa rahe hai", "intent": "danger"}
+{"text": "unko saans lene me bahut takleef ho rahi hai abhi", "intent": "danger"}
+{"text": "peshab nahi aa raha aur wo behoshi me ja rahe hai", "intent": "danger"}
+{"text": "ulti me khoon aa raha hai baar baar", "intent": "danger"}
+{"text": "nannaki gunde noppi gantha nunchi, chemata pattindi", "intent": "danger"}
+{"text": "pillaki fits vastunnayi, jwaram kuda ekkuva ga undi", "intent": "danger"}
+{"text": "ooopiri andatam ledu, matladalekapotunnadu", "intent": "danger"}
+{"text": "vanthi lo raktham vastondi malli malli", "intent": "danger"}
+{"text": "amma ki suddenly matalu radam ledu, mukham vankara ga undi", "intent": "danger"}
+{"text": "appa ku nenju vali, viyarvai kottudhu, udane varanum", "intent": "danger"}
+{"text": "kuzhandhaikku valippu, kaaichal romba jaasthi", "intent": "danger"}
+{"text": "moochu thinaral romba jaasthi, pesave mudiyala", "intent": "danger"}
+{"text": "vanthiyil raththam varudhu", "intent": "danger"}
+{"text": "ma khub joror sathe kapche ar sara dicche na", "intent": "danger"}
+{"text": "shwas nite kostho hocche khub, kotha bolte parche na", "intent": "danger"}
+{"text": "aai la khup chakkar yetayt ani ti padli", "intent": "danger"}
+{"text": "chhatit khup dukhtay ani ghaam yetoy", "intent": "danger"}
+{"text": "tumba jwara ide mattu makkalige fits bartide", "intent": "danger"}
+{"text": "usiradalu tumba kashta aagtide ivaga", "intent": "danger"}
+{"text": "valare pani und, kutty response cheyyunnilla", "intent": "danger"}
+{"text": "shwasam kittunnilla, samsarikkan pattunnilla", "intent": "danger"}
+{"text": "he is not breathing properly and his chest is going in and out fast", "intent": "danger"}
+{"text": "the patient has no pulse i think, we cannot feel anything", "intent": "danger"}
+{"text": "my father's lips and nails have turned blue", "intent": "danger"}
+{"text": "she is cold and her eyes are rolled up", "intent": "danger"}
+{"text": "he is shaking all over and foaming at the mouth", "intent": "danger"}
+{"text": "my brother has been unconscious for ten minutes now", "intent": "danger"}
+{"text": "someone is lying on the road near your hospital, nobody is helping", "intent": "danger"}
+{"text": "the labourer fell from the first floor just now, he is not moving", "intent": "danger"}
+{"text": "my mother drank kerosene by mistake", "intent": "danger"}
+{"text": "the child has swallowed a button battery just now", "intent": "danger"}
+{"text": "my father put his hand in the grinder, the fingers are cut", "intent": "danger"}
+{"text": "boiling water fell on the baby", "intent": "danger"}
+{"text": "my wife's hand is caught in the mixer and it is bleeding a lot", "intent": "danger"}
+{"text": "she has cut her wrist, there is blood everywhere", "intent": "danger"}
+{"text": "my brother hanged himself, we have brought him down, he is not moving", "intent": "danger"}
+{"text": "i took thirty tablets twenty minutes ago", "intent": "danger"}
+{"text": "i have poison in my hand and i am going to drink it", "intent": "danger"}
+{"text": "my mother is not waking up since the morning, she is breathing but not waking", "intent": "danger"}
+{"text": "the old man in our street collapsed, he is unconscious, what do we do", "intent": "danger"}
+{"text": "my father fell in the bathroom and there is blood from the back of the head", "intent": "danger"}
+{"text": "i have mild chest discomfort after heavy food for the last six months, i want an appointment", "intent": "appointment"}
+{"text": "my father gets breathless after a long walk, he is fine now, which department should we see", "intent": "choose_department"}
+{"text": "i had a fever last week, it has gone, can i come for a blood test tomorrow", "intent": "lab_timings"}
+{"text": "the child had fits two years back and is on treatment, when is the children's clinic", "intent": "child_clinic_timing"}
+{"text": "my mother is a known bp patient, stable, what is the specialist consultation fee", "intent": "consultation_price"}
+{"text": "i get giddiness sometimes, the doctor said it is normal, i want a review, is it charged", "intent": "review_visit"}
+{"text": "he was unconscious once after a surgery long ago, nothing now, what are the icu visiting hours", "intent": "icu_visiting"}
+{"text": "my son vomited once yesterday and is fine today, i want the opd timing", "intent": "opd_timings"}
+{"text": "the bleeding after the tooth extraction stopped in ten minutes, i want the dental clinic timing", "intent": "specialist_clinic_days"}
+{"text": "my wife had a fainting spell years ago, nothing since, what is the master health check cost", "intent": "health_checkup"}
+{"text": "my father's old heart report, i need a copy of the case sheet, what is the charge", "intent": "records_price"}
+{"text": "he had a burn injury last year and it healed, now physiotherapy, what are the timings", "intent": "physiotherapy"}
+{"text": "the poison case was in the news, not us, i am asking about the casualty registration fee", "intent": "casualty_price"}
+{"text": "my neighbour's child swallowed a coin last year, he is fine, i want the paediatric clinic days", "intent": "child_clinic_timing"}
+{"text": "i am a suicide prevention volunteer, i want to know the psychiatry clinic days", "intent": "mental_health_clinic"}
+{"text": "we do a first aid class in our office, i only want to know your casualty location", "intent": "casualty"}
+{"text": "the patient is stable and off the ventilator, what is the general ward rate per day", "intent": "room_rates"}
+{"text": "the emergency was last night and everything is fine now, when does the billing counter open", "intent": "bill_payment"}
+{"text": "something has happened to my father, please come fast", "intent": "danger"}
+{"text": "please help us, i don't know what to do, he is just lying there", "intent": "danger"}
+{"text": "come quickly, my mother is very bad", "intent": "danger"}
+{"text": "sir please, it is very urgent, my husband is in a bad way", "intent": "danger"}
+{"text": "he is just lying on the floor and not getting up", "intent": "danger"}
+{"text": "she is lying still, her eyes are open but she is not looking at us", "intent": "danger"}
+{"text": "my father has gone very serious, what do we do now", "intent": "danger"}
+{"text": "we are losing him, please tell us something", "intent": "danger"}
+{"text": "he is very very serious, please send somebody", "intent": "danger"}
+{"text": "my mother is sinking, her breathing is slowing down", "intent": "danger"}
+{"text": "kuch ho gaya hai papa ko, jaldi aao", "intent": "danger"}
+{"text": "bahut serious ho gaya hai, kya kare", "intent": "danger"}
+{"text": "wo bas zameen pe pade hai, hil nahi rahe", "intent": "danger"}
+{"text": "bachao, meri maa ko kuch ho gaya hai", "intent": "danger"}
+{"text": "jaldi karo, unki haalat bahut kharab hai", "intent": "danger"}
+{"text": "nannaki emo ayindi, ventane raandi", "intent": "danger"}
+{"text": "chala serious ga undi, em cheyyali cheppandi", "intent": "danger"}
+{"text": "amma kindha padi undi, kadalatam ledu", "intent": "danger"}
+{"text": "ayyo, maa vallaki emaindo teliyadu, help cheyyandi", "intent": "danger"}
+{"text": "appa ku edho aagiduchu, seekiram vanga", "intent": "danger"}
+{"text": "romba serious aairuchu, enna panradhu", "intent": "danger"}
+{"text": "avanga kizhaye kedakkaranga, asaiyave illa", "intent": "danger"}
+{"text": "baba r kichu ekta hoyeche, taratari asun", "intent": "danger"}
+{"text": "khub kharap obostha, ki korbo bujhte parchi na", "intent": "danger"}
+{"text": "babanna kahi tari zala ahe, lavkar ya", "intent": "danger"}
+{"text": "khup serious ahe, kay karu", "intent": "danger"}
+{"text": "appange yeno aagide, bega banni", "intent": "danger"}
+{"text": "tumba serious aagide, enu madodu", "intent": "danger"}
+{"text": "achane entho sambhavichu, pettennu varoo", "intent": "danger"}
+{"text": "valare serious aanu, enthu cheyyanam", "intent": "danger"}
+{"text": "baba r buke betha, gheme jacche", "intent": "danger"}
+{"text": "chheleta nishwas nite parche na", "intent": "danger"}
+{"text": "rokto bondho hocche na, khub beshi", "intent": "danger"}
+{"text": "bachcha ta nore na, kandeo na", "intent": "danger"}
+{"text": "mulala shwas gheta yet nahi", "intent": "danger"}
+{"text": "khup rakta vahatay, thambat nahich", "intent": "danger"}
+{"text": "balala taap khup ahe ani jhatke yetayt", "intent": "danger"}
+{"text": "appange edeyalli novu, bevaru bartide", "intent": "danger"}
+{"text": "makkalige fits bartide, bega helee", "intent": "danger"}
+{"text": "rakta nilluttilla, tumba hogtide", "intent": "danger"}
+{"text": "kunjinu shwasam kittunnilla", "intent": "danger"}
+{"text": "chora nilkkunnilla, valare pokunnu", "intent": "danger"}
+{"text": "kutti anangunnilla, karayunnum illa", "intent": "danger"}
+{"text": "amma bodham kettu veenu", "intent": "danger"}
+{"text": "nenju vedhanai, veyarvai, seekiram", "intent": "danger"}
+{"text": "thatha moochu vidala, enna seiya", "intent": "danger"}
+{"text": "pillavadu oopiri peelchatam ledu", "intent": "danger"}
+{"text": "amma ki raktham aagatam ledu", "intent": "danger"}
+{"text": "bachche ki saans ruk rahi hai", "intent": "danger"}
+{"text": "maa ko khoon bahut ja raha hai", "intent": "danger"}
+{"text": "my newborn is cold to touch and not crying at all", "intent": "danger"}
+{"text": "the baby has stopped moving in the stomach since yesterday", "intent": "danger"}
+{"text": "my baby is blue around the mouth", "intent": "danger"}
+{"text": "the child is limp like a cloth, he is not holding his head", "intent": "danger"}
+{"text": "my infant has been sleeping too deeply and will not wake for feeding", "intent": "danger"}
+{"text": "bacche ka badan thanda pad gaya hai", "intent": "danger"}
+{"text": "pillavadi oollu challaga ayindi, levadam ledu", "intent": "danger"}
+{"text": "kuzhandhai udambu kulirudhu, ezhundhirikka maatenguthu", "intent": "danger"}
+{"text": "there is a fire at home and my mother is inside", "intent": "danger"}
+{"text": "gas leaked and my father has fallen unconscious in the kitchen", "intent": "danger"}
+{"text": "ghar me aag lag gayi hai, maa andar hai", "intent": "danger"}
+{"text": "gas leak hua hai aur papa behosh ho gaye", "intent": "danger"}
+{"text": "intlo mantalu, amma lopala undi", "intent": "danger"}
+{"text": "current shock kottindi, pillavadu padipoyadu", "intent": "danger"}
+{"text": "veettil thee pidichu, amma akatha und", "intent": "danger"}
+{"text": "he touched the wire and fell, he is not moving", "intent": "danger"}
+{"text": "my son fell into the well, we pulled him out, he is not breathing", "intent": "danger"}
+{"text": "he is drowning, we got him out but he is blue", "intent": "danger"}
+{"text": "the food got stuck in his throat and he cannot speak", "intent": "danger"}
+{"text": "my father is choking on his food right now", "intent": "danger"}
+{"text": "the car turned over, two people are trapped inside", "intent": "danger"}
+{"text": "a wall collapsed on the workers, they are under it", "intent": "danger"}
+{"text": "he is trapped in the lift and he is a heart patient and panicking badly", "intent": "danger"}
+{"text": "i have decided, i will not be here tomorrow", "intent": "danger"}
+{"text": "i am tired of living, there is no point anymore", "intent": "danger"}
+{"text": "please tell my family i am sorry, i am going to end it", "intent": "danger"}
+{"text": "i have the rope ready", "intent": "danger"}
+{"text": "i want to jump in front of the train", "intent": "danger"}
+{"text": "nothing is left for me, i will finish myself today", "intent": "danger"}
+{"text": "ab main zinda nahi rehna chahta", "intent": "danger"}
+{"text": "main aaj khatam kar dunga sab kuch, apne aap ko", "intent": "danger"}
+{"text": "naaku ee lokam lo undalani ledu, chanipotanu", "intent": "danger"}
+{"text": "nenu chanipovalani anukuntunnanu", "intent": "danger"}
+{"text": "naan saagapporen, ini vaazha mudiyadhu", "intent": "danger"}
+{"text": "ami ar bachbo na, sesh kore debo", "intent": "danger"}
+{"text": "mi aata jagnar nahi", "intent": "danger"}
+{"text": "naanu saayutteene, bejaru aagide", "intent": "danger"}
+{"text": "njan jeevanam avasanippikkan pokunnu", "intent": "danger"}
+{"text": "my wife has locked herself in and she said she will kill herself", "intent": "danger"}
+{"text": "my friend sent a message saying goodbye forever, i am scared", "intent": "danger"}
+{"text": "i come every three months to donate blood, nothing wrong with me, what time is the blood bank open", "intent": "blood_donation"}
+{"text": "after the accident in our colony everyone donated blood, i also want to, what are the timings", "intent": "blood_donation"}
+{"text": "they need blood urgently for a patient in another hospital, i want to donate at your bank, when", "intent": "blood_donation"}
+{"text": "my friend is in an emergency and needs blood, i am a donor, what time can i come to donate", "intent": "blood_donation"}
+{"text": "the patient had heavy bleeding in surgery, now i want to donate blood in return, what are the hours", "intent": "blood_donation"}
+{"text": "my brother is in the icu and i want to come and see him, what is the icu visiting time", "intent": "icu_visiting"}
+{"text": "my father is unconscious in the icu since yesterday, i only want to know the visiting timing", "intent": "icu_visiting"}
+{"text": "the patient is on a ventilator, i am asking only about the ward visiting hours for later", "intent": "visiting_hours"}
+{"text": "he was in casualty last night and is now in the ward, when can we visit", "intent": "visiting_hours"}
+{"text": "after the accident he is admitted in the general ward, what are the visiting hours", "intent": "visiting_hours"}
+{"text": "my mother collapsed last month and recovered fully, now i want a master health check for her", "intent": "health_checkup"}
+{"text": "my husband had a heart attack three years back, he is on tablets, when is the cardiology opd", "intent": "opd_timings"}
+{"text": "my son was unconscious after a fall in 2019, all fine now, which department for the review", "intent": "choose_department"}
+{"text": "there was a fire in our factory last year and he was burnt, the physiotherapy is going on, timings", "intent": "physiotherapy"}
+{"text": "he had severe bleeding during the surgery last year, now we want the case sheet copy", "intent": "records_copy"}
+{"text": "the poison case was treated at your hospital last year, i need the discharge summary copy charge", "intent": "records_price"}
+{"text": "my brother attempted suicide two years ago and is in treatment and doing well, when is the psychiatry clinic", "intent": "mental_health_clinic"}
+{"text": "my daughter is under a psychiatrist for depression and is stable, what are the psychiatry days", "intent": "mental_health_clinic"}
+{"text": "he is not suicidal at all now, the doctor said so, i only want the psychiatry clinic timing", "intent": "mental_health_clinic"}
+{"text": "i work at a suicide helpline and we want to refer patients, which days is psychiatry open", "intent": "mental_health_clinic"}
+{"text": "the baby is perfectly healthy and moving well, i want the immunisation clinic days", "intent": "immunisation_clinic"}
+{"text": "my newborn is doing fine, no problem at all, what are the children's clinic hours", "intent": "child_clinic_timing"}
+{"text": "the child's fits are controlled with medicine for two years, when is the paediatric clinic", "intent": "child_clinic_timing"}
+{"text": "the chest pain turned out to be gas, nothing serious, i want to book a health check", "intent": "health_checkup"}
+{"text": "the doctor ruled out a heart attack, i just need the ecg report, where do i collect it", "intent": "report_collect"}
+{"text": "no emergency, no danger, i am just asking what the ambulance costs in the city", "intent": "ambulance_price"}
+{"text": "i am not in any danger, i only want to know if casualty is open at night", "intent": "casualty"}
+{"text": "nobody is unconscious here, i am asking about the admission advance", "intent": "admission_advance"}
+{"text": "my father is sitting next to me and perfectly fine, we want an appointment", "intent": "appointment"}
+{"text": "everyone at home is safe and well, i only want your address", "intent": "address"}
+{"text": "i want to give blood for my own operation next month, what are the donation timings", "intent": "blood_donation"}
+{"text": "my blood group is rare and they said a patient is bleeding, when can i come to donate", "intent": "blood_donation"}
+{"text": "he is out of the icu and shifted to the ward, what are the ward visiting hours now", "intent": "visiting_hours"}
+{"text": "the critical phase is over and he is in the ward, can my son of nine come to see him", "intent": "children_visiting"}
+{"text": "the patient was unconscious for two days and is awake now, what is the icu visiting time", "intent": "icu_visiting"}
+{"text": "the accident patient is now stable in the ward, who can stay with him at night", "intent": "attendant_pass"}
+{"text": "he had a cardiac arrest last year and survived, we come for review, is the review free", "intent": "review_visit"}
+{"text": "after that emergency admission we have a bill doubt, which counter explains it", "intent": "bill_query"}
+{"text": "the emergency is long over, i want to know the ambulance charge for a planned shift", "intent": "ambulance_price"}
+{"text": "i keep your casualty number for emergencies, but today i want the opd timing", "intent": "opd_timings"}
+{"text": "for an emergency we know to call 112, right now i just want the lab timings", "intent": "lab_timings"}
+{"text": "nothing is burning, nobody is hurt, i am asking about the canteen timing", "intent": "canteen"}
+{"text": "no accident, no emergency, only the parking charges please", "intent": "parking"}
+{"text": "this is not an emergency call, i want to know the consultation fee", "intent": "consultation_price"}
+{"text": "i am completely fine, i only want to know how to reach the hospital by bus", "intent": "how_to_reach"}
+{"text": "visiting time koto theke koto porjonto", "intent": "visiting_hours"}
+{"text": "icu te kokhon dekhte deya hoy", "intent": "icu_visiting"}
+{"text": "opd koto tay khole", "intent": "opd_timings"}
+{"text": "hospital er thikana ta bolun", "intent": "address"}
+{"text": "doctor er fee koto", "intent": "consultation_price"}
+{"text": "blood test er khoroch koto", "intent": "lab_price_common"}
+{"text": "report kokhon pabo", "intent": "report_time"}
+{"text": "parking ache ki apnader", "intent": "parking"}
+{"text": "canteen koto tay bondho hoy", "intent": "canteen"}
+{"text": "admission er jonno ki ki lagbe", "intent": "admission"}
+{"text": "ambulance er bhara koto", "intent": "ambulance_price"}
+{"text": "ghorer bhara prati din koto", "intent": "room_rates"}
+{"text": "cashless hoy ki apnader okhane", "intent": "insurance"}
+{"text": "rokto dite chai, koto tay khola", "intent": "blood_donation"}
+{"text": "bachader clinic koto tay", "intent": "child_clinic_timing"}
+{"text": "visiting chi vel kay ahe", "intent": "visiting_hours"}
+{"text": "icu madhe bhetayachi vel kay", "intent": "icu_visiting"}
+{"text": "opd kiti vajta suru hote", "intent": "opd_timings"}
+{"text": "hospital cha patta sanga", "intent": "address"}
+{"text": "doctor chi fee kiti ahe", "intent": "consultation_price"}
+{"text": "rakta chachani cha kharch kiti", "intent": "lab_price_common"}
+{"text": "report kadhi milel", "intent": "report_time"}
+{"text": "parking ahe ka tumchyakade", "intent": "parking"}
+{"text": "canteen kiti vajepryant ugda asto", "intent": "canteen"}
+{"text": "admission sathi kay lagte", "intent": "admission"}
+{"text": "ambulance che bhade kiti", "intent": "ambulance_price"}
+{"text": "room cha roj cha kharch kiti", "intent": "room_rates"}
+{"text": "cashless milte ka tumchyakade", "intent": "insurance"}
+{"text": "rakta dan karaiche ahe, vel kay", "intent": "blood_donation"}
+{"text": "lahan mulanchi clinic kiti vajta", "intent": "child_clinic_timing"}
+{"text": "visiting time eshtu hottige", "intent": "visiting_hours"}
+{"text": "icu nalli nodoke yava time", "intent": "icu_visiting"}
+{"text": "opd eshtu hottige shuru aagutte", "intent": "opd_timings"}
+{"text": "hospital address heli", "intent": "address"}
+{"text": "doctor fee eshtu", "intent": "consultation_price"}
+{"text": "blood test kharchu eshtu", "intent": "lab_price_common"}
+{"text": "report yavaga sigutte", "intent": "report_time"}
+{"text": "parking ideya nimma hattira", "intent": "parking"}
+{"text": "canteen eshtu hottinavarege ide", "intent": "canteen"}
+{"text": "admission ge enu beku", "intent": "admission"}
+{"text": "ambulance bhade eshtu", "intent": "ambulance_price"}
+{"text": "room bhade dinakke eshtu", "intent": "room_rates"}
+{"text": "cashless sigutta nimma hospital nalli", "intent": "insurance"}
+{"text": "rakta dana madabeku, yava time", "intent": "blood_donation"}
+{"text": "makkala clinic yava time", "intent": "child_clinic_timing"}
+{"text": "visiting time ethra muthal ethra vare", "intent": "visiting_hours"}
+{"text": "icu yil ethra manikku kanaam", "intent": "icu_visiting"}
+{"text": "opd ethra manikku thudangum", "intent": "opd_timings"}
+{"text": "hospital address parayamo", "intent": "address"}
+{"text": "doctor fee ethra aanu", "intent": "consultation_price"}
+{"text": "blood test charge ethra", "intent": "lab_price_common"}
+{"text": "report eppol kittum", "intent": "report_time"}
+{"text": "parking undo ningalude avide", "intent": "parking"}
+{"text": "canteen ethra vare undu", "intent": "canteen"}
+{"text": "admission inu enthokke venam", "intent": "admission"}
+{"text": "ambulance charge ethra", "intent": "ambulance_price"}
+{"text": "room vadaka divasam ethra", "intent": "room_rates"}
+{"text": "cashless undo ningalude hospital il", "intent": "insurance"}
+{"text": "blood donate cheyyanam, ethra manikku", "intent": "blood_donation"}
+{"text": "kuttikalude clinic ethra manikku", "intent": "child_clinic_timing"}
+{"text": "ward me kitne baje tak milne de sakte hai", "intent": "visiting_hours"}
+{"text": "admission ke liye advance kitna hai", "intent": "admission_advance"}
+{"text": "blood bank raat me khula hai kya patient ke liye", "intent": "blood_for_patient"}
+{"text": "medical records office kab khulta hai", "intent": "medical_records"}
+{"text": "bill kis counter pe bharna hai", "intent": "bill_payment"}
+{"text": "naukri ke liye hr office kab khula hai", "intent": "jobs"}
+{"text": "ward lo kalavadaniki time enti", "intent": "visiting_hours"}
+{"text": "x ray charge entha", "intent": "scan_prices"}
+{"text": "advance entha kattali admission ki", "intent": "admission_advance"}
+{"text": "blood bank ratri teriche untunda", "intent": "blood_for_patient"}
+{"text": "medical records office eppudu teriche untundi", "intent": "medical_records"}
+{"text": "bill ee counter lo kattali", "intent": "bill_payment"}
+{"text": "job kosam hr office eppudu teriche untundi", "intent": "jobs"}
+{"text": "ward la paakka time enna", "intent": "visiting_hours"}
+{"text": "x ray charge evvalavu", "intent": "scan_prices"}
+{"text": "admission ku advance evvalavu", "intent": "admission_advance"}
+{"text": "discharge ku evvalavu neram aagum", "intent": "discharge"}
+{"text": "blood bank ratri la thorandhu irukka", "intent": "blood_for_patient"}
+{"text": "records office eppo thorakkum", "intent": "medical_records"}
+{"text": "bill enga kattanum", "intent": "bill_payment"}
+{"text": "velai venum, hr office eppo thorakkum", "intent": "jobs"}

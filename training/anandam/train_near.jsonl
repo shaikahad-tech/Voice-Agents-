@@ -1,0 +1,299 @@
+{"text": "what are the visiting hours in the dialysis unit", "intent": "none"}
+{"text": "when can we visit a patient in the cancer ward", "intent": "none"}
+{"text": "what is the visiting time for the burns ward", "intent": "none"}
+{"text": "can we see the baby in the newborn nursery, what are the timings", "intent": "none"}
+{"text": "what are the visiting hours in the neuro icu", "intent": "none"}
+{"text": "is visiting allowed in the day care ward", "intent": "none"}
+{"text": "what time can we visit in the post operative ward", "intent": "none"}
+{"text": "visiting hours for the isolation ward please", "intent": "none"}
+{"text": "when can we see a patient in the emergency observation ward", "intent": "none"}
+{"text": "what are the visiting timings in the labour room", "intent": "none"}
+{"text": "can we visit the patient in the recovery room after surgery", "intent": "none"}
+{"text": "what is the visiting time in the transplant unit", "intent": "none"}
+{"text": "how many visitors are allowed in the chemotherapy day ward", "intent": "none"}
+{"text": "is there visiting in the psychiatric ward and at what time", "intent": "none"}
+{"text": "what are the visiting hours in the paediatric icu", "intent": "none"}
+{"text": "can relatives go into the operation theatre waiting area at night", "intent": "none"}
+{"text": "what time is visiting in the private deluxe rooms", "intent": "none"}
+{"text": "is visiting different for the corporate ward", "intent": "none"}
+{"text": "what are the visiting hours in the maternity ward separately", "intent": "none"}
+{"text": "when can we visit the patient in the dialysis chair area", "intent": "none"}
+{"text": "which days does the cancer clinic sit", "intent": "none"}
+{"text": "what are the dialysis unit timings", "intent": "none"}
+{"text": "when is the neurology clinic", "intent": "none"}
+{"text": "what time is the neurosurgery opd", "intent": "none"}
+{"text": "which days does the oncologist come", "intent": "none"}
+{"text": "what are the chemotherapy day care timings", "intent": "none"}
+{"text": "is the nephrology clinic open on saturday", "intent": "none"}
+{"text": "when is the radiotherapy department open", "intent": "none"}
+{"text": "what are the timings of the kidney transplant clinic", "intent": "none"}
+{"text": "which day is the cancer screening clinic", "intent": "none"}
+{"text": "is there a pain and palliative clinic and when", "intent": "none"}
+{"text": "what are the hours of the neuro rehabilitation unit", "intent": "none"}
+{"text": "when does the brain and spine clinic sit", "intent": "none"}
+{"text": "what time is the dialysis done in the morning", "intent": "none"}
+{"text": "which days does the cancer surgeon take appointments", "intent": "none"}
+{"text": "when is the stroke clinic held", "intent": "none"}
+{"text": "what are the timings for the epilepsy clinic", "intent": "none"}
+{"text": "which days is the kidney specialist available", "intent": "none"}
+{"text": "how much is a hba1c test at your lab", "intent": "none"}
+{"text": "what is the price of a dengue ns1 test", "intent": "none"}
+{"text": "how much for a widal test", "intent": "none"}
+{"text": "what is the cost of a liver function test", "intent": "none"}
+{"text": "how much is a kidney function test", "intent": "none"}
+{"text": "what do you charge for a serum creatinine", "intent": "none"}
+{"text": "how much is a blood culture test", "intent": "none"}
+{"text": "what is the price of a pap smear", "intent": "none"}
+{"text": "how much is a biopsy test at your lab", "intent": "none"}
+{"text": "what is the charge for a d dimer test", "intent": "none"}
+{"text": "how much is an esr test", "intent": "none"}
+{"text": "what is the cost of a platelet count alone", "intent": "none"}
+{"text": "how much for a blood group test", "intent": "none"}
+{"text": "what is the price of a stool routine", "intent": "none"}
+{"text": "how much is a sputum test", "intent": "none"}
+{"text": "what is the charge for a hiv test", "intent": "none"}
+{"text": "how much is a hepatitis b test", "intent": "none"}
+{"text": "what is the cost of a 2d echo at your hospital", "intent": "none"}
+{"text": "how much is a treadmill test", "intent": "none"}
+{"text": "what do you charge for an ecg", "intent": "none"}
+{"text": "how much is a mammogram", "intent": "none"}
+{"text": "what is the price of a dexa scan", "intent": "none"}
+{"text": "how much is a doppler study", "intent": "none"}
+{"text": "what is the cost of an endoscopy", "intent": "none"}
+{"text": "how much is a colonoscopy", "intent": "none"}
+{"text": "what do you charge for a pet ct", "intent": "none"}
+{"text": "how much is an eeg test", "intent": "none"}
+{"text": "what is the price of an emg", "intent": "none"}
+{"text": "how much is a bone density scan", "intent": "none"}
+{"text": "what is the charge for a contrast mri", "intent": "none"}
+{"text": "how much extra for a ct with dye", "intent": "none"}
+{"text": "what is the price of a portable x ray in the ward", "intent": "none"}
+{"text": "how much is a 3d ultrasound in pregnancy", "intent": "none"}
+{"text": "what is the cost of a nt scan", "intent": "none"}
+{"text": "how much is an anomaly scan", "intent": "none"}
+{"text": "do you have a tie up with niva bupa specifically", "intent": "none"}
+{"text": "is my oriental insurance policy approved at your hospital", "intent": "none"}
+{"text": "is reliance general insurance in your panel", "intent": "none"}
+{"text": "do you accept icici lombard cashless", "intent": "none"}
+{"text": "is bajaj allianz empanelled with you", "intent": "none"}
+{"text": "do you work with medi assist tpa", "intent": "none"}
+{"text": "is paramount tpa accepted at your hospital", "intent": "none"}
+{"text": "do you have an agreement with new india assurance", "intent": "none"}
+{"text": "is my sbi general policy valid there", "intent": "none"}
+{"text": "do you accept care health insurance cashless", "intent": "none"}
+{"text": "is vidal health tpa on your list", "intent": "none"}
+{"text": "do you have a tie up with the railway health scheme", "intent": "none"}
+{"text": "is cghs accepted at your hospital", "intent": "none"}
+{"text": "is esi covered at anandam", "intent": "none"}
+{"text": "do you accept the ex servicemen echs scheme", "intent": "none"}
+{"text": "is my bank's group policy valid at your hospital", "intent": "none"}
+{"text": "do you accept maxbupa for day care", "intent": "none"}
+{"text": "is tata aig in your network", "intent": "none"}
+{"text": "do you take the police health scheme card", "intent": "none"}
+{"text": "is the journalist health scheme accepted there", "intent": "none"}
+{"text": "how much is the deluxe suite per day", "intent": "none"}
+{"text": "what is the rate for a vip room", "intent": "none"}
+{"text": "do you have an ac single room and what is its charge", "intent": "none"}
+{"text": "what is the per day cost of a day care bed", "intent": "none"}
+{"text": "how much is the labour room charge", "intent": "none"}
+{"text": "what is the operation theatre charge per hour", "intent": "none"}
+{"text": "how much is the ventilator charge per day", "intent": "none"}
+{"text": "what is the cost of a dialysis bed", "intent": "none"}
+{"text": "how much is the nicu charge per day", "intent": "none"}
+{"text": "what is the paediatric icu rate", "intent": "none"}
+{"text": "how much is the isolation room per day", "intent": "none"}
+{"text": "what is the charge for an attendant bed in the room", "intent": "none"}
+{"text": "how much extra for an ac in the general ward", "intent": "none"}
+{"text": "what is the rate of a four bed sharing room", "intent": "none"}
+{"text": "how much is the recovery room charge after surgery", "intent": "none"}
+{"text": "how much exactly is the ambulance to warangal", "intent": "none"}
+{"text": "what is the ambulance charge to vijayawada", "intent": "none"}
+{"text": "how much for an ambulance to bangalore", "intent": "none"}
+{"text": "what is the rate for an ambulance with a ventilator", "intent": "none"}
+{"text": "how much is the air ambulance", "intent": "none"}
+{"text": "what is the charge for the dead body van", "intent": "none"}
+{"text": "how much for an ambulance to the airport", "intent": "none"}
+{"text": "what is the ambulance rate per kilometre outside the city", "intent": "none"}
+{"text": "how much is the ambulance at night, is it double", "intent": "none"}
+{"text": "what is the charge for an ambulance with a nurse inside", "intent": "none"}
+{"text": "what time does the insurance desk open on sunday", "intent": "none"}
+{"text": "is the medical records office open on a second saturday", "intent": "none"}
+{"text": "what are the hr office hours on sunday", "intent": "none"}
+{"text": "till what time is the blood donation counter open on sunday", "intent": "none"}
+{"text": "what are the physiotherapy timings on sunday", "intent": "none"}
+{"text": "is the scan counter open on sunday evening", "intent": "none"}
+{"text": "what time does the immunisation clinic run on sunday", "intent": "none"}
+{"text": "are the skin and dental clinics open in the evening on saturday", "intent": "none"}
+{"text": "is psychiatry available on sunday morning", "intent": "none"}
+{"text": "what time does the obstetrics clinic sit on sunday", "intent": "none"}
+{"text": "is the children's clinic open after 8 pm", "intent": "none"}
+{"text": "what are the billing counter timings on a holiday", "intent": "none"}
+{"text": "is the canteen open after 9 pm for attendants", "intent": "none"}
+{"text": "till what time is the lab open on sunday for samples", "intent": "none"}
+{"text": "what are the pharmacy timings on a festival day", "intent": "none"}
+{"text": "how do i apply for a disability certificate step by step", "intent": "none"}
+{"text": "what is the procedure to get a birth certificate from the hospital", "intent": "none"}
+{"text": "how do i get a death certificate, what are the steps", "intent": "none"}
+{"text": "what is the process for a medico legal case report", "intent": "none"}
+{"text": "how do i book a home sample collection", "intent": "none"}
+{"text": "what is the procedure to get a second opinion appointment", "intent": "none"}
+{"text": "how do i register a complaint with the state medical council", "intent": "none"}
+{"text": "what is the process to claim reimbursement after discharge", "intent": "none"}
+{"text": "how do i transfer a patient to another hospital, what papers", "intent": "none"}
+{"text": "what is the procedure to get an insurance claim form signed", "intent": "none"}
+{"text": "how do i apply for a bed in the free ward", "intent": "none"}
+{"text": "what is the process for organ donation registration", "intent": "none"}
+{"text": "how do i get the doctor's signature on my office form", "intent": "none"}
+{"text": "what is the procedure to collect a body from the mortuary", "intent": "none"}
+{"text": "how do i get an estimate letter for insurance pre approval", "intent": "none"}
+{"text": "do you give a home nurse for post operative care", "intent": "none"}
+{"text": "do you have a home visit doctor service", "intent": "none"}
+{"text": "can i get physiotherapy at home from your hospital", "intent": "none"}
+{"text": "do you deliver medicines to the house", "intent": "none"}
+{"text": "do you have a tele icu service", "intent": "none"}
+{"text": "is there an online doctor chat on your app", "intent": "none"}
+{"text": "do you have an ambulance membership plan", "intent": "none"}
+{"text": "do you have a corporate health check at our office", "intent": "none"}
+{"text": "can you do a blood camp at our apartment", "intent": "none"}
+{"text": "do you have a vaccination drive at schools", "intent": "none"}
+{"text": "is there a diet plan service", "intent": "none"}
+{"text": "do you have a de addiction centre", "intent": "none"}
+{"text": "is there a fertility or ivf unit", "intent": "none"}
+{"text": "do you have a cosmetic surgery department", "intent": "none"}
+{"text": "is there a hair transplant facility", "intent": "none"}
+{"text": "do you do laser eye surgery", "intent": "none"}
+{"text": "is there a cath lab", "intent": "none"}
+{"text": "do you have a bone marrow transplant unit", "intent": "none"}
+{"text": "is there a sleep lab", "intent": "none"}
+{"text": "do you have a geriatric ward", "intent": "none"}
+{"text": "is there a senior citizen discount on the health check", "intent": "none"}
+{"text": "do you have a family health card with discounts", "intent": "none"}
+{"text": "is there a loyalty scheme for regular patients", "intent": "none"}
+{"text": "do you give a discount on the master health check in your anniversary month", "intent": "none"}
+{"text": "is the consultation free for hospital staff families", "intent": "none"}
+{"text": "do you have an emi option for the surgery amount", "intent": "none"}
+{"text": "can i pay the room charges weekly", "intent": "none"}
+{"text": "is there a concession for a second family member admitted", "intent": "none"}
+{"text": "do you have a prepaid health package for a year", "intent": "none"}
+{"text": "is the registration card free for children under five", "intent": "none"}
+{"text": "what is the price of the attendant's meal coupon", "intent": "none"}
+{"text": "how much does the hospital charge for a duplicate hospital card", "intent": "none"}
+{"text": "what is the fee to change the name on the hospital card", "intent": "none"}
+{"text": "how much is a sanitary pad at your pharmacy", "intent": "none"}
+{"text": "what is the charge for a hospital gown", "intent": "none"}
+{"text": "how much is the oxygen per hour in the ward", "intent": "none"}
+{"text": "what is the charge for a nebuliser mask", "intent": "none"}
+{"text": "how much do you charge for a wheelchair porter to the car", "intent": "none"}
+{"text": "what is the price of a stretcher trolley service inside", "intent": "none"}
+{"text": "how much is the charge for a blood warmer", "intent": "none"}
+{"text": "dialysis ka timing kya hai aapke yahan", "intent": "none"}
+{"text": "cancer ward me visiting kab hoti hai", "intent": "none"}
+{"text": "neuro clinic kis din baithta hai", "intent": "none"}
+{"text": "nicu me milne ka time kya hai", "intent": "none"}
+{"text": "labour room ka charge kitna hai", "intent": "none"}
+{"text": "deluxe room ka rate kya hai ek din ka", "intent": "none"}
+{"text": "ventilator ka charge per day kitna hai", "intent": "none"}
+{"text": "lft test ka kitna charge hai", "intent": "none"}
+{"text": "kft test kitne ka hai aapke lab me", "intent": "none"}
+{"text": "dengue test ka rate kya hai", "intent": "none"}
+{"text": "ecg ka kitna lagta hai", "intent": "none"}
+{"text": "2d echo kitne ka hota hai", "intent": "none"}
+{"text": "endoscopy ka charge kitna hai", "intent": "none"}
+{"text": "hba1c ka rate bataiye", "intent": "none"}
+{"text": "blood group test kitne ka hai", "intent": "none"}
+{"text": "icici lombard chalta hai kya aapke yahan", "intent": "none"}
+{"text": "cghs card accept karte ho kya", "intent": "none"}
+{"text": "esi wale patient ko lete ho kya", "intent": "none"}
+{"text": "echs scheme hai kya aapke hospital me", "intent": "none"}
+{"text": "medi assist tpa se cashless hota hai kya", "intent": "none"}
+{"text": "warangal tak ambulance ka kitna charge hoga", "intent": "none"}
+{"text": "ventilator wali ambulance ka rate kya hai", "intent": "none"}
+{"text": "dead body van ka charge kitna hai", "intent": "none"}
+{"text": "sunday ko insurance desk khulta hai kya", "intent": "none"}
+{"text": "sunday ko records office khula rehta hai kya", "intent": "none"}
+{"text": "home se blood sample lene aate ho kya", "intent": "none"}
+{"text": "ghar pe nurse bhejte ho kya", "intent": "none"}
+{"text": "ghar pe doctor aata hai kya aapke hospital se", "intent": "none"}
+{"text": "online doctor se chat hoti hai kya", "intent": "none"}
+{"text": "ivf center hai kya aapke yahan", "intent": "none"}
+{"text": "cath lab hai kya hospital me", "intent": "none"}
+{"text": "senior citizen ko discount milta hai kya", "intent": "none"}
+{"text": "emi facility hai kya operation ke liye", "intent": "none"}
+{"text": "duplicate hospital card ka kitna charge hai", "intent": "none"}
+{"text": "oxygen ka charge per hour kitna hai", "intent": "none"}
+{"text": "dialysis time enti mee hospital lo", "intent": "none"}
+{"text": "cancer ward lo visiting time enti", "intent": "none"}
+{"text": "neuro doctor e roju vastaru", "intent": "none"}
+{"text": "nicu charge rojuki entha", "intent": "none"}
+{"text": "deluxe room rate entha", "intent": "none"}
+{"text": "lft test entha avutundi", "intent": "none"}
+{"text": "dengue test ki entha", "intent": "none"}
+{"text": "ecg ki entha charge", "intent": "none"}
+{"text": "echo test entha", "intent": "none"}
+{"text": "endoscopy entha avutundi", "intent": "none"}
+{"text": "star health kakunda inko company unda mee list lo", "intent": "none"}
+{"text": "cghs card teesukuntara", "intent": "none"}
+{"text": "warangal ki ambulance entha", "intent": "none"}
+{"text": "intiki vacchi blood sample teesukuntara", "intent": "none"}
+{"text": "intiki nurse ni pampistara", "intent": "none"}
+{"text": "ivf unit undha mee hospital lo", "intent": "none"}
+{"text": "senior citizens ki discount untunda", "intent": "none"}
+{"text": "duplicate card ki entha", "intent": "none"}
+{"text": "oxygen charge gantaki entha", "intent": "none"}
+{"text": "dialysis timing enna unga hospital la", "intent": "none"}
+{"text": "cancer ward visiting time enna", "intent": "none"}
+{"text": "ecg charge evvalavu", "intent": "none"}
+{"text": "echo test evvalavu aagum", "intent": "none"}
+{"text": "veetuku nurse anuppuveengala", "intent": "none"}
+{"text": "senior citizen discount irukka", "intent": "none"}
+{"text": "what is the charge for a flu vaccine for an adult", "intent": "none"}
+{"text": "how much is the typhoid vaccine at your hospital", "intent": "none"}
+{"text": "what is the price of the hpv vaccine", "intent": "none"}
+{"text": "do you give the rabies injection and what does it cost", "intent": "none"}
+{"text": "how much is the tetanus shot in the opd", "intent": "none"}
+{"text": "what is the cost of an anti venom injection", "intent": "none"}
+{"text": "how much for an iron infusion", "intent": "none"}
+{"text": "what is the charge for a blood transfusion set", "intent": "none"}
+{"text": "how much is a platelet unit", "intent": "none"}
+{"text": "what is the price of fresh frozen plasma", "intent": "none"}
+{"text": "is the blood free if a donor comes with the patient", "intent": "none"}
+{"text": "how many units can one donor give", "intent": "none"}
+{"text": "what is the replacement policy at the blood bank", "intent": "none"}
+{"text": "do you have a rare blood group register", "intent": "none"}
+{"text": "can i reserve my own blood before surgery", "intent": "none"}
+{"text": "what are the visiting rules for a covid patient", "intent": "none"}
+{"text": "is an attendant allowed with a covid patient", "intent": "none"}
+{"text": "what is the isolation ward charge per day", "intent": "none"}
+{"text": "do you allow an attendant in the paediatric icu", "intent": "none"}
+{"text": "can the mother stay with the baby in the nursery", "intent": "none"}
+{"text": "what is the timing for the doctor to speak to relatives in the icu", "intent": "none"}
+{"text": "when does the icu doctor give the daily update to the family", "intent": "none"}
+{"text": "can we get a daily written condition report from the icu", "intent": "none"}
+{"text": "is there a counsellor who speaks to the family daily", "intent": "none"}
+{"text": "what time does the surgeon meet relatives before the operation", "intent": "none"}
+{"text": "how long before the surgery should the patient stop eating", "intent": "none"}
+{"text": "what time should we reach on the day of the operation", "intent": "none"}
+{"text": "how many days of admission for a normal delivery", "intent": "none"}
+{"text": "how many days stay for a gall bladder operation", "intent": "none"}
+{"text": "what is the usual admission duration for dengue", "intent": "none"}
+{"text": "can the patient be discharged on a sunday", "intent": "none"}
+{"text": "is a discharge possible at night", "intent": "none"}
+{"text": "what is the check out time in the rooms", "intent": "none"}
+{"text": "if we leave at 2 pm is a full day charged", "intent": "none"}
+{"text": "is the room charged for the day of discharge", "intent": "none"}
+{"text": "what is the charge if we keep the room for an extra hour", "intent": "none"}
+{"text": "can i get a refund of the advance the same day", "intent": "none"}
+{"text": "how many days for the advance refund to come back", "intent": "none"}
+{"text": "is the refund given in cash or to the bank account", "intent": "none"}
+{"text": "can the advance be paid by two different cards", "intent": "none"}
+{"text": "do you give a receipt for the advance immediately", "intent": "none"}
+{"text": "what is the interest if the bill is paid late", "intent": "none"}
+{"text": "can i pay half the bill now and half later", "intent": "none"}
+{"text": "is there a bill waiver committee in your hospital", "intent": "none"}
+{"text": "who approves a concession on the bill", "intent": "none"}
+{"text": "can the trust fund pay part of my bill", "intent": "none"}
+{"text": "is there a charity ward with free beds", "intent": "none"}
+{"text": "how do i apply for free treatment", "intent": "none"}
+{"text": "do you treat road accident victims free for the first day", "intent": "none"}
+{"text": "is there a cashless scheme for accident cases", "intent": "none"}
+{"text": "what happens if we cannot pay the casualty charge", "intent": "none"}

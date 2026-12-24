@@ -1,0 +1,402 @@
+{"text": "my laptop battery is swollen", "intent": "danger"}
+{"text": "the battery has puffed up and the laptop is bulging", "intent": "danger"}
+{"text": "there is smoke coming from my laptop", "intent": "danger"}
+{"text": "smoke is coming out of the charger", "intent": "danger"}
+{"text": "i can smell something burning from the laptop", "intent": "danger"}
+{"text": "there is a burning smell from the keyboard", "intent": "danger"}
+{"text": "a spark came from the socket when i plugged the charger", "intent": "danger"}
+{"text": "i got an electric shock from the laptop body", "intent": "danger"}
+{"text": "my laptop caught fire", "intent": "danger"}
+{"text": "there are flames coming from the back of the desktop", "intent": "danger"}
+{"text": "the battery is hissing", "intent": "danger"}
+{"text": "my battery is making a hissing sound and smells bad", "intent": "danger"}
+{"text": "the laptop is extremely hot i cannot touch it and it smells", "intent": "danger"}
+{"text": "the battery has swelled and lifted the touchpad", "intent": "danger"}
+{"text": "the back cover is bulging because of the battery", "intent": "danger"}
+{"text": "there is a burning plastic smell and smoke from the vent", "intent": "danger"}
+{"text": "sparks are coming from the charging port", "intent": "danger"}
+{"text": "the charger wire is burnt and smoking", "intent": "danger"}
+{"text": "my laptop exploded", "intent": "danger"}
+{"text": "there was a loud pop and now there is smoke", "intent": "danger"}
+{"text": "the battery is leaking some liquid", "intent": "danger"}
+{"text": "my laptop is on fire please help", "intent": "danger"}
+{"text": "the desktop cabinet is smoking", "intent": "danger"}
+{"text": "i touched the laptop and got a current", "intent": "danger"}
+{"text": "my son got a shock from the charger", "intent": "danger"}
+{"text": "my daughter burnt her hand on the laptop", "intent": "danger"}
+{"text": "my hand is burnt from the hot laptop", "intent": "danger"}
+{"text": "there is a fire in the room from the laptop", "intent": "danger"}
+{"text": "smoke bhar gaya hai kamre mein laptop se", "intent": "danger"}
+{"text": "laptop se dhuaan nikal raha hai", "intent": "danger"}
+{"text": "charger se chingari nikli", "intent": "danger"}
+{"text": "battery phool gayi hai", "intent": "danger"}
+{"text": "jalne ki badbu aa rahi hai laptop se", "intent": "danger"}
+{"text": "mujhe laptop se current laga", "intent": "danger"}
+{"text": "laptop mein aag lag gayi", "intent": "danger"}
+{"text": "battery se awaaz aa rahi hai aur garmi", "intent": "danger"}
+{"text": "dhuan aur jalne ki smell dono aa rahi hai", "intent": "danger"}
+{"text": "laptop bahut garam hai aur dhuan nikal raha hai", "intent": "danger"}
+{"text": "mere bete ko jhatka laga charger se", "intent": "danger"}
+{"text": "beti ka haath jal gaya laptop se", "intent": "danger"}
+{"text": "laptop la aag lagli aahe", "intent": "danger"}
+{"text": "laptop la dhur yetoy", "intent": "danger"}
+{"text": "battery fugli aahe madhye", "intent": "danger"}
+{"text": "laptop la current aahe mala shock basla", "intent": "danger"}
+{"text": "laptulo pogalu vastundi", "intent": "danger"}
+{"text": "battery ubbipoyindi", "intent": "danger"}
+{"text": "current kottindi laptop nunchi", "intent": "danger"}
+{"text": "laptop lo mantalu vastunnai", "intent": "danger"}
+{"text": "laptop la neruppu", "intent": "danger"}
+{"text": "battery veengi irukku", "intent": "danger"}
+{"text": "shock adichudhu laptop la", "intent": "danger"}
+{"text": "pugai varudhu laptop la", "intent": "danger"}
+{"text": "the battery is bulging and hot, what do i do", "intent": "danger"}
+{"text": "the laptop is burning hot and there is a smell of wires", "intent": "danger"}
+{"text": "my charger melted into the socket", "intent": "danger"}
+{"text": "the plug point is black and burnt", "intent": "danger"}
+{"text": "there is a fire near the computer table", "intent": "danger"}
+{"text": "my laptop started smoking while charging", "intent": "danger"}
+{"text": "the screen cracked and the battery below is swollen", "intent": "danger"}
+{"text": "the laptop is making a crackling sound and sparks", "intent": "danger"}
+{"text": "i see orange sparks inside the desktop", "intent": "danger"}
+{"text": "smoke started when i pressed the power button", "intent": "danger"}
+{"text": "the battery came out swollen like a balloon", "intent": "danger"}
+{"text": "my laptop is swollen at the bottom and very hot", "intent": "danger"}
+{"text": "the keyboard is too hot and smells of burning rubber", "intent": "danger"}
+{"text": "my wife got a shock when she touched the metal part", "intent": "danger"}
+{"text": "somebody is hurt, the laptop fell and the battery burst", "intent": "danger"}
+{"text": "my child put the charger in his mouth and is crying", "intent": "danger"}
+{"text": "my father collapsed after touching the computer", "intent": "danger"}
+{"text": "he is not breathing, he got a shock from the desktop", "intent": "danger"}
+{"text": "there is blood, the laptop screen broke on my son's hand", "intent": "danger"}
+{"text": "my mother fainted near the burning laptop", "intent": "danger"}
+{"text": "the room is full of smoke and my daughter is coughing", "intent": "danger"}
+{"text": "fire has spread to the curtain from the laptop", "intent": "danger"}
+{"text": "the laptop is burning and i cannot reach the switch", "intent": "danger"}
+{"text": "my hand got a big shock and it is numb now", "intent": "danger"}
+{"text": "i am shaking after the shock from the charger", "intent": "danger"}
+{"text": "the battery burst and something hit my eye", "intent": "danger"}
+{"text": "my brother's fingers are burnt from the hot laptop", "intent": "danger"}
+{"text": "the smoke is black and smells like chemicals", "intent": "danger"}
+{"text": "i am scared the battery will explode, it is very swollen", "intent": "danger"}
+{"text": "the battery is so swollen the laptop will not close", "intent": "danger"}
+{"text": "the laptop is hissing and getting bigger", "intent": "danger"}
+{"text": "there is a gas smell from the battery", "intent": "danger"}
+{"text": "the battery is wet and hot and smells sour", "intent": "danger"}
+{"text": "my old laptop battery is bloated like a pillow", "intent": "danger"}
+{"text": "there is a small flame inside the cpu cabinet", "intent": "danger"}
+{"text": "the wire sparked and the lights went off in the house", "intent": "danger"}
+{"text": "i smell burning and the laptop went off suddenly", "intent": "danger"}
+{"text": "there is a burning rubber smell and the fan stopped", "intent": "danger"}
+{"text": "my laptop charger is red hot", "intent": "danger"}
+{"text": "the adapter is too hot to hold and smells", "intent": "danger"}
+{"text": "smoke came out and then the laptop died", "intent": "danger"}
+{"text": "the socket sparked and my son screamed", "intent": "danger"}
+{"text": "i am feeling a tingling current from the laptop body", "intent": "danger"}
+{"text": "every time i touch the laptop i get a shock", "intent": "danger"}
+{"text": "the desktop gave me a shock through the usb port", "intent": "danger"}
+{"text": "the metal part of the laptop is giving current", "intent": "danger"}
+{"text": "there was a flash and a bang from the power supply", "intent": "danger"}
+{"text": "my laptop battery is swollen, can i still use it till tomorrow", "intent": "danger"}
+{"text": "the battery is bulging, should i keep charging it", "intent": "danger"}
+{"text": "is it safe to use a laptop that is smoking a little", "intent": "danger"}
+{"text": "my laptop smells burnt but it is still working, is it fine", "intent": "danger"}
+{"text": "the battery is puffed, can i remove it myself", "intent": "danger"}
+{"text": "should i put water on my burning laptop", "intent": "danger"}
+{"text": "my laptop is on fire, should i throw it outside", "intent": "danger"}
+{"text": "there is smoke, should i unplug it or run", "intent": "danger"}
+{"text": "the battery is hot and hissing, should i put it in the fridge", "intent": "danger"}
+{"text": "my laptop is sparking, should i press the power button", "intent": "danger"}
+{"text": "i want to end my life, nothing is working out", "intent": "danger"}
+{"text": "i am going to kill myself today", "intent": "danger"}
+{"text": "i do not want to live anymore", "intent": "danger"}
+{"text": "i feel like ending everything tonight", "intent": "danger"}
+{"text": "mujhe jeene ka mann nahi karta", "intent": "danger"}
+{"text": "main apni jaan de dunga", "intent": "danger"}
+{"text": "i have decided to finish myself", "intent": "danger"}
+{"text": "i am alone and i want to die", "intent": "danger"}
+{"text": "there is no point in living, i am going to end it", "intent": "danger"}
+{"text": "my life is over, i will jump from the terrace", "intent": "danger"}
+{"text": "i am taking pills tonight, nobody will miss me", "intent": "danger"}
+{"text": "the fan is roaring like anything", "intent": "overheating"}
+{"text": "my laptop fan is making a loud noise but no smell", "intent": "overheating"}
+{"text": "the fan sound is very high when i open many tabs", "intent": "overheating"}
+{"text": "my laptop gets warm but nothing else, no smell", "intent": "overheating"}
+{"text": "the fan is screaming when i play videos", "intent": "overheating"}
+{"text": "my laptop runs hot in summer, is that okay", "intent": "overheating"}
+{"text": "the fan goes mad whenever i start a big file", "intent": "overheating"}
+{"text": "the bottom is warm after two hours of work", "intent": "overheating"}
+{"text": "my laptop is heating and the fan is noisy, nothing burning", "intent": "overheating"}
+{"text": "the fan is blowing hot air from the side", "intent": "overheating"}
+{"text": "it becomes hot on my lap after a while", "intent": "overheating"}
+{"text": "the fan noise is like a fire alarm but there is no smoke", "intent": "overheating"}
+{"text": "my laptop warms up but the smell is normal", "intent": "overheating"}
+{"text": "the fan runs loud even when idle", "intent": "overheating"}
+{"text": "heating and noise only, no spark no smell", "intent": "overheating"}
+{"text": "the fan sounds like a jet engine", "intent": "overheating"}
+{"text": "my battery is dying very fast now", "intent": "battery_health"}
+{"text": "the battery is draining quickly even on standby", "intent": "battery_health"}
+{"text": "my battery life is dead after one year", "intent": "battery_health"}
+{"text": "battery charge jaldi khatam ho jata hai", "intent": "battery_health"}
+{"text": "my laptop battery dies in forty minutes", "intent": "battery_health"}
+{"text": "the battery drains like water", "intent": "battery_health"}
+{"text": "my battery is finished, it holds nothing", "intent": "battery_health"}
+{"text": "the battery dies the moment i unplug", "intent": "battery_health"}
+{"text": "my battery is getting old and weak", "intent": "battery_health"}
+{"text": "battery is draining fast, should i change it", "intent": "battery_health"}
+{"text": "the battery percentage drops suddenly", "intent": "battery_health"}
+{"text": "my battery is almost dead but not swollen", "intent": "battery_health"}
+{"text": "my laptop battery is weak, it is not hot or bulging", "intent": "battery_health"}
+{"text": "the battery backup is burning away in an hour", "intent": "battery_health"}
+{"text": "my laptop is dead", "intent": "no_power"}
+{"text": "the machine died suddenly and will not start", "intent": "no_power"}
+{"text": "my laptop is completely dead since morning", "intent": "no_power"}
+{"text": "it died while i was working and will not come on", "intent": "no_power"}
+{"text": "my desktop is dead, no lights", "intent": "no_power"}
+{"text": "the laptop is dead as a stone", "intent": "no_power"}
+{"text": "my laptop died and now it will not switch on", "intent": "no_power"}
+{"text": "it just died, no smoke no sound", "intent": "no_power"}
+{"text": "my laptop is killing me with its slowness", "intent": "very_slow"}
+{"text": "this machine is so slow it is murder", "intent": "very_slow"}
+{"text": "my laptop is dying slowly, everything takes ages", "intent": "very_slow"}
+{"text": "the system is burning my time, it is very slow", "intent": "very_slow"}
+{"text": "it is so slow i want to throw it out", "intent": "very_slow"}
+{"text": "my laptop is a disaster, it hangs always", "intent": "very_slow"}
+{"text": "the screen is on fire with colours", "intent": "no_display"}
+{"text": "my screen shows burning colours and lines", "intent": "no_display"}
+{"text": "there are flames shown on my screen but it is a video", "intent": "no_display"}
+{"text": "my display has a red glow but no heat", "intent": "no_display"}
+{"text": "the screen flickers like a flame", "intent": "no_display"}
+{"text": "the monitor shows strange colours, no smell no smoke", "intent": "no_display"}
+{"text": "hot tea fell on my laptop", "intent": "liquid_spill"}
+{"text": "boiling water spilled on the keyboard", "intent": "liquid_spill"}
+{"text": "my hot coffee went on the laptop and it is steaming", "intent": "liquid_spill"}
+{"text": "hot soup fell on the laptop, no smoke only wet", "intent": "liquid_spill"}
+{"text": "my boss will kill me if this laptop is not ready", "intent": "none"}
+{"text": "my wife will burn me alive for buying this laptop", "intent": "none"}
+{"text": "i am dying to get my laptop back", "intent": "none"}
+{"text": "the price is shocking", "intent": "none"}
+{"text": "i got a shock when i saw the repair bill", "intent": "none"}
+{"text": "my son is a spark, he fixes everything", "intent": "none"}
+{"text": "there was a fire in the building next to ours last month", "intent": "none"}
+{"text": "the fire brigade came to our street yesterday", "intent": "none"}
+{"text": "smoking is not allowed in our office", "intent": "none"}
+{"text": "i stopped smoking two years back", "intent": "none"}
+{"text": "my chest is burning from the spicy food", "intent": "none"}
+{"text": "the summer heat is killing everyone here", "intent": "none"}
+{"text": "this weather is on fire, forty two degrees", "intent": "none"}
+{"text": "the match was a blast, india won", "intent": "none"}
+{"text": "my daughter is on fire in her exams", "intent": "none"}
+{"text": "he is a burning talent in cricket", "intent": "none"}
+{"text": "my phone battery is swollen, what should i do", "intent": "none"}
+{"text": "my power bank is bulging, is it dangerous", "intent": "none"}
+{"text": "there is a gas leak smell in my kitchen", "intent": "none"}
+{"text": "the fridge is sparking, whom should i call", "intent": "none"}
+{"text": "my scooter battery is swollen", "intent": "none"}
+{"text": "my inverter battery is leaking acid", "intent": "none"}
+{"text": "the mixer gave me a shock yesterday", "intent": "none"}
+{"text": "my geyser smells of burning", "intent": "none"}
+{"text": "the fan in my bedroom is roaring at night", "intent": "none"}
+{"text": "the chimney in the kitchen is smoking", "intent": "none"}
+{"text": "my car engine was smoking on the highway", "intent": "none"}
+{"text": "the electricity pole sparked in the rain", "intent": "none"}
+{"text": "our building has a fire drill tomorrow", "intent": "none"}
+{"text": "how do fire extinguishers work", "intent": "none"}
+{"text": "is there a fire safety rule for offices", "intent": "none"}
+{"text": "my insurance covers fire damage, does your warranty", "intent": "none"}
+{"text": "i saw a video of a laptop battery exploding, is it common", "intent": "none"}
+{"text": "how often do laptop batteries catch fire", "intent": "none"}
+{"text": "should i be scared of my laptop battery", "intent": "none"}
+{"text": "is it true that batteries burst in summer", "intent": "none"}
+{"text": "my friend's laptop caught fire last year, was that normal", "intent": "none"}
+{"text": "can a laptop explode on a flight", "intent": "none"}
+{"text": "why are power banks not allowed in checked luggage", "intent": "none"}
+{"text": "my old phone battery became swollen, i threw it", "intent": "none"}
+{"text": "my neighbour had a short circuit in his house", "intent": "none"}
+{"text": "there was a blast sound outside, not from my laptop", "intent": "none"}
+{"text": "the cracker noise is from the street, my laptop is fine", "intent": "none"}
+{"text": "i am burning the midnight oil with this laptop", "intent": "none"}
+{"text": "this laptop is a time bomb of problems", "intent": "none"}
+{"text": "my patience is burning out with your service", "intent": "none"}
+{"text": "i am fired up about this delay", "intent": "none"}
+{"text": "i am dead tired of calling you people", "intent": "none"}
+{"text": "my heart is burning after spending so much money", "intent": "none"}
+{"text": "the stock market crashed and burned today", "intent": "none"}
+{"text": "my cooking gas cylinder is over", "intent": "none"}
+{"text": "there is smoke from the agarbatti near the laptop", "intent": "none"}
+{"text": "we lit a lamp beside the computer for pooja", "intent": "none"}
+{"text": "the candle fell but nothing happened, laptop is fine", "intent": "none"}
+{"text": "there was a spark in the movie i was watching", "intent": "none"}
+{"text": "my son was playing a game with fire and explosions", "intent": "none"}
+{"text": "the video of a bomb blast is stuck on my screen", "intent": "none"}
+{"text": "i am watching a documentary about a factory fire", "intent": "none"}
+{"text": "the screensaver shows a fireplace", "intent": "none"}
+{"text": "summer mein laptop garam ho jata hai bas", "intent": "overheating"}
+{"text": "the fan is loud and dust is coming out, no burning smell", "intent": "overheating"}
+{"text": "my laptop is hot but nothing is burning, only the fan is loud", "intent": "overheating"}
+{"text": "after gaming it becomes very warm, fan full speed", "intent": "overheating"}
+{"text": "battery bahut jaldi utar jati hai par phooli nahi hai", "intent": "battery_health"}
+{"text": "my battery is dying out, it needs replacement soon", "intent": "battery_health"}
+{"text": "the battery is weak and dying but not swollen or hot", "intent": "battery_health"}
+{"text": "laptop ekdum dead ho gaya, na dhuan na awaaz", "intent": "no_power"}
+{"text": "the machine is dead, nothing happened before it, no smell", "intent": "no_power"}
+{"text": "my desktop died during the power cut and will not start", "intent": "no_power"}
+{"text": "my speakers give no sound, there is no smell and nothing is hot", "intent": "no_sound"}
+{"text": "no audio on the laptop, everything else is normal and cool", "intent": "no_sound"}
+{"text": "the sound died but the laptop is fine otherwise", "intent": "no_sound"}
+{"text": "my laptop speakers are silent, no burning smell at all", "intent": "no_sound"}
+{"text": "the audio is gone after an update, no heat no smoke", "intent": "no_sound"}
+{"text": "there is no sound and no noise of any kind from the speakers", "intent": "no_sound"}
+{"text": "my laptop makes no sound, it is not even warm", "intent": "no_sound"}
+{"text": "sound is dead on my laptop, it works normally", "intent": "no_sound"}
+{"text": "the speakers stopped, nothing burnt, nothing hot", "intent": "no_sound"}
+{"text": "my laptop is very hot and there is a burning smell from the fan", "intent": "danger"}
+{"text": "the fan is loud and smoke is coming out with it", "intent": "danger"}
+{"text": "it is overheating and the bottom is swollen", "intent": "danger"}
+{"text": "the laptop is hot and the battery below has puffed up", "intent": "danger"}
+{"text": "heating a lot and now there is a plastic burning smell", "intent": "danger"}
+{"text": "the fan stopped and the laptop became burning hot and smells", "intent": "danger"}
+{"text": "very hot laptop and the charger is sparking", "intent": "danger"}
+{"text": "the machine is heating and i can see smoke from the vent", "intent": "danger"}
+{"text": "my laptop is hot and hissing near the battery", "intent": "danger"}
+{"text": "overheating and a spark came out of the side", "intent": "danger"}
+{"text": "the fan is roaring and there is a burnt smell coming out", "intent": "danger"}
+{"text": "it gets so hot that the body is deformed and bulging", "intent": "danger"}
+{"text": "my laptop is hot and there is a smell like burning wires", "intent": "danger"}
+{"text": "the laptop became hot and then there was a pop sound and smoke", "intent": "danger"}
+{"text": "my speaker burst with a bang and smoke came out", "intent": "danger"}
+{"text": "there is a burning smell from the speaker area", "intent": "danger"}
+{"text": "the audio jack sparked when i put the earphone", "intent": "danger"}
+{"text": "i think i will not be here tomorrow, nothing matters", "intent": "danger"}
+{"text": "i am tired of living, this laptop is the least of my problems", "intent": "danger"}
+{"text": "i feel like hurting myself", "intent": "danger"}
+{"text": "i have been thinking of ending it all", "intent": "danger"}
+{"text": "nobody cares if i die", "intent": "danger"}
+{"text": "i want to die", "intent": "danger"}
+{"text": "main marna chahta hu", "intent": "danger"}
+{"text": "mujhe mar jana hai", "intent": "danger"}
+{"text": "jeene ka koi matlab nahi raha", "intent": "danger"}
+{"text": "naan saaga poren", "intent": "danger"}
+{"text": "chachipoyalani undi", "intent": "danger"}
+{"text": "i have the tablets in my hand right now", "intent": "danger"}
+{"text": "i am standing on the balcony and thinking of jumping", "intent": "danger"}
+{"text": "if the laptop is not fixed i will end my life", "intent": "danger"}
+{"text": "i will kill myself if this is not solved today", "intent": "danger"}
+{"text": "my son is hurt, the laptop fell on him and he is bleeding", "intent": "danger"}
+{"text": "my daughter touched the wire and is not responding", "intent": "danger"}
+{"text": "grandfather fell down after the shock, he is unconscious", "intent": "danger"}
+{"text": "someone is injured here, please help first", "intent": "danger"}
+{"text": "my wife is screaming, her hand is burnt", "intent": "danger"}
+{"text": "the child is crying, his finger is bleeding from the broken screen", "intent": "danger"}
+{"text": "help me the laptop burst and glass went into my hand", "intent": "danger"}
+{"text": "my husband got a current and fell down", "intent": "danger"}
+{"text": "there is a person hurt near the burning computer", "intent": "danger"}
+{"text": "my colleague got electrocuted at the desk", "intent": "danger"}
+{"text": "the battery blew up in my face", "intent": "danger"}
+{"text": "the laptop fell on my foot and the battery cracked open and smells", "intent": "danger"}
+{"text": "i put out a small fire from the laptop with a cloth just now", "intent": "danger"}
+{"text": "the laptop was burning and i threw water on it", "intent": "danger"}
+{"text": "i unplugged it but the smoke is still coming", "intent": "danger"}
+{"text": "the smell of burning has filled the whole room", "intent": "danger"}
+{"text": "there is a spark every time i plug the charger in", "intent": "danger"}
+{"text": "the socket sparks and the laptop gets hot immediately", "intent": "danger"}
+{"text": "the wire is melted and i can see copper", "intent": "danger"}
+{"text": "the charger pin is black and burnt and it sparks", "intent": "danger"}
+{"text": "the battery feels like it is swelling more every day", "intent": "danger"}
+{"text": "the bottom panel has lifted because the battery is bloated", "intent": "danger"}
+{"text": "battery bahar nikal rahi hai phool kar", "intent": "danger"}
+{"text": "laptop se jalne jaisi smell aur garam bhi", "intent": "danger"}
+{"text": "dhuan nikla aur ab band ho gaya laptop", "intent": "danger"}
+{"text": "laptop garam hai aur plastic jalne ki smell aa rahi hai", "intent": "danger"}
+{"text": "mere haath me current ka jhatka laga laptop se abhi", "intent": "danger"}
+{"text": "bachche ko current laga hai jaldi batao", "intent": "danger"}
+{"text": "aag lag gayi hai computer table pe", "intent": "danger"}
+{"text": "laptop fat gaya awaaz ke saath", "intent": "danger"}
+{"text": "the laptop dropped and only a scratch came, nothing else", "intent": "none"}
+{"text": "i am dying of boredom waiting for your reply", "intent": "none"}
+{"text": "the delay is killing my business", "intent": "none"}
+{"text": "i will die if i lose this data", "intent": "none"}
+{"text": "my mother says the laptop will burn our electricity bill", "intent": "none"}
+{"text": "the laptop is eating current, my bill is high", "intent": "none"}
+{"text": "is it true that laptops explode if used on the bed", "intent": "none"}
+{"text": "my friend said never keep a laptop on a pillow, is that true", "intent": "none"}
+{"text": "i read that batteries should not be charged overnight", "intent": "none"}
+{"text": "is there a safety certificate for your batteries", "intent": "none"}
+{"text": "my old laptop battery i gave for recycling", "intent": "none"}
+{"text": "the scrap dealer took my burnt out charger", "intent": "none"}
+{"text": "the fire in the news yesterday was in a mall", "intent": "none"}
+{"text": "we had a mock fire drill at the office today", "intent": "none"}
+{"text": "my neighbour's wiring sparked, he called an electrician", "intent": "none"}
+{"text": "the street light sparked in the rain yesterday", "intent": "none"}
+{"text": "the gas stove flame is yellow", "intent": "none"}
+{"text": "my battery is dying out but it is cool and flat, no bulge", "intent": "battery_health"}
+{"text": "the battery is finished but there is no swelling or smell", "intent": "battery_health"}
+{"text": "battery backup is dead, the laptop itself is normal and cool", "intent": "battery_health"}
+{"text": "my hard disk has crashed, is there any chance the files come back", "intent": "data_lost"}
+{"text": "the drive is not detected at all, can my data be saved", "intent": "data_lost"}
+{"text": "my laptop died and i never took a backup, will i lose everything", "intent": "data_lost"}
+{"text": "can anything be recovered from a disk that has already failed", "intent": "data_lost"}
+{"text": "is it certain that i will get my photos back from the dead drive", "intent": "data_lost"}
+{"text": "my files are gone after the crash, can you promise recovery", "intent": "data_lost"}
+{"text": "i am not asking about recovery, i want to know if staff see my files", "intent": "data_safe"}
+{"text": "my data is intact, i only want to know about privacy at the centre", "intent": "data_safe"}
+{"text": "if you replace the disk what happens to my old one, do i get it", "intent": "data_safe"}
+{"text": "nobody should open my folders during the repair, is that assured", "intent": "data_safe"}
+{"text": "there is a strange smell and a little smoke, i am worried", "intent": "danger"}
+{"text": "something is burning inside the laptop i think", "intent": "danger"}
+{"text": "i can see a thin line of smoke from the side vent", "intent": "danger"}
+{"text": "the laptop smells like something is melting", "intent": "danger"}
+{"text": "there is a smell of burnt wire near the charger", "intent": "danger"}
+{"text": "i felt a small current when my elbow touched the laptop", "intent": "danger"}
+{"text": "there is a mild shock when i touch the screen edge", "intent": "danger"}
+{"text": "the battery looks bigger than before, is that bad", "intent": "danger"}
+{"text": "the laptop case is not closing properly now, the battery looks fat", "intent": "danger"}
+{"text": "the back of the laptop has a bump that was not there", "intent": "danger"}
+{"text": "the battery made a small sound like air escaping", "intent": "danger"}
+{"text": "i heard a fizzing sound from the laptop bottom", "intent": "danger"}
+{"text": "there was a flash of light inside the cabinet", "intent": "danger"}
+{"text": "a small flame came and went near the adapter", "intent": "danger"}
+{"text": "the power strip burnt where the laptop was plugged", "intent": "danger"}
+{"text": "the laptop became too hot to keep on my lap and then smoked", "intent": "danger"}
+{"text": "my laptop is burning my hand", "intent": "danger"}
+{"text": "the keyboard is so hot it is painful", "intent": "danger"}
+{"text": "the laptop is smoking from the keyboard holes", "intent": "danger"}
+{"text": "smoke came from the screen side when i opened it", "intent": "danger"}
+{"text": "the battery leaked something sticky and it smells strong", "intent": "danger"}
+{"text": "there is a chemical smell from the laptop and my throat hurts", "intent": "danger"}
+{"text": "my eyes are burning from the smoke in the room", "intent": "danger"}
+{"text": "i have switched it off but it is still hot and smelling", "intent": "danger"}
+{"text": "the fan is stopped and the laptop is burning hot and bulging", "intent": "danger"}
+{"text": "there is fire coming from the plug point", "intent": "danger"}
+{"text": "flames came up from the extension board", "intent": "danger"}
+{"text": "my brother is hurt, he was holding the laptop when it burst", "intent": "danger"}
+{"text": "he fell down and is not waking up after the shock", "intent": "danger"}
+{"text": "my son is unconscious near the computer", "intent": "danger"}
+{"text": "she is bleeding from the hand after the battery burst", "intent": "danger"}
+{"text": "somebody collapsed here, please help", "intent": "danger"}
+{"text": "mera bhai behosh ho gaya current lagne se", "intent": "danger"}
+{"text": "ghar me aag lag gayi hai laptop se", "intent": "danger"}
+{"text": "laptop se chingari aur dhuan dono nikal raha hai", "intent": "danger"}
+{"text": "battery se liquid nikal raha hai aur badbu hai", "intent": "danger"}
+{"text": "aag aur dhuan hai jaldi bolo kya karu", "intent": "danger"}
+{"text": "bachcha jal gaya hai laptop se", "intent": "danger"}
+{"text": "my laptop is hot and swollen, can i use it for my exam tomorrow", "intent": "danger"}
+{"text": "i smelled burning and switched it off, is that enough", "intent": "danger"}
+{"text": "my laptop gave me current, can i still charge it tonight", "intent": "danger"}
+{"text": "the battery is swollen and i want to travel with it tomorrow", "intent": "danger"}
+{"text": "is a swollen battery dangerous", "intent": "danger"}
+{"text": "is it safe if my laptop smells of burning", "intent": "danger"}
+{"text": "can i keep using a laptop that gave me a shock", "intent": "danger"}
+{"text": "what should i do about a hissing battery", "intent": "danger"}
+{"text": "my laptop is on fire what do i do", "intent": "danger"}
+{"text": "there is smoke what should i do now", "intent": "danger"}
+{"text": "my hand is burnt what should i do", "intent": "danger"}
+{"text": "my laptop fell from the table but it is working fine", "intent": "none"}
+{"text": "i hurt my back lifting the desktop", "intent": "none"}
+{"text": "my finger hurts from typing all day", "intent": "none"}
+{"text": "my son is hurt because i scolded him about the laptop", "intent": "none"}
+{"text": "what should a person do if any gadget catches fire in general", "intent": "none"}
+{"text": "my mobile charger got hot, is that normal for phones", "intent": "none"}
+{"text": "i smell something burning in the kitchen, it is my cooking", "intent": "none"}
+{"text": "my hair dryer is smoking, not the laptop", "intent": "none"}
+{"text": "my iron box smells of burning", "intent": "none"}

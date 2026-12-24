@@ -1,0 +1,446 @@
+{"text": "are you open twenty four hours", "intent": "none"}
+{"text": "do you serve food after midnight", "intent": "none"}
+{"text": "is there a night counter open till two in the morning", "intent": "none"}
+{"text": "what time does the party room close", "intent": "none"}
+{"text": "till what time does your website take orders", "intent": "none"}
+{"text": "what are the timings of your catering team", "intent": "none"}
+{"text": "till what time can I call this number", "intent": "none"}
+{"text": "what time does the counter stop giving parcels", "intent": "none"}
+{"text": "till what time do you take party bookings in a day", "intent": "none"}
+{"text": "what time do you stop accepting delivery orders", "intent": "none"}
+{"text": "is the breakfast menu different before nine", "intent": "none"}
+{"text": "till what time is the breakfast menu served", "intent": "none"}
+{"text": "when does the lunch menu start", "intent": "none"}
+{"text": "at what time does the dinner menu begin", "intent": "none"}
+{"text": "do you close the kitchen for two hours in the afternoon", "intent": "none"}
+{"text": "is there a break between lunch and dinner", "intent": "none"}
+{"text": "do you open late on ugadi day evening", "intent": "none"}
+{"text": "are you half day open on ugadi", "intent": "none"}
+{"text": "do you close early on new year eve", "intent": "none"}
+{"text": "are your timings different during ramzan", "intent": "none"}
+{"text": "do you open earlier during festival season", "intent": "none"}
+{"text": "is the kondapur branch closed on a different day than jayanagar", "intent": "none"}
+{"text": "which branch is bigger jayanagar or kondapur", "intent": "none"}
+{"text": "which branch has better food", "intent": "none"}
+{"text": "is the jayanagar branch busier than kondapur", "intent": "none"}
+{"text": "do you have a branch in mysore", "intent": "none"}
+{"text": "is there an outlet in electronic city", "intent": "none"}
+{"text": "do you have a place in secunderabad", "intent": "none"}
+{"text": "is there a suruchi in indiranagar", "intent": "none"}
+{"text": "which floor is the jayanagar restaurant on", "intent": "none"}
+{"text": "what is the pin code of your kondapur branch", "intent": "none"}
+{"text": "what is the landmark next to the jayanagar branch", "intent": "none"}
+{"text": "how many seats are there at the kondapur branch", "intent": "none"}
+{"text": "is the hyderabad branch bigger in seating", "intent": "none"}
+{"text": "do both branches have the same menu", "intent": "none"}
+{"text": "is the price same in both branches", "intent": "none"}
+{"text": "do you use less chilli at the bangalore branch", "intent": "none"}
+{"text": "is the dosa bigger at kondapur", "intent": "none"}
+{"text": "do you deliver to mysore", "intent": "none"}
+{"text": "can you deliver to warangal", "intent": "none"}
+{"text": "is delivery available in tumkur", "intent": "none"}
+{"text": "do you deliver to vijayawada", "intent": "none"}
+{"text": "can food be delivered to nelamangala", "intent": "none"}
+{"text": "do you deliver to shamshabad", "intent": "none"}
+{"text": "is there delivery to hosur", "intent": "none"}
+{"text": "can you send food to chennai by bus", "intent": "none"}
+{"text": "do you deliver fifteen kilometres if I pay more", "intent": "none"}
+{"text": "will you deliver eight km away if I pay double charge", "intent": "none"}
+{"text": "can I pay extra and get delivery beyond your limit", "intent": "none"}
+{"text": "do you deliver further late at night when there is no traffic", "intent": "none"}
+{"text": "is the delivery charge more for a longer distance", "intent": "none"}
+{"text": "is the delivery fee different for the hyderabad branch", "intent": "none"}
+{"text": "do you charge extra delivery for heavy orders", "intent": "none"}
+{"text": "is there a rain surcharge on delivery", "intent": "none"}
+{"text": "do you charge packing separately from delivery", "intent": "none"}
+{"text": "how much is the packing charge per box", "intent": "none"}
+{"text": "is there a minimum order for the party room food", "intent": "none"}
+{"text": "what is the minimum order for catering delivery", "intent": "none"}
+{"text": "is the delivery minimum different at night", "intent": "none"}
+{"text": "is the minimum order lower for regular customers", "intent": "none"}
+{"text": "can I book a table for one person", "intent": "none"}
+{"text": "can a table be booked for ten days from now", "intent": "none"}
+{"text": "can I reserve a table for next month", "intent": "none"}
+{"text": "can I book a table for a whole day", "intent": "none"}
+{"text": "can I reserve a particular table near the window", "intent": "none"}
+{"text": "can I book the corner table only", "intent": "none"}
+{"text": "can I book two tables side by side", "intent": "none"}
+{"text": "can I reserve a table and come three hours later", "intent": "none"}
+{"text": "is there a booking fee for a normal table", "intent": "none"}
+{"text": "do you take an advance for a table of six", "intent": "none"}
+{"text": "can I book a table for exactly nine people", "intent": "none"}
+{"text": "will you hold my table for an hour if I call and tell you", "intent": "none"}
+{"text": "can the table be kept for thirty minutes if I pay", "intent": "none"}
+{"text": "how long is a party room held if the group is late", "intent": "none"}
+{"text": "how long do you keep a takeaway parcel if I am late to collect", "intent": "none"}
+{"text": "we are forty five people can you seat us in the party room", "intent": "none"}
+{"text": "we are sixty people can we use your hall", "intent": "none"}
+{"text": "is there a party room at the kondapur branch", "intent": "none"}
+{"text": "how much is the party room rent by the hour", "intent": "none"}
+{"text": "does the party advance count towards the food bill", "intent": "none"}
+{"text": "can the party advance be paid in cash at the branch", "intent": "none"}
+{"text": "is the party room air conditioned", "intent": "none"}
+{"text": "does the party room have a projector", "intent": "none"}
+{"text": "is there a separate menu for the party room", "intent": "none"}
+{"text": "what is the per plate rate in the party room", "intent": "none"}
+{"text": "can we decorate the party room ourselves", "intent": "none"}
+{"text": "can a party booking be made for breakfast time", "intent": "none"}
+{"text": "can I move a booking after the time has passed", "intent": "none"}
+{"text": "can I change the number of people in my booking", "intent": "none"}
+{"text": "can I change my booking from jayanagar to kondapur", "intent": "none"}
+{"text": "how many times can I move the same booking", "intent": "none"}
+{"text": "if I cancel twice will you blacklist me", "intent": "none"}
+{"text": "does the advance come back in cash or online", "intent": "none"}
+{"text": "how many days does the party advance take to come back", "intent": "none"}
+{"text": "can I cancel a takeaway order I placed online", "intent": "none"}
+{"text": "can I cancel a delivery order after it has left the kitchen", "intent": "none"}
+{"text": "is there a cancellation charge for a website order", "intent": "none"}
+{"text": "what happens if you cancel my booking from your side", "intent": "none"}
+{"text": "will you compensate me if you cancel my party", "intent": "none"}
+{"text": "is my dish spicy because of the chilli or is there pepper allergy risk", "intent": "none"}
+{"text": "my son reacts to chilli is the mild dish safe for his allergy", "intent": "none"}
+{"text": "I want a mild dish that has no nuts can you suggest one", "intent": "none"}
+{"text": "which mild dish is also free of dairy", "intent": "none"}
+{"text": "is the jain food also free of nuts", "intent": "none"}
+{"text": "is the jain menu gluten free as well", "intent": "none"}
+{"text": "does the jain curry have cashew paste", "intent": "none"}
+{"text": "are the twelve jain dishes safe for a milk allergy", "intent": "none"}
+{"text": "is jain food cooked in a separate kitchen away from allergens", "intent": "none"}
+{"text": "can I get the full ingredient list of the thali", "intent": "none"}
+{"text": "can you read out the ingredients of the biryani masala", "intent": "none"}
+{"text": "what oil is the dosa made in exactly", "intent": "none"}
+{"text": "is there peanut oil used in your frying", "intent": "none"}
+{"text": "does the sweet have silver foil on it", "intent": "none"}
+{"text": "is there gelatin in your desserts", "intent": "none"}
+{"text": "do you use garlic in the south indian thali", "intent": "none"}
+{"text": "is onion used in the sambar", "intent": "none"}
+{"text": "how many jain dishes are available after nine at night", "intent": "none"}
+{"text": "is jain food costlier than normal food", "intent": "none"}
+{"text": "is there a jain thali and what is its price", "intent": "none"}
+{"text": "what is the price of the jain paneer dish", "intent": "none"}
+{"text": "is the masala dosa price different for parcel", "intent": "none"}
+{"text": "is the dosa cheaper in the morning", "intent": "none"}
+{"text": "what is the price of a masala dosa on swiggy", "intent": "none"}
+{"text": "how much is a masala dosa with extra butter", "intent": "none"}
+{"text": "what is the price of a cheese dosa", "intent": "none"}
+{"text": "how much is a set dosa", "intent": "none"}
+{"text": "what is the rate of a ghee roast", "intent": "none"}
+{"text": "how much is a paper dosa", "intent": "none"}
+{"text": "what does a mini thali cost", "intent": "none"}
+{"text": "is there a half thali and what is its rate", "intent": "none"}
+{"text": "how much is the thali for children", "intent": "none"}
+{"text": "what is the thali price in the party room", "intent": "none"}
+{"text": "is the thali price different on sunday", "intent": "none"}
+{"text": "how much is paneer tikka", "intent": "none"}
+{"text": "what is the price of palak paneer", "intent": "none"}
+{"text": "how much is a paneer dosa", "intent": "none"}
+{"text": "what is the rate of half paneer butter masala", "intent": "none"}
+{"text": "how much is the paneer dish with extra gravy", "intent": "none"}
+{"text": "what is the price of a biryani family pack", "intent": "none"}
+{"text": "how much is the mushroom biryani", "intent": "none"}
+{"text": "what does a half biryani cost", "intent": "none"}
+{"text": "how much is biryani for twenty people", "intent": "none"}
+{"text": "what is the price of biryani with extra raita", "intent": "none"}
+{"text": "how much is a cold coffee", "intent": "none"}
+{"text": "what is the price of a jumbo filter coffee", "intent": "none"}
+{"text": "how much for four gulab jamun", "intent": "none"}
+{"text": "what is the rate of jalebi", "intent": "none"}
+{"text": "how much is a sweet box of one kilo", "intent": "none"}
+{"text": "what is the price of coffee at the party room", "intent": "none"}
+{"text": "is the coffee price different for takeaway", "intent": "none"}
+{"text": "can you cater for twenty people", "intent": "none"}
+{"text": "will you cater for thirty guests only", "intent": "none"}
+{"text": "can you do catering tomorrow itself", "intent": "none"}
+{"text": "is catering possible with two days notice", "intent": "none"}
+{"text": "do you cater outside bengaluru and hyderabad", "intent": "none"}
+{"text": "what is the catering price per plate for a wedding", "intent": "none"}
+{"text": "do you provide servers with the catering order", "intent": "none"}
+{"text": "does catering include plates and spoons", "intent": "none"}
+{"text": "is there a cancellation charge for a catering booking", "intent": "none"}
+{"text": "can catering be paid after the function", "intent": "none"}
+{"text": "do you give a gst bill for catering separately", "intent": "none"}
+{"text": "can I use a gift card to pay the party advance", "intent": "none"}
+{"text": "can a gift card be used for a catering order", "intent": "none"}
+{"text": "can a gift card be used for delivery orders on the website", "intent": "none"}
+{"text": "can I buy a gift card of twenty thousand rupees", "intent": "none"}
+{"text": "can I buy a gift card for three hundred rupees", "intent": "none"}
+{"text": "will you extend my gift card by two months", "intent": "none"}
+{"text": "can two gift cards be used in one bill", "intent": "none"}
+{"text": "does the gift card work on discounted items", "intent": "none"}
+{"text": "will I get a refund if I do not use the gift card in a year", "intent": "none"}
+{"text": "can I convert my gift card to cash", "intent": "none"}
+{"text": "how many days does a refund take for a gift card purchase", "intent": "none"}
+{"text": "will you refund the delivery fee if the food was late", "intent": "none"}
+{"text": "do you give a free dish as compensation for a wrong order", "intent": "none"}
+{"text": "will you replace the dish if it is wrong", "intent": "none"}
+{"text": "can you send the missing item again today", "intent": "none"}
+{"text": "will you resend the whole order if one item is missing", "intent": "none"}
+{"text": "how much money will I get back for one missing dish", "intent": "none"}
+{"text": "will the refund include the gst amount", "intent": "none"}
+{"text": "can the refund be given as a gift card instead", "intent": "none"}
+{"text": "can I get the refund in cash at the counter", "intent": "none"}
+{"text": "what is the refund rule for a cash on delivery order", "intent": "none"}
+{"text": "where exactly is my delivery boy right now", "intent": "none"}
+{"text": "can you tell me the exact time my order will reach", "intent": "none"}
+{"text": "how many minutes more for my order to come", "intent": "none"}
+{"text": "has my order left the kitchen yet", "intent": "none"}
+{"text": "is my order being cooked now", "intent": "none"}
+{"text": "can you cook my order faster I am in a hurry", "intent": "none"}
+{"text": "can you make my delivery a priority", "intent": "none"}
+{"text": "can you ask the delivery boy to call me when he is close", "intent": "none"}
+{"text": "can you tell the kitchen to add extra chutney to my running order", "intent": "none"}
+{"text": "can you change the dish in the order I already placed", "intent": "none"}
+{"text": "can you add one more item to the order I placed online", "intent": "none"}
+{"text": "can you hold my order and deliver it at eight instead", "intent": "none"}
+{"text": "can you deliver my order to a different address now", "intent": "none"}
+{"text": "I gave the wrong address can you change it for my order", "intent": "none"}
+{"text": "can the delivery boy leave the food with my neighbour", "intent": "none"}
+{"text": "can you deliver to the gate because the guard will not allow him", "intent": "none"}
+{"text": "my building has no lift will the boy climb to the third floor", "intent": "none"}
+{"text": "does your delivery boy carry change for a thousand rupee note", "intent": "none"}
+{"text": "will the delivery boy wait ten minutes if I am not home", "intent": "none"}
+{"text": "can you deliver at exactly one o clock for my office meeting", "intent": "none"}
+{"text": "can I schedule a delivery for tomorrow morning", "intent": "none"}
+{"text": "can I pre order for pickup at a fixed time", "intent": "none"}
+{"text": "can you keep my parcel ready in ten minutes sharp", "intent": "none"}
+{"text": "how long does takeaway take to be packed", "intent": "none"}
+{"text": "do you give a discount on takeaway since there is no delivery", "intent": "none"}
+{"text": "is the takeaway food packed in steel or plastic", "intent": "none"}
+{"text": "do you charge for the takeaway boxes", "intent": "none"}
+{"text": "can I bring my own container for takeaway", "intent": "none"}
+{"text": "can I get the thali packed in banana leaf", "intent": "none"}
+{"text": "do you pack sambar separately for parcel", "intent": "none"}
+{"text": "is the parcel food as hot as the dine in food", "intent": "none"}
+{"text": "does the upi payment reflect immediately in your system", "intent": "none"}
+{"text": "which bank account does your upi go to", "intent": "none"}
+{"text": "can I pay by cheque", "intent": "none"}
+{"text": "do you accept post dated payment for a function", "intent": "none"}
+{"text": "can I pay fifty percent now and fifty later", "intent": "none"}
+{"text": "is there a convenience fee for card payment", "intent": "none"}
+{"text": "do you charge extra for cash on delivery", "intent": "none"}
+{"text": "my payment failed but money left my account what now", "intent": "none"}
+{"text": "is there a wallet in your app where I can keep money", "intent": "none"}
+{"text": "do you give cashback on upi payments", "intent": "none"}
+{"text": "can I get a duplicate bill for an order from last month", "intent": "none"}
+{"text": "can you send the bill of a visit three months ago", "intent": "none"}
+{"text": "what is your gst registration number", "intent": "none"}
+{"text": "can you put my company gst number on the bill after the meal", "intent": "none"}
+{"text": "can the bill be split between two cards at the counter", "intent": "none"}
+{"text": "will the bill show the delivery fee separately", "intent": "none"}
+{"text": "is service charge added to the bill automatically", "intent": "none"}
+{"text": "do you keep a copy of my bill in your records", "intent": "none"}
+{"text": "I left my phone in the party room will it be kept longer than other items", "intent": "none"}
+{"text": "can you courier my lost item to my house", "intent": "none"}
+{"text": "will you keep my lost wallet with the money inside", "intent": "none"}
+{"text": "can somebody else collect the item I left behind", "intent": "none"}
+{"text": "can you check right now if my phone is at the counter", "intent": "none"}
+{"text": "I lost something in the delivery bag what happens", "intent": "none"}
+{"text": "the delivery boy took my tiffin box by mistake can you get it back", "intent": "none"}
+{"text": "I lost my gift card at your restaurant can you block it", "intent": "none"}
+{"text": "is there a charge to keep my lost item longer than a month", "intent": "none"}
+{"text": "is the parking free for four hours with a bill", "intent": "none"}
+{"text": "how much is parking after two hours at jayanagar", "intent": "none"}
+{"text": "can I park without eating at your restaurant", "intent": "none"}
+{"text": "is there a parking charge at kondapur street parking", "intent": "none"}
+{"text": "can I reserve a parking slot in your basement", "intent": "none"}
+{"text": "is your basement parking open late at night", "intent": "none"}
+{"text": "will you be responsible if my car is scratched in your basement", "intent": "none"}
+{"text": "is there a guard in your parking area", "intent": "none"}
+{"text": "can a tempo traveller park at your branch", "intent": "none"}
+{"text": "do you have parking for a bus of guests", "intent": "none"}
+{"text": "can you reserve a high chair for us in advance", "intent": "none"}
+{"text": "do you have booster seats for an eight year old", "intent": "none"}
+{"text": "is there a pram allowed inside the restaurant", "intent": "none"}
+{"text": "do you have baby bowls and small spoons", "intent": "none"}
+{"text": "is there a separate kids menu for small children", "intent": "none"}
+{"text": "do you keep a wheelchair at the branch for guests to use", "intent": "none"}
+{"text": "will your staff push my mothers wheelchair up the ramp", "intent": "none"}
+{"text": "how wide is the door for a wheelchair at kondapur", "intent": "none"}
+{"text": "is the party room wheelchair accessible", "intent": "none"}
+{"text": "is the basement parking connected to a lift for wheelchairs", "intent": "none"}
+{"text": "can a blind person get a menu in braille", "intent": "none"}
+{"text": "do you have staff trained in sign language", "intent": "none"}
+{"text": "can I come at six in the evening to apply for a job", "intent": "none"}
+{"text": "can I send my resume by whatsapp for a job", "intent": "none"}
+{"text": "what is the salary for a waiter job at your place", "intent": "none"}
+{"text": "do you take part time staff only for weekends", "intent": "none"}
+{"text": "is there a job for a delivery boy with his own bike", "intent": "none"}
+{"text": "will you give me a job if I come on ugadi", "intent": "none"}
+{"text": "do you hire students for an internship in the kitchen", "intent": "none"}
+{"text": "which documents exactly should I carry for the interview", "intent": "none"}
+{"text": "I am allergic to coriander can you leave it out of my dish", "intent": "none"}
+{"text": "I do not like curry leaves can the cook skip them for me", "intent": "none"}
+{"text": "can you make the sambar without tomato for my health", "intent": "none"}
+{"text": "my doctor said no oil can you cook my dosa without oil", "intent": "none"}
+{"text": "can you make the biryani without any spice at all for my child", "intent": "none"}
+{"text": "is the mild dish really safe for a person with asthma", "intent": "none"}
+{"text": "will your spicy food harm my ulcer", "intent": "none"}
+{"text": "my stomach is sensitive which of your dishes will not upset it", "intent": "none"}
+{"text": "after eating your food should I take an antacid", "intent": "none"}
+{"text": "my child has a rash after eating out should I worry", "intent": "none"}
+{"text": "can you tell me if my food poisoning is from your dish or another shop", "intent": "none"}
+{"text": "will you pay my hospital bill if your food made me sick", "intent": "none"}
+{"text": "can you send someone to see my sick mother who ate your food", "intent": "none"}
+{"text": "should I take a tablet for the loose motion after your parcel", "intent": "none"}
+{"text": "how long will my stomach upset last", "intent": "none"}
+{"text": "can you deliver medicine along with the food", "intent": "none"}
+{"text": "is the website order number different from the bill number", "intent": "none"}
+{"text": "how many digits is the bill number on your bill", "intent": "none"}
+{"text": "can you look up my order with my phone number instead", "intent": "none"}
+{"text": "can you find my order from the address", "intent": "none"}
+{"text": "I have the order number now please check the order for me", "intent": "none"}
+{"text": "tell me the status of order number four five six seven eight nine", "intent": "none"}
+{"text": "can you read my past orders to me", "intent": "none"}
+{"text": "how many times have I ordered from you this month", "intent": "none"}
+{"text": "what did I order last time from your restaurant", "intent": "none"}
+{"text": "can you repeat my last order and send it", "intent": "none"}
+{"text": "can you place the order for me right now on the phone", "intent": "none"}
+{"text": "just take my order I will tell you the dishes", "intent": "none"}
+{"text": "note down two thalis and one biryani for delivery", "intent": "none"}
+{"text": "book the party room for saturday seven pm for twenty people", "intent": "none"}
+{"text": "cancel my booking of tomorrow right now", "intent": "none"}
+{"text": "move my table booking to sunday please do it now", "intent": "none"}
+{"text": "I am ordering from a different restaurant but your branch is nearer can you help", "intent": "none"}
+{"text": "the other suruchi in my city delivers further why do you not", "intent": "none"}
+{"text": "my friend got free delivery at two hundred why not me", "intent": "none"}
+{"text": "last time the manager gave me a discount can you do the same", "intent": "none"}
+{"text": "your staff promised me a free sweet will you honour it", "intent": "none"}
+{"text": "somebody at the counter said the table would be held an hour", "intent": "none"}
+{"text": "the website says something different from what you are telling me", "intent": "none"}
+{"text": "the app shows your restaurant closed but you say open why", "intent": "none"}
+{"text": "google says your timings are different which is correct", "intent": "none"}
+{"text": "a board outside said no parking today is that right", "intent": "none"}
+{"text": "someone told me you now serve egg dishes is that true", "intent": "none"}
+{"text": "I heard you opened a new non veg counter", "intent": "none"}
+{"text": "is it true you are starting alcohol service next month", "intent": "none"}
+{"text": "will you start delivering ten kilometres from next year", "intent": "none"}
+{"text": "are you planning to raise the party advance amount", "intent": "none"}
+{"text": "will the gift card validity change next year", "intent": "none"}
+{"text": "will you add more jain dishes to the menu soon", "intent": "none"}
+{"text": "are you going to open on ugadi this year as an exception", "intent": "none"}
+{"text": "mysore ku delivery pandreengala", "intent": "none"}
+{"text": "chaalees log ke liye party room mein jagah hai kya", "intent": "none"}
+{"text": "party room lo aruvai mandi padatara", "intent": "none"}
+{"text": "ek aadmi ke liye table book ho sakta hai kya", "intent": "none"}
+{"text": "pandrendu naal munnadi table book panna mudiyuma", "intent": "none"}
+{"text": "jain food lo nuts untaya", "intent": "none"}
+{"text": "cheese dosa kitne ka hai", "intent": "none"}
+{"text": "half thali rate enna", "intent": "none"}
+{"text": "cold coffee enta", "intent": "none"}
+{"text": "catering irupathu per ku pandreengala", "intent": "none"}
+{"text": "gift card ko cash mein badal sakte hain kya", "intent": "none"}
+{"text": "delivery boy ippo ekkada unnadu cheppandi", "intent": "none"}
+{"text": "mera order abhi kitne minute mein aayega exactly", "intent": "none"}
+{"text": "naa order ki address marchagalara ippudu", "intent": "none"}
+{"text": "parking char ghante free hai kya bill ke saath", "intent": "none"}
+{"text": "job ke liye shaam saat baje aa sakta hu kya", "intent": "none"}
+{"text": "dhaniya nikaal ke bana sakte ho kya mere dish se", "intent": "none"}
+{"text": "order number lekar order ka status batao", "intent": "none"}
+{"text": "mere liye abhi order place kar do do thali", "intent": "none"}
+{"text": "kal ki booking abhi cancel kar do", "intent": "none"}
+{"text": "is the jain food served in separate vessels", "intent": "none"}
+{"text": "who cooks the jain dishes at your branch", "intent": "none"}
+{"text": "are the jain items made fresh or kept ready", "intent": "none"}
+{"text": "do you have jain sweets", "intent": "none"}
+{"text": "is there jain biryani without potato", "intent": "none"}
+{"text": "can you list all twelve jain dishes for me", "intent": "none"}
+{"text": "which jain dish is the most popular", "intent": "none"}
+{"text": "do you serve jain food during paryushan specially", "intent": "none"}
+{"text": "is the jain menu available at breakfast time", "intent": "none"}
+{"text": "do you add asafoetida in the jain cooking", "intent": "none"}
+{"text": "is your satvik food made with cow ghee", "intent": "none"}
+{"text": "do the jain dishes cost extra over the normal ones", "intent": "none"}
+{"text": "can jain food be ordered for a party of twenty", "intent": "none"}
+{"text": "is the jain thali unlimited", "intent": "none"}
+{"text": "who certified your food as jain", "intent": "none"}
+{"text": "do you have swaminarayan style food", "intent": "none"}
+{"text": "is your food suitable for a vrat or fasting day", "intent": "none"}
+{"text": "do you make sabudana khichdi for fasting", "intent": "none"}
+{"text": "is there navratri special food at your place", "intent": "none"}
+{"text": "do you cook without garlic only on tuesdays", "intent": "none"}
+{"text": "can I buy a gift card as a corporate bulk order", "intent": "none"}
+{"text": "do you give a discount if I buy many gift cards", "intent": "none"}
+{"text": "is there a physical card or only a code", "intent": "none"}
+{"text": "can a gift card be sent to someone by courier", "intent": "none"}
+{"text": "can I gift a card by whatsapp to my friend", "intent": "none"}
+{"text": "is my name printed on the gift card", "intent": "none"}
+{"text": "can a gift card be used for a party advance refund", "intent": "none"}
+{"text": "do gift cards work on festival days", "intent": "none"}
+{"text": "how do I reload money onto an old gift card", "intent": "none"}
+{"text": "can I split one gift card across two bills", "intent": "none"}
+{"text": "what happens to the balance left after the bill", "intent": "none"}
+{"text": "does an unused gift card amount come back to me", "intent": "none"}
+{"text": "is there a coupon code I can use on your website", "intent": "none"}
+{"text": "do you have a voucher for free delivery", "intent": "none"}
+{"text": "can I win a gift card in a contest at your place", "intent": "none"}
+{"text": "do you give a gift card for a referral", "intent": "none"}
+{"text": "is the delivery fee refunded if I cancel the order", "intent": "none"}
+{"text": "do you charge delivery fee twice for two addresses", "intent": "none"}
+{"text": "is the forty rupees shared with the delivery boy", "intent": "none"}
+{"text": "do you add gst on the delivery charge", "intent": "none"}
+{"text": "is the free delivery limit counted before or after tax", "intent": "none"}
+{"text": "does the eight hundred for free delivery include the packing charge", "intent": "none"}
+{"text": "if I order twice separately will each have a delivery fee", "intent": "none"}
+{"text": "is delivery free for senior citizens", "intent": "none"}
+{"text": "do you waive delivery for your regular customers", "intent": "none"}
+{"text": "is there a delivery fee on the food apps too", "intent": "none"}
+{"text": "why is the delivery fee higher on the app than on your website", "intent": "none"}
+{"text": "can the delivery fee be paid separately in cash", "intent": "none"}
+{"text": "is the delivery charge per item or per order", "intent": "none"}
+{"text": "do you charge for delivering to a different floor", "intent": "none"}
+{"text": "is there a cold storage charge for ice cream delivery", "intent": "none"}
+{"text": "do you add a late night delivery fee", "intent": "none"}
+{"text": "is there an extra charge for delivery on a festival day", "intent": "none"}
+{"text": "do you charge for cutlery and tissues in a delivery", "intent": "none"}
+{"text": "is the minimum order and the free delivery limit the same thing", "intent": "none"}
+{"text": "how much do you earn from each delivery", "intent": "none"}
+{"text": "do you deliver to a hotel room nearby", "intent": "none"}
+{"text": "will the delivery boy come inside the apartment lift", "intent": "none"}
+{"text": "is the packing different for a long distance delivery", "intent": "none"}
+{"text": "can I collect a delivery order halfway to save the fee", "intent": "none"}
+{"text": "jain food", "intent": "none"}
+{"text": "jain", "intent": "none"}
+{"text": "gift card", "intent": "none"}
+{"text": "voucher", "intent": "none"}
+{"text": "delivery", "intent": "none"}
+{"text": "charges", "intent": "none"}
+{"text": "is the jain food tasty", "intent": "none"}
+{"text": "who should I ask about jain catering for a function", "intent": "none"}
+{"text": "do you deliver jain food beyond six kilometres", "intent": "none"}
+{"text": "is there a jain party menu for nine people", "intent": "none"}
+{"text": "can I use my gift card to pay the delivery charge only", "intent": "none"}
+{"text": "does the gift card cover the gst on my bill", "intent": "none"}
+{"text": "can I check my gift card balance over this call", "intent": "none"}
+{"text": "will you tell me the balance if I read the card number now", "intent": "none"}
+{"text": "how much delivery charge for a gift card order", "intent": "none"}
+{"text": "do you deliver gift cards to my house", "intent": "none"}
+{"text": "is the delivery charge the same as the packing charge", "intent": "none"}
+{"text": "what is the delivery fee in the app not your website", "intent": "none"}
+{"text": "does the party room booking include delivery of food to the room", "intent": "none"}
+{"text": "is catering delivery charged like normal delivery", "intent": "none"}
+{"text": "is the paneer made of buffalo milk or cow milk", "intent": "none"}
+{"text": "how many grams of paneer come in the dish", "intent": "none"}
+{"text": "is the paneer soft or rubbery at your place", "intent": "none"}
+{"text": "do you make paneer fresh every morning", "intent": "none"}
+{"text": "which paneer brand do you buy", "intent": "none"}
+{"text": "can I order only the paneer gravy without rice or roti", "intent": "none"}
+{"text": "is the paneer dish available at breakfast", "intent": "none"}
+{"text": "does the paneer dish come with naan included", "intent": "none"}
+{"text": "can I cancel my order after the food is already delivered", "intent": "none"}
+{"text": "can I cancel a gift card purchase", "intent": "none"}
+{"text": "can I cancel a catering order one day before", "intent": "none"}
+{"text": "if I cancel will my name be kept in your records", "intent": "none"}
+{"text": "how do I cancel a booking made through another person", "intent": "none"}
+{"text": "can the branch cancel my booking without telling me", "intent": "none"}
+{"text": "if the restaurant is closed on my booking day who cancels it", "intent": "none"}
+{"text": "can I cancel half of my party booking and keep half", "intent": "none"}
+{"text": "what is the charge for delivery from the kondapur branch to gachibowli", "intent": "none"}
+{"text": "do you charge delivery for a gift card or a bill copy", "intent": "none"}
+{"text": "is the delivery fee included in the minimum order amount", "intent": "none"}
+{"text": "how much is delivery if I order only sweets", "intent": "none"}
+{"text": "do you charge delivery if I order from the party room menu", "intent": "none"}
+{"text": "is there any charge to deliver a forgotten item again", "intent": "none"}
+{"text": "will you charge delivery twice if the boy has to come back", "intent": "none"}
+{"text": "how much do you charge to deliver cutlery separately", "intent": "none"}
+{"text": "is there a charge if I ask for delivery at a later hour", "intent": "none"}
+{"text": "what charge do you add for a delivery on a rainy day", "intent": "none"}

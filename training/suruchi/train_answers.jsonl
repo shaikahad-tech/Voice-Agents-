@@ -1,0 +1,1665 @@
+{"text": "what are your timings", "intent": "hours"}
+{"text": "hello what time do you open in the morning", "intent": "hours"}
+{"text": "till what time is the restaurant open at night", "intent": "hours"}
+{"text": "are you open right now or should I come later", "intent": "hours"}
+{"text": "uh till how late can we come and eat", "intent": "hours"}
+{"text": "closing time enna sir", "intent": "hours"}
+{"text": "kitne baje tak khula rehta hai aapka restaurant", "intent": "hours"}
+{"text": "what time do you take the last order", "intent": "hours"}
+{"text": "I finish work at ten will your kitchen still take an order", "intent": "hours"}
+{"text": "open at what time", "intent": "hours"}
+{"text": "do you people start early for breakfast", "intent": "hours"}
+{"text": "is your place open on sunday also or only weekdays", "intent": "hours"}
+{"text": "sir timings please", "intent": "hours"}
+{"text": "my mother wants to know what time you open she goes for a walk early", "intent": "hours"}
+{"text": "are you serving food at this time", "intent": "hours"}
+{"text": "what time does the kitchen shut", "intent": "hours"}
+{"text": "from what time to what time do you serve food", "intent": "hours"}
+{"text": "restaurant khulta kab hai subah", "intent": "hours"}
+{"text": "if I reach by quarter to eleven will I get food", "intent": "hours"}
+{"text": "you are open on monday also no", "intent": "hours"}
+{"text": "what time you people close I came last week and it was shut", "intent": "hours"}
+{"text": "timing kya hai bhai", "intent": "hours"}
+{"text": "open hours", "intent": "hours"}
+{"text": "I want to know your opening and closing time thats all", "intent": "hours"}
+{"text": "neenga ethana manikku close pandreenga", "intent": "hours"}
+{"text": "can I come at seven thirty in the morning for tiffin", "intent": "hours"}
+{"text": "ok ok but till what time", "intent": "hours"}
+{"text": "sorry to disturb aunty asked me to check what time you open", "intent": "hours"}
+{"text": "hey are you still serving", "intent": "hours"}
+{"text": "what is the last order time in the night", "intent": "hours"}
+{"text": "is breakfast available from seven", "intent": "hours"}
+{"text": "mee restaurant enni gantalaki open avutundi", "intent": "hours"}
+{"text": "I just want the timing nothing else", "intent": "hours"}
+{"text": "are you open all seven days", "intent": "hours"}
+{"text": "what time what time you open sorry line is not clear", "intent": "hours"}
+{"text": "till eleven you are open right that is what my friend said", "intent": "hours"}
+{"text": "your working hours please tell", "intent": "hours"}
+{"text": "we are coming from far so tell me till when you serve", "intent": "hours"}
+{"text": "the hotel is open now or not", "intent": "hours"}
+{"text": "morning se raat tak kitne baje", "intent": "hours"}
+{"text": "are you closed on any festival day", "intent": "holidays"}
+{"text": "do you shut the restaurant on ugadi", "intent": "holidays"}
+{"text": "are you open on diwali I want to bring family", "intent": "holidays"}
+{"text": "which day in the year are you fully closed", "intent": "holidays"}
+{"text": "is there any day you do not open at all", "intent": "holidays"}
+{"text": "do you take a weekly off", "intent": "holidays"}
+{"text": "are you working on public holidays", "intent": "holidays"}
+{"text": "chutti kab rehti hai aapki", "intent": "holidays"}
+{"text": "um is the branch closed for any festival", "intent": "holidays"}
+{"text": "on sankranti will you be open", "intent": "holidays"}
+{"text": "my cousin said you close for one festival which one is it", "intent": "holidays"}
+{"text": "are you open on independence day", "intent": "holidays"}
+{"text": "holiday list of your restaurant please", "intent": "holidays"}
+{"text": "do you close for ganesh chaturthi", "intent": "holidays"}
+{"text": "festival ke din khula rehta hai kya", "intent": "holidays"}
+{"text": "we want to come on new year day are you open", "intent": "holidays"}
+{"text": "is the hotel closed tomorrow it is a festival", "intent": "holidays"}
+{"text": "any annual holiday for your place", "intent": "holidays"}
+{"text": "will you be shut during ugadi week", "intent": "holidays"}
+{"text": "pandigai anniku open irukka", "intent": "holidays"}
+{"text": "do both branches close on the same day", "intent": "holidays"}
+{"text": "I heard you people close one day a year is that true", "intent": "holidays"}
+{"text": "open on holi or no", "intent": "holidays"}
+{"text": "are you working on sunday holidays I mean public holiday sunday", "intent": "holidays"}
+{"text": "sir on deepavali can we come for lunch", "intent": "holidays"}
+{"text": "closed day", "intent": "holidays"}
+{"text": "every festival you open is it", "intent": "holidays"}
+{"text": "does the kitchen take off on any day", "intent": "holidays"}
+{"text": "my father in law asks whether you work on ugadi", "intent": "holidays"}
+{"text": "pandaga rojuna open untara", "intent": "holidays"}
+{"text": "are you open on christmas day", "intent": "holidays"}
+{"text": "hmm so no weekly holiday for you people", "intent": "holidays"}
+{"text": "do you shut for pongal", "intent": "holidays"}
+{"text": "which festival are you closed on tell me properly", "intent": "holidays"}
+{"text": "is there a shutdown day for the restaurant", "intent": "holidays"}
+{"text": "on republic day open ah", "intent": "holidays"}
+{"text": "are you closed any day this month", "intent": "holidays"}
+{"text": "basically I want to know if festivals you remain open", "intent": "holidays"}
+{"text": "ugadi ko band rahega kya", "intent": "holidays"}
+{"text": "we plan to come on a festival day is that fine", "intent": "holidays"}
+{"text": "where exactly are you located", "intent": "branches"}
+{"text": "how many branches do you have", "intent": "branches"}
+{"text": "what is your address please", "intent": "branches"}
+{"text": "which areas are your restaurants in", "intent": "branches"}
+{"text": "do you have a branch in hyderabad", "intent": "branches"}
+{"text": "is there an outlet in bengaluru", "intent": "branches"}
+{"text": "where is the jayanagar branch exactly", "intent": "branches"}
+{"text": "kondapur branch is on which road", "intent": "branches"}
+{"text": "which street are you on", "intent": "branches"}
+{"text": "are you only in bangalore or other cities also", "intent": "branches"}
+{"text": "which cities have your restaurants", "intent": "branches"}
+{"text": "address bolo na", "intent": "branches"}
+{"text": "my wife wants the address of the hyderabad shop", "intent": "branches"}
+{"text": "do you have more than one place", "intent": "branches"}
+{"text": "give me the location of your restaurant", "intent": "branches"}
+{"text": "ungaloda kadai enga irukku", "intent": "branches"}
+{"text": "sir which block in jayanagar is your restaurant", "intent": "branches"}
+{"text": "is there a suruchi in kondapur", "intent": "branches"}
+{"text": "uh I am new to the city where are you people", "intent": "branches"}
+{"text": "both branches are in which cities", "intent": "branches"}
+{"text": "aap ka address kya hai", "intent": "branches"}
+{"text": "can you tell the exact street name", "intent": "branches"}
+{"text": "do you have an outlet in the old city", "intent": "branches"}
+{"text": "I want the bengaluru address to send to my friend", "intent": "branches"}
+{"text": "how many outlets in total", "intent": "branches"}
+{"text": "location please location", "intent": "branches"}
+{"text": "mee branches ekkada unnayi", "intent": "branches"}
+{"text": "is your restaurant in jayanagar fourth block or third", "intent": "branches"}
+{"text": "which part of hyderabad are you in", "intent": "branches"}
+{"text": "address address I will note it down", "intent": "branches"}
+{"text": "are you there in both cities", "intent": "branches"}
+{"text": "what is the road name of the bengaluru branch", "intent": "branches"}
+{"text": "the one in hyderabad where is it situated", "intent": "branches"}
+{"text": "tell me where your shop is I will come by auto", "intent": "branches"}
+{"text": "is there only one branch or two", "intent": "branches"}
+{"text": "pipal street is that your place", "intent": "branches"}
+{"text": "my son is in hyderabad which area should I tell him", "intent": "branches"}
+{"text": "where all do you have restaurants", "intent": "branches"}
+{"text": "branch details please", "intent": "branches"}
+{"text": "mango grove road konse branch ka hai", "intent": "branches"}
+{"text": "what kind of food do you serve", "intent": "cuisine"}
+{"text": "is it a south indian restaurant", "intent": "cuisine"}
+{"text": "do you serve north indian also", "intent": "cuisine"}
+{"text": "what type of cuisine do you have", "intent": "cuisine"}
+{"text": "is your place pure veg", "intent": "cuisine"}
+{"text": "are you a vegetarian restaurant", "intent": "cuisine"}
+{"text": "do you use egg in your cooking", "intent": "cuisine"}
+{"text": "is eggless food available there", "intent": "cuisine"}
+{"text": "what is your speciality", "intent": "cuisine"}
+{"text": "what food is your restaurant known for", "intent": "cuisine"}
+{"text": "pure veg hai na aapka hotel", "intent": "cuisine"}
+{"text": "what sort of dishes do you make", "intent": "cuisine"}
+{"text": "is it a veg only place my parents are strict", "intent": "cuisine"}
+{"text": "do you make dosa idli type food", "intent": "cuisine"}
+{"text": "north indian bhi milta hai kya", "intent": "cuisine"}
+{"text": "sir what cuisine is this restaurant", "intent": "cuisine"}
+{"text": "is there egg in your cakes or anything", "intent": "cuisine"}
+{"text": "we are vegetarian family is your kitchen fully veg", "intent": "cuisine"}
+{"text": "what all food types do you serve", "intent": "cuisine"}
+{"text": "neenga veg mattum thaana", "intent": "cuisine"}
+{"text": "I heard you are a veg hotel is that right", "intent": "cuisine"}
+{"text": "do you cook punjabi dishes too", "intent": "cuisine"}
+{"text": "um what kind of menu do you keep", "intent": "cuisine"}
+{"text": "is everything you cook vegetarian", "intent": "cuisine"}
+{"text": "your restaurant is south indian style or mixed", "intent": "cuisine"}
+{"text": "no egg at all is it", "intent": "cuisine"}
+{"text": "mee hotel pure veg aa", "intent": "cuisine"}
+{"text": "what do you mainly serve tiffin or meals", "intent": "cuisine"}
+{"text": "tell me about your food type please", "intent": "cuisine"}
+{"text": "my grandmother only eats pure veg is your place ok for her", "intent": "cuisine"}
+{"text": "do you have both south and north indian dishes", "intent": "cuisine"}
+{"text": "is eggless mayo used there I mean is the place eggless", "intent": "cuisine"}
+{"text": "khana veg hai ya non veg bhi", "intent": "cuisine"}
+{"text": "what is the style of your cooking", "intent": "cuisine"}
+{"text": "are you known for dosa or for curries", "intent": "cuisine"}
+{"text": "your restaurant serves which kind of food exactly", "intent": "cuisine"}
+{"text": "is the food veg I am asking because we have a function", "intent": "cuisine"}
+{"text": "do you cook anything with egg like bread omelette", "intent": "cuisine"}
+{"text": "what cuisine what cuisine sorry I could not hear", "intent": "cuisine"}
+{"text": "is your hotel a vegetarian one yes or no", "intent": "cuisine"}
+{"text": "do you have chicken", "intent": "nonveg"}
+{"text": "is non veg available there", "intent": "nonveg"}
+{"text": "do you serve mutton biryani", "intent": "nonveg"}
+{"text": "can I get fish curry at your place", "intent": "nonveg"}
+{"text": "any non vegetarian dishes on the menu", "intent": "nonveg"}
+{"text": "is there chicken biryani", "intent": "nonveg"}
+{"text": "do you serve egg dishes like omelette", "intent": "nonveg"}
+{"text": "is there any meat item", "intent": "nonveg"}
+{"text": "chicken milega kya", "intent": "nonveg"}
+{"text": "my husband eats only non veg do you have something for him", "intent": "nonveg"}
+{"text": "chicken sixty five irukka", "intent": "nonveg"}
+{"text": "do you keep mutton on weekends", "intent": "nonveg"}
+{"text": "is prawn available", "intent": "nonveg"}
+{"text": "uh do you have egg curry", "intent": "nonveg"}
+{"text": "non veg section hai kya menu mein", "intent": "nonveg"}
+{"text": "can I order chicken fried rice", "intent": "nonveg"}
+{"text": "do you serve any fish item at all", "intent": "nonveg"}
+{"text": "chicken curry and rice is it there", "intent": "nonveg"}
+{"text": "I want mutton biryani do you make it", "intent": "nonveg"}
+{"text": "is there a non veg thali", "intent": "nonveg"}
+{"text": "koli kura dorukutunda", "intent": "nonveg"}
+{"text": "my friends eat non veg can they get something", "intent": "nonveg"}
+{"text": "do you make chicken for parcel only", "intent": "nonveg"}
+{"text": "egg dosa milta hai", "intent": "nonveg"}
+{"text": "is there any chicken starter", "intent": "nonveg"}
+{"text": "do you cook non veg in a separate kitchen", "intent": "nonveg"}
+{"text": "I was told you have chicken is that right", "intent": "nonveg"}
+{"text": "any meat dishes for dinner", "intent": "nonveg"}
+{"text": "do you serve fish fry in the evening", "intent": "nonveg"}
+{"text": "chicken hai ya nahi bas yeh batao", "intent": "nonveg"}
+{"text": "we want one veg and one chicken biryani", "intent": "nonveg"}
+{"text": "is boiled egg given with anything", "intent": "nonveg"}
+{"text": "do you have keema or anything like that", "intent": "nonveg"}
+{"text": "non veg available aa", "intent": "nonveg"}
+{"text": "my kids want chicken nuggets do you make", "intent": "nonveg"}
+{"text": "is there mutton soup", "intent": "nonveg"}
+{"text": "sir chicken item please tell what you have", "intent": "nonveg"}
+{"text": "do you serve any eggetarian items", "intent": "nonveg"}
+{"text": "chicken biryani kitna hai I mean do you have it", "intent": "nonveg"}
+{"text": "is non veg served only at the hyderabad branch", "intent": "nonveg"}
+{"text": "do you serve alcohol", "intent": "alcohol"}
+{"text": "is there a bar in the restaurant", "intent": "alcohol"}
+{"text": "can I get beer with my food", "intent": "alcohol"}
+{"text": "do you have a liquor licence", "intent": "alcohol"}
+{"text": "can we bring our own wine bottle", "intent": "alcohol"}
+{"text": "is drinking allowed inside", "intent": "alcohol"}
+{"text": "do you serve wine with dinner", "intent": "alcohol"}
+{"text": "can we bring a bottle for a birthday", "intent": "alcohol"}
+{"text": "sharab milti hai kya wahan", "intent": "alcohol"}
+{"text": "is your place a dry restaurant", "intent": "alcohol"}
+{"text": "my friends want beer is that possible", "intent": "alcohol"}
+{"text": "do you have whisky or rum", "intent": "alcohol"}
+{"text": "beer irukka", "intent": "alcohol"}
+{"text": "can we open a bottle at the table", "intent": "alcohol"}
+{"text": "is alcohol served at the kondapur branch", "intent": "alcohol"}
+{"text": "do you keep any drinks like vodka", "intent": "alcohol"}
+{"text": "uh is there any bar counter there", "intent": "alcohol"}
+{"text": "we are a group can we bring alcohol for the party", "intent": "alcohol"}
+{"text": "daaru allowed hai kya", "intent": "alcohol"}
+{"text": "can I order a glass of wine", "intent": "alcohol"}
+{"text": "is there any permit room there", "intent": "alcohol"}
+{"text": "do you allow drinking in the party room", "intent": "alcohol"}
+{"text": "my uncle asks if beer is available with dinner", "intent": "alcohol"}
+{"text": "alcohol serve chestara meeru", "intent": "alcohol"}
+{"text": "can we carry a champagne bottle for an anniversary", "intent": "alcohol"}
+{"text": "is liquor sold there", "intent": "alcohol"}
+{"text": "do you serve beer only or hard drinks also", "intent": "alcohol"}
+{"text": "is there any bar license for your restaurant", "intent": "alcohol"}
+{"text": "can we drink inside if we bring it ourselves", "intent": "alcohol"}
+{"text": "do you have draught beer", "intent": "alcohol"}
+{"text": "sorry do you serve any alcoholic drinks", "intent": "alcohol"}
+{"text": "no alcohol is it", "intent": "alcohol"}
+{"text": "wine available ah illaya", "intent": "alcohol"}
+{"text": "we wanted to celebrate with drinks is that ok at your place", "intent": "alcohol"}
+{"text": "can my guests bring their own liquor", "intent": "alcohol"}
+{"text": "is there a wine list", "intent": "alcohol"}
+{"text": "do you serve beer in the afternoon", "intent": "alcohol"}
+{"text": "is it a family restaurant without bar", "intent": "alcohol"}
+{"text": "sir is alcohol there or not please tell", "intent": "alcohol"}
+{"text": "can we bring beer cans for a get together", "intent": "alcohol"}
+{"text": "can I book a table", "intent": "book_table_rule"}
+{"text": "do you take table reservations", "intent": "book_table_rule"}
+{"text": "is booking allowed in advance", "intent": "book_table_rule"}
+{"text": "how far ahead can a table be reserved", "intent": "book_table_rule"}
+{"text": "for how many people can a table be booked", "intent": "book_table_rule"}
+{"text": "do you accept reservations over the phone", "intent": "book_table_rule"}
+{"text": "can a table be reserved for four people", "intent": "book_table_rule"}
+{"text": "is it possible to reserve a table for dinner", "intent": "book_table_rule"}
+{"text": "do you keep tables on reservation", "intent": "book_table_rule"}
+{"text": "how many days before can I reserve", "intent": "book_table_rule"}
+{"text": "can I reserve a table for tomorrow evening", "intent": "book_table_rule"}
+{"text": "table book ho sakta hai kya", "intent": "book_table_rule"}
+{"text": "we are six people can a table be kept", "intent": "book_table_rule"}
+{"text": "do you take booking for lunch also", "intent": "book_table_rule"}
+{"text": "table reserve pannalama", "intent": "book_table_rule"}
+{"text": "I want to know your booking rules", "intent": "book_table_rule"}
+{"text": "can a table be booked a week before", "intent": "book_table_rule"}
+{"text": "uh how does reservation work at your place", "intent": "book_table_rule"}
+{"text": "is advance booking there for tables", "intent": "book_table_rule"}
+{"text": "my father wants to book a table for two can it be done", "intent": "book_table_rule"}
+{"text": "maximum how many people in one table booking", "intent": "book_table_rule"}
+{"text": "booking karna hai table ka kaise hota hai", "intent": "book_table_rule"}
+{"text": "do you take reservations for saturday", "intent": "book_table_rule"}
+{"text": "can I block a table for eight people", "intent": "book_table_rule"}
+{"text": "is table booking free or do I pay something", "intent": "book_table_rule"}
+{"text": "table booking undha", "intent": "book_table_rule"}
+{"text": "how early should I book a table", "intent": "book_table_rule"}
+{"text": "we are five do you reserve for that many", "intent": "book_table_rule"}
+{"text": "can the booking be done on this call itself", "intent": "book_table_rule"}
+{"text": "I just want to understand how booking works nothing else", "intent": "book_table_rule"}
+{"text": "do you reserve tables for the hyderabad branch too", "intent": "book_table_rule"}
+{"text": "booking booking can we do booking", "intent": "book_table_rule"}
+{"text": "is reservation possible for a weekday evening", "intent": "book_table_rule"}
+{"text": "how many days in advance do you open bookings", "intent": "book_table_rule"}
+{"text": "can my office colleague book for three of us", "intent": "book_table_rule"}
+{"text": "table kept for us if we book is it", "intent": "book_table_rule"}
+{"text": "do you take reservation for breakfast time", "intent": "book_table_rule"}
+{"text": "sir please tell the rule for booking a table", "intent": "book_table_rule"}
+{"text": "we want a table for seven on friday is booking allowed", "intent": "book_table_rule"}
+{"text": "reservation rules kya hai aapke", "intent": "book_table_rule"}
+{"text": "how long will you hold my table", "intent": "table_held"}
+{"text": "what if I reach late for my booking", "intent": "table_held"}
+{"text": "will the table be kept if I am delayed", "intent": "table_held"}
+{"text": "for how many minutes is a reserved table kept", "intent": "table_held"}
+{"text": "I will be late will my table go away", "intent": "table_held"}
+{"text": "does the table get given to someone else if I am late", "intent": "table_held"}
+{"text": "traffic is heavy how long will you wait for us", "intent": "table_held"}
+{"text": "table kitni der tak rakhte ho", "intent": "table_held"}
+{"text": "if booking is at eight and I come at eight twenty is it ok", "intent": "table_held"}
+{"text": "how much grace time is there for a reservation", "intent": "table_held"}
+{"text": "we may reach ten minutes late is that fine", "intent": "table_held"}
+{"text": "table evvaru hold chestara late ayite", "intent": "table_held"}
+{"text": "my booking is at seven but I am stuck will you keep it", "intent": "table_held"}
+{"text": "do you hold the table for half an hour", "intent": "table_held"}
+{"text": "uh what happens to my table if I am running late", "intent": "table_held"}
+{"text": "late aana ho to table rahega kya", "intent": "table_held"}
+{"text": "is there a waiting time before you cancel my table", "intent": "table_held"}
+{"text": "my brother booked and we are late will the table still be there", "intent": "table_held"}
+{"text": "how long do you keep a reserved table empty", "intent": "table_held"}
+{"text": "if I come after the booking time what then", "intent": "table_held"}
+{"text": "naan konjam late ah vandha table irukkuma", "intent": "table_held"}
+{"text": "we are twenty minutes away will the table hold", "intent": "table_held"}
+{"text": "do you give away tables when people are late", "intent": "table_held"}
+{"text": "I booked for nine but we will reach nine fifteen", "intent": "table_held"}
+{"text": "how much late is allowed for a booked table", "intent": "table_held"}
+{"text": "the table will be kept na even if we are a bit late", "intent": "table_held"}
+{"text": "what is the holding time for reservations", "intent": "table_held"}
+{"text": "please keep our table we are on the way how long can you", "intent": "table_held"}
+{"text": "after how many minutes does my reservation lapse", "intent": "table_held"}
+{"text": "sir table hold time kitna hota hai", "intent": "table_held"}
+{"text": "if we do not reach on time do we lose the table", "intent": "table_held"}
+{"text": "is there any fine if I am late for the booking", "intent": "table_held"}
+{"text": "my friend is late will you still hold the seats", "intent": "table_held"}
+{"text": "do you wait for the customer or give the table away", "intent": "table_held"}
+{"text": "booked table kitna time tak rukta hai", "intent": "table_held"}
+{"text": "I am delayed by the rain how long will the table stay", "intent": "table_held"}
+{"text": "what is the late policy for a booked table", "intent": "table_held"}
+{"text": "will you hold our table till we come", "intent": "table_held"}
+{"text": "for a reservation how much late is ok", "intent": "table_held"}
+{"text": "suppose I reach very late then what", "intent": "table_held"}
+{"text": "can we just walk in without booking", "intent": "walk_in"}
+{"text": "is a reservation compulsory at your place", "intent": "walk_in"}
+{"text": "do you take walk in guests", "intent": "walk_in"}
+{"text": "will we get a table if we come directly", "intent": "walk_in"}
+{"text": "how long is the wait on a saturday night", "intent": "walk_in"}
+{"text": "is there usually a queue in the evening", "intent": "walk_in"}
+{"text": "can we come without informing you", "intent": "walk_in"}
+{"text": "do we need to inform before coming", "intent": "walk_in"}
+{"text": "bina booking ke aa sakte hain kya", "intent": "walk_in"}
+{"text": "we are just two can we come straight away", "intent": "walk_in"}
+{"text": "is there a waiting line on sunday lunch", "intent": "walk_in"}
+{"text": "booking illama vandha table kidaikkuma", "intent": "walk_in"}
+{"text": "how crowded is your place in the evening", "intent": "walk_in"}
+{"text": "do I need to reserve or can I just show up", "intent": "walk_in"}
+{"text": "uh is booking a must for dinner", "intent": "walk_in"}
+{"text": "if we come now will we get seats immediately", "intent": "walk_in"}
+{"text": "how does the waiting work at your counter", "intent": "walk_in"}
+{"text": "my family is near your place can we walk in", "intent": "walk_in"}
+{"text": "booking cheyyakunda vaste table istara", "intent": "walk_in"}
+{"text": "is there a token system for waiting", "intent": "walk_in"}
+{"text": "do you take names at the door when it is full", "intent": "walk_in"}
+{"text": "we did not book is that a problem", "intent": "walk_in"}
+{"text": "how much waiting is there normally on friday night", "intent": "walk_in"}
+{"text": "without reservation can four of us come", "intent": "walk_in"}
+{"text": "seedha aa jaye ya booking chahiye", "intent": "walk_in"}
+{"text": "is the restaurant usually full at eight in the night", "intent": "walk_in"}
+{"text": "do walk ins get a table quickly", "intent": "walk_in"}
+{"text": "my colleagues want to come now without booking fine or not", "intent": "walk_in"}
+{"text": "should I book or just come is what I want to know", "intent": "walk_in"}
+{"text": "is there a long wait on weekends", "intent": "walk_in"}
+{"text": "we are coming in ten minutes no booking is that ok", "intent": "walk_in"}
+{"text": "do you keep a waiting list at the entrance", "intent": "walk_in"}
+{"text": "can we come anytime without telling you", "intent": "walk_in"}
+{"text": "is booking needed on a weekday", "intent": "walk_in"}
+{"text": "walk in allowed hai na", "intent": "walk_in"}
+{"text": "how is the rush at lunch time", "intent": "walk_in"}
+{"text": "we may come late evening without booking any issue", "intent": "walk_in"}
+{"text": "is it first come first served there", "intent": "walk_in"}
+{"text": "do people have to wait outside usually", "intent": "walk_in"}
+{"text": "sir can we just come and sit", "intent": "walk_in"}
+{"text": "can I book for a big group", "intent": "party_booking"}
+{"text": "do you have a party hall", "intent": "party_booking"}
+{"text": "we are twenty people can you seat us", "intent": "party_booking"}
+{"text": "is there a private room for a function", "intent": "party_booking"}
+{"text": "can you host a birthday party", "intent": "party_booking"}
+{"text": "how many people does the party room hold", "intent": "party_booking"}
+{"text": "do you take group bookings", "intent": "party_booking"}
+{"text": "what is the advance for a party booking", "intent": "party_booking"}
+{"text": "we want to book for a family function", "intent": "party_booking"}
+{"text": "can you do a get together for thirty people", "intent": "party_booking"}
+{"text": "party hall hai kya aapke yahan", "intent": "party_booking"}
+{"text": "from how many people does it become a party booking", "intent": "party_booking"}
+{"text": "we are twelve is that a group booking", "intent": "party_booking"}
+{"text": "how much advance do I have to pay for a party", "intent": "party_booking"}
+{"text": "party room eshtu jana kurisabahudu", "intent": "party_booking"}
+{"text": "my daughters birthday is next month can we do it there", "intent": "party_booking"}
+{"text": "is the private room at jayanagar or kondapur", "intent": "party_booking"}
+{"text": "uh we are a big family about twenty five people", "intent": "party_booking"}
+{"text": "can you seat forty people in one room", "intent": "party_booking"}
+{"text": "do you have a separate hall for functions", "intent": "party_booking"}
+{"text": "group booking ka rule kya hai", "intent": "party_booking"}
+{"text": "we want to celebrate a retirement with fifteen guests", "intent": "party_booking"}
+{"text": "how do I book the party room", "intent": "party_booking"}
+{"text": "is there a deposit for booking a big group", "intent": "party_booking"}
+{"text": "pedda group ki booking untada", "intent": "party_booking"}
+{"text": "nine people booking is normal or party", "intent": "party_booking"}
+{"text": "can my office book your hall for a team lunch of eighteen", "intent": "party_booking"}
+{"text": "what is the capacity of your function room", "intent": "party_booking"}
+{"text": "we are thirty five can you manage", "intent": "party_booking"}
+{"text": "do you charge advance for group bookings", "intent": "party_booking"}
+{"text": "party booking kaise hota hai batao", "intent": "party_booking"}
+{"text": "my mother in law wants a small function for twenty people", "intent": "party_booking"}
+{"text": "is there a hall where we can do a baby shower", "intent": "party_booking"}
+{"text": "how many guests can your party room take at most", "intent": "party_booking"}
+{"text": "we are ten people booking possible", "intent": "party_booking"}
+{"text": "do you keep a room only for our group", "intent": "party_booking"}
+{"text": "advance amount for party room please tell", "intent": "party_booking"}
+{"text": "can a group of twenty two be seated together", "intent": "party_booking"}
+{"text": "sir big group booking ke liye kya karna padega", "intent": "party_booking"}
+{"text": "we want a private area for a family get together", "intent": "party_booking"}
+{"text": "can I change my booking to another day", "intent": "move_booking_rule"}
+{"text": "is it possible to shift my reservation", "intent": "move_booking_rule"}
+{"text": "I want to move my table booking", "intent": "move_booking_rule"}
+{"text": "can the booking time be changed", "intent": "move_booking_rule"}
+{"text": "how much before can a reservation be moved", "intent": "move_booking_rule"}
+{"text": "is there a charge for changing a booking", "intent": "move_booking_rule"}
+{"text": "can I postpone my party booking", "intent": "move_booking_rule"}
+{"text": "we want a different date for our function", "intent": "move_booking_rule"}
+{"text": "booking ko aage badha sakte hain kya", "intent": "move_booking_rule"}
+{"text": "my booking is tomorrow can I make it next week", "intent": "move_booking_rule"}
+{"text": "is shifting a table booking free", "intent": "move_booking_rule"}
+{"text": "booking date change panna mudiyuma", "intent": "move_booking_rule"}
+{"text": "can the time of my reservation be moved from seven to nine", "intent": "move_booking_rule"}
+{"text": "how late can I change my booking", "intent": "move_booking_rule"}
+{"text": "uh we need to reschedule the party room", "intent": "move_booking_rule"}
+{"text": "is there a rule for moving a booking", "intent": "move_booking_rule"}
+{"text": "my wife wants to change our dinner booking to saturday", "intent": "move_booking_rule"}
+{"text": "can I move the function to another date without losing the advance", "intent": "move_booking_rule"}
+{"text": "booking marchukovachha", "intent": "move_booking_rule"}
+{"text": "I want to shift the booking by two hours is that allowed", "intent": "move_booking_rule"}
+{"text": "do you allow date change for reservations", "intent": "move_booking_rule"}
+{"text": "we booked for eight people can we make it another evening", "intent": "move_booking_rule"}
+{"text": "how many hours before should I tell you to change", "intent": "move_booking_rule"}
+{"text": "reservation shift karna hai kitna pehle bolna padega", "intent": "move_booking_rule"}
+{"text": "can a party date be moved and the advance kept", "intent": "move_booking_rule"}
+{"text": "is rescheduling charged extra", "intent": "move_booking_rule"}
+{"text": "my son wants to change the booking day", "intent": "move_booking_rule"}
+{"text": "can we push the reservation to sunday instead", "intent": "move_booking_rule"}
+{"text": "I need to move my table to a later time today", "intent": "move_booking_rule"}
+{"text": "booking change karne ka koi charge hai kya", "intent": "move_booking_rule"}
+{"text": "is it free to change the day of a reservation", "intent": "move_booking_rule"}
+{"text": "we want to shift our booking because of rain", "intent": "move_booking_rule"}
+{"text": "can the party booking be moved to the next month", "intent": "move_booking_rule"}
+{"text": "how do I change a booking that is already made", "intent": "move_booking_rule"}
+{"text": "sir I want another date for the same booking", "intent": "move_booking_rule"}
+{"text": "is there a deadline to change a reservation", "intent": "move_booking_rule"}
+{"text": "my manager wants the lunch booking moved to monday", "intent": "move_booking_rule"}
+{"text": "can I change booking time change booking time please tell rule", "intent": "move_booking_rule"}
+{"text": "we may need to reschedule what is your policy", "intent": "move_booking_rule"}
+{"text": "shifting the booking is allowed or not", "intent": "move_booking_rule"}
+{"text": "what happens if I cancel my booking", "intent": "cancel_booking_rule"}
+{"text": "is there a cancellation charge", "intent": "cancel_booking_rule"}
+{"text": "do I lose the party advance if I cancel", "intent": "cancel_booking_rule"}
+{"text": "can a reservation be cancelled free", "intent": "cancel_booking_rule"}
+{"text": "how much notice do you need to cancel", "intent": "cancel_booking_rule"}
+{"text": "will the advance be returned on cancellation", "intent": "cancel_booking_rule"}
+{"text": "is cancelling a table free of cost", "intent": "cancel_booking_rule"}
+{"text": "we have to call off the function what about the advance", "intent": "cancel_booking_rule"}
+{"text": "booking cancel karne par paisa katega kya", "intent": "cancel_booking_rule"}
+{"text": "if I cancel two hours before is it free", "intent": "cancel_booking_rule"}
+{"text": "cancel panna charge aaguma", "intent": "cancel_booking_rule"}
+{"text": "my plan is cancelled what is your rule", "intent": "cancel_booking_rule"}
+{"text": "does the two thousand come back if I cancel", "intent": "cancel_booking_rule"}
+{"text": "uh how do I cancel without paying anything", "intent": "cancel_booking_rule"}
+{"text": "cancellation policy for party booking please", "intent": "cancel_booking_rule"}
+{"text": "is there a penalty for cancelling a table", "intent": "cancel_booking_rule"}
+{"text": "booking cancel cheste advance tirigi vastunda", "intent": "cancel_booking_rule"}
+{"text": "we may have to cancel tomorrow is there any fee", "intent": "cancel_booking_rule"}
+{"text": "how many hours before can I cancel free", "intent": "cancel_booking_rule"}
+{"text": "my father is unwell we need to cancel the function", "intent": "cancel_booking_rule"}
+{"text": "cancel karne ka niyam kya hai", "intent": "cancel_booking_rule"}
+{"text": "if I cancel at the last minute do I pay", "intent": "cancel_booking_rule"}
+{"text": "is the party deposit refundable on cancellation", "intent": "cancel_booking_rule"}
+{"text": "do you charge for cancelling a dinner reservation", "intent": "cancel_booking_rule"}
+{"text": "we want to cancel the table booked for tonight", "intent": "cancel_booking_rule"}
+{"text": "advance loss ho jayega agar cancel kiya to", "intent": "cancel_booking_rule"}
+{"text": "how late can a booking be cancelled without charge", "intent": "cancel_booking_rule"}
+{"text": "my brother booked and now wants to cancel what happens", "intent": "cancel_booking_rule"}
+{"text": "is there a cancellation window for the party room", "intent": "cancel_booking_rule"}
+{"text": "cancelling is free or not please tell", "intent": "cancel_booking_rule"}
+{"text": "I have to cancel because of a funeral what is the rule", "intent": "cancel_booking_rule"}
+{"text": "do I get the full advance back if I cancel a day before", "intent": "cancel_booking_rule"}
+{"text": "cancellation charges kitne hai", "intent": "cancel_booking_rule"}
+{"text": "we cancelled once before will you charge this time", "intent": "cancel_booking_rule"}
+{"text": "is there any cost if I call off the booking", "intent": "cancel_booking_rule"}
+{"text": "what is the notice period for cancelling a function", "intent": "cancel_booking_rule"}
+{"text": "sir cancel karna hai to kya hoga advance ka", "intent": "cancel_booking_rule"}
+{"text": "cancel the booking rule tell me please", "intent": "cancel_booking_rule"}
+{"text": "if the party is called off do we get money back", "intent": "cancel_booking_rule"}
+{"text": "how soon must I inform you about a cancellation", "intent": "cancel_booking_rule"}
+{"text": "do you deliver to my area", "intent": "delivery_area"}
+{"text": "how far do you deliver", "intent": "delivery_area"}
+{"text": "what is your delivery radius", "intent": "delivery_area"}
+{"text": "do you deliver outside the city", "intent": "delivery_area"}
+{"text": "is home delivery available in whitefield", "intent": "delivery_area"}
+{"text": "which places do you send food to", "intent": "delivery_area"}
+{"text": "can you deliver ten kilometres away", "intent": "delivery_area"}
+{"text": "do you deliver all over hyderabad", "intent": "delivery_area"}
+{"text": "is delivery there for my pin code", "intent": "delivery_area"}
+{"text": "delivery kitne door tak karte ho", "intent": "delivery_area"}
+{"text": "my house is four kilometres from jayanagar will you deliver", "intent": "delivery_area"}
+{"text": "delivery enna distance varaikkum pandreenga", "intent": "delivery_area"}
+{"text": "do you come to gachibowli for delivery", "intent": "delivery_area"}
+{"text": "uh how many km do you cover for home delivery", "intent": "delivery_area"}
+{"text": "is my locality inside your delivery zone", "intent": "delivery_area"}
+{"text": "can you deliver to my office in jp nagar", "intent": "delivery_area"}
+{"text": "delivery range enta varaku", "intent": "delivery_area"}
+{"text": "do you deliver food to madiwala", "intent": "delivery_area"}
+{"text": "how wide is your delivery area from the branch", "intent": "delivery_area"}
+{"text": "my mother stays eight km away can you send food there", "intent": "delivery_area"}
+{"text": "delivery area batao na", "intent": "delivery_area"}
+{"text": "will you deliver if I am a little far", "intent": "delivery_area"}
+{"text": "do you deliver only nearby or far also", "intent": "delivery_area"}
+{"text": "is there delivery to banashankari from your branch", "intent": "delivery_area"}
+{"text": "can food be sent to another city", "intent": "delivery_area"}
+{"text": "we are five km away is that within your limit", "intent": "delivery_area"}
+{"text": "ghar tak khana aata hai kya kitni duri tak", "intent": "delivery_area"}
+{"text": "does your delivery boy come to hsr layout", "intent": "delivery_area"}
+{"text": "is delivery possible to madhapur", "intent": "delivery_area"}
+{"text": "what areas do you cover for delivery please", "intent": "delivery_area"}
+{"text": "do you deliver beyond six kilometres sometimes", "intent": "delivery_area"}
+{"text": "my friend in kukatpally wants food can you deliver", "intent": "delivery_area"}
+{"text": "delivery boundary kya hai aapki", "intent": "delivery_area"}
+{"text": "will you send food to my place or should I come", "intent": "delivery_area"}
+{"text": "how many kilometres is your delivery limit from kondapur", "intent": "delivery_area"}
+{"text": "do you deliver to the airport side", "intent": "delivery_area"}
+{"text": "is my address covered I am near the metro station", "intent": "delivery_area"}
+{"text": "sir delivery distance how much", "intent": "delivery_area"}
+{"text": "can you deliver to a hostel two km from your shop", "intent": "delivery_area"}
+{"text": "delivery is available in which all areas", "intent": "delivery_area"}
+{"text": "is there a minimum order for delivery", "intent": "delivery_min"}
+{"text": "what is the smallest order you will deliver", "intent": "delivery_min"}
+{"text": "do you have a minimum bill for home delivery", "intent": "delivery_min"}
+{"text": "can I order just one dosa for delivery", "intent": "delivery_min"}
+{"text": "is there a minimum amount to order online", "intent": "delivery_min"}
+{"text": "below how much will you not deliver", "intent": "delivery_min"}
+{"text": "minimum order kitna hona chahiye delivery ke liye", "intent": "delivery_min"}
+{"text": "if I order for two hundred will you deliver", "intent": "delivery_min"}
+{"text": "minimum order evvalavu delivery ku", "intent": "delivery_min"}
+{"text": "I want only one coffee can you send it home", "intent": "delivery_min"}
+{"text": "is there a lower limit for ordering", "intent": "delivery_min"}
+{"text": "uh what is the minimum value for a delivery order", "intent": "delivery_min"}
+{"text": "can I order a single item for home delivery", "intent": "delivery_min"}
+{"text": "minimum bill amount for delivery please", "intent": "delivery_min"}
+{"text": "delivery ki minimum order enta", "intent": "delivery_min"}
+{"text": "my order is small will you still deliver it", "intent": "delivery_min"}
+{"text": "do small orders get delivered or not", "intent": "delivery_min"}
+{"text": "is two fifty the minimum for delivery", "intent": "delivery_min"}
+{"text": "how much should I order at least to get it at home", "intent": "delivery_min"}
+{"text": "kam amount ka order deliver karte ho kya", "intent": "delivery_min"}
+{"text": "my son wants only gulab jamun delivered is that enough", "intent": "delivery_min"}
+{"text": "is there any minimum for parcel ordered on the phone", "intent": "delivery_min"}
+{"text": "do you deliver orders under two hundred rupees", "intent": "delivery_min"}
+{"text": "what is the cut off amount for delivery", "intent": "delivery_min"}
+{"text": "minimum order value kitna hai", "intent": "delivery_min"}
+{"text": "I only want two idlis sent home is that possible", "intent": "delivery_min"}
+{"text": "is there a minimum spend for home delivery", "intent": "delivery_min"}
+{"text": "below two fifty you do not deliver is it", "intent": "delivery_min"}
+{"text": "can a one person order be delivered", "intent": "delivery_min"}
+{"text": "what is the least amount for ordering to my house", "intent": "delivery_min"}
+{"text": "sir minimum kitna order karna padta hai", "intent": "delivery_min"}
+{"text": "if the bill is small do you refuse delivery", "intent": "delivery_min"}
+{"text": "my order comes to three hundred is that above your minimum", "intent": "delivery_min"}
+{"text": "is there a minimum order rule I should know", "intent": "delivery_min"}
+{"text": "do you take small value delivery orders in the morning", "intent": "delivery_min"}
+{"text": "chota order deliver hoga ya nahi", "intent": "delivery_min"}
+{"text": "how much minimum for online order delivery", "intent": "delivery_min"}
+{"text": "is there any minimum if I take parcel from the counter instead", "intent": "delivery_min"}
+{"text": "we want to order just one thali to home allowed", "intent": "delivery_min"}
+{"text": "minimum order amount please I will order accordingly", "intent": "delivery_min"}
+{"text": "how much is the delivery charge", "intent": "delivery_fee"}
+{"text": "do you charge extra for delivery", "intent": "delivery_fee"}
+{"text": "is delivery free at your place", "intent": "delivery_fee"}
+{"text": "what do you take for home delivery", "intent": "delivery_fee"}
+{"text": "is there a packing or delivery fee", "intent": "delivery_fee"}
+{"text": "when does delivery become free", "intent": "delivery_fee"}
+{"text": "above how much amount is delivery free", "intent": "delivery_fee"}
+{"text": "what is the cost of delivering to my house", "intent": "delivery_fee"}
+{"text": "delivery charge kitna lagta hai", "intent": "delivery_fee"}
+{"text": "do I pay forty extra for delivery", "intent": "delivery_fee"}
+{"text": "delivery ku charge undha", "intent": "delivery_fee"}
+{"text": "if my bill is nine hundred is delivery free", "intent": "delivery_fee"}
+{"text": "uh is there any extra charge on home orders", "intent": "delivery_fee"}
+{"text": "how much do you add for delivery to the bill", "intent": "delivery_fee"}
+{"text": "delivery charge evvalavu", "intent": "delivery_fee"}
+{"text": "is there free delivery on big orders", "intent": "delivery_fee"}
+{"text": "my friend said delivery is free above some amount how much", "intent": "delivery_fee"}
+{"text": "do you take money for delivery separately", "intent": "delivery_fee"}
+{"text": "what is your delivery fee sir", "intent": "delivery_fee"}
+{"text": "ghar pe mangane ka extra charge hai kya", "intent": "delivery_fee"}
+{"text": "is the delivery charge same for both branches", "intent": "delivery_fee"}
+{"text": "how much more will I pay if it comes home", "intent": "delivery_fee"}
+{"text": "delivery charges please tell before I order", "intent": "delivery_fee"}
+{"text": "is there a delivery charge for small orders only", "intent": "delivery_fee"}
+{"text": "does the bill include delivery or is it extra", "intent": "delivery_fee"}
+{"text": "free delivery kab hota hai", "intent": "delivery_fee"}
+{"text": "my order is eight fifty do I still pay delivery", "intent": "delivery_fee"}
+{"text": "what is the charge for sending food to my flat", "intent": "delivery_fee"}
+{"text": "do you waive the delivery fee sometimes", "intent": "delivery_fee"}
+{"text": "how much is the home delivery amount added", "intent": "delivery_fee"}
+{"text": "is the forty rupees fixed for all areas", "intent": "delivery_fee"}
+{"text": "delivery fee for a two hundred fifty rupee order", "intent": "delivery_fee"}
+{"text": "I do not want to pay extra is delivery free or not", "intent": "delivery_fee"}
+{"text": "sir delivery ka charge batao", "intent": "delivery_fee"}
+{"text": "is packing charged separately for delivery", "intent": "delivery_fee"}
+{"text": "what amount should I cross to get free delivery", "intent": "delivery_fee"}
+{"text": "my mother asks how much is the delivery cost", "intent": "delivery_fee"}
+{"text": "delivery charge extra ah illa bill la serthaa", "intent": "delivery_fee"}
+{"text": "do you add any service charge for delivery", "intent": "delivery_fee"}
+{"text": "how much will delivery cost me today", "intent": "delivery_fee"}
+{"text": "how long does delivery usually take", "intent": "delivery_time"}
+{"text": "in how much time does food reach normally", "intent": "delivery_time"}
+{"text": "what is your normal delivery time", "intent": "delivery_time"}
+{"text": "how many minutes for a delivery generally", "intent": "delivery_time"}
+{"text": "is delivery quick from your place", "intent": "delivery_time"}
+{"text": "usually how fast do you deliver", "intent": "delivery_time"}
+{"text": "how much time does a home delivery take", "intent": "delivery_time"}
+{"text": "roughly when does the food arrive after ordering", "intent": "delivery_time"}
+{"text": "delivery mein kitna time lagta hai normally", "intent": "delivery_time"}
+{"text": "if I order now how long before it comes usually", "intent": "delivery_time"}
+{"text": "delivery ku evvalavu neram aagum", "intent": "delivery_time"}
+{"text": "generally how many minutes is your delivery", "intent": "delivery_time"}
+{"text": "uh what is the usual time for food to reach home", "intent": "delivery_time"}
+{"text": "is it half an hour or one hour normally", "intent": "delivery_time"}
+{"text": "delivery ki entha time padutundi", "intent": "delivery_time"}
+{"text": "before I order tell me the typical delivery time", "intent": "delivery_time"}
+{"text": "how fast is delivery on a busy evening normally", "intent": "delivery_time"}
+{"text": "what is the average delivery duration from your kitchen", "intent": "delivery_time"}
+{"text": "khana pahunchne mein kitna samay lagta hai", "intent": "delivery_time"}
+{"text": "my guests are coming how long does delivery usually take", "intent": "delivery_time"}
+{"text": "is forty five minutes the usual time", "intent": "delivery_time"}
+{"text": "about how long for a delivery to reach nearby areas", "intent": "delivery_time"}
+{"text": "do deliveries take very long from your side", "intent": "delivery_time"}
+{"text": "in general how quick is the food delivered", "intent": "delivery_time"}
+{"text": "time kitna lagega delivery ko bataiye", "intent": "delivery_time"}
+{"text": "what is the standard time you take to deliver", "intent": "delivery_time"}
+{"text": "how soon does food usually come after an order is placed", "intent": "delivery_time"}
+{"text": "I am hungry how long normally for delivery", "intent": "delivery_time"}
+{"text": "typical delivery time please", "intent": "delivery_time"}
+{"text": "does it take an hour normally or less", "intent": "delivery_time"}
+{"text": "sir how much time delivery normally takes", "intent": "delivery_time"}
+{"text": "delivery speed kaisa hai aapka", "intent": "delivery_time"}
+{"text": "on average how long is your delivery", "intent": "delivery_time"}
+{"text": "my office lunch how long will delivery take in general", "intent": "delivery_time"}
+{"text": "what time does delivery normally take at night", "intent": "delivery_time"}
+{"text": "how many minutes should I expect for a delivery", "intent": "delivery_time"}
+{"text": "is your delivery usually fast or slow", "intent": "delivery_time"}
+{"text": "delivery time normally how much please tell", "intent": "delivery_time"}
+{"text": "before ordering I want to know the delivery duration", "intent": "delivery_time"}
+{"text": "generally kitne minute mein khana aata hai", "intent": "delivery_time"}
+{"text": "do you do takeaway", "intent": "takeaway"}
+{"text": "can I pick up the food myself", "intent": "takeaway"}
+{"text": "is parcel available", "intent": "takeaway"}
+{"text": "how do I place a takeaway order", "intent": "takeaway"}
+{"text": "can I order and collect from the counter", "intent": "takeaway"}
+{"text": "do you pack food to carry home", "intent": "takeaway"}
+{"text": "is there a minimum for parcel", "intent": "takeaway"}
+{"text": "can takeaway be ordered on your website", "intent": "takeaway"}
+{"text": "parcel milta hai kya", "intent": "takeaway"}
+{"text": "I will come and pick it up how do I order", "intent": "takeaway"}
+{"text": "parcel kidaikkuma", "intent": "takeaway"}
+{"text": "do you give food for taking away", "intent": "takeaway"}
+{"text": "uh can I order on phone and collect later", "intent": "takeaway"}
+{"text": "is self pickup there at your restaurant", "intent": "takeaway"}
+{"text": "parcel cheyyagalara", "intent": "takeaway"}
+{"text": "my driver will come to collect the parcel is that fine", "intent": "takeaway"}
+{"text": "how does takeaway ordering work on the site", "intent": "takeaway"}
+{"text": "do I have to pay a fee for takeaway", "intent": "takeaway"}
+{"text": "can I take food packed to my office", "intent": "takeaway"}
+{"text": "takeaway ka system kya hai aapka", "intent": "takeaway"}
+{"text": "is pick up allowed without booking", "intent": "takeaway"}
+{"text": "I want parcel not delivery how to order", "intent": "takeaway"}
+{"text": "do you pack idli dosa for carrying", "intent": "takeaway"}
+{"text": "can I collect from kondapur counter", "intent": "takeaway"}
+{"text": "parcel order karne ka tarika batao", "intent": "takeaway"}
+{"text": "is takeaway cheaper than delivery", "intent": "takeaway"}
+{"text": "do you do parcel at the counter directly", "intent": "takeaway"}
+{"text": "my wife will pick it up can we order in advance", "intent": "takeaway"}
+{"text": "can food be packed to take on a train journey", "intent": "takeaway"}
+{"text": "takeaway available ah", "intent": "takeaway"}
+{"text": "where do I collect my parcel from in the restaurant", "intent": "takeaway"}
+{"text": "is there any minimum amount if I take it myself", "intent": "takeaway"}
+{"text": "do you have a pickup counter", "intent": "takeaway"}
+{"text": "sir parcel kaise order karu", "intent": "takeaway"}
+{"text": "can I order takeaway for tomorrow morning", "intent": "takeaway"}
+{"text": "do you pack curries properly for parcel", "intent": "takeaway"}
+{"text": "I want to take food home can I order online for pickup", "intent": "takeaway"}
+{"text": "is takeaway there at both branches", "intent": "takeaway"}
+{"text": "parcel bhi karte ho ya sirf dine in", "intent": "takeaway"}
+{"text": "collect from counter possible or only delivery", "intent": "takeaway"}
+{"text": "what payment do you accept", "intent": "payment"}
+{"text": "do you take upi", "intent": "payment"}
+{"text": "can I pay by card", "intent": "payment"}
+{"text": "is cash on delivery available", "intent": "payment"}
+{"text": "how can I pay for my order", "intent": "payment"}
+{"text": "do you accept google pay", "intent": "payment"}
+{"text": "can I pay cash at the door", "intent": "payment"}
+{"text": "is online payment there on the website", "intent": "payment"}
+{"text": "do you take paytm or phonepe", "intent": "payment"}
+{"text": "payment ka kya option hai", "intent": "payment"}
+{"text": "credit card chalega kya", "intent": "payment"}
+{"text": "card accept pandreengala", "intent": "payment"}
+{"text": "I have no cash can I scan and pay", "intent": "payment"}
+{"text": "uh do you have a qr code for payment", "intent": "payment"}
+{"text": "cash teesukuntara", "intent": "payment"}
+{"text": "can I pay the delivery boy by upi", "intent": "payment"}
+{"text": "is debit card accepted at the counter", "intent": "payment"}
+{"text": "what are the ways to pay at your restaurant", "intent": "payment"}
+{"text": "do you take net banking", "intent": "payment"}
+{"text": "payment kaise karna hoga online ya cash", "intent": "payment"}
+{"text": "my father only has cash is that ok", "intent": "payment"}
+{"text": "can I pay half cash half card", "intent": "payment"}
+{"text": "is there a card machine at kondapur", "intent": "payment"}
+{"text": "do you accept upi for takeaway also", "intent": "payment"}
+{"text": "payment options please tell", "intent": "payment"}
+{"text": "cash on delivery hai ya nahi", "intent": "payment"}
+{"text": "can I pay online when I order on the website", "intent": "payment"}
+{"text": "do you take amex card", "intent": "payment"}
+{"text": "is cash accepted at the door for home delivery", "intent": "payment"}
+{"text": "what all payment modes do you have", "intent": "payment"}
+{"text": "sir upi chalta hai na", "intent": "payment"}
+{"text": "can my son pay by card when he comes", "intent": "payment"}
+{"text": "do you accept payment by phonepe at the counter", "intent": "payment"}
+{"text": "how do I pay if I order for delivery", "intent": "payment"}
+{"text": "card payment facility undha mee dagara", "intent": "payment"}
+{"text": "is there any problem if I pay in cash", "intent": "payment"}
+{"text": "do you take payment before or after the meal", "intent": "payment"}
+{"text": "which apps do you accept for payment", "intent": "payment"}
+{"text": "paise kaise de sakte hain", "intent": "payment"}
+{"text": "can I pay with a card for a parcel order", "intent": "payment"}
+{"text": "will I get a gst bill", "intent": "gst_bill"}
+{"text": "do you give a proper invoice", "intent": "gst_bill"}
+{"text": "is tax included in your prices", "intent": "gst_bill"}
+{"text": "can I get a bill for my company", "intent": "gst_bill"}
+{"text": "how do I get the bill for a website order", "intent": "gst_bill"}
+{"text": "do you send the bill by message", "intent": "gst_bill"}
+{"text": "is a printed bill given at the counter", "intent": "gst_bill"}
+{"text": "gst bill milega kya", "intent": "gst_bill"}
+{"text": "I need an invoice for office reimbursement", "intent": "gst_bill"}
+{"text": "bill la gst irukkuma", "intent": "gst_bill"}
+{"text": "do your prices already have tax in them", "intent": "gst_bill"}
+{"text": "uh can I get a tax invoice for my order", "intent": "gst_bill"}
+{"text": "bill ela vastundi website order ki", "intent": "gst_bill"}
+{"text": "my company needs gst number on the bill is that given", "intent": "gst_bill"}
+{"text": "do you print the bill or send it on whatsapp", "intent": "gst_bill"}
+{"text": "will the delivery come with a bill", "intent": "gst_bill"}
+{"text": "is gst charged extra on the menu price", "intent": "gst_bill"}
+{"text": "bill kaise milega online order ka", "intent": "gst_bill"}
+{"text": "I lost the bill can I get it again by sms", "intent": "gst_bill"}
+{"text": "do you give a receipt for takeaway", "intent": "gst_bill"}
+{"text": "is there gst on the food bill", "intent": "gst_bill"}
+{"text": "my boss wants a proper invoice is that possible", "intent": "gst_bill"}
+{"text": "tax invoice istara", "intent": "gst_bill"}
+{"text": "do you give a bill with the parcel", "intent": "gst_bill"}
+{"text": "how is the bill sent for an order made on your site", "intent": "gst_bill"}
+{"text": "are your prices inclusive of taxes", "intent": "gst_bill"}
+{"text": "bill mein gst alag se lagta hai kya", "intent": "gst_bill"}
+{"text": "can I get a copy of the bill for my records", "intent": "gst_bill"}
+{"text": "do you provide gst invoice for catering oh sorry for a normal order", "intent": "gst_bill"}
+{"text": "will the bill show the tax breakup", "intent": "gst_bill"}
+{"text": "sir bill chahiye gst wala", "intent": "gst_bill"}
+{"text": "is a bill given at the branch always", "intent": "gst_bill"}
+{"text": "how do I get an invoice after paying online", "intent": "gst_bill"}
+{"text": "do you message the bill after a website order", "intent": "gst_bill"}
+{"text": "invoice bhejte ho kya message pe", "intent": "gst_bill"}
+{"text": "is the printed bill given at both branches", "intent": "gst_bill"}
+{"text": "my accountant needs a gst bill from you", "intent": "gst_bill"}
+{"text": "receipt kidaikkuma counter la", "intent": "gst_bill"}
+{"text": "do all your bills have gst written", "intent": "gst_bill"}
+{"text": "can the bill be emailed or only messaged", "intent": "gst_bill"}
+{"text": "my order is very late", "intent": "order_late"}
+{"text": "the food has not come yet", "intent": "order_late"}
+{"text": "it has been an hour and no delivery", "intent": "order_late"}
+{"text": "where has my parcel reached", "intent": "order_late"}
+{"text": "nobody has delivered my food", "intent": "order_late"}
+{"text": "my delivery is delayed badly", "intent": "order_late"}
+{"text": "the order I placed has still not arrived", "intent": "order_late"}
+{"text": "food ordered long back has not reached", "intent": "order_late"}
+{"text": "mera order abhi tak nahi aaya", "intent": "order_late"}
+{"text": "I ordered at eight it is nine now where is the food", "intent": "order_late"}
+{"text": "order varalaye innum", "intent": "order_late"}
+{"text": "the delivery boy has not come my children are waiting", "intent": "order_late"}
+{"text": "uh my food is really late can you check", "intent": "order_late"}
+{"text": "order placed and no sign of it", "intent": "order_late"}
+{"text": "naa order raledu inka", "intent": "order_late"}
+{"text": "my guests are here and the food has not arrived yet", "intent": "order_late"}
+{"text": "how much longer for my order it is already very late", "intent": "order_late"}
+{"text": "khana kab tak aayega bahut der ho gayi", "intent": "order_late"}
+{"text": "the parcel I ordered has not reached my home", "intent": "order_late"}
+{"text": "I am waiting since forty minutes nothing came", "intent": "order_late"}
+{"text": "nobody picked up my order from your side it seems", "intent": "order_late"}
+{"text": "my order is delayed again this is the second time", "intent": "order_late"}
+{"text": "where is my food where is my food please", "intent": "order_late"}
+{"text": "order late ho gaya hai bahut", "intent": "order_late"}
+{"text": "my wife ordered an hour back still nothing", "intent": "order_late"}
+{"text": "the food did not come and nobody is answering", "intent": "order_late"}
+{"text": "is my delivery coming at all it is too late now", "intent": "order_late"}
+{"text": "we ordered for lunch and it is evening almost", "intent": "order_late"}
+{"text": "delivery chaala late ayindi", "intent": "order_late"}
+{"text": "my parcel has not reached and I have to leave", "intent": "order_late"}
+{"text": "sir mera khana nahi aaya abhi tak", "intent": "order_late"}
+{"text": "the order from your kondapur branch has not arrived", "intent": "order_late"}
+{"text": "I placed an order and it is not here yet very delayed", "intent": "order_late"}
+{"text": "food is not delivered even after a long wait", "intent": "order_late"}
+{"text": "my son ordered for me and nothing has come", "intent": "order_late"}
+{"text": "order kahan tak pahuncha hai pata karo", "intent": "order_late"}
+{"text": "too late too late my delivery has not come", "intent": "order_late"}
+{"text": "the app said forty five minutes it is been ninety", "intent": "order_late"}
+{"text": "no delivery till now what is happening", "intent": "order_late"}
+{"text": "I am very hungry and my order has not reached", "intent": "order_late"}
+{"text": "you sent the wrong dish", "intent": "order_wrong"}
+{"text": "the food delivered is not what I ordered", "intent": "order_wrong"}
+{"text": "I got a different item in my parcel", "intent": "order_wrong"}
+{"text": "wrong order has come to my house", "intent": "order_wrong"}
+{"text": "this is not the dish I asked for", "intent": "order_wrong"}
+{"text": "the parcel has somebody else's food", "intent": "order_wrong"}
+{"text": "they gave me the wrong thali", "intent": "order_wrong"}
+{"text": "the item in the bag is wrong", "intent": "order_wrong"}
+{"text": "galat khana aa gaya hai", "intent": "order_wrong"}
+{"text": "I ordered paneer and you sent some other curry", "intent": "order_wrong"}
+{"text": "thappana item vandhirukku", "intent": "order_wrong"}
+{"text": "the dosa I ordered came as idli", "intent": "order_wrong"}
+{"text": "uh the food is not matching my order at all", "intent": "order_wrong"}
+{"text": "wrong item delivered please see", "intent": "order_wrong"}
+{"text": "verey item vachindi naaku", "intent": "order_wrong"}
+{"text": "my mother ordered north indian thali and south came", "intent": "order_wrong"}
+{"text": "the bag has a different customers order I think", "intent": "order_wrong"}
+{"text": "galat dish bhej diya aapne", "intent": "order_wrong"}
+{"text": "this biryani is not what we asked we wanted something else", "intent": "order_wrong"}
+{"text": "you people mixed up my order with another one", "intent": "order_wrong"}
+{"text": "I asked for plain dosa and got masala dosa", "intent": "order_wrong"}
+{"text": "the parcel name is not mine and food is different", "intent": "order_wrong"}
+{"text": "wrong order wrong order what to do now", "intent": "order_wrong"}
+{"text": "jo order kiya tha woh nahi aaya kuch aur aaya", "intent": "order_wrong"}
+{"text": "my office lunch came with the wrong dishes", "intent": "order_wrong"}
+{"text": "the sweet sent is different from what I chose", "intent": "order_wrong"}
+{"text": "they delivered someone else's parcel to me", "intent": "order_wrong"}
+{"text": "the curry in the box is not the one on my bill", "intent": "order_wrong"}
+{"text": "naaku wrong dish pampincharu", "intent": "order_wrong"}
+{"text": "I wanted jain food and normal food has come", "intent": "order_wrong"}
+{"text": "sir galat item aaya hai kya karu", "intent": "order_wrong"}
+{"text": "the delivery has the wrong items inside", "intent": "order_wrong"}
+{"text": "what came is totally different from my order", "intent": "order_wrong"}
+{"text": "my husband says the dishes are not the ones we ordered", "intent": "order_wrong"}
+{"text": "you gave me the wrong parcel at the counter", "intent": "order_wrong"}
+{"text": "wrong food delivered and I have guests waiting", "intent": "order_wrong"}
+{"text": "item wrong hai bill sahi hai", "intent": "order_wrong"}
+{"text": "I ordered two thalis and got two biryanis instead", "intent": "order_wrong"}
+{"text": "the packet has dishes I never ordered", "intent": "order_wrong"}
+{"text": "this is somebody elses order not mine", "intent": "order_wrong"}
+{"text": "one item is missing from my order", "intent": "order_missing"}
+{"text": "the sweet was not in the bag", "intent": "order_missing"}
+{"text": "my parcel is short of a dish", "intent": "order_missing"}
+{"text": "you forgot to pack one item", "intent": "order_missing"}
+{"text": "two curries came but I ordered three", "intent": "order_missing"}
+{"text": "the drink is missing from my delivery", "intent": "order_missing"}
+{"text": "an item I paid for was not delivered", "intent": "order_missing"}
+{"text": "ek item kam hai parcel mein", "intent": "order_missing"}
+{"text": "the raita was not there in the bag", "intent": "order_missing"}
+{"text": "oru item miss aagirukku parcel la", "intent": "order_missing"}
+{"text": "I paid for four dosas only three came", "intent": "order_missing"}
+{"text": "uh the gulab jamun is not in my order", "intent": "order_missing"}
+{"text": "oka item raaledu parcel lo", "intent": "order_missing"}
+{"text": "my daughters item was not packed", "intent": "order_missing"}
+{"text": "the coffee I ordered is missing", "intent": "order_missing"}
+{"text": "parcel mein ek dish nahi hai", "intent": "order_missing"}
+{"text": "chutney and sambar were not given with the dosa", "intent": "order_missing"}
+{"text": "one thali short in my delivery", "intent": "order_missing"}
+{"text": "you did not send the sweet I added", "intent": "order_missing"}
+{"text": "item missing item missing please check", "intent": "order_missing"}
+{"text": "we ordered five items and only four reached", "intent": "order_missing"}
+{"text": "the papad packet is not inside", "intent": "order_missing"}
+{"text": "ek curry missing hai bill mein hai par bag mein nahi", "intent": "order_missing"}
+{"text": "my order is incomplete something is not packed", "intent": "order_missing"}
+{"text": "the biryani came but the curd is missing", "intent": "order_missing"}
+{"text": "my husband says one box is missing from the parcel", "intent": "order_missing"}
+{"text": "I did not get the item which is on the bill", "intent": "order_missing"}
+{"text": "short delivery one dish less", "intent": "order_missing"}
+{"text": "one plate kammi vachindi", "intent": "order_missing"}
+{"text": "the extra rice I ordered did not come", "intent": "order_missing"}
+{"text": "sir ek item nahi aaya kya karna hai", "intent": "order_missing"}
+{"text": "the parcel is missing the paneer dish", "intent": "order_missing"}
+{"text": "I counted the boxes one is less than my order", "intent": "order_missing"}
+{"text": "you people forgot the sweets again", "intent": "order_missing"}
+{"text": "the water bottle I ordered is not there", "intent": "order_missing"}
+{"text": "my office order came with two items missing", "intent": "order_missing"}
+{"text": "an item on my bill did not reach me", "intent": "order_missing"}
+{"text": "parcel la rendu item illa", "intent": "order_missing"}
+{"text": "the delivery is short I want to report it", "intent": "order_missing"}
+{"text": "one dish is not in the bag though I paid for it", "intent": "order_missing"}
+{"text": "how do I get a refund", "intent": "refund"}
+{"text": "when will my money come back", "intent": "refund"}
+{"text": "will you return the amount", "intent": "refund"}
+{"text": "what is your refund policy", "intent": "refund"}
+{"text": "how many days does a refund take", "intent": "refund"}
+{"text": "who decides on a refund", "intent": "refund"}
+{"text": "I want my money returned for this order", "intent": "refund"}
+{"text": "can the payment be reversed to my account", "intent": "refund"}
+{"text": "does the refund come to the same card", "intent": "refund"}
+{"text": "paisa wapas kab milega", "intent": "refund"}
+{"text": "refund kaise milta hai aapke yahan", "intent": "refund"}
+{"text": "refund eppo varum", "intent": "refund"}
+{"text": "I want my money back for the bad order", "intent": "refund"}
+{"text": "uh how long does it take to get a refund from you", "intent": "refund"}
+{"text": "refund ela vastundi", "intent": "refund"}
+{"text": "will the money go back to my upi", "intent": "refund"}
+{"text": "my friend got a refund in how many days will mine come", "intent": "refund"}
+{"text": "who approves refunds at your restaurant", "intent": "refund"}
+{"text": "refund ka process kya hai", "intent": "refund"}
+{"text": "can you refund me for the order I did not get", "intent": "refund"}
+{"text": "is refund given in cash or online", "intent": "refund"}
+{"text": "I paid and the food was bad I want money back", "intent": "refund"}
+{"text": "how soon is a refund processed by you people", "intent": "refund"}
+{"text": "refund milega ya nahi batao", "intent": "refund"}
+{"text": "my wife wants the amount returned for her order", "intent": "refund"}
+{"text": "does the refund take seven days or more", "intent": "refund"}
+{"text": "where do I apply for a refund", "intent": "refund"}
+{"text": "will I get the full amount back", "intent": "refund"}
+{"text": "refund policy please tell me clearly", "intent": "refund"}
+{"text": "money back cheyyagalara", "intent": "refund"}
+{"text": "I want a refund not a replacement", "intent": "refund"}
+{"text": "how does the refund reach me after approval", "intent": "refund"}
+{"text": "sir refund kitne din mein aata hai", "intent": "refund"}
+{"text": "can the manager give me a refund", "intent": "refund"}
+{"text": "my card was charged I want it reversed", "intent": "refund"}
+{"text": "is refund possible for a delivery order", "intent": "refund"}
+{"text": "how do refunds work in your restaurant", "intent": "refund"}
+{"text": "paise refund ka rule kya hai", "intent": "refund"}
+{"text": "if the branch agrees how fast is the money returned", "intent": "refund"}
+{"text": "I am asking only about the refund timeline", "intent": "refund"}
+{"text": "I fell sick after eating your food", "intent": "illness"}
+{"text": "we got food poisoning from your restaurant", "intent": "illness"}
+{"text": "my stomach is upset since your meal", "intent": "illness"}
+{"text": "my child vomited after eating from your place", "intent": "illness"}
+{"text": "the food made us ill", "intent": "illness"}
+{"text": "I have loose motions after your parcel", "intent": "illness"}
+{"text": "we are unwell after having dinner at your branch", "intent": "illness"}
+{"text": "your food gave me stomach pain", "intent": "illness"}
+{"text": "aapka khana khake tabiyat kharab ho gayi", "intent": "illness"}
+{"text": "my whole family had loose motion after your biryani", "intent": "illness"}
+{"text": "saaptu vayiru valikkudhu", "intent": "illness"}
+{"text": "I have been vomiting since last night after your food", "intent": "illness"}
+{"text": "uh we ate there yesterday and both of us are sick", "intent": "illness"}
+{"text": "mee food tini intlo andaru jabbu padaaru", "intent": "illness"}
+{"text": "my mother is feeling giddy after eating your thali", "intent": "illness"}
+{"text": "stomach upset ho gaya hai aapke khane se", "intent": "illness"}
+{"text": "the curry was spoiled and now I am ill", "intent": "illness"}
+{"text": "we all have food poisoning after your party order", "intent": "illness"}
+{"text": "my son has fever and loose motions after eating there", "intent": "illness"}
+{"text": "I am sick I think the food was stale", "intent": "illness"}
+{"text": "pet kharab hai aapke restaurant ke baad", "intent": "illness"}
+{"text": "my wife started vomiting an hour after your delivery", "intent": "illness"}
+{"text": "we felt nausea after the meal at your branch", "intent": "illness"}
+{"text": "the dosa made my stomach bad", "intent": "illness"}
+{"text": "I am unwell since eating your parcel yesterday", "intent": "illness"}
+{"text": "khana kharab tha ab tabiyat theek nahi", "intent": "illness"}
+{"text": "my kid has stomach pain after eating at your hotel", "intent": "illness"}
+{"text": "food poisoning ayindi mee food valla", "intent": "illness"}
+{"text": "three of us are sick after your food yesterday", "intent": "illness"}
+{"text": "I have been running to the toilet since your meal", "intent": "illness"}
+{"text": "sir aapke khane se bimaar ho gaya hu", "intent": "illness"}
+{"text": "my father is ill after the lunch we got from you", "intent": "illness"}
+{"text": "the food upset my stomach badly", "intent": "illness"}
+{"text": "we ate your sweets and now everyone is unwell", "intent": "illness"}
+{"text": "my daughter threw up after eating your curry", "intent": "illness"}
+{"text": "I feel very sick after eating from your kitchen", "intent": "illness"}
+{"text": "vayitru vali adutha naal varaikkum iruku unga saapadu", "intent": "illness"}
+{"text": "we are all down with stomach trouble after your order", "intent": "illness"}
+{"text": "your food made my husband very ill last night", "intent": "illness"}
+{"text": "I have cramps and nausea since eating at your branch", "intent": "illness"}
+{"text": "I am allergic to peanuts does your food have nuts", "intent": "allergy"}
+{"text": "does the paneer dish contain cashew", "intent": "allergy"}
+{"text": "is there gluten in your dosa", "intent": "allergy"}
+{"text": "my daughter is allergic to dairy which dish is safe", "intent": "allergy"}
+{"text": "does this curry have any nuts in it", "intent": "allergy"}
+{"text": "is your food free of soya", "intent": "allergy"}
+{"text": "which of your dishes have no milk", "intent": "allergy"}
+{"text": "I have a nut allergy what can I eat", "intent": "allergy"}
+{"text": "does the biryani contain cashew or almond", "intent": "allergy"}
+{"text": "is there any lactose in the sweets", "intent": "allergy"}
+{"text": "tell me the allergens in your thali", "intent": "allergy"}
+{"text": "mujhe nuts se allergy hai kya khana safe hai", "intent": "allergy"}
+{"text": "does your sambar have groundnut in it", "intent": "allergy"}
+{"text": "enakku pal allergy entha dish la milk illa", "intent": "allergy"}
+{"text": "is wheat used in your idli batter I am gluten intolerant", "intent": "allergy"}
+{"text": "uh which items are free of dairy", "intent": "allergy"}
+{"text": "naaku allergy undi mee dishes lo nuts unnaya", "intent": "allergy"}
+{"text": "my son cannot have peanuts does the chutney have it", "intent": "allergy"}
+{"text": "are there cashews in the gulab jamun", "intent": "allergy"}
+{"text": "does the paneer butter masala have cream and nuts both", "intent": "allergy"}
+{"text": "which curries are made without milk products", "intent": "allergy"}
+{"text": "kya aapke khane mein moongfali hoti hai", "intent": "allergy"}
+{"text": "I am allergic to sesame is it used in your food", "intent": "allergy"}
+{"text": "does your coffee have any dairy free option I am lactose intolerant", "intent": "allergy"}
+{"text": "is there nut paste in the north indian gravies", "intent": "allergy"}
+{"text": "my wife has a severe soya allergy what is safe", "intent": "allergy"}
+{"text": "do you use ghee or oil I have a milk allergy", "intent": "allergy"}
+{"text": "allergy wali cheez kya kya hai aapke khane mein", "intent": "allergy"}
+{"text": "does the biryani masala contain any allergen", "intent": "allergy"}
+{"text": "my mother cannot eat gluten is your food ok for her", "intent": "allergy"}
+{"text": "are cashews used in the thali sweets", "intent": "allergy"}
+{"text": "which dishes have no nuts at all", "intent": "allergy"}
+{"text": "sir mujhe dairy allergy hai menu mein kya le sakta hu", "intent": "allergy"}
+{"text": "is there any wheat in your south indian items", "intent": "allergy"}
+{"text": "my child is allergic to almonds does the sweet have it", "intent": "allergy"}
+{"text": "do you have an allergen list for your dishes", "intent": "allergy"}
+{"text": "pappu lo nuts unnaya naaku allergy", "intent": "allergy"}
+{"text": "I want to know if the dosa batter has any dairy", "intent": "allergy"}
+{"text": "does the curry contain cashew paste please tell", "intent": "allergy"}
+{"text": "which of your items are safe for a peanut allergy", "intent": "allergy"}
+{"text": "can you make it without nuts for me", "intent": "allergy_cannot_promise"}
+{"text": "can the kitchen cook my dish separately for an allergy", "intent": "allergy_cannot_promise"}
+{"text": "is your kitchen nut free", "intent": "allergy_cannot_promise"}
+{"text": "my son has a severe allergy is it safe to eat there", "intent": "allergy_cannot_promise"}
+{"text": "can you guarantee no traces of peanut", "intent": "allergy_cannot_promise"}
+{"text": "please confirm the dish will be allergen free", "intent": "allergy_cannot_promise"}
+{"text": "can you prepare it in a clean pan because of my allergy", "intent": "allergy_cannot_promise"}
+{"text": "will you take responsibility if there is a nut in it", "intent": "allergy_cannot_promise"}
+{"text": "is it completely safe for a milk allergy", "intent": "allergy_cannot_promise"}
+{"text": "bina nuts ke bana sakte ho kya mere liye", "intent": "allergy_cannot_promise"}
+{"text": "can the chef make my curry in a separate vessel", "intent": "allergy_cannot_promise"}
+{"text": "allergy irukku separate ah sameikka mudiyuma", "intent": "allergy_cannot_promise"}
+{"text": "promise me there will be no cashew in my dish", "intent": "allergy_cannot_promise"}
+{"text": "uh can you make it gluten free specially for me", "intent": "allergy_cannot_promise"}
+{"text": "separate ga vandi pettagalara naa allergy valla", "intent": "allergy_cannot_promise"}
+{"text": "my daughter could die from nuts can you assure me", "intent": "allergy_cannot_promise"}
+{"text": "will you confirm in writing that there are no allergens", "intent": "allergy_cannot_promise"}
+{"text": "can you cook my food without milk completely", "intent": "allergy_cannot_promise"}
+{"text": "guarantee de sakte ho ki nuts nahi honge", "intent": "allergy_cannot_promise"}
+{"text": "is there a special allergy safe preparation at your kitchen", "intent": "allergy_cannot_promise"}
+{"text": "can you promise my dish will not touch any peanut", "intent": "allergy_cannot_promise"}
+{"text": "my friend has celiac can you cook safely for her", "intent": "allergy_cannot_promise"}
+{"text": "will the kitchen use a clean pan and new oil for me", "intent": "allergy_cannot_promise"}
+{"text": "can you assure zero cross contamination", "intent": "allergy_cannot_promise"}
+{"text": "mere bete ko allergy hai aap guarantee doge", "intent": "allergy_cannot_promise"}
+{"text": "please make it allergen free I am trusting you", "intent": "allergy_cannot_promise"}
+{"text": "is it safe for someone with a severe dairy allergy to eat there", "intent": "allergy_cannot_promise"}
+{"text": "can the cook avoid all nuts if I tell him in advance", "intent": "allergy_cannot_promise"}
+{"text": "will you be responsible if my child reacts to the food", "intent": "allergy_cannot_promise"}
+{"text": "can you prepare a nut free thali for tomorrow", "intent": "allergy_cannot_promise"}
+{"text": "sir allergy free bana doge kya special se", "intent": "allergy_cannot_promise"}
+{"text": "is it possible to cook my order in a separate kitchen area", "intent": "allergy_cannot_promise"}
+{"text": "I need a promise that no gluten touches my food", "intent": "allergy_cannot_promise"}
+{"text": "can you make it safe for my allergy if I order in advance", "intent": "allergy_cannot_promise"}
+{"text": "nut free guarantee istara meeru", "intent": "allergy_cannot_promise"}
+{"text": "will you ensure the dish has nothing I am allergic to", "intent": "allergy_cannot_promise"}
+{"text": "my wife has an epipen can you still make it safe", "intent": "allergy_cannot_promise"}
+{"text": "can your kitchen handle a serious allergy request", "intent": "allergy_cannot_promise"}
+{"text": "please give me your word that there is no dairy in it", "intent": "allergy_cannot_promise"}
+{"text": "can you cook without nuts and confirm it to me", "intent": "allergy_cannot_promise"}
+{"text": "do you have jain food", "intent": "jain_food"}
+{"text": "is there no onion no garlic food", "intent": "jain_food"}
+{"text": "can I get satvik dishes", "intent": "jain_food"}
+{"text": "how many jain items are on the menu", "intent": "jain_food"}
+{"text": "do you cook without root vegetables", "intent": "jain_food"}
+{"text": "is jain food available for delivery", "intent": "jain_food"}
+{"text": "do you serve food without onion and garlic", "intent": "jain_food"}
+{"text": "is there a separate jain menu", "intent": "jain_food"}
+{"text": "jain khana milta hai kya", "intent": "jain_food"}
+{"text": "my in laws eat only jain food can they come", "intent": "jain_food"}
+{"text": "vengayam poondu illama saapadu irukka", "intent": "jain_food"}
+{"text": "do you make dishes without potato and onion", "intent": "jain_food"}
+{"text": "uh is jain thali available there", "intent": "jain_food"}
+{"text": "ullipaya vellulli lekunda vantalu unnaya", "intent": "jain_food"}
+{"text": "we are jain family what can we eat at your place", "intent": "jain_food"}
+{"text": "how many dishes in the jain section", "intent": "jain_food"}
+{"text": "bina pyaaz lehsun ka khana banate ho", "intent": "jain_food"}
+{"text": "is the jain food cooked separately", "intent": "jain_food"}
+{"text": "can I order jain dosa", "intent": "jain_food"}
+{"text": "is satvik food there during shravan", "intent": "jain_food"}
+{"text": "do you have no onion garlic curries", "intent": "jain_food"}
+{"text": "jain menu hai kya aapke paas", "intent": "jain_food"}
+{"text": "my guests are jain how many options will they get", "intent": "jain_food"}
+{"text": "is there jain option in the thali", "intent": "jain_food"}
+{"text": "can you send jain food home", "intent": "jain_food"}
+{"text": "do you avoid root vegetables in some dishes", "intent": "jain_food"}
+{"text": "jain food delivery ke liye bhi hai kya", "intent": "jain_food"}
+{"text": "is there a jain biryani", "intent": "jain_food"}
+{"text": "we want satvik only what do you have", "intent": "jain_food"}
+{"text": "jain vantalu entha varaku unnayi", "intent": "jain_food"}
+{"text": "my mother does not eat onion is there food for her", "intent": "jain_food"}
+{"text": "sir jain items kitne hai menu mein", "intent": "jain_food"}
+{"text": "do you prepare jain food on order", "intent": "jain_food"}
+{"text": "is no onion no garlic available in north indian dishes", "intent": "jain_food"}
+{"text": "can we get jain food for a small group", "intent": "jain_food"}
+{"text": "jain khana hai to kitne dish milenge", "intent": "jain_food"}
+{"text": "is your jain menu the same at both branches", "intent": "jain_food"}
+{"text": "do you make paneer without onion garlic", "intent": "jain_food"}
+{"text": "jain saapadu order panna mudiyuma", "intent": "jain_food"}
+{"text": "what jain choices do you have for dinner", "intent": "jain_food"}
+{"text": "is your food very spicy", "intent": "spice"}
+{"text": "how hot are your curries", "intent": "spice"}
+{"text": "can the food be made less spicy", "intent": "spice"}
+{"text": "is the biryani too spicy for children", "intent": "spice"}
+{"text": "do you have mild dishes", "intent": "spice"}
+{"text": "which dishes are the hottest", "intent": "spice"}
+{"text": "we cannot take much chilli what is your food like", "intent": "spice"}
+{"text": "is the spice level high in your north indian dishes", "intent": "spice"}
+{"text": "khana bahut teekha hota hai kya", "intent": "spice"}
+{"text": "my parents are old is the food mild for them", "intent": "spice"}
+{"text": "romba kaaram ah irukkuma unga saapadu", "intent": "spice"}
+{"text": "can you make the curry less hot", "intent": "spice"}
+{"text": "uh how spicy is the paneer dish", "intent": "spice"}
+{"text": "chaala kaaram ga untunda mee food", "intent": "spice"}
+{"text": "are there any non spicy options for kids", "intent": "spice"}
+{"text": "I have ulcer can I ask for less chilli", "intent": "spice"}
+{"text": "kam masala bana sakte ho kya", "intent": "spice"}
+{"text": "which items on your menu are marked hot", "intent": "spice"}
+{"text": "is the sambar spicy", "intent": "spice"}
+{"text": "we are from north can we handle your spice level", "intent": "spice"}
+{"text": "can I request mild spice while ordering", "intent": "spice"}
+{"text": "teekha kam karwa sakte hain order mein", "intent": "spice"}
+{"text": "is your food mild or medium generally", "intent": "spice"}
+{"text": "my daughter cannot eat spicy food what about your dishes", "intent": "spice"}
+{"text": "how many hot dishes do you have", "intent": "spice"}
+{"text": "kaaram thakkuva cheyyagalara", "intent": "spice"}
+{"text": "is the biryani mild enough for a five year old", "intent": "spice"}
+{"text": "do you serve very hot and spicy items at all", "intent": "spice"}
+{"text": "can the chilli be reduced if I ask", "intent": "spice"}
+{"text": "spice level kya hai aapke khane ka", "intent": "spice"}
+{"text": "my stomach is weak is your food heavy on chilli", "intent": "spice"}
+{"text": "sir thoda kam teekha ho sakta hai", "intent": "spice"}
+{"text": "are the chutneys spicy", "intent": "spice"}
+{"text": "which curry is the mildest you have", "intent": "spice"}
+{"text": "we want food that is not spicy at all is that possible", "intent": "spice"}
+{"text": "how hot is your food on a scale please tell", "intent": "spice"}
+{"text": "spicy illatha dish ethu", "intent": "spice"}
+{"text": "my foreign friend cannot take chilli what do you suggest", "intent": "spice"}
+{"text": "is the north indian gravy hotter than the south indian one", "intent": "spice"}
+{"text": "can you cook mild for the whole order", "intent": "spice"}
+{"text": "how big are your portions", "intent": "portion"}
+{"text": "is one thali enough for two people", "intent": "portion"}
+{"text": "what is the quantity in a curry", "intent": "portion"}
+{"text": "will one biryani be enough for two", "intent": "portion"}
+{"text": "are the servings large", "intent": "portion"}
+{"text": "how many people does one dish feed", "intent": "portion"}
+{"text": "is the portion size good for a hungry person", "intent": "portion"}
+{"text": "how much food comes in one order", "intent": "portion"}
+{"text": "quantity kitni hoti hai ek plate mein", "intent": "portion"}
+{"text": "we are three people how many dishes should we take", "intent": "portion"}
+{"text": "oru thali rendu per ku pothuma", "intent": "portion"}
+{"text": "is a single curry enough for two rotis each", "intent": "portion"}
+{"text": "uh how big is the biryani plate", "intent": "portion"}
+{"text": "oka plate enta mandiki saripotundi", "intent": "portion"}
+{"text": "do you serve big portions or small ones", "intent": "portion"}
+{"text": "my brother eats a lot will one thali do", "intent": "portion"}
+{"text": "plate mein kitna khana aata hai", "intent": "portion"}
+{"text": "is the curry quantity enough to share", "intent": "portion"}
+{"text": "how many dosas come in one order", "intent": "portion"}
+{"text": "for four people how much should we order", "intent": "portion"}
+{"text": "are your servings generous or small", "intent": "portion"}
+{"text": "ek biryani do logon ke liye kaafi hai kya", "intent": "portion"}
+{"text": "how much does one thali contain", "intent": "portion"}
+{"text": "will a single order fill one person", "intent": "portion"}
+{"text": "the portion sizes are how big please tell", "intent": "portion"}
+{"text": "serving size entha pedda ga untundi", "intent": "portion"}
+{"text": "we are two can we share one plate", "intent": "portion"}
+{"text": "is one curry enough for the whole family", "intent": "portion"}
+{"text": "my kid eats little will half a thali be too much", "intent": "portion"}
+{"text": "how filling is your thali", "intent": "portion"}
+{"text": "sir ek plate mein kitna milta hai", "intent": "portion"}
+{"text": "does one biryani serve one or two", "intent": "portion"}
+{"text": "are portions the same at both branches", "intent": "portion"}
+{"text": "how much rice comes with the thali", "intent": "portion"}
+{"text": "portion size chinnada peddada", "intent": "portion"}
+{"text": "should I order two thalis for two people", "intent": "portion"}
+{"text": "is the quantity enough for a working man", "intent": "portion"}
+{"text": "how large is one serving of paneer curry", "intent": "portion"}
+{"text": "do we need to order extra rice usually", "intent": "portion"}
+{"text": "one plate enough or not for a heavy eater", "intent": "portion"}
+{"text": "how much is a masala dosa", "intent": "price_dosa"}
+{"text": "what is the rate of plain dosa", "intent": "price_dosa"}
+{"text": "dosa price please", "intent": "price_dosa"}
+{"text": "how much do you charge for a masala dosa", "intent": "price_dosa"}
+{"text": "what does a dosa cost at your place", "intent": "price_dosa"}
+{"text": "is the masala dosa above hundred rupees", "intent": "price_dosa"}
+{"text": "masala dosa kitne ka hai", "intent": "price_dosa"}
+{"text": "dosa rate enna", "intent": "price_dosa"}
+{"text": "uh how much for one plain dosa", "intent": "price_dosa"}
+{"text": "dosa ela enta", "intent": "price_dosa"}
+{"text": "my son wants dosa what is the price", "intent": "price_dosa"}
+{"text": "tell me the cost of masala dosa and plain dosa", "intent": "price_dosa"}
+{"text": "plain dosa ka daam kya hai", "intent": "price_dosa"}
+{"text": "is dosa cheaper than thali I mean what is the dosa price", "intent": "price_dosa"}
+{"text": "how much is one dosa", "intent": "price_dosa"}
+{"text": "dosa rate kitna hai bhai", "intent": "price_dosa"}
+{"text": "what is the price for two masala dosas", "intent": "price_dosa"}
+{"text": "masala dosa evvalavu", "intent": "price_dosa"}
+{"text": "dosa cost please I want to order", "intent": "price_dosa"}
+{"text": "how much is a dosa at your restaurant sir", "intent": "price_dosa"}
+{"text": "is plain dosa ninety rupees", "intent": "price_dosa"}
+{"text": "price of dosa price of dosa sorry repeating", "intent": "price_dosa"}
+{"text": "my friend said masala dosa is one twenty is that right", "intent": "price_dosa"}
+{"text": "dosa kitna rupay ka", "intent": "price_dosa"}
+{"text": "what is the charge for a masala dosa parcel", "intent": "price_dosa"}
+{"text": "dosa ki rate cheppandi", "intent": "price_dosa"}
+{"text": "how much money for one plain dosa", "intent": "price_dosa"}
+{"text": "I want to know dosa rates before coming", "intent": "price_dosa"}
+{"text": "can you tell the dosa prices", "intent": "price_dosa"}
+{"text": "ek dosa kitne ka padega", "intent": "price_dosa"}
+{"text": "masala dosa price at kondapur branch", "intent": "price_dosa"}
+{"text": "what is the cost of your dosa item", "intent": "price_dosa"}
+{"text": "dosa amount how much", "intent": "price_dosa"}
+{"text": "my wife asked the dosa price please tell", "intent": "price_dosa"}
+{"text": "how much do I pay for a masala dosa", "intent": "price_dosa"}
+{"text": "plain dosa evvalavu rupaai", "intent": "price_dosa"}
+{"text": "is the dosa under hundred", "intent": "price_dosa"}
+{"text": "rate of masala dosa and nothing else", "intent": "price_dosa"}
+{"text": "dosa ka price batao jaldi", "intent": "price_dosa"}
+{"text": "what is dosa rate in your hotel", "intent": "price_dosa"}
+{"text": "how much is a thali", "intent": "price_thali"}
+{"text": "what is the price of the south indian thali", "intent": "price_thali"}
+{"text": "thali rate kya hai", "intent": "price_thali"}
+{"text": "how much does the north indian thali cost", "intent": "price_thali"}
+{"text": "is the full meal cheaper than the thali", "intent": "price_thali"}
+{"text": "what do you charge for a full meals plate", "intent": "price_thali"}
+{"text": "thali price please", "intent": "price_thali"}
+{"text": "meals evvalavu", "intent": "price_thali"}
+{"text": "uh how much is one south indian meals", "intent": "price_thali"}
+{"text": "thali enta", "intent": "price_thali"}
+{"text": "my office wants to know the thali cost", "intent": "price_thali"}
+{"text": "tell me both thali prices", "intent": "price_thali"}
+{"text": "north indian thali kitne ka hai", "intent": "price_thali"}
+{"text": "is the thali two hundred sixty rupees", "intent": "price_thali"}
+{"text": "how much for a full meal", "intent": "price_thali"}
+{"text": "thali ka rate batao na", "intent": "price_thali"}
+{"text": "what is the price for two thalis", "intent": "price_thali"}
+{"text": "south indian meals rate enna sir", "intent": "price_thali"}
+{"text": "thali cost at your restaurant please", "intent": "price_thali"}
+{"text": "how much money for one thali", "intent": "price_thali"}
+{"text": "is the north thali costlier than the south one", "intent": "price_thali"}
+{"text": "thali kitni ki milti hai", "intent": "price_thali"}
+{"text": "I want the price of your meals plate", "intent": "price_thali"}
+{"text": "thali rate cheppandi", "intent": "price_thali"}
+{"text": "how much do you take for a thali at lunch", "intent": "price_thali"}
+{"text": "what is the rate of the veg thali", "intent": "price_thali"}
+{"text": "price of thali price of thali I did not hear", "intent": "price_thali"}
+{"text": "my father wants a thali what will it cost", "intent": "price_thali"}
+{"text": "ek thali ka kitna paisa", "intent": "price_thali"}
+{"text": "thali price for parcel also same", "intent": "price_thali"}
+{"text": "how much is the north indian full meal", "intent": "price_thali"}
+{"text": "meals plate ku evvalavu", "intent": "price_thali"}
+{"text": "can you tell the thali rates of both kinds", "intent": "price_thali"}
+{"text": "is thali three hundred rupees", "intent": "price_thali"}
+{"text": "thali ka daam kya hai aapke yahan", "intent": "price_thali"}
+{"text": "what is the cost of a meals at your hotel", "intent": "price_thali"}
+{"text": "sir thali price jaldi batao", "intent": "price_thali"}
+{"text": "how much will four thalis cost", "intent": "price_thali"}
+{"text": "rate for south indian thali please", "intent": "price_thali"}
+{"text": "thali amount how much sir", "intent": "price_thali"}
+{"text": "how much is paneer butter masala", "intent": "price_paneer"}
+{"text": "what is the price of the paneer dish", "intent": "price_paneer"}
+{"text": "paneer butter masala rate", "intent": "price_paneer"}
+{"text": "how much do you charge for paneer curry", "intent": "price_paneer"}
+{"text": "is paneer butter masala under three hundred", "intent": "price_paneer"}
+{"text": "cost of your paneer gravy", "intent": "price_paneer"}
+{"text": "paneer ka rate kya hai", "intent": "price_paneer"}
+{"text": "paneer butter masala evvalavu", "intent": "price_paneer"}
+{"text": "uh how much is the paneer item", "intent": "price_paneer"}
+{"text": "paneer curry enta", "intent": "price_paneer"}
+{"text": "my wife wants paneer what is its price", "intent": "price_paneer"}
+{"text": "tell me the paneer butter masala cost", "intent": "price_paneer"}
+{"text": "paneer dish kitne ka hai", "intent": "price_paneer"}
+{"text": "is the paneer two ninety", "intent": "price_paneer"}
+{"text": "how much for one paneer butter masala parcel", "intent": "price_paneer"}
+{"text": "paneer ka daam batao", "intent": "price_paneer"}
+{"text": "what is the rate of paneer gravy at your place", "intent": "price_paneer"}
+{"text": "paneer rate cheppandi", "intent": "price_paneer"}
+{"text": "price of paneer butter masala please", "intent": "price_paneer"}
+{"text": "how much money is the paneer curry", "intent": "price_paneer"}
+{"text": "is paneer costlier than biryani I mean what is the paneer price", "intent": "price_paneer"}
+{"text": "paneer butter masala kitna rupay", "intent": "price_paneer"}
+{"text": "I want paneer what will it cost me", "intent": "price_paneer"}
+{"text": "paneer item rate enna", "intent": "price_paneer"}
+{"text": "how much do I pay for a paneer dish", "intent": "price_paneer"}
+{"text": "what is the charge for paneer butter masala", "intent": "price_paneer"}
+{"text": "paneer price paneer price sorry line cut", "intent": "price_paneer"}
+{"text": "my son loves paneer how much is it", "intent": "price_paneer"}
+{"text": "ek paneer butter masala ka kitna", "intent": "price_paneer"}
+{"text": "paneer gravy cost at kondapur", "intent": "price_paneer"}
+{"text": "how much is one plate paneer butter masala", "intent": "price_paneer"}
+{"text": "paneer dish ki rate enta", "intent": "price_paneer"}
+{"text": "can you tell the price of paneer curry", "intent": "price_paneer"}
+{"text": "is the paneer dish around three hundred rupees", "intent": "price_paneer"}
+{"text": "paneer butter masala ka price kya hai", "intent": "price_paneer"}
+{"text": "what does paneer butter masala cost in your menu", "intent": "price_paneer"}
+{"text": "sir paneer kitne ka milega", "intent": "price_paneer"}
+{"text": "rate for the paneer dish please", "intent": "price_paneer"}
+{"text": "how much will two paneer curries be", "intent": "price_paneer"}
+{"text": "paneer amount how much tell fast", "intent": "price_paneer"}
+{"text": "how much is the veg biryani", "intent": "price_biryani"}
+{"text": "what is the price of your biryani", "intent": "price_biryani"}
+{"text": "biryani rate please", "intent": "price_biryani"}
+{"text": "how much do you take for one vegetable biryani", "intent": "price_biryani"}
+{"text": "is the biryani two hundred and forty", "intent": "price_biryani"}
+{"text": "cost of a biryani plate", "intent": "price_biryani"}
+{"text": "biryani kitne ki hai", "intent": "price_biryani"}
+{"text": "veg biryani evvalavu", "intent": "price_biryani"}
+{"text": "uh how much is one biryani", "intent": "price_biryani"}
+{"text": "biryani enta rate", "intent": "price_biryani"}
+{"text": "my friends want biryani what is the price", "intent": "price_biryani"}
+{"text": "tell me the veg biryani cost please", "intent": "price_biryani"}
+{"text": "biryani ka daam kya hai", "intent": "price_biryani"}
+{"text": "is the veg biryani under two fifty", "intent": "price_biryani"}
+{"text": "how much for two biryanis", "intent": "price_biryani"}
+{"text": "biryani rate batao jaldi", "intent": "price_biryani"}
+{"text": "what is the charge for a biryani parcel", "intent": "price_biryani"}
+{"text": "biryani rate cheppandi sir", "intent": "price_biryani"}
+{"text": "price of vegetable biryani", "intent": "price_biryani"}
+{"text": "how much money is one plate biryani", "intent": "price_biryani"}
+{"text": "biryani price at your restaurant", "intent": "price_biryani"}
+{"text": "ek biryani kitne rupay ki", "intent": "price_biryani"}
+{"text": "I want biryani what will it cost", "intent": "price_biryani"}
+{"text": "biryani evvalavu rupaai", "intent": "price_biryani"}
+{"text": "how much do I pay for a veg biryani", "intent": "price_biryani"}
+{"text": "what does your biryani cost", "intent": "price_biryani"}
+{"text": "biryani price biryani price repeat please", "intent": "price_biryani"}
+{"text": "my office order of biryani how much per plate", "intent": "price_biryani"}
+{"text": "biryani ka rate sunaiye", "intent": "price_biryani"}
+{"text": "is biryani costlier at the hyderabad branch", "intent": "price_biryani"}
+{"text": "how much is a vegetable biryani plate", "intent": "price_biryani"}
+{"text": "biryani ki rate enta cheppu", "intent": "price_biryani"}
+{"text": "can you tell me the biryani price", "intent": "price_biryani"}
+{"text": "is the biryani around two forty rupees", "intent": "price_biryani"}
+{"text": "veg biryani ka price kya hoga", "intent": "price_biryani"}
+{"text": "what is the rate of biryani in your hotel", "intent": "price_biryani"}
+{"text": "sir biryani kitna hai", "intent": "price_biryani"}
+{"text": "rate of one veg biryani please", "intent": "price_biryani"}
+{"text": "how much will three biryanis come to", "intent": "price_biryani"}
+{"text": "biryani amount please tell", "intent": "price_biryani"}
+{"text": "how much is a filter coffee", "intent": "price_sweets"}
+{"text": "what is the price of gulab jamun", "intent": "price_sweets"}
+{"text": "coffee rate at your restaurant", "intent": "price_sweets"}
+{"text": "how much for two gulab jamun", "intent": "price_sweets"}
+{"text": "what do sweets cost there", "intent": "price_sweets"}
+{"text": "is the filter coffee sixty rupees", "intent": "price_sweets"}
+{"text": "coffee kitne ki hai", "intent": "price_sweets"}
+{"text": "gulab jamun evvalavu", "intent": "price_sweets"}
+{"text": "uh how much is one filter coffee", "intent": "price_sweets"}
+{"text": "sweet rate enna", "intent": "price_sweets"}
+{"text": "my father wants coffee what is the price", "intent": "price_sweets"}
+{"text": "tell me the coffee and sweet prices", "intent": "price_sweets"}
+{"text": "gulab jamun ka daam kya hai", "intent": "price_sweets"}
+{"text": "is gulab jamun ninety for two pieces", "intent": "price_sweets"}
+{"text": "how much for a cup of coffee", "intent": "price_sweets"}
+{"text": "coffee ka rate batao", "intent": "price_sweets"}
+{"text": "what is the charge for sweets in your menu", "intent": "price_sweets"}
+{"text": "coffee rate cheppandi", "intent": "price_sweets"}
+{"text": "price of filter coffee please", "intent": "price_sweets"}
+{"text": "how much money for gulab jamun", "intent": "price_sweets"}
+{"text": "sweets price at your place", "intent": "price_sweets"}
+{"text": "ek coffee kitne ki", "intent": "price_sweets"}
+{"text": "I want two sweets what will it cost", "intent": "price_sweets"}
+{"text": "filter coffee evvalavu rupaai", "intent": "price_sweets"}
+{"text": "how much do I pay for a gulab jamun plate", "intent": "price_sweets"}
+{"text": "what does your coffee cost", "intent": "price_sweets"}
+{"text": "coffee price coffee price again please", "intent": "price_sweets"}
+{"text": "my mother wants sweets how much are they", "intent": "price_sweets"}
+{"text": "gulab jamun kitne rupay ke", "intent": "price_sweets"}
+{"text": "coffee rate same at both branches", "intent": "price_sweets"}
+{"text": "how much is one plate of gulab jamun", "intent": "price_sweets"}
+{"text": "sweet ki rate enta", "intent": "price_sweets"}
+{"text": "can you tell the filter coffee price", "intent": "price_sweets"}
+{"text": "is coffee under hundred rupees", "intent": "price_sweets"}
+{"text": "gulab jamun ka price kya hai", "intent": "price_sweets"}
+{"text": "what is the rate for sweets and coffee", "intent": "price_sweets"}
+{"text": "sir coffee kitne ki hai", "intent": "price_sweets"}
+{"text": "rate for two gulab jamuns please", "intent": "price_sweets"}
+{"text": "how much will four coffees come to", "intent": "price_sweets"}
+{"text": "dessert price please tell I mean gulab jamun", "intent": "price_sweets"}
+{"text": "do you do catering", "intent": "catering"}
+{"text": "can you cater for a wedding", "intent": "catering"}
+{"text": "we need food for a hundred guests", "intent": "catering"}
+{"text": "do you supply food for office events", "intent": "catering"}
+{"text": "how much notice do you need for catering", "intent": "catering"}
+{"text": "what is the minimum number for catering", "intent": "catering"}
+{"text": "can you send food to our function hall", "intent": "catering"}
+{"text": "do you quote for bulk orders", "intent": "catering"}
+{"text": "catering karte ho kya aap log", "intent": "catering"}
+{"text": "we have a housewarming can you cater for sixty people", "intent": "catering"}
+{"text": "catering pandreengala", "intent": "catering"}
+{"text": "how many days before should I book catering", "intent": "catering"}
+{"text": "uh do you cater outside your restaurant", "intent": "catering"}
+{"text": "catering cheyyagalara meeru", "intent": "catering"}
+{"text": "my company wants lunch for eighty people can you do it", "intent": "catering"}
+{"text": "what is the catering rate per plate", "intent": "catering"}
+{"text": "shaadi ke liye catering ho sakta hai", "intent": "catering"}
+{"text": "do you take bulk food orders for a temple function", "intent": "catering"}
+{"text": "is catering available for both cities", "intent": "catering"}
+{"text": "we want you to cater for our engagement", "intent": "catering"}
+{"text": "catering minimum kitne log ke liye", "intent": "catering"}
+{"text": "can you supply food to our office every day", "intent": "catering"}
+{"text": "how do I get a catering quote", "intent": "catering"}
+{"text": "do you cater for seventy five guests", "intent": "catering"}
+{"text": "function ki catering untada", "intent": "catering"}
+{"text": "my brother is getting married can you handle the food", "intent": "catering"}
+{"text": "is there a catering team I can speak to", "intent": "catering"}
+{"text": "bulk order ka kya rate hai catering mein", "intent": "catering"}
+{"text": "can you cater a party at my home for fifty people", "intent": "catering"}
+{"text": "how much advance notice for a catering order", "intent": "catering"}
+{"text": "do you provide catering service for schools", "intent": "catering"}
+{"text": "catering ku minimum entha mandi kaavali", "intent": "catering"}
+{"text": "we need two hundred plates for a function can you do", "intent": "catering"}
+{"text": "sir catering ke liye kitne din pehle bolna padega", "intent": "catering"}
+{"text": "is outdoor catering done by your restaurant", "intent": "catering"}
+{"text": "can you send cooks to our venue", "intent": "catering"}
+{"text": "catering booking kaise karu", "intent": "catering"}
+{"text": "do you cater for small functions of thirty people", "intent": "catering"}
+{"text": "I want a catering quotation for a wedding reception", "intent": "catering"}
+{"text": "does your restaurant take outside catering orders", "intent": "catering"}
+{"text": "do you sell gift cards", "intent": "gift_cards"}
+{"text": "can I buy a gift voucher", "intent": "gift_cards"}
+{"text": "what are the gift card amounts", "intent": "gift_cards"}
+{"text": "how long is a gift voucher valid", "intent": "gift_cards"}
+{"text": "where can I buy a gift card from you", "intent": "gift_cards"}
+{"text": "is there a minimum value for a gift card", "intent": "gift_cards"}
+{"text": "can a gift card be used at both branches", "intent": "gift_cards"}
+{"text": "gift card milta hai kya aapke yahan", "intent": "gift_cards"}
+{"text": "I want to gift a voucher to my friend how", "intent": "gift_cards"}
+{"text": "gift voucher irukka", "intent": "gift_cards"}
+{"text": "what is the highest gift card value you sell", "intent": "gift_cards"}
+{"text": "uh do you have gift coupons for birthdays", "intent": "gift_cards"}
+{"text": "gift card untada mee restaurant lo", "intent": "gift_cards"}
+{"text": "how many months is the gift card good for", "intent": "gift_cards"}
+{"text": "can I buy a five hundred rupee gift card", "intent": "gift_cards"}
+{"text": "gift card kahan se milega", "intent": "gift_cards"}
+{"text": "is the voucher valid for one year", "intent": "gift_cards"}
+{"text": "my colleague is leaving I want to give a food voucher", "intent": "gift_cards"}
+{"text": "do you sell gift cards online or only at the branch", "intent": "gift_cards"}
+{"text": "what denominations are the gift cards", "intent": "gift_cards"}
+{"text": "gift card ka minimum amount kya hai", "intent": "gift_cards"}
+{"text": "can I gift a ten thousand rupee card", "intent": "gift_cards"}
+{"text": "is a gift card usable in hyderabad if bought in bangalore", "intent": "gift_cards"}
+{"text": "gift voucher evvalavu nunchi unnayi", "intent": "gift_cards"}
+{"text": "how do I purchase a gift card for a wedding gift", "intent": "gift_cards"}
+{"text": "do your vouchers expire", "intent": "gift_cards"}
+{"text": "gift card kitne ka milta hai", "intent": "gift_cards"}
+{"text": "my mother wants to buy gift cards for the family", "intent": "gift_cards"}
+{"text": "where in the restaurant are gift cards sold", "intent": "gift_cards"}
+{"text": "is there a gift card scheme at your place", "intent": "gift_cards"}
+{"text": "sir gift voucher lena hai kaise lu", "intent": "gift_cards"}
+{"text": "can gift cards be bought for any amount", "intent": "gift_cards"}
+{"text": "validity of gift card please tell", "intent": "gift_cards"}
+{"text": "do you give gift cards during festivals", "intent": "gift_cards"}
+{"text": "gift card validity entha", "intent": "gift_cards"}
+{"text": "I want to buy three vouchers of thousand each", "intent": "gift_cards"}
+{"text": "are gift cards available at the kondapur counter", "intent": "gift_cards"}
+{"text": "what is the maximum amount on a gift voucher", "intent": "gift_cards"}
+{"text": "gift coupon milega kya", "intent": "gift_cards"}
+{"text": "can I buy a gift card over the phone", "intent": "gift_cards"}
+{"text": "I left my phone at your restaurant", "intent": "lost_property"}
+{"text": "did anyone find a bag at your branch", "intent": "lost_property"}
+{"text": "I forgot my spectacles on the table", "intent": "lost_property"}
+{"text": "how long do you keep lost items", "intent": "lost_property"}
+{"text": "my umbrella was left behind yesterday", "intent": "lost_property"}
+{"text": "who do I ask about something I lost there", "intent": "lost_property"}
+{"text": "is there a lost and found at your place", "intent": "lost_property"}
+{"text": "mera phone aapke restaurant mein chhut gaya", "intent": "lost_property"}
+{"text": "I think I left my wallet on the chair", "intent": "lost_property"}
+{"text": "en bag unga kadaila vittutten", "intent": "lost_property"}
+{"text": "my daughter left her water bottle there", "intent": "lost_property"}
+{"text": "uh did you find a set of keys at the counter", "intent": "lost_property"}
+{"text": "naa phone mee hotel lo marchipoyanu", "intent": "lost_property"}
+{"text": "we lost a shawl at your jayanagar branch", "intent": "lost_property"}
+{"text": "how many days do you hold lost things", "intent": "lost_property"}
+{"text": "chashma chhut gaya hai wahan mila kya", "intent": "lost_property"}
+{"text": "my office file was left at your table", "intent": "lost_property"}
+{"text": "did someone turn in a black purse", "intent": "lost_property"}
+{"text": "I forgot a carry bag at the kondapur branch", "intent": "lost_property"}
+{"text": "who keeps the lost items at your restaurant", "intent": "lost_property"}
+{"text": "mera charger wahan reh gaya tha", "intent": "lost_property"}
+{"text": "we came yesterday and lost a toy there", "intent": "lost_property"}
+{"text": "is my lost item still with you after a week", "intent": "lost_property"}
+{"text": "naa valla gadiyaram akkada vadilesanu", "intent": "lost_property"}
+{"text": "my husband left his jacket on the chair", "intent": "lost_property"}
+{"text": "can you check if a phone was found last night", "intent": "lost_property"}
+{"text": "kuch saaman chhoot gaya hai kaise pata karu", "intent": "lost_property"}
+{"text": "I lost my earring at your restaurant", "intent": "lost_property"}
+{"text": "did anybody hand over a laptop bag", "intent": "lost_property"}
+{"text": "how do I get back something I left behind", "intent": "lost_property"}
+{"text": "sir mera bag wahin reh gaya tha kya karu", "intent": "lost_property"}
+{"text": "my grandmother left her stick at your branch", "intent": "lost_property"}
+{"text": "do you keep found items for a month", "intent": "lost_property"}
+{"text": "I left a tiffin box there yesterday evening", "intent": "lost_property"}
+{"text": "lost item eppadi thirumba vaangurathu", "intent": "lost_property"}
+{"text": "my son forgot his school bag at your place", "intent": "lost_property"}
+{"text": "can I collect my lost item from the counter", "intent": "lost_property"}
+{"text": "is there someone who handles lost property there", "intent": "lost_property"}
+{"text": "phone kho gaya aapke hotel mein kya karu", "intent": "lost_property"}
+{"text": "I dropped my ring at your restaurant can you check", "intent": "lost_property"}
+{"text": "is parking available", "intent": "parking"}
+{"text": "where can I park my car", "intent": "parking"}
+{"text": "do you have a parking lot", "intent": "parking"}
+{"text": "is there free parking at the branch", "intent": "parking"}
+{"text": "can I park a car at kondapur", "intent": "parking"}
+{"text": "how many cars fit in your basement", "intent": "parking"}
+{"text": "is valet parking there", "intent": "parking"}
+{"text": "is two wheeler parking available", "intent": "parking"}
+{"text": "parking ki jagah hai kya", "intent": "parking"}
+{"text": "I am coming by car where do I park", "intent": "parking"}
+{"text": "parking facility irukka", "intent": "parking"}
+{"text": "do you charge for parking", "intent": "parking"}
+{"text": "uh is there car parking at jayanagar", "intent": "parking"}
+{"text": "parking undha mee branch lo", "intent": "parking"}
+{"text": "my father drives is parking easy at your place", "intent": "parking"}
+{"text": "how long is parking free with a bill", "intent": "parking"}
+{"text": "gaadi kahan park karni hai", "intent": "parking"}
+{"text": "is there a basement for parking cars", "intent": "parking"}
+{"text": "can I park my bike outside your restaurant", "intent": "parking"}
+{"text": "is street parking the only option at kondapur", "intent": "parking"}
+{"text": "parking ka charge lagta hai kya", "intent": "parking"}
+{"text": "do you have parking space for twenty cars", "intent": "parking"}
+{"text": "we are coming in two cars is parking enough", "intent": "parking"}
+{"text": "car parking entha varaku free", "intent": "parking"}
+{"text": "my wife asks whether parking is available at your branch", "intent": "parking"}
+{"text": "is there a valet at the entrance", "intent": "parking"}
+{"text": "parking milegi ya road pe khada karna padega", "intent": "parking"}
+{"text": "how is parking at the hyderabad outlet", "intent": "parking"}
+{"text": "do you give free parking for two hours", "intent": "parking"}
+{"text": "where do customers park at jayanagar", "intent": "parking"}
+{"text": "sir parking ki suvidha hai kya", "intent": "parking"}
+{"text": "is parking a problem in the evening at your place", "intent": "parking"}
+{"text": "can I park and come for dinner without worry", "intent": "parking"}
+{"text": "parking space eppadi irukku", "intent": "parking"}
+{"text": "do you validate parking with the bill", "intent": "parking"}
+{"text": "is there a paid parking near your restaurant", "intent": "parking"}
+{"text": "how many vehicles can park at your branch", "intent": "parking"}
+{"text": "parking available aa", "intent": "parking"}
+{"text": "I have a big car will it fit in your basement", "intent": "parking"}
+{"text": "parking ke baare mein bataiye", "intent": "parking"}
+{"text": "do you have high chairs for babies", "intent": "high_chairs"}
+{"text": "is there a baby chair at your restaurant", "intent": "high_chairs"}
+{"text": "can small children be seated comfortably", "intent": "high_chairs"}
+{"text": "do you keep kids chairs", "intent": "high_chairs"}
+{"text": "is your place good for a toddler", "intent": "high_chairs"}
+{"text": "where do I get a high chair at the branch", "intent": "high_chairs"}
+{"text": "baby chair hai kya aapke yahan", "intent": "high_chairs"}
+{"text": "my grandson is one year old is there a chair for him", "intent": "high_chairs"}
+{"text": "kuzhandhai ku chair irukka", "intent": "high_chairs"}
+{"text": "do you provide a baby seat at the table", "intent": "high_chairs"}
+{"text": "uh is there a child chair available", "intent": "high_chairs"}
+{"text": "baby chair untada", "intent": "high_chairs"}
+{"text": "we are bringing a small baby do you have high chairs", "intent": "high_chairs"}
+{"text": "how many high chairs do you have", "intent": "high_chairs"}
+{"text": "bachche ke liye kursi milti hai kya", "intent": "high_chairs"}
+{"text": "is there a feeding chair for infants", "intent": "high_chairs"}
+{"text": "do both branches keep baby chairs", "intent": "high_chairs"}
+{"text": "my sister has a two year old can she sit comfortably", "intent": "high_chairs"}
+{"text": "chinna pillalaki chair istara", "intent": "high_chairs"}
+{"text": "should I ask at the counter for a high chair", "intent": "high_chairs"}
+{"text": "is there a baby seat in the party room", "intent": "high_chairs"}
+{"text": "kids chair available hai ya nahi", "intent": "high_chairs"}
+{"text": "do you have chairs suitable for small kids", "intent": "high_chairs"}
+{"text": "my toddler needs a high chair is that possible", "intent": "high_chairs"}
+{"text": "where are the high chairs kept in your restaurant", "intent": "high_chairs"}
+{"text": "can we get a baby chair if we come tonight", "intent": "high_chairs"}
+{"text": "baby chair ke liye pehle bolna padega kya", "intent": "high_chairs"}
+{"text": "is the restaurant child friendly with baby chairs", "intent": "high_chairs"}
+{"text": "do you give high chairs at kondapur too", "intent": "high_chairs"}
+{"text": "we need two baby chairs is that fine", "intent": "high_chairs"}
+{"text": "sir baby chair chahiye hoga hamein", "intent": "high_chairs"}
+{"text": "high chair kidaikkuma unga restaurant la", "intent": "high_chairs"}
+{"text": "is there any arrangement for small children to sit", "intent": "high_chairs"}
+{"text": "my nephew is small do you have a chair for babies", "intent": "high_chairs"}
+{"text": "do your staff bring a high chair when we sit", "intent": "high_chairs"}
+{"text": "are kids chairs free to use", "intent": "high_chairs"}
+{"text": "chote bachcho ke liye seating hai kya", "intent": "high_chairs"}
+{"text": "we have an infant is your place comfortable for that", "intent": "high_chairs"}
+{"text": "can you keep a baby chair ready for us", "intent": "high_chairs"}
+{"text": "high chair facility undha", "intent": "high_chairs"}
+{"text": "is your restaurant wheelchair accessible", "intent": "wheelchair"}
+{"text": "are there steps at the entrance", "intent": "wheelchair"}
+{"text": "can a wheelchair get inside", "intent": "wheelchair"}
+{"text": "is there a ramp at your branch", "intent": "wheelchair"}
+{"text": "do you have an accessible toilet", "intent": "wheelchair"}
+{"text": "my mother uses a wheelchair can she come", "intent": "wheelchair"}
+{"text": "is the kondapur branch step free", "intent": "wheelchair"}
+{"text": "how do I get in with a wheelchair", "intent": "wheelchair"}
+{"text": "wheelchair ja sakti hai kya andar", "intent": "wheelchair"}
+{"text": "my father cannot climb steps is your place ok", "intent": "wheelchair"}
+{"text": "wheelchair ku vazhi irukka", "intent": "wheelchair"}
+{"text": "is there a lift or ramp for disabled guests", "intent": "wheelchair"}
+{"text": "uh how many steps are there at the hyderabad branch", "intent": "wheelchair"}
+{"text": "wheelchair ki ramp undha", "intent": "wheelchair"}
+{"text": "we are bringing an elderly person in a wheelchair", "intent": "wheelchair"}
+{"text": "is the washroom wheelchair friendly", "intent": "wheelchair"}
+{"text": "ramp hai kya aapke restaurant mein", "intent": "wheelchair"}
+{"text": "can a person with a walker enter easily", "intent": "wheelchair"}
+{"text": "is jayanagar branch step free for wheelchairs", "intent": "wheelchair"}
+{"text": "do you help wheelchair users at the door", "intent": "wheelchair"}
+{"text": "divyang ke liye suvidha hai kya", "intent": "wheelchair"}
+{"text": "is there an accessible entrance at kondapur", "intent": "wheelchair"}
+{"text": "my aunt is in a wheelchair which branch should we choose", "intent": "wheelchair"}
+{"text": "wheelchair access unda rendu branches lo", "intent": "wheelchair"}
+{"text": "are the toilets accessible for a wheelchair", "intent": "wheelchair"}
+{"text": "can we push a wheelchair into your dining area", "intent": "wheelchair"}
+{"text": "seedhiyan hai kya entrance pe", "intent": "wheelchair"}
+{"text": "how accessible is your restaurant for disabled people", "intent": "wheelchair"}
+{"text": "is there a ramp kept at the hyderabad outlet", "intent": "wheelchair"}
+{"text": "my brother cannot walk can he come in his chair", "intent": "wheelchair"}
+{"text": "sir wheelchair wale aa sakte hai kya", "intent": "wheelchair"}
+{"text": "step free entry hai ya nahi", "intent": "wheelchair"}
+{"text": "is your place suitable for someone who cannot use stairs", "intent": "wheelchair"}
+{"text": "we need wheelchair access please tell about both branches", "intent": "wheelchair"}
+{"text": "padikattu irukka unga kadai munnadi", "intent": "wheelchair"}
+{"text": "does your restaurant have disabled friendly toilets", "intent": "wheelchair"}
+{"text": "can an old person in a wheelchair reach the table", "intent": "wheelchair"}
+{"text": "is the entrance flat or are there stairs", "intent": "wheelchair"}
+{"text": "do you have a ramp for wheelchair at the door", "intent": "wheelchair"}
+{"text": "accessibility ke baare mein bataiye", "intent": "wheelchair"}
+{"text": "are you hiring", "intent": "jobs"}
+{"text": "is there a vacancy for a cook", "intent": "jobs"}
+{"text": "how do I apply for a job there", "intent": "jobs"}
+{"text": "do you need waiters", "intent": "jobs"}
+{"text": "I am looking for work at your restaurant", "intent": "jobs"}
+{"text": "can I drop my resume", "intent": "jobs"}
+{"text": "when can I come for an interview", "intent": "jobs"}
+{"text": "koi naukri hai kya aapke yahan", "intent": "jobs"}
+{"text": "my brother needs a job as a helper do you have one", "intent": "jobs"}
+{"text": "vela irukka unga hotel la", "intent": "jobs"}
+{"text": "are you taking new staff now", "intent": "jobs"}
+{"text": "uh is there any opening for a server", "intent": "jobs"}
+{"text": "udyogam undha mee restaurant lo", "intent": "jobs"}
+{"text": "how do I give my bio data to you", "intent": "jobs"}
+{"text": "do you hire part time workers", "intent": "jobs"}
+{"text": "job chahiye kaise apply karu", "intent": "jobs"}
+{"text": "is there a vacancy in the kitchen", "intent": "jobs"}
+{"text": "what time should I come to meet about a job", "intent": "jobs"}
+{"text": "do you need a cleaner at your branch", "intent": "jobs"}
+{"text": "my son wants to work at a restaurant are you hiring", "intent": "jobs"}
+{"text": "naukri ke liye kab aaun", "intent": "jobs"}
+{"text": "is there work available at the kondapur branch", "intent": "jobs"}
+{"text": "can I apply for a delivery boy job", "intent": "jobs"}
+{"text": "udyogam kosam evaru ni kalavali", "intent": "jobs"}
+{"text": "do you take experienced cooks", "intent": "jobs"}
+{"text": "where do I submit my application for a job", "intent": "jobs"}
+{"text": "kaam milega kya aapke restaurant mein", "intent": "jobs"}
+{"text": "is there a hiring process or can I just come", "intent": "jobs"}
+{"text": "I want to work as a waiter what should I do", "intent": "jobs"}
+{"text": "do you have any openings this month", "intent": "jobs"}
+{"text": "sir job ke liye kaha jana hoga", "intent": "jobs"}
+{"text": "can I come with my certificates for a job", "intent": "jobs"}
+{"text": "is recruitment going on at your place", "intent": "jobs"}
+{"text": "velai vendum naan eppadi apply pannuvathu", "intent": "jobs"}
+{"text": "my friend is a cook do you have a vacancy for him", "intent": "jobs"}
+{"text": "what documents should I bring for a job", "intent": "jobs"}
+{"text": "are you hiring kitchen staff right now", "intent": "jobs"}
+{"text": "interview ke liye kab aana hai", "intent": "jobs"}
+{"text": "do you take freshers for restaurant work", "intent": "jobs"}
+{"text": "I need a job please tell me how to apply at your branch", "intent": "jobs"}
+{"text": "it is taking forever where is my order", "intent": "order_late"}
+{"text": "still waiting still waiting nothing has come", "intent": "order_late"}
+{"text": "no food yet", "intent": "order_late"}
+{"text": "order not delivered", "intent": "order_late"}
+{"text": "my delivery has not turned up", "intent": "order_late"}
+{"text": "the boy has not come with my food", "intent": "order_late"}
+{"text": "ordered long back nothing reached", "intent": "order_late"}
+{"text": "it is way past the time and no food", "intent": "order_late"}
+{"text": "why has my food not come yet it is very late", "intent": "order_late"}
+{"text": "I have been waiting and waiting for the delivery", "intent": "order_late"}
+{"text": "khana abhi tak nahi pahuncha", "intent": "order_late"}
+{"text": "saapadu innum varala romba neram aachu", "intent": "order_late"}
+{"text": "food raaledu chaala sepu ayindi", "intent": "order_late"}
+{"text": "my dinner has not arrived and it is almost closing time", "intent": "order_late"}
+{"text": "no sign of the delivery boy after a long wait", "intent": "order_late"}
+{"text": "the curry is different from what I ordered but the count is right", "intent": "order_wrong"}
+{"text": "all items came but one dish is the wrong one", "intent": "order_wrong"}
+{"text": "nothing is missing the dish is simply not mine", "intent": "order_wrong"}
+{"text": "the number of boxes is correct but the food inside is different", "intent": "order_wrong"}
+{"text": "count is fine but they swapped my biryani with something else", "intent": "order_wrong"}
+{"text": "nothing is wrong with the dishes that came one is just not packed", "intent": "order_missing"}
+{"text": "the dishes are correct but one box is not there", "intent": "order_missing"}
+{"text": "right items wrong count one is short", "intent": "order_missing"}
+{"text": "everything is as ordered except the sweet was left out", "intent": "order_missing"}
+{"text": "no wrong dish only one item did not come", "intent": "order_missing"}

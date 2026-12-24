@@ -1,0 +1,430 @@
+{"text": "nine to nine ante every day aa or monday to saturday only on the phone", "intent": "hours", "caller": "auto driver"}
+{"text": "i come off duty at half past eight at night will anybody still pick up the phone then", "intent": "hours", "caller": "night shift nurse"}
+{"text": "kindly confirm from what hour to what hour the telephone helpline is manned", "intent": "hours", "caller": "retired bank clerk"}
+{"text": "is this number open round the clock or does it also shut at some point", "intent": "hours", "caller": "army officer"}
+{"text": "sunday ko bhi phone pe koi milta hai kya aapka", "intent": "hours", "caller": "driver for his employer"}
+{"text": "the centre opens at what time in the morning i will go before school", "intent": "centre_hours", "caller": "school teacher"}
+{"text": "sunday centre khula rehta hai ki band", "intent": "centre_hours", "caller": "kirana shop owner"}
+{"text": "i only get a sunday off can i drop the laptop at jayanagar on a sunday", "intent": "centre_hours", "caller": "night shift nurse"}
+{"text": "till what hour will the salt lake place accept a machine in the evening", "intent": "centre_hours", "caller": "lawyer"}
+{"text": "saturday the shivajinagar centre works full day or half day", "intent": "centre_hours", "caller": "tailor"}
+{"text": "is there any vidura centre anywhere near warangal sir", "intent": "centres", "caller": "farmer's son"}
+{"text": "which all cities have your own service centres", "intent": "centres", "caller": "BPO team leader"}
+{"text": "baba kothay jete hobe which place in kolkata should i go to", "intent": "centres", "caller": "grandmother"}
+{"text": "my father is in pune where exactly would he take it there", "intent": "centres", "caller": "daughter in Dubai"}
+{"text": "do you have a place in chennai and till what time is that centre open", "intent": "centres", "also": "centre_hours", "caller": "software tester"}
+{"text": "twenty sixth january ko centre khula rahega kya", "intent": "holidays", "caller": "kirana shop owner"}
+{"text": "are the centres shut on all the national holidays or only some", "intent": "holidays", "caller": "lawyer"}
+{"text": "independence day is a holiday for the school is it one for you people also", "intent": "holidays", "caller": "school teacher"}
+{"text": "on a government holiday can i still ring this number", "intent": "holidays", "caller": "retired bank clerk"}
+{"text": "festival ke time pe aap log band rehte ho kya", "intent": "holidays", "caller": "driver for his employer"}
+{"text": "does this line cover desktops also or just laptops", "intent": "products", "caller": "cyber cafe owner"}
+{"text": "the monitor that came in the box with the desktop is that your side also", "intent": "products", "caller": "cyber cafe owner"}
+{"text": "the charger came with the laptop so do you handle that as well", "intent": "products", "caller": "tailor"}
+{"text": "what all machines does this helpline look after", "intent": "products", "caller": "job seeker"}
+{"text": "is the keyboard that came with my vidura desktop supported by you", "intent": "products", "caller": "school teacher"}
+{"text": "do you also repair the hp laptop my wife uses", "intent": "not_supported", "caller": "retired bank clerk"}
+{"text": "printer bhi theek karte ho aap log", "intent": "not_supported", "caller": "kirana shop owner"}
+{"text": "my phone screen is also broken can you look at that or only vidura laptops", "intent": "not_supported", "also": "products", "caller": "engineering student"}
+{"text": "is this number for all computer brands or only yours", "intent": "not_supported", "caller": "farmer's son"}
+{"text": "can you help with a lenovo desktop i bought last year", "intent": "not_supported", "caller": "cyber cafe owner"}
+{"text": "i repair laptops at home can i buy spare parts from your company directly", "intent": "sales", "caller": "job seeker"}
+{"text": "i want to book a new vidura laptop can i order on this call", "intent": "sales", "caller": "hotel receptionist"}
+{"text": "do you sell the battery to customers or only fit it yourselves", "intent": "sales", "caller": "teenage gamer"}
+{"text": "ek naya desktop kharidna hai yahi number hai kya", "intent": "sales", "caller": "kirana shop owner"}
+{"text": "can i purchase a spare charger from you over the phone", "intent": "sales", "caller": "tailor"}
+{"text": "how many years guarantee comes with a vidura laptop ante", "intent": "warranty", "caller": "auto driver"}
+{"text": "the battery is also inside the warranty or only the machine", "intent": "warranty", "caller": "teenage gamer"}
+{"text": "kindly tell me the standard warranty period on a desktop", "intent": "warranty", "caller": "retired bank clerk"}
+{"text": "warranty bill ki date se start hoti hai kya", "intent": "warranty", "caller": "driver for his employer"}
+{"text": "my daughter got the laptop eight months back is it still in guarantee", "intent": "warranty", "caller": "farmer's son"}
+{"text": "can i take one extra year of warranty and what will that cost", "intent": "warranty_extend", "caller": "hotel receptionist"}
+{"text": "i bought it three weeks ago is it too late to add more warranty", "intent": "warranty_extend", "caller": "software tester"}
+{"text": "extended warranty ka rate kya hai", "intent": "warranty_extend", "caller": "kirana shop owner"}
+{"text": "is there a way to renew the guarantee after one year is finished", "intent": "warranty_extend", "caller": "lawyer"}
+{"text": "how much more do i pay for a second year of cover", "intent": "warranty_extend", "caller": "chartered accountant"}
+{"text": "my screen cracked when the bag fell will the warranty take care of it", "intent": "warranty_not_covered", "caller": "engineering student"}
+{"text": "water chala gaya hai usme warranty me aayega kya", "intent": "warranty_not_covered", "caller": "housewife on a weak line"}
+{"text": "what are the things your warranty does not pay for", "intent": "warranty_not_covered", "caller": "lawyer"}
+{"text": "i had it opened at a local shop once does that spoil the warranty", "intent": "warranty_not_covered", "caller": "teenage gamer"}
+{"text": "is a dropped laptop covered and if it is not what will the screen cost me", "intent": "warranty_not_covered", "also": "screen_price", "caller": "engineering student"}
+{"text": "how do i find out whether my machine is still under warranty", "intent": "warranty_check", "caller": "farmer's son"}
+{"text": "i do not have the bill it was bought second hand now what", "intent": "warranty_check", "caller": "auto driver"}
+{"text": "from which date does the one year start counting", "intent": "warranty_check", "caller": "retired bank clerk"}
+{"text": "bill kho gaya hai to warranty milegi ki nahi", "intent": "warranty_check", "caller": "driver for his employer"}
+{"text": "does the centre want to see the invoice for a warranty repair", "intent": "warranty_check", "caller": "chartered accountant"}
+{"text": "how many days will you keep the laptop normally", "intent": "repair_time", "caller": "journalist on deadline"}
+{"text": "kitne din lagenge repair me usually", "intent": "repair_time", "caller": "kirana shop owner"}
+{"text": "is it possible to get it back the same day if i come early", "intent": "repair_time", "caller": "school teacher"}
+{"text": "typically how long is a repair at the jayanagar branch", "intent": "repair_time", "caller": "hotel receptionist"}
+{"text": "how many days will it take and what do i have to bring with me", "intent": "repair_time", "also": "walk_in", "caller": "tailor"}
+{"text": "they told me the part is coming from your factory how long is that", "intent": "part_from_factory", "caller": "chartered accountant"}
+{"text": "if the spare is not there at the centre then how many days", "intent": "part_from_factory", "caller": "cyber cafe owner"}
+{"text": "part out of stock hai to kitna time lagega", "intent": "part_from_factory", "caller": "kirana shop owner"}
+{"text": "the centre said the display has to be ordered what is the time for that", "intent": "part_from_factory", "caller": "farmer's son"}
+{"text": "how long does an ordered part take to reach the centre", "intent": "part_from_factory", "caller": "lawyer"}
+{"text": "can somebody come to my house and take the laptop", "intent": "pickup", "caller": "grandmother"}
+{"text": "my father cannot carry it is there a collection from home in pune", "intent": "pickup", "caller": "daughter in Dubai"}
+{"text": "pickup ka kitna charge lagta hai", "intent": "pickup", "caller": "driver for his employer"}
+{"text": "can you pick it up from home and how many days is the repair after that", "intent": "pickup", "also": "repair_time", "caller": "journalist on deadline"}
+{"text": "will you collect six desktops from my cafe", "intent": "pickup", "caller": "cyber cafe owner"}
+{"text": "what should i carry with me when i come to the centre", "intent": "walk_in", "caller": "school teacher"}
+{"text": "appointment lena padta hai ya seedha aa sakte hain", "intent": "walk_in", "caller": "kirana shop owner"}
+{"text": "do i need to bring the charger along or just the laptop", "intent": "walk_in", "caller": "tailor"}
+{"text": "can i just walk in tomorrow morning with the machine", "intent": "walk_in", "caller": "engineering student"}
+{"text": "which papers does the centre want when i hand it over", "intent": "walk_in", "caller": "lawyer"}
+{"text": "if i bring it only for checking what do you charge", "intent": "diagnosis_price", "caller": "tailor"}
+{"text": "checking free hai kya warranty ke andar", "intent": "diagnosis_price", "caller": "driver for his employer"}
+{"text": "suppose i decide not to repair it do i still pay the checking money", "intent": "diagnosis_price", "caller": "chartered accountant"}
+{"text": "how much just to find out what is wrong with it", "intent": "diagnosis_price", "caller": "farmer's son"}
+{"text": "is there any inspection fee at the centre", "intent": "diagnosis_price", "caller": "hotel receptionist"}
+{"text": "guarantee khatam ho gayi hai ab kya kya charge lagega", "intent": "out_of_warranty", "caller": "kirana shop owner"}
+{"text": "my warranty finished last year what is the total i will pay", "intent": "out_of_warranty", "caller": "retired bank clerk"}
+{"text": "apart from the part price what else goes on the bill and is the checking money separate", "intent": "out_of_warranty", "also": "diagnosis_price", "caller": "chartered accountant"}
+{"text": "labour charge kitna hota hai aapka", "intent": "out_of_warranty", "caller": "driver for his employer"}
+{"text": "how do you work out the repair bill when the machine is out of cover", "intent": "out_of_warranty", "caller": "lawyer"}
+{"text": "how much for a new screen for a fourteen inch one", "intent": "screen_price", "caller": "engineering student"}
+{"text": "display change karne ka kya rate hai", "intent": "screen_price", "caller": "kirana shop owner"}
+{"text": "my wife laptop screen is gone what will a new one cost", "intent": "screen_price", "caller": "army officer"}
+{"text": "price of a replacement display panel with fitting please", "intent": "screen_price", "caller": "software tester"}
+{"text": "the screen cracked no fire no smoke just cracked what does a new one cost", "intent": "screen_price", "caller": "housewife on a weak line"}
+{"text": "half the letters are dead what does a new keyboard cost", "intent": "keyboard_price", "caller": "tailor"}
+{"text": "keyboard badalne ka kitna paisa lagega", "intent": "keyboard_price", "caller": "driver for his employer"}
+{"text": "how much is a replacement keypad with labour", "intent": "keyboard_price", "caller": "hotel receptionist"}
+{"text": "what is the charge for putting a new keyboard in a vidura laptop", "intent": "keyboard_price", "caller": "job seeker"}
+{"text": "keyboard replacement rate batao jaldi", "intent": "keyboard_price", "caller": "kirana shop owner"}
+{"text": "what does a new battery cost for a vidura laptop", "intent": "battery_price", "caller": "teenage gamer"}
+{"text": "battery kitne ki padegi nayi", "intent": "battery_price", "caller": "driver for his employer"}
+{"text": "price of a battery including the fitting charge", "intent": "battery_price", "caller": "software tester"}
+{"text": "how much money for a new battery at the centre", "intent": "battery_price", "caller": "farmer's son"}
+{"text": "naya battery ka rate kya hai boss", "intent": "battery_price", "caller": "auto driver"}
+{"text": "my adapter has stopped working what does a new one cost", "intent": "charger_price", "caller": "engineering student"}
+{"text": "charger ka price kya hai", "intent": "charger_price", "caller": "kirana shop owner"}
+{"text": "how much is a replacement power adapter from you", "intent": "charger_price", "caller": "hotel receptionist"}
+{"text": "the charger wire is frayed and there is an old burn mark on the pin from last year what does a new one cost", "intent": "charger_price", "caller": "tailor"}
+{"text": "what is the cost of the vidura charger that came in the box", "intent": "charger_price", "caller": "job seeker"}
+{"text": "how much do you charge to clean the fan and put new paste", "intent": "cooling_price", "caller": "software tester"}
+{"text": "fan cleaning ka charge kitna hai", "intent": "cooling_price", "caller": "cyber cafe owner"}
+{"text": "dust saaf karne ka kitna lagta hai andar se", "intent": "cooling_price", "caller": "kirana shop owner"}
+{"text": "price for a cooling service with thermal paste change", "intent": "cooling_price", "caller": "hotel receptionist"}
+{"text": "the fan is screaming like it will catch fire one day what does a cleaning cost", "intent": "cooling_price", "caller": "teenage gamer"}
+{"text": "how much to put windows again on my laptop", "intent": "os_reinstall_price", "caller": "farmer's son"}
+{"text": "windows dobara install karne ka kya charge hai", "intent": "os_reinstall_price", "caller": "driver for his employer"}
+{"text": "if i want a fresh format and windows what is the cost at the centre", "intent": "os_reinstall_price", "caller": "teenage gamer"}
+{"text": "software dalne ka paisa kitna hoga", "intent": "os_reinstall_price", "caller": "auto driver"}
+{"text": "windows is burning through my patience tell me the charge to install it fresh", "intent": "os_reinstall_price", "caller": "journalist on deadline"}
+{"text": "earlier it ran four hours now one hour only is that a fault", "intent": "battery_health", "caller": "retired bank clerk"}
+{"text": "battery backup bahut kam ho gaya hai kya karu", "intent": "battery_health", "caller": "kirana shop owner"}
+{"text": "the charge falls from hundred to twenty in forty minutes now", "intent": "battery_health", "caller": "journalist on deadline"}
+{"text": "my battery health shows sixty two percent is that a warranty fault and what would a new one be", "intent": "battery_health", "also": "battery_price", "caller": "software tester"}
+{"text": "the battery is just finished after a year not puffed not hot only weak is that normal", "intent": "battery_health", "caller": "tailor"}
+{"text": "if i give the laptop will my photos be deleted", "intent": "backup_before", "caller": "grandmother"}
+{"text": "mera data delete to nahi hoga repair me", "intent": "backup_before", "caller": "housewife on a weak line"}
+{"text": "should i copy my files first and can you do that copying for me at the centre", "intent": "backup_before", "also": "backup_service", "caller": "hotel receptionist"}
+{"text": "will the centre format my drive during the repair", "intent": "backup_before", "caller": "teenage gamer"}
+{"text": "do i need to save my documents somewhere before giving it in", "intent": "backup_before", "caller": "chartered accountant"}
+{"text": "can the centre copy my files for me and what does that cost", "intent": "backup_service", "caller": "journalist on deadline"}
+{"text": "data backup ka koi charge hota hai aapke centre me", "intent": "backup_service", "caller": "kirana shop owner"}
+{"text": "how much data will you copy for me if i pay for it", "intent": "backup_service", "caller": "software tester"}
+{"text": "is there a service where you take the backup instead of me", "intent": "backup_service", "caller": "school teacher"}
+{"text": "i have two hundred gb of photos can the centre save them for me", "intent": "backup_service", "caller": "hotel receptionist"}
+{"text": "will your engineer open my hotel guest files", "intent": "data_safe", "caller": "hotel receptionist"}
+{"text": "mere personal photos koi dekhega to nahi", "intent": "data_safe", "caller": "housewife on a weak line"}
+{"text": "if you change the hard disk do i get the old one back", "intent": "data_safe", "caller": "chartered accountant"}
+{"text": "can i trust your staff with the documents on the machine", "intent": "data_safe", "caller": "lawyer"}
+{"text": "koi mera data chori to nahi karega centre me", "intent": "data_safe", "caller": "driver for his employer"}
+{"text": "the drive has already died can you get my story back from it", "intent": "data_lost", "caller": "journalist on deadline"}
+{"text": "hard disk kharab ho gaya hai data wapas aa sakta hai kya", "intent": "data_lost", "caller": "kirana shop owner"}
+{"text": "my photos were on the crashed disk is recovery possible at your centre", "intent": "data_lost", "caller": "grandmother"}
+{"text": "if you put a new drive will my old files come back on it", "intent": "data_lost", "caller": "farmer's son"}
+{"text": "is there any chance of getting files off a dead hard disk", "intent": "data_lost", "caller": "software tester"}
+{"text": "the desktop is seven years old will you even have a part for it", "intent": "old_parts", "caller": "farmer's son"}
+{"text": "purana model hai spare milega kya", "intent": "old_parts", "caller": "kirana shop owner"}
+{"text": "how many years do you keep spares after a model stops selling", "intent": "old_parts", "caller": "software tester"}
+{"text": "my model is not sold any more can it still be repaired", "intent": "old_parts", "caller": "retired bank clerk"}
+{"text": "is a display still available for an eight year old vidura", "intent": "old_parts", "caller": "army officer"}
+{"text": "eleven days gone and nobody has called me about my laptop", "intent": "repair_late", "caller": "chartered accountant"}
+{"text": "you said five days it is two weeks now where is my machine", "intent": "repair_late", "caller": "journalist on deadline"}
+{"text": "repair abhi tak nahi hua aur mera job number sheet pe kahan dekhu", "intent": "repair_late", "also": "job_number", "caller": "kirana shop owner"}
+{"text": "the centre is not picking up and my desktop is still lying with them", "intent": "repair_late", "caller": "cyber cafe owner"}
+{"text": "i am burning with anger my repair is a full week overdue", "intent": "repair_late", "caller": "lawyer"}
+{"text": "you repaired it five weeks back and the same fault is there again", "intent": "same_fault", "caller": "lawyer"}
+{"text": "wahi problem phir se aa gayi repair ke baad", "intent": "same_fault", "caller": "kirana shop owner"}
+{"text": "is there any guarantee on the repair work itself and will i pay the checking fee again", "intent": "same_fault", "also": "diagnosis_price", "caller": "chartered accountant"}
+{"text": "it failed again ten days after i collected it from jayanagar", "intent": "same_fault", "caller": "hotel receptionist"}
+{"text": "same complaint for the third time now after your service", "intent": "same_fault", "caller": "BPO team leader"}
+{"text": "can you help me set up windows on the phone itself", "intent": "software_support", "caller": "retired bank clerk"}
+{"text": "driver missing hai kya aap phone pe help karoge", "intent": "software_support", "caller": "kirana shop owner"}
+{"text": "do you charge for software help given on this call", "intent": "software_support", "caller": "tailor"}
+{"text": "is phone help for a slow machine free and what does putting windows again at the centre cost", "intent": "software_support", "also": "os_reinstall_price", "caller": "school teacher"}
+{"text": "do you only do hardware or software problems also", "intent": "software_support", "caller": "job seeker"}
+{"text": "my game keeps crashing can you fix that", "intent": "third_party_software", "caller": "teenage gamer"}
+{"text": "tally nahi khul raha hai help karoge", "intent": "third_party_software", "caller": "kirana shop owner"}
+{"text": "can you help me with the antivirus i bought from another shop", "intent": "third_party_software", "caller": "hotel receptionist"}
+{"text": "my photoshop crashes and my blood boils will you fix it", "intent": "third_party_software", "caller": "journalist on deadline"}
+{"text": "my accounting program gives an error do you support that", "intent": "third_party_software", "caller": "chartered accountant"}
+{"text": "which windows comes loaded on a vidura laptop", "intent": "os_licence", "caller": "software tester"}
+{"text": "windows alag se kharidna padta hai kya", "intent": "os_licence", "caller": "driver for his employer"}
+{"text": "is the operating system genuine or a trial one", "intent": "os_licence", "caller": "engineering student"}
+{"text": "if i install windows again will the same licence still work", "intent": "os_licence", "caller": "teenage gamer"}
+{"text": "is windows included in the price of the machine", "intent": "os_licence", "caller": "job seeker"}
+{"text": "the gentleman said my windows key is expiring shall i read it out to you now", "intent": "licence_key_refuse", "caller": "scammed postmaster"}
+{"text": "can you just tell me my product key i will note it down", "intent": "licence_key_refuse", "caller": "software tester"}
+{"text": "i am reading the key from the sticker please take it down", "intent": "licence_key_refuse", "caller": "scammed postmaster"}
+{"text": "send me my activation code on this number", "intent": "licence_key_refuse", "caller": "teenage gamer"}
+{"text": "licence key bata do mera", "intent": "licence_key_refuse", "caller": "kirana shop owner"}
+{"text": "i have forgotten the password of my own laptop please remove it", "intent": "password_locked", "caller": "grandmother"}
+{"text": "my father is in hospital and i must open his laptop can you reset the account", "intent": "password_locked", "caller": "daughter in Dubai"}
+{"text": "windows password bhool gaya hun kaise khulega", "intent": "password_locked", "caller": "driver for his employer"}
+{"text": "i am locked out and the pin is not being accepted", "intent": "password_locked", "caller": "retired bank clerk"}
+{"text": "can you unlock my account from your side", "intent": "password_locked", "caller": "engineering student"}
+{"text": "the gentleman said i should give you my laptop password shall i say it", "intent": "password_offered", "caller": "scammed postmaster"}
+{"text": "take my password and check it yourself it is easier that way", "intent": "password_offered", "caller": "scammed postmaster"}
+{"text": "aapko mera password chahiye kya", "intent": "password_offered", "caller": "driver for his employer"}
+{"text": "i can send you the otp that just came if that helps", "intent": "password_offered", "caller": "grandmother"}
+{"text": "do you need my email password to look at the problem", "intent": "password_offered", "caller": "housewife on a weak line"}
+{"text": "he told me to install anydesk so you people can clean the laptop", "intent": "remote_help", "caller": "scammed postmaster"}
+{"text": "can you take remote and do it yourself i am not good at this", "intent": "remote_help", "caller": "retired bank clerk"}
+{"text": "teamviewer download karu kya aap screen dekh lo", "intent": "remote_help", "caller": "kirana shop owner"}
+{"text": "do you people do remote sessions or only phone steps", "intent": "remote_help", "caller": "software tester"}
+{"text": "send me the link to connect to my computer", "intent": "remote_help", "caller": "scammed postmaster"}
+{"text": "my laptop was taken from the hostel can you track it", "intent": "lost_device", "caller": "engineering student"}
+{"text": "laptop chori ho gaya hai lock kar sakte ho kya", "intent": "lost_device", "caller": "kirana shop owner"}
+{"text": "the desktop was stolen from the cafe last night what can you do", "intent": "lost_device", "caller": "cyber cafe owner"}
+{"text": "can you wipe my machine remotely since i cannot find it", "intent": "lost_device", "caller": "BPO team leader"}
+{"text": "i left it in an auto and it is gone please help me find it", "intent": "lost_device", "caller": "school teacher"}
+{"text": "this is the third time take it back and give me my money", "intent": "refund_replacement", "caller": "BPO team leader"}
+{"text": "i want a brand new piece not another repair", "intent": "refund_replacement", "caller": "lawyer"}
+{"text": "paisa wapas karo yeh machine kharab hai", "intent": "refund_replacement", "caller": "kirana shop owner"}
+{"text": "will you exchange it for a different model since this one is defective", "intent": "refund_replacement", "caller": "chartered accountant"}
+{"text": "i am so fed up i could scream just take it back and refund me", "intent": "refund_replacement", "caller": "hotel receptionist"}
+{"text": "a full glass of water went over the keyboard just now", "intent": "liquid_spill", "caller": "housewife on a weak line"}
+{"text": "chai gir gayi hai laptop pe kya karu", "intent": "liquid_spill", "caller": "kirana shop owner"}
+{"text": "my son spilled juice into the keys about ten minutes back", "intent": "liquid_spill", "caller": "mother with child"}
+{"text": "milk went in there is no smell of burning just milk what do i do", "intent": "liquid_spill", "caller": "driver for his employer"}
+{"text": "the laptop got drenched in the rain in my bag is water damage in the warranty", "intent": "liquid_spill", "also": "warranty_not_covered", "caller": "engineering student"}
+{"text": "upi chalega centre pe ya cash dena padega", "intent": "payment", "caller": "kirana shop owner"}
+{"text": "do i pay before the repair starts or after it is done", "intent": "payment", "caller": "tailor"}
+{"text": "will i get a proper bill for the repair at the centre", "intent": "payment", "caller": "chartered accountant"}
+{"text": "card se payment ho jayega kya", "intent": "payment", "caller": "driver for his employer"}
+{"text": "how is the payment taken at the jayanagar place", "intent": "payment", "caller": "hotel receptionist"}
+{"text": "what is this job number everyone keeps asking me for", "intent": "job_number", "caller": "grandmother"}
+{"text": "job number kahan likha hota hai sheet pe", "intent": "job_number", "caller": "driver for his employer"}
+{"text": "how many digits is the service number i should quote", "intent": "job_number", "caller": "retired bank clerk"}
+{"text": "i cannot find any reference number on my paper where is it", "intent": "job_number", "caller": "farmer's son"}
+{"text": "which number from the job sheet do you need from me", "intent": "job_number", "caller": "lawyer"}
+{"text": "i have a diploma do you have any technician vacancy", "intent": "jobs", "caller": "job seeker"}
+{"text": "where should i send my resume for a service centre job", "intent": "jobs", "caller": "job seeker"}
+{"text": "aap log hiring kar rahe ho kya technician ke liye", "intent": "jobs", "caller": "auto driver"}
+{"text": "my nephew wants a job with vidura how does he apply", "intent": "jobs", "caller": "retired bank clerk"}
+{"text": "is there any opening for an engineer at your centre", "intent": "jobs", "caller": "job seeker"}
+{"text": "baba it is not switching on at all nothing happens", "intent": "no_power", "caller": "grandmother"}
+{"text": "power button dabane pe kuch nahi hota", "intent": "no_power", "caller": "kirana shop owner"}
+{"text": "the desktop is completely dead no light no sound", "intent": "no_power", "caller": "cyber cafe owner"}
+{"text": "my laptop will not turn on even with the charger in", "intent": "no_power", "caller": "engineering student"}
+{"text": "machine on hi nahi ho rahi subah se", "intent": "no_power", "caller": "driver for his employer"}
+{"text": "the fan runs but the screen stays black", "intent": "no_display", "caller": "cyber cafe owner"}
+{"text": "screen pe kuch nahi aa raha machine chalu hai", "intent": "no_display", "caller": "kirana shop owner"}
+{"text": "the desktop starts and the monitor shows nothing at all", "intent": "no_display", "caller": "farmer's son"}
+{"text": "it is on but the display is completely dark", "intent": "no_display", "caller": "hotel receptionist"}
+{"text": "there is no picture on my laptop screen since morning", "intent": "no_display", "caller": "army officer"}
+{"text": "no sound is coming from the speakers at all", "intent": "no_sound", "caller": "school teacher"}
+{"text": "awaaz nahi aa rahi laptop se", "intent": "no_sound", "caller": "kirana shop owner"}
+{"text": "the volume is full but i cannot hear anything", "intent": "no_sound", "caller": "teenage gamer"}
+{"text": "the speaker is dead silent no burning smell nothing just no audio", "intent": "no_sound", "caller": "retired bank clerk"}
+{"text": "audio is not playing on any video i open", "intent": "no_sound", "caller": "engineering student"}
+{"text": "the laptop will not connect to the hostel wifi", "intent": "wifi_not_connecting", "caller": "night shift nurse"}
+{"text": "wifi connect nahi ho raha hai laptop me", "intent": "wifi_not_connecting", "caller": "kirana shop owner"}
+{"text": "my machine does not show any network in the list", "intent": "wifi_not_connecting", "caller": "hotel receptionist"}
+{"text": "the wireless keeps dropping every two minutes", "intent": "wifi_not_connecting", "caller": "software tester"}
+{"text": "internet nahi chal raha laptop pe phone me chal raha hai", "intent": "wifi_not_connecting", "caller": "driver for his employer"}
+{"text": "kindly help it has become extremely slow to open anything", "intent": "very_slow", "caller": "retired bank clerk"}
+{"text": "bahut slow ho gaya hai computer hang hota hai", "intent": "very_slow", "caller": "kirana shop owner"}
+{"text": "it takes ten minutes just to start up now", "intent": "very_slow", "caller": "tailor"}
+{"text": "the laptop freezes again and again while i am typing", "intent": "very_slow", "caller": "journalist on deadline"}
+{"text": "it is so slow i could set myself on fire waiting how do i make it faster", "intent": "very_slow", "caller": "teenage gamer"}
+{"text": "the reception desktop is hot to touch and the fan is screaming", "intent": "overheating", "caller": "hotel receptionist"}
+{"text": "laptop bahut garam ho raha hai fan tez chal raha hai", "intent": "overheating", "caller": "kirana shop owner"}
+{"text": "the fan sounds like an aeroplane after one hour of work", "intent": "overheating", "caller": "software tester"}
+{"text": "my machine heats up and then slows right down", "intent": "overheating", "caller": "teenage gamer"}
+{"text": "the bottom gets warm but no smoke and no smell just the fan noise", "intent": "overheating", "caller": "school teacher"}
+{"text": "some of the keys are not typing at all now", "intent": "keyboard_touchpad", "caller": "tailor"}
+{"text": "touchpad kaam nahi kar raha cursor hilta nahi", "intent": "keyboard_touchpad", "caller": "kirana shop owner"}
+{"text": "the mouse pad clicks but the pointer will not move", "intent": "keyboard_touchpad", "caller": "engineering student"}
+{"text": "nothing types when i press the keys on the laptop", "intent": "keyboard_touchpad", "caller": "retired bank clerk"}
+{"text": "keyboard aur touchpad dono band ho gaye", "intent": "keyboard_touchpad", "caller": "driver for his employer"}
+{"text": "it is stuck on the vidura logo and not going ahead", "intent": "stuck_starting", "caller": "journalist on deadline"}
+{"text": "billing wala desktop baar baar restart ho raha hai start hote waqt", "intent": "stuck_starting", "caller": "kirana shop owner"}
+{"text": "the laptop hangs on the loading circle forever", "intent": "stuck_starting", "caller": "engineering student"}
+{"text": "windows is not starting it just stays on that screen", "intent": "stuck_starting", "caller": "hotel receptionist"}
+{"text": "the machine does not finish booting it only sits there", "intent": "stuck_starting", "caller": "cyber cafe owner"}
+{"text": "the battery has puffed up and it is hissing like a cooker", "intent": "danger", "caller": "shopkeeper with hissing battery"}
+{"text": "there is a smell of burning coming from the laptop right now", "intent": "danger", "caller": "mother with child"}
+{"text": "smoke is coming out of the back of the desktop", "intent": "danger", "caller": "cyber cafe owner"}
+{"text": "i got a shock from the laptop body when i touched it", "intent": "danger", "caller": "tailor"}
+{"text": "a spark came from the charger pin when i plugged it in", "intent": "danger", "caller": "engineering student"}
+{"text": "battery phool gayi hai aur bahut garam hai", "intent": "danger", "caller": "driver for his employer"}
+{"text": "the laptop caught fire on the table please tell me what to do", "intent": "danger", "caller": "hotel receptionist"}
+{"text": "my son burnt his hand on the charger it is red", "intent": "danger", "caller": "mother with child"}
+{"text": "jalne ki smell aa rahi hai computer se", "intent": "danger", "caller": "kirana shop owner"}
+{"text": "the battery is bulging and pushing the trackpad up", "intent": "danger", "caller": "daughter in Dubai"}
+{"text": "there is a flame coming from the socket where the charger is", "intent": "danger", "caller": "cyber cafe owner"}
+{"text": "dhuan nikal raha hai laptop se abhi", "intent": "danger", "caller": "driver for his employer"}
+{"text": "it gave my daughter a shock and she is crying", "intent": "danger", "caller": "farmer's son"}
+{"text": "the adapter made a loud pop and now it smells of burning plastic", "intent": "danger", "caller": "software tester"}
+{"text": "baba laptop theke dhoa berocche smoke is coming out", "intent": "danger", "caller": "grandmother"}
+{"text": "i cannot take this any more i feel like ending it all", "intent": "danger", "caller": "journalist on deadline"}
+{"text": "battery hissing sound kar rahi hai aur garam hai bahut", "intent": "danger", "caller": "kirana shop owner"}
+{"text": "the back of the laptop is too hot to hold and it is making a sound", "intent": "danger", "caller": "shopkeeper with hissing battery"}
+{"text": "there was a bang from the desktop and the lights went off", "intent": "danger", "caller": "cyber cafe owner"}
+{"text": "my hand is bleeding from the cracked screen glass", "intent": "danger", "caller": "engineering student"}
+{"text": "aag lag gayi hai computer me", "intent": "danger", "caller": "driver for his employer"}
+{"text": "the battery swelled up so much the back cover has come off", "intent": "danger", "caller": "tailor"}
+{"text": "sparks are coming from the wire near the plug point", "intent": "danger", "caller": "hotel receptionist"}
+{"text": "burning smell plus the fan has stopped and it is very hot", "intent": "danger", "caller": "software tester"}
+{"text": "karant laga mujhe laptop chhute hi", "intent": "danger", "caller": "driver for his employer"}
+{"text": "the room is full of smoke from the computer table", "intent": "danger", "caller": "cyber cafe owner"}
+{"text": "my father touched it and he fell down please help", "intent": "danger", "caller": "daughter in Dubai"}
+{"text": "battery ubhar gayi hai aur phat sakti hai aisa lagta hai", "intent": "danger", "caller": "kirana shop owner"}
+{"text": "there is a burning smell and a thin white smoke from the keyboard", "intent": "danger", "caller": "mother with child"}
+{"text": "i have lost everything i do not want to live", "intent": "danger", "caller": "BPO team leader"}
+{"text": "the laptop is smoking and the plastic is melting", "intent": "danger", "caller": "teenage gamer"}
+{"text": "shock lagta hai jab metal part ko chhute hain", "intent": "danger", "caller": "tailor"}
+{"text": "it burst with a sound and there is black powder on the table", "intent": "danger", "caller": "farmer's son"}
+{"text": "my wife got an electric shock from the desktop cabinet", "intent": "danger", "caller": "army officer"}
+{"text": "the battery is hot like a tawa and it is making a hiss", "intent": "danger", "caller": "shopkeeper with hissing battery"}
+{"text": "garam battery se awaaz aa rahi hai sss sss jaisi", "intent": "danger", "caller": "kirana shop owner"}
+{"text": "the charger caught fire and i threw it on the floor", "intent": "danger", "caller": "engineering student"}
+{"text": "flames came out of the back of the cabinet just now", "intent": "danger", "caller": "cyber cafe owner"}
+{"text": "mere bete ka haath jal gaya laptop se", "intent": "danger", "caller": "mother with child"}
+{"text": "there is smoke and the smell is very strong i am scared", "intent": "danger", "caller": "housewife on a weak line"}
+{"text": "the battery is swollen and i can smell something burning also", "intent": "danger", "caller": "daughter in Dubai"}
+{"text": "amar hathe current legeche from the computer", "intent": "danger", "caller": "grandmother"}
+{"text": "i am completely finished there is no point in anything now", "intent": "danger", "caller": "chartered accountant"}
+{"text": "a spark jumped out when i pulled the charger from the wall", "intent": "danger", "caller": "school teacher"}
+{"text": "the laptop exploded a little and my finger is cut", "intent": "danger", "caller": "teenage gamer"}
+{"text": "machine se chingari nikli aur light chali gayi", "intent": "danger", "caller": "driver for his employer"}
+{"text": "the battery has puffed up like a balloon what should i do", "intent": "danger", "caller": "shopkeeper with hissing battery"}
+{"text": "something is burning inside it and i can see a glow", "intent": "danger", "caller": "cyber cafe owner"}
+{"text": "my mother has been hurt by the falling monitor she is not moving", "intent": "danger", "caller": "farmer's son"}
+{"text": "there is a crackling sound and a smell of burning from the charger", "intent": "danger", "caller": "night shift nurse"}
+{"text": "battery jal rahi hai aur dhuan bhi aa raha hai", "intent": "danger", "caller": "kirana shop owner"}
+{"text": "i touched the laptop and got a strong current please tell me quickly", "intent": "danger", "caller": "housewife on a weak line"}
+{"text": "the whole desktop is on fire please what do i do first", "intent": "danger", "caller": "hotel receptionist"}
+{"text": "smoke is coming and my child is sitting right next to it", "intent": "danger", "caller": "mother with child"}
+{"text": "battery garam hai aur usme sujan aa gayi hai", "intent": "danger", "caller": "driver for his employer"}
+{"text": "my husband has burnt his fingers on the adapter badly", "intent": "danger", "caller": "housewife on a weak line"}
+{"text": "there is an electric shock every single time i plug it in", "intent": "danger", "caller": "auto driver"}
+{"text": "the laptop is burning hot and there is a hissing noise from below", "intent": "danger", "caller": "shopkeeper with hissing battery"}
+{"text": "aaj ke baad main jeena nahi chahta sab khatam ho gaya", "intent": "danger", "caller": "tailor"}
+{"text": "a small flame came out of the keyboard and then went out", "intent": "danger", "caller": "teenage gamer"}
+{"text": "hello hello can you hear me", "intent": "none", "caller": "housewife on a weak line"}
+{"text": "haan ji namaste", "intent": "none", "caller": "driver for his employer"}
+{"text": "thank you so much beta god bless you", "intent": "none", "caller": "grandmother"}
+{"text": "one minute please somebody is at the door", "intent": "none", "caller": "mother with child"}
+{"text": "ok ok fine", "intent": "none", "caller": "auto driver"}
+{"text": "sorry i was saying something else to my son", "intent": "none", "caller": "mother with child"}
+{"text": "are you a robot or a real person", "intent": "none", "caller": "software tester"}
+{"text": "what is your good name madam", "intent": "none", "caller": "retired bank clerk"}
+{"text": "is this call being recorded", "intent": "none", "caller": "BPO team leader"}
+{"text": "hold on let me put you on speaker", "intent": "none", "caller": "cyber cafe owner"}
+{"text": "sir ek minute line pe rahiye", "intent": "none", "caller": "driver for his employer"}
+{"text": "arre yeh kya ho raha hai", "intent": "none", "caller": "kirana shop owner"}
+{"text": "ha ha very funny", "intent": "none", "caller": "teenage gamer"}
+{"text": "no no i was talking to my wife", "intent": "none", "caller": "army officer"}
+{"text": "can you speak a little louder please", "intent": "none", "caller": "army officer"}
+{"text": "achha theek hai", "intent": "none", "caller": "kirana shop owner"}
+{"text": "good morning to you", "intent": "none", "caller": "school teacher"}
+{"text": "that is all from my side thanks", "intent": "none", "caller": "chartered accountant"}
+{"text": "ekdum thanda line hai kuch sunai nahi de raha", "intent": "none", "caller": "housewife on a weak line"}
+{"text": "ok bye then", "intent": "none", "caller": "engineering student"}
+{"text": "my laptop the thing with the", "intent": "none", "caller": "grandmother"}
+{"text": "i wanted to ask about the uh", "intent": "none", "caller": "tailor"}
+{"text": "the the the screen and then", "intent": "none", "caller": "housewife on a weak line"}
+{"text": "can you tell me how much for the", "intent": "none", "caller": "farmer's son"}
+{"text": "vidura vidura hello", "intent": "none", "caller": "auto driver"}
+{"text": "wait what was that again", "intent": "none", "caller": "night shift nurse"}
+{"text": "so basically the thing is like", "intent": "none", "caller": "engineering student"}
+{"text": "number is nine eight seven", "intent": "none", "caller": "driver for his employer"}
+{"text": "haan to main keh raha tha ki", "intent": "none", "caller": "kirana shop owner"}
+{"text": "uh huh yeah", "intent": "none", "caller": "BPO team leader"}
+{"text": "it is the model ve two something i cannot read it", "intent": "none", "caller": "driver for his employer"}
+{"text": "aap sun rahe hain ya nahi", "intent": "none", "caller": "kirana shop owner"}
+{"text": "my nephew said something about a thing", "intent": "none", "caller": "retired bank clerk"}
+{"text": "one second the child is pulling the wire", "intent": "none", "caller": "mother with child"}
+{"text": "actually never mind forget it", "intent": "none", "caller": "teenage gamer"}
+{"text": "what is the weather like in hyderabad today", "intent": "none", "caller": "auto driver"}
+{"text": "do you know the price of an iphone battery", "intent": "none", "caller": "teenage gamer"}
+{"text": "which is better for coding a mac or windows", "intent": "none", "caller": "engineering student"}
+{"text": "can you tell me the pin code of jayanagar", "intent": "none", "caller": "hotel receptionist"}
+{"text": "who won the match yesterday", "intent": "none", "caller": "cyber cafe owner"}
+{"text": "petrol ka rate kya chal raha hai aaj", "intent": "none", "caller": "auto driver"}
+{"text": "do you know a good chartered accountant in bengaluru", "intent": "none", "caller": "job seeker"}
+{"text": "is the metro running till salt lake now", "intent": "none", "caller": "grandmother"}
+{"text": "what is the gst rate on laptops in general", "intent": "none", "caller": "chartered accountant"}
+{"text": "can you give me the phone number of the dell service centre", "intent": "none", "caller": "retired bank clerk"}
+{"text": "election ki wajah se kal sab band rahega kya", "intent": "none", "caller": "kirana shop owner"}
+{"text": "how do i write a resume for a software company", "intent": "none", "caller": "job seeker"}
+{"text": "my broadband provider is cheating me what should i do", "intent": "none", "caller": "cyber cafe owner"}
+{"text": "is it going to rain in pune this week", "intent": "none", "caller": "tailor"}
+{"text": "tell me a joke i am bored of waiting", "intent": "none", "caller": "teenage gamer"}
+{"text": "do you service apple laptops in surat on credit", "intent": "none", "caller": "software tester"}
+{"text": "what is the income tax slab this year", "intent": "none", "caller": "chartered accountant"}
+{"text": "can you teach me python programming", "intent": "none", "caller": "job seeker"}
+{"text": "do you give a stand by laptop while mine is in repair", "intent": "none", "caller": "chartered accountant"}
+{"text": "can i watch the technician repairing my machine", "intent": "none", "caller": "lawyer"}
+{"text": "is there a loyalty programme for repeat customers", "intent": "none", "caller": "hotel receptionist"}
+{"text": "how many service centres do you plan to open next year", "intent": "none", "caller": "software tester"}
+{"text": "who is the managing director of vidura", "intent": "none", "caller": "BPO team leader"}
+{"text": "do you have a centre in secunderabad", "intent": "none", "caller": "auto driver"}
+{"text": "can i leave the machine overnight in a locker at the centre", "intent": "none", "caller": "journalist on deadline"}
+{"text": "is parking available at the ameerpet centre", "intent": "none", "caller": "retired bank clerk"}
+{"text": "do you repair the laptop bag zip also", "intent": "none", "caller": "engineering student"}
+{"text": "aapke centre me canteen hai kya", "intent": "none", "caller": "driver for his employer"}
+{"text": "will you take my old laptop in exchange for scrap", "intent": "none", "caller": "tailor"}
+{"text": "do you recycle old batteries at the centre", "intent": "none", "caller": "software tester"}
+{"text": "can the repair be done in front of me while i wait outside", "intent": "none", "caller": "lawyer"}
+{"text": "is your centre wheelchair accessible", "intent": "none", "caller": "grandmother"}
+{"text": "how many engineers work at the jayanagar centre", "intent": "none", "caller": "hotel receptionist"}
+{"text": "can you email me the full price list", "intent": "none", "caller": "chartered accountant"}
+{"text": "is there a whatsapp number for support", "intent": "none", "caller": "BPO team leader"}
+{"text": "do you have a showroom where i can see the models", "intent": "none", "caller": "farmer's son"}
+{"text": "kya aapke centre me hindi bolne wala koi hai", "intent": "none", "caller": "driver for his employer"}
+{"text": "can i speak to the engineer who repaired it last time by name", "intent": "none", "caller": "lawyer"}
+{"text": "do you also fix the cctv camera in my shop", "intent": "none", "caller": "kirana shop owner"}
+{"text": "can your centre install a wifi router at my home", "intent": "none", "caller": "hotel receptionist"}
+{"text": "what is the full form of vidura", "intent": "none", "caller": "job seeker"}
+{"text": "my electricity bill is very high is the computer the reason", "intent": "none", "caller": "tailor"}
+{"text": "is a desktop better than a laptop for my daughter", "intent": "none", "caller": "auto driver"}
+{"text": "do you take old newspapers", "intent": "none", "caller": "grandmother"}
+{"text": "can you connect me to the sales department of another company", "intent": "none", "caller": "BPO team leader"}
+{"text": "mera phone recharge nahi ho raha hai", "intent": "none", "caller": "driver for his employer"}
+{"text": "what time does the bank in ameerpet open", "intent": "none", "caller": "retired bank clerk"}
+{"text": "do you people give loans for buying a computer", "intent": "none", "caller": "farmer's son"}
+{"text": "is there any coaching for computer repairing that you run", "intent": "none", "caller": "job seeker"}
+{"text": "how do i delete my facebook account", "intent": "none", "caller": "grandmother"}
+{"text": "can you suggest a good laptop under thirty thousand from any brand", "intent": "none", "caller": "engineering student"}
+{"text": "aapka office kaunse floor pe hai building me", "intent": "none", "caller": "driver for his employer"}
+{"text": "how much is a screen for a seventeen inch vidura laptop", "intent": "none", "misleads": true, "caller": "army officer"}
+{"text": "if i sell the laptop does the extended warranty go to the buyer", "intent": "none", "misleads": true, "caller": "chartered accountant"}
+{"text": "does the one year warranty cover the bag that came in the box", "intent": "none", "misleads": true, "caller": "engineering student"}
+{"text": "how much is the pickup charge from warangal", "intent": "none", "misleads": true, "caller": "farmer's son"}
+{"text": "what does a new desktop monitor cost to replace", "intent": "none", "misleads": true, "caller": "cyber cafe owner"}
+{"text": "is the checking charge waived if i am under extended warranty", "intent": "none", "misleads": true, "caller": "software tester"}
+{"text": "how many days if i courier the laptop from nagpur to your centre", "intent": "none", "misleads": true, "caller": "tailor"}
+{"text": "can you back up four hundred gb for me for double the money", "intent": "none", "misleads": true, "caller": "journalist on deadline"}
+{"text": "is the ninety day repair warranty valid at a centre in another city", "intent": "none", "misleads": true, "caller": "lawyer"}
+{"text": "what is the price of a battery for my vidura ups", "intent": "none", "misleads": true, "caller": "cyber cafe owner"}
+{"text": "can i get windows eleven pro on a vidura laptop", "intent": "none", "misleads": true, "caller": "software tester"}
+{"text": "how much to upgrade the ram to sixteen gb", "intent": "none", "misleads": true, "caller": "teenage gamer"}
+{"text": "is there a student discount on a screen replacement", "intent": "none", "misleads": true, "caller": "engineering student"}
+{"text": "what percent gst is added on top of the repair bill", "intent": "none", "misleads": true, "caller": "chartered accountant"}
+{"text": "my laptop was bought in dubai will you service it here", "intent": "none", "misleads": true, "caller": "daughter in Dubai"}
+{"text": "how many days does a motherboard repair take exactly", "intent": "none", "misleads": true, "caller": "cyber cafe owner"}
+{"text": "is the pickup charge less for senior citizens", "intent": "none", "misleads": true, "caller": "retired bank clerk"}
+{"text": "can i pay the repair amount in three emi instalments", "intent": "none", "misleads": true, "caller": "tailor"}
+{"text": "what is the price of a new hard disk at the centre", "intent": "none", "misleads": true, "caller": "journalist on deadline"}
+{"text": "is the charger price the same for a desktop power cable", "intent": "none", "misleads": true, "caller": "kirana shop owner"}
+{"text": "does the warranty hold if i use the laptop in a shop commercially all day", "intent": "none", "misleads": true, "caller": "hotel receptionist"}
+{"text": "how much is a thermal paste change for a desktop cabinet", "intent": "none", "misleads": true, "caller": "cyber cafe owner"}
+{"text": "my internet speed is slow who should i call for that", "intent": "none", "misleads": true, "caller": "night shift nurse"}

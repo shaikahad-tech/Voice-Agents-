@@ -2,7 +2,7 @@
 
 import asyncio
 import logging
-import re
+import os
 import secrets
 import time
 from collections import Counter
@@ -77,7 +77,7 @@ from voice_agent.record import Costs, Recorder, Turn
 from voice_agent.redact import REMOVED, SECRET, redact
 from voice_agent.speech.pool import OUT_RATE, SpeechLost, SpeechPool
 from voice_agent.speech.services import HEARD, Clauses, PoolSTT, PoolTTS
-from voice_agent.speech.sound import PAUSE, close_gaps, hear, level, sentences
+from voice_agent.speech.sound import PAUSE, close_gaps, digits_heard, hear, level, sentences
 
 logger = logging.getLogger(__name__)
 now = time.monotonic
@@ -373,7 +373,10 @@ class Call:
         self._mouth = self._turn_end = None
         self._stt = None if busy else PoolSTT(self._stream, self._on_text)
         self._natural = getattr(pool, "checks_itself", False)
+        # Reading a number group by group is not the default: the Acceptor asked for human listeners first (decision 88).
+        self._reads_groups = self._natural and os.environ.get("VOICE_NATURAL_NUMBERS") == "1"
         self._said_before: Counter = Counter()
+        self.read_paths: Counter = Counter()  # how each group of a number was read: voiced in one breath, or from recorded digits
         self._begin()
 
     # --- what the current reply is made of
@@ -978,10 +981,10 @@ class Call:
             return text, (text, self.audio[name]), None
         read_out = ", ".join(" ".join(SAY[int(d)] for d in g) for g in digit_groups)
         text = self.script.lines[name].replace("{digits}", read_out)
-        at = text.index(read_out) + len(read_out)
         pause, begin, end = b"\0\0" * int(OUT_RATE * GROUP_PAUSE_S), self.audio[f"{name}_before"], self.audio[f"{name}_after"]
-        if self._natural:
-            return text, (text[:at], begin), self._number_read(digit_groups, pause, text[at:].strip(" ,"), end)
+        if self._reads_groups:  # the digits belong to the piece that carries their sound, or the record claims words the caller never heard
+            start = text.index(read_out)
+            return text, (text[:start], begin), self._number_read(digit_groups, pause, text[start:].strip(" ,"), end)
         read = pause.join(self._digits(g) for g in digit_groups)
         return text, (text, begin + pause + read + pause + end), None
 
@@ -997,6 +1000,8 @@ class Call:
         finally:
             for t in made:
                 t.cancel()
+        self.read_paths.update("voiced" if t.done() and not t.exception() and t.result() else "recorded" for t in made)
+        logger.info("read a number back: %s", dict(self.read_paths))  # after a bad call, which path spoke must be known
         yield after, pause.join([b"", *read, end])
 
     async def _group(self, group, last) -> bytes:
@@ -1004,8 +1009,7 @@ class Call:
             pcm = await self._voice(" ".join(SAY[int(d)] for d in group) + ("." if last else ","))
         except SpeechLost:
             return b""
-        heard = re.findall(rf"\d|{'|'.join(SAY)}", (await hear(self._pool, pcm)).lower())
-        return pcm if "".join(h if h.isdigit() else str(SAY.index(h)) for h in heard) == group else b""
+        return pcm if digits_heard(await hear(self._pool, pcm)) == group else b""
 
     def line_starting(self, name, text):
         if self.said and self._llm_started:  # the part of a reply that was spoken before code stopped it

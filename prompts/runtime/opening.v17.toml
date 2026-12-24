@@ -193,7 +193,7 @@ ticket_about__2 = "Okay. What should our team look into?"
 ticket_phone = "What's the best phone number for our team to reach you on?"
 # Only for a business that visits homes.
 ticket_area = "Which city and area is your home in?"
-ticket_done = "Okay, that's saved for our team. Your ticket number is {digits}. They can call you on the number you gave."
+ticket_done = "Okay, that's saved for our team, and the ticket number is {digits}. They can call you on the number you gave."
 ticket_done_no_phone = "Your ticket is saved, and its number is {digits}. We have no number to call you on, so please call again and quote it."
 # The caller asks when someone will come or call.
 ticket_next = "Sorry, I can't promise a day or time. It's saved for our team, and they decide the next step."

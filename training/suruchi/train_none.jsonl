@@ -1,0 +1,620 @@
+{"text": "what is the price of a plate of idli", "intent": "none"}
+{"text": "how much is one vada", "intent": "none"}
+{"text": "rate of pongal please", "intent": "none"}
+{"text": "how much does a rava dosa cost", "intent": "none"}
+{"text": "what is the price of the chole bhature", "intent": "none"}
+{"text": "how much for a plate of poori", "intent": "none"}
+{"text": "upma kitne ka hai", "intent": "none"}
+{"text": "what does your lemon rice cost", "intent": "none"}
+{"text": "price of curd rice please", "intent": "none"}
+{"text": "how much is a butter naan", "intent": "none"}
+{"text": "roti kitne ki hai ek", "intent": "none"}
+{"text": "what is the rate of dal makhani", "intent": "none"}
+{"text": "how much is the mushroom curry", "intent": "none"}
+{"text": "price of the veg pulao", "intent": "none"}
+{"text": "how much for a plate of noodles", "intent": "none"}
+{"text": "rate of your tomato soup", "intent": "none"}
+{"text": "how much is a lassi", "intent": "none"}
+{"text": "buttermilk rate enna", "intent": "none"}
+{"text": "what is the price of fresh lime soda", "intent": "none"}
+{"text": "how much for a bottle of water at your place", "intent": "none"}
+{"text": "price of tea please", "intent": "none"}
+{"text": "how much is a badam milk", "intent": "none"}
+{"text": "what does rasmalai cost there", "intent": "none"}
+{"text": "price of mysore pak", "intent": "none"}
+{"text": "how much is a kesari bath", "intent": "none"}
+{"text": "ice cream kitne ka hai", "intent": "none"}
+{"text": "what is the cost of a kids meal", "intent": "none"}
+{"text": "do you have a combo and how much is it", "intent": "none"}
+{"text": "what is your buffet price", "intent": "none"}
+{"text": "is there an unlimited thali and what does it cost", "intent": "none"}
+{"text": "how much is the sunday special lunch", "intent": "none"}
+{"text": "do you give student discount", "intent": "none"}
+{"text": "is there any offer going on today", "intent": "none"}
+{"text": "do you have happy hour prices", "intent": "none"}
+{"text": "any discount coupon for first order", "intent": "none"}
+{"text": "do you have a loyalty card scheme", "intent": "none"}
+{"text": "can I get a membership for discounts", "intent": "none"}
+{"text": "is there a senior citizen concession", "intent": "none"}
+{"text": "do you give free food on birthdays", "intent": "none"}
+{"text": "what is the service charge percentage", "intent": "none"}
+{"text": "should I tip the waiter at your restaurant", "intent": "none"}
+{"text": "how much tip do your delivery boys expect", "intent": "none"}
+{"text": "do you accept bitcoin", "intent": "none"}
+{"text": "can I pay in dollars", "intent": "none"}
+{"text": "do you give credit for regular customers", "intent": "none"}
+{"text": "can I open a monthly account with you", "intent": "none"}
+{"text": "do you have a tiffin subscription", "intent": "none"}
+{"text": "is there a monthly meal plan", "intent": "none"}
+{"text": "do you supply lunch boxes daily to homes", "intent": "none"}
+{"text": "can you cook at my house for a small family dinner", "intent": "none"}
+{"text": "will your chef give me the dosa batter recipe", "intent": "none"}
+{"text": "how do you make your sambar so tasty", "intent": "none"}
+{"text": "what masala do you use in the biryani", "intent": "none"}
+{"text": "can you tell me the recipe of paneer butter masala", "intent": "none"}
+{"text": "where do you buy your vegetables from", "intent": "none"}
+{"text": "which brand of oil does your kitchen use", "intent": "none"}
+{"text": "do you use filtered water for cooking", "intent": "none"}
+{"text": "how many cooks work in your kitchen", "intent": "none"}
+{"text": "what is the name of your head chef", "intent": "none"}
+{"text": "who is the owner of this restaurant", "intent": "none"}
+{"text": "since how many years is your restaurant running", "intent": "none"}
+{"text": "which year did you open the hyderabad branch", "intent": "none"}
+{"text": "are you planning a new branch in mysore", "intent": "none"}
+{"text": "will you open in chennai soon", "intent": "none"}
+{"text": "do you have a franchise option", "intent": "none"}
+{"text": "can I invest in your restaurant", "intent": "none"}
+{"text": "are you listed on the stock market", "intent": "none"}
+{"text": "what is your annual turnover", "intent": "none"}
+{"text": "how many customers come daily to your place", "intent": "none"}
+{"text": "what is your fssai licence number", "intent": "none"}
+{"text": "can I see your kitchen hygiene rating", "intent": "none"}
+{"text": "who inspects your kitchen for cleanliness", "intent": "none"}
+{"text": "do you compost your food waste", "intent": "none"}
+{"text": "is your packaging plastic free", "intent": "none"}
+{"text": "do you donate leftover food to anyone", "intent": "none"}
+{"text": "can I collect leftover food for the street dogs", "intent": "none"}
+{"text": "do you allow pets inside the restaurant", "intent": "none"}
+{"text": "can I bring my dog to your place", "intent": "none"}
+{"text": "is there wifi in the restaurant", "intent": "none"}
+{"text": "what is your wifi password", "intent": "none"}
+{"text": "is there a charging point at the tables", "intent": "none"}
+{"text": "do you have air conditioning", "intent": "none"}
+{"text": "is there rooftop seating", "intent": "none"}
+{"text": "do you have outdoor tables", "intent": "none"}
+{"text": "is smoking allowed anywhere in your restaurant", "intent": "none"}
+{"text": "do you have a smoking zone", "intent": "none"}
+{"text": "is there a play area for children", "intent": "none"}
+{"text": "do you keep crayons for kids", "intent": "none"}
+{"text": "is there a prayer room at your branch", "intent": "none"}
+{"text": "do you have a cloak room for luggage", "intent": "none"}
+{"text": "can I keep my suitcase while I eat", "intent": "none"}
+{"text": "is there a lift to the first floor", "intent": "none"}
+{"text": "how many floors does your restaurant have", "intent": "none"}
+{"text": "how many tables are there in total", "intent": "none"}
+{"text": "what music do you play in the restaurant", "intent": "none"}
+{"text": "can we play our own music in the party room", "intent": "none"}
+{"text": "do you allow a dj for a function", "intent": "none"}
+{"text": "can we bring a cake and cut it there", "intent": "none"}
+{"text": "do you provide decoration for birthdays", "intent": "none"}
+{"text": "can we put up balloons in your hall", "intent": "none"}
+{"text": "do you sing happy birthday for guests", "intent": "none"}
+{"text": "can I propose to my girlfriend at your restaurant", "intent": "none"}
+{"text": "do you take photos for customers", "intent": "none"}
+{"text": "can a youtuber shoot a video inside", "intent": "none"}
+{"text": "do you allow filming in the restaurant", "intent": "none"}
+{"text": "can I write a review for you somewhere", "intent": "none"}
+{"text": "what is your rating on the food apps", "intent": "none"}
+{"text": "are you on swiggy and zomato", "intent": "none"}
+{"text": "why is your price higher on the app", "intent": "none"}
+{"text": "can you cancel my swiggy order", "intent": "none"}
+{"text": "I ordered from another app can you check it", "intent": "none"}
+{"text": "what is the customer care number of zomato", "intent": "none"}
+{"text": "is the restaurant next to you also veg", "intent": "none"}
+{"text": "what time does the darshini opposite your shop open", "intent": "none"}
+{"text": "do you know the number of the sweet shop near you", "intent": "none"}
+{"text": "which is the best biryani place in kondapur", "intent": "none"}
+{"text": "can you recommend a non veg restaurant nearby", "intent": "none"}
+{"text": "is there a bakery close to your branch", "intent": "none"}
+{"text": "which hotel near you serves chinese", "intent": "none"}
+{"text": "do you know if the mall near you is open", "intent": "none"}
+{"text": "what is the bus number to jayanagar from majestic", "intent": "none"}
+{"text": "which metro station should I get down at", "intent": "none"}
+{"text": "how much will an auto cost from the station to your place", "intent": "none"}
+{"text": "is there heavy traffic on that road now", "intent": "none"}
+{"text": "can you book a cab for me", "intent": "none"}
+{"text": "is it raining in jayanagar right now", "intent": "none"}
+{"text": "what is the weather like there today", "intent": "none"}
+{"text": "sorry wrong number", "intent": "none"}
+{"text": "is this the gas agency", "intent": "none"}
+{"text": "am I speaking to the hospital reception", "intent": "none"}
+{"text": "is this dr rao clinic", "intent": "none"}
+{"text": "I wanted the electricity board office", "intent": "none"}
+{"text": "is this the courier company", "intent": "none"}
+{"text": "I think I dialled the wrong number sorry", "intent": "none"}
+{"text": "is this number for the travel agency", "intent": "none"}
+{"text": "hello is this ramesh", "intent": "none"}
+{"text": "can I speak to sunita please", "intent": "none"}
+{"text": "is this the school office", "intent": "none"}
+{"text": "who is this calling", "intent": "none"}
+{"text": "whose number is this", "intent": "none"}
+{"text": "I got a missed call from this number", "intent": "none"}
+{"text": "did someone from here call me", "intent": "none"}
+{"text": "hello hello can you hear me", "intent": "none"}
+{"text": "hello hello line is not clear", "intent": "none"}
+{"text": "good morning", "intent": "none"}
+{"text": "good evening how are you", "intent": "none"}
+{"text": "namaste", "intent": "none"}
+{"text": "vanakkam sir", "intent": "none"}
+{"text": "thank you so much", "intent": "none"}
+{"text": "thanks a lot bye", "intent": "none"}
+{"text": "ok thank you", "intent": "none"}
+{"text": "bye bye", "intent": "none"}
+{"text": "nothing else", "intent": "none"}
+{"text": "one minute please", "intent": "none"}
+{"text": "hold on", "intent": "none"}
+{"text": "wait wait", "intent": "none"}
+{"text": "haan ji", "intent": "none"}
+{"text": "ok ok", "intent": "none"}
+{"text": "achha", "intent": "none"}
+{"text": "sorry what", "intent": "none"}
+{"text": "say that again", "intent": "none"}
+{"text": "I cannot hear you properly", "intent": "none"}
+{"text": "are you a robot or a real person", "intent": "none"}
+{"text": "is this a recording", "intent": "none"}
+{"text": "what is your name", "intent": "none"}
+{"text": "how are you today", "intent": "none"}
+{"text": "where are you sitting right now", "intent": "none"}
+{"text": "did you have your lunch", "intent": "none"}
+{"text": "how is your day going", "intent": "none"}
+{"text": "tell me a joke", "intent": "none"}
+{"text": "can you sing a song", "intent": "none"}
+{"text": "what is the capital of karnataka", "intent": "none"}
+{"text": "who won the match yesterday", "intent": "none"}
+{"text": "what is the gold rate today", "intent": "none"}
+{"text": "what is the petrol price now", "intent": "none"}
+{"text": "tell me tomorrows weather forecast", "intent": "none"}
+{"text": "what time is it now", "intent": "none"}
+{"text": "what is todays date", "intent": "none"}
+{"text": "when is ugadi this year", "intent": "none"}
+{"text": "how many calories are in your masala dosa", "intent": "none"}
+{"text": "is your food good for diabetics", "intent": "none"}
+{"text": "how much protein is in the thali", "intent": "none"}
+{"text": "is your food low in oil for heart patients", "intent": "none"}
+{"text": "can I eat your food on a keto diet", "intent": "none"}
+{"text": "how many calories should I eat in a day", "intent": "none"}
+{"text": "what medicine should I take for acidity", "intent": "none"}
+{"text": "which doctor should I see for stomach pain", "intent": "none"}
+{"text": "is paneer good for weight loss", "intent": "none"}
+{"text": "is rice bad for sugar patients", "intent": "none"}
+{"text": "can you give me a diet plan", "intent": "none"}
+{"text": "do you have a dietician on staff", "intent": "none"}
+{"text": "is your food organic", "intent": "none"}
+{"text": "do you use msg in the cooking", "intent": "none"}
+{"text": "is there any preservative in your sweets", "intent": "none"}
+{"text": "are your vegetables pesticide free", "intent": "none"}
+{"text": "how old is the oil you fry in", "intent": "none"}
+{"text": "do you reuse the frying oil", "intent": "none"}
+{"text": "what is the shelf life of your sweets", "intent": "none"}
+{"text": "can your sweets be carried abroad", "intent": "none"}
+{"text": "will the food stay good for six hours in a train", "intent": "none"}
+{"text": "can you courier food to delhi", "intent": "none"}
+{"text": "do you ship sweets by post", "intent": "none"}
+{"text": "can I order from mumbai for my parents in bangalore", "intent": "none"}
+{"text": "do you deliver to another state", "intent": "none"}
+{"text": "my friend is in dubai can you send food there", "intent": "none"}
+{"text": "can you deliver to the airport lounge", "intent": "none"}
+{"text": "do you deliver to trains at the station", "intent": "none"}
+{"text": "can you give me a lift home after dinner", "intent": "none"}
+{"text": "can your delivery boy buy medicine for me on the way", "intent": "none"}
+{"text": "can you send someone to pick up my parcel from a shop", "intent": "none"}
+{"text": "can I leave my car keys with your staff", "intent": "none"}
+{"text": "can you keep my parcel till tomorrow at the counter", "intent": "none"}
+{"text": "can your waiter help me carry my bags to the car", "intent": "none"}
+{"text": "can you lend me two hundred rupees I forgot my wallet", "intent": "none"}
+{"text": "can I pay you next week for todays meal", "intent": "none"}
+{"text": "can you give food free today I have no money", "intent": "none"}
+{"text": "my son needs a certificate can your manager sign it", "intent": "none"}
+{"text": "can you give me a letter for my college project", "intent": "none"}
+{"text": "I am doing a survey can you answer ten questions", "intent": "none"}
+{"text": "I am a student can I interview your chef for a project", "intent": "none"}
+{"text": "can I do an internship in your kitchen for a week", "intent": "none"}
+{"text": "I want to sell you vegetables who do I speak to", "intent": "none"}
+{"text": "I am a supplier of rice can I give a quote", "intent": "none"}
+{"text": "do you need a new pest control vendor", "intent": "none"}
+{"text": "I want to advertise my shop in your restaurant", "intent": "none"}
+{"text": "can I put my pamphlets at your counter", "intent": "none"}
+{"text": "do you sponsor local cricket teams", "intent": "none"}
+{"text": "will you donate food for a charity event", "intent": "none"}
+{"text": "can we hold a free meal drive at your branch", "intent": "none"}
+{"text": "do you have a complaint number for the head office", "intent": "none"}
+{"text": "what is the email id of your owner", "intent": "none"}
+{"text": "give me the personal number of your manager", "intent": "none"}
+{"text": "what is the home address of your branch manager", "intent": "none"}
+{"text": "how much salary do your waiters get", "intent": "none"}
+{"text": "do your staff get a day off every week", "intent": "none"}
+{"text": "do you give uniforms to your employees", "intent": "none"}
+{"text": "how many hours do your cooks work", "intent": "none"}
+{"text": "does your delivery boy get petrol allowance", "intent": "none"}
+{"text": "do you provide food to your own staff", "intent": "none"}
+{"text": "what is the notice period for a job at your place", "intent": "none"}
+{"text": "will you sponsor a work visa", "intent": "none"}
+{"text": "do you give training to new cooks", "intent": "none"}
+{"text": "is there an online application form for jobs", "intent": "none"}
+{"text": "can I email my resume instead of coming", "intent": "none"}
+{"text": "what qualification is needed to be your manager", "intent": "none"}
+{"text": "do you hire people above fifty years", "intent": "none"}
+{"text": "my uncle wants a security guard job do you have", "intent": "none"}
+{"text": "which caterer do you use for your own staff parties", "intent": "none"}
+{"text": "who built your restaurant interior", "intent": "none"}
+{"text": "which company supplies your plates", "intent": "none"}
+{"text": "what brand of coffee powder do you use", "intent": "none"}
+{"text": "where did you buy your dosa griddle from", "intent": "none"}
+{"text": "how big is your kitchen", "intent": "none"}
+{"text": "is your gas connection commercial", "intent": "none"}
+{"text": "how much rent do you pay for the shop", "intent": "none"}
+{"text": "is the building owned by you", "intent": "none"}
+{"text": "do you have cctv in the dining area", "intent": "none"}
+{"text": "can I get the cctv footage of yesterday", "intent": "none"}
+{"text": "can you check your camera and tell me who took my seat", "intent": "none"}
+{"text": "do you keep a register of customers", "intent": "none"}
+{"text": "can you tell me who came with me last week", "intent": "none"}
+{"text": "give me the phone number of the customer who sat near me", "intent": "none"}
+{"text": "do you store customer phone numbers", "intent": "none"}
+{"text": "will you send me offers on whatsapp", "intent": "none"}
+{"text": "please remove my number from your messages", "intent": "none"}
+{"text": "stop sending me promotional sms", "intent": "none"}
+{"text": "how did you get my number", "intent": "none"}
+{"text": "I want to complain about your advertisement", "intent": "none"}
+{"text": "your hoarding near the signal is blocking the road", "intent": "none"}
+{"text": "the music in your restaurant is too loud at night", "intent": "none"}
+{"text": "your exhaust fan smoke is coming into my house", "intent": "none"}
+{"text": "your delivery bikes park in front of my gate", "intent": "none"}
+{"text": "there is garbage outside your restaurant", "intent": "none"}
+{"text": "a stray dog sits at your entrance can you remove it", "intent": "none"}
+{"text": "your signboard light stays on all night", "intent": "none"}
+{"text": "I am from the municipality is your trade licence renewed", "intent": "none"}
+{"text": "this is a call from the bank about your loan", "intent": "none"}
+{"text": "I am calling about your internet connection renewal", "intent": "none"}
+{"text": "do you want to buy a new billing software", "intent": "none"}
+{"text": "we offer cheap packing material are you interested", "intent": "none"}
+{"text": "sir aapka hotel kis saal shuru hua tha", "intent": "none"}
+{"text": "aapke yahan kitne log kaam karte hain", "intent": "none"}
+{"text": "khana banane ka recipe bata do", "intent": "none"}
+{"text": "aapke paas wifi hai kya", "intent": "none"}
+{"text": "pet ko andar la sakte hain kya", "intent": "none"}
+{"text": "idli kitne ki hai", "intent": "none"}
+{"text": "chai ka rate kya hai", "intent": "none"}
+{"text": "lassi milti hai kya aur kitne ki", "intent": "none"}
+{"text": "buffet ka price batao", "intent": "none"}
+{"text": "koi offer chal raha hai kya aaj", "intent": "none"}
+{"text": "manager ka personal number do", "intent": "none"}
+{"text": "aapke waiter ki salary kitni hai", "intent": "none"}
+{"text": "mujhe udhaar chahiye kal de dunga", "intent": "none"}
+{"text": "cctv footage mil sakta hai kya", "intent": "none"}
+{"text": "mere number pe message mat bhejo", "intent": "none"}
+{"text": "pass wale hotel ka number hai kya aapke paas", "intent": "none"}
+{"text": "metro station se kitni door hai aapki dukan", "intent": "none"}
+{"text": "auto ka kiraya kitna lagega", "intent": "none"}
+{"text": "aaj barish ho rahi hai kya wahan", "intent": "none"}
+{"text": "galat number lag gaya maaf kijiye", "intent": "none"}
+{"text": "ye number kiska hai", "intent": "none"}
+{"text": "aap robot ho ya insaan", "intent": "none"}
+{"text": "ek joke sunao", "intent": "none"}
+{"text": "sona ka bhav kya hai aaj", "intent": "none"}
+{"text": "sugar wale aapka khana kha sakte hain kya", "intent": "none"}
+{"text": "idli la evvalavu calories", "intent": "none"}
+{"text": "idli rate enna sollunga", "intent": "none"}
+{"text": "vada evvalavu", "intent": "none"}
+{"text": "pongal rate enna", "intent": "none"}
+{"text": "buffet irukka evvalavu", "intent": "none"}
+{"text": "unga chef peru enna", "intent": "none"}
+{"text": "unga kadai ethana varushama irukku", "intent": "none"}
+{"text": "wifi password kudunga", "intent": "none"}
+{"text": "naai ya ulla kondu varalama", "intent": "none"}
+{"text": "pakkathu kadai enna hotel", "intent": "none"}
+{"text": "auto charge evvalavu aagum station la irunthu", "intent": "none"}
+{"text": "thappana number ku call pannitten sorry", "intent": "none"}
+{"text": "neenga robot ah manushana", "intent": "none"}
+{"text": "manager oda number kudunga", "intent": "none"}
+{"text": "idli enta", "intent": "none"}
+{"text": "vada price cheppandi", "intent": "none"}
+{"text": "buffet undha mee restaurant lo", "intent": "none"}
+{"text": "mee chef peru enti", "intent": "none"}
+{"text": "wifi password cheppandi", "intent": "none"}
+{"text": "kukka ni lopaliki teesukuni raavacha", "intent": "none"}
+{"text": "pakkana unna hotel number undha", "intent": "none"}
+{"text": "auto ki enta avutundi station nunchi", "intent": "none"}
+{"text": "tappu number ki call chesanu sorry", "intent": "none"}
+{"text": "meeru robot aa manishi aa", "intent": "none"}
+{"text": "manager personal number ivvandi", "intent": "none"}
+{"text": "can you tell me the full menu one by one", "intent": "none"}
+{"text": "read out all your dishes to me", "intent": "none"}
+{"text": "how many items are there on your menu in total", "intent": "none"}
+{"text": "do you have a pdf menu you can send", "intent": "none"}
+{"text": "whatsapp me the menu card", "intent": "none"}
+{"text": "email me your price list", "intent": "none"}
+{"text": "what is todays special dish", "intent": "none"}
+{"text": "what is the chefs recommendation", "intent": "none"}
+{"text": "which dish is most ordered at your place", "intent": "none"}
+{"text": "what should I order I cannot decide", "intent": "none"}
+{"text": "is your dosa better than the other shop", "intent": "none"}
+{"text": "why is your food costlier than the darshini", "intent": "none"}
+{"text": "can you reduce the price for me", "intent": "none"}
+{"text": "will you give one dish free if I order a lot", "intent": "none"}
+{"text": "can you match the price of the app", "intent": "none"}
+{"text": "I am a regular can I get a discount", "intent": "none"}
+{"text": "do you accept old coins", "intent": "none"}
+{"text": "can you break a two thousand rupee note", "intent": "none"}
+{"text": "do you have change for five hundred", "intent": "none"}
+{"text": "can I pay partly with a gift card and partly with cash and get change", "intent": "none"}
+{"text": "my gift card is expired can you extend it", "intent": "none"}
+{"text": "I lost my gift card can you give a new one", "intent": "none"}
+{"text": "can I sell my gift card back for cash", "intent": "none"}
+{"text": "can a gift card be transferred to another person", "intent": "none"}
+{"text": "my friend wants to use my gift card is that ok", "intent": "none"}
+{"text": "how many gift cards have I bought from you", "intent": "none"}
+{"text": "what is the gst rate on restaurant food in india", "intent": "none"}
+{"text": "why is gst charged on food at all", "intent": "none"}
+{"text": "can you give the bill without gst", "intent": "none"}
+{"text": "can you make the bill in my company name without gst number", "intent": "none"}
+{"text": "can you put a higher amount on my bill", "intent": "none"}
+{"text": "can you split my bill into three separate bills", "intent": "none"}
+{"text": "do you accept sodexo coupons", "intent": "none"}
+{"text": "can I use a meal card from my company", "intent": "none"}
+{"text": "is there a corporate tie up for my office", "intent": "none"}
+{"text": "can my company get a monthly invoice from you", "intent": "none"}
+{"text": "we are a travel agency can we bring tourist groups", "intent": "none"}
+{"text": "do you give commission to tour guides", "intent": "none"}
+{"text": "can a bus of forty tourists stop at your place", "intent": "none"}
+{"text": "where can my tour bus park nearby", "intent": "none"}
+{"text": "what is your fire safety arrangement", "intent": "none"}
+{"text": "do you have a first aid box at the branch", "intent": "none"}
+{"text": "is there a doctor near your restaurant", "intent": "none"}
+{"text": "what is the nearest hospital to your branch", "intent": "none"}
+{"text": "can you call an ambulance for someone in my street", "intent": "none"}
+{"text": "what is the police station number in jayanagar", "intent": "none"}
+{"text": "can you file a complaint for me at the police station", "intent": "none"}
+{"text": "my neighbour is troubling me what should I do", "intent": "none"}
+{"text": "do you know a good lawyer", "intent": "none"}
+{"text": "my phone is not working properly can you help", "intent": "none"}
+{"text": "how do I reset my phone", "intent": "none"}
+{"text": "my internet is slow what should I do", "intent": "none"}
+{"text": "can you help me recharge my phone", "intent": "none"}
+{"text": "I want to book a train ticket can you do it", "intent": "none"}
+{"text": "do you know when the next flight to delhi is", "intent": "none"}
+{"text": "can you tell me a good hotel to stay near your branch", "intent": "none"}
+{"text": "is there a lodge close to your restaurant", "intent": "none"}
+{"text": "where can I find a good tailor in jayanagar", "intent": "none"}
+{"text": "which is the nearest atm to your shop", "intent": "none"}
+{"text": "is there a pharmacy next to your branch", "intent": "none"}
+{"text": "what temple is near your restaurant", "intent": "none"}
+{"text": "how far is the lake from your place", "intent": "none"}
+{"text": "what else is there to see around your restaurant", "intent": "none"}
+{"text": "my grandson wants to know if you have burgers and pizza", "intent": "none"}
+{"text": "do you make chinese food like gobi manchurian", "intent": "none"}
+{"text": "is continental food available there", "intent": "none"}
+{"text": "do you have italian pasta", "intent": "none"}
+{"text": "can I get a sandwich at your place", "intent": "none"}
+{"text": "do you serve kerala style food", "intent": "none"}
+{"text": "is bengali sweet available", "intent": "none"}
+{"text": "do you make andhra style spicy meals", "intent": "none"}
+{"text": "is there a gujarati thali", "intent": "none"}
+{"text": "do you serve rajasthani dishes", "intent": "none"}
+{"text": "can I get millet dishes there", "intent": "none"}
+{"text": "do you have sugar free sweets", "intent": "none"}
+{"text": "is there a vegan menu without any dairy", "intent": "none"}
+{"text": "do you make food without salt for patients", "intent": "none"}
+{"text": "can you cook with olive oil for me", "intent": "none"}
+{"text": "do you have brown rice instead of white", "intent": "none"}
+{"text": "is there a diabetic friendly thali", "intent": "none"}
+{"text": "do you make baby food", "intent": "none"}
+{"text": "can you warm milk for my baby if I come", "intent": "none"}
+{"text": "is there a feeding room for mothers", "intent": "none"}
+{"text": "do you have a changing table in the toilet", "intent": "none"}
+{"text": "how clean are your washrooms", "intent": "none"}
+{"text": "is there a western toilet at the branch", "intent": "none"}
+{"text": "do you have separate toilets for men and women", "intent": "none"}
+{"text": "can I use your toilet without eating", "intent": "none"}
+{"text": "can I sit in your restaurant and work on my laptop for three hours", "intent": "none"}
+{"text": "can we have a meeting in your restaurant without ordering", "intent": "none"}
+{"text": "can I wait inside till my friend comes", "intent": "none"}
+{"text": "can I charge my phone at your counter", "intent": "none"}
+{"text": "can I fill my water bottle there", "intent": "none"}
+{"text": "will you give hot water for my medicine", "intent": "none"}
+{"text": "can I get a glass of water without buying anything", "intent": "none"}
+{"text": "do you give free sambar refill", "intent": "none"}
+{"text": "how many times can I ask for more rice in the thali", "intent": "none"}
+{"text": "is the thali unlimited or limited", "intent": "none"}
+{"text": "does the thali price include sweet", "intent": "none"}
+{"text": "what all comes in the north indian thali", "intent": "none"}
+{"text": "how many rotis come in the thali", "intent": "none"}
+{"text": "which sweet is given in the thali today", "intent": "none"}
+{"text": "are papad and pickle included", "intent": "none"}
+{"text": "is curd part of the thali", "intent": "none"}
+{"text": "does the biryani come with raita", "intent": "none"}
+{"text": "what is served along with the masala dosa", "intent": "none"}
+{"text": "how many chutneys do you give with a dosa", "intent": "none"}
+{"text": "is the sambar sweet or spicy in your place", "intent": "none"}
+{"text": "do you use coconut oil in the chutney", "intent": "none"}
+{"text": "which rice do you use for the biryani", "intent": "none"}
+{"text": "is your paneer homemade or bought", "intent": "none"}
+{"text": "where does your milk come from", "intent": "none"}
+{"text": "is your curd set in the restaurant", "intent": "none"}
+{"text": "do you make the sweets in house", "intent": "none"}
+{"text": "how early in the morning do your cooks start", "intent": "none"}
+{"text": "what time does the kitchen begin preparing breakfast", "intent": "none"}
+{"text": "at what time does the delivery team start work", "intent": "none"}
+{"text": "how many delivery boys do you have", "intent": "none"}
+{"text": "do your delivery boys use bikes or cycles", "intent": "none"}
+{"text": "which app do your delivery boys use for navigation", "intent": "none"}
+{"text": "can I track my delivery boy on a map", "intent": "none"}
+{"text": "what is the name of the boy who delivered my food", "intent": "none"}
+{"text": "can you give me the delivery boys number", "intent": "none"}
+{"text": "the delivery boy was rude to me what is his name", "intent": "none"}
+{"text": "will you fire the delivery boy for being late", "intent": "none"}
+{"text": "can you suspend the waiter who served us", "intent": "none"}
+{"text": "I want the staff member punished", "intent": "none"}
+{"text": "can I speak to the cook who made my food", "intent": "none"}
+{"text": "put the chef on the line", "intent": "none"}
+{"text": "is your boss there I want to speak to him personally", "intent": "none"}
+{"text": "what is the owner of your restaurant called", "intent": "none"}
+{"text": "I know your owner personally tell him I called", "intent": "none"}
+{"text": "can you pass a message to one of your customers", "intent": "none"}
+{"text": "my friend is eating in your restaurant can you call him", "intent": "none"}
+{"text": "can you check if a man in a blue shirt is sitting there", "intent": "none"}
+{"text": "can you tell my wife at table four that I am coming", "intent": "none"}
+{"text": "how crowded is your place right now exactly how many people", "intent": "none"}
+{"text": "how many tables are free at this moment", "intent": "none"}
+{"text": "can you count the people waiting outside and tell me", "intent": "none"}
+{"text": "ippo entha mandi unnaru mee hotel lo", "intent": "none"}
+{"text": "ippothu kadaila koottam irukka", "intent": "none"}
+{"text": "abhi kitne log baithe hain restaurant mein", "intent": "none"}
+{"text": "do you do home catering for just ten people", "intent": "none"}
+{"text": "can you give me a cook for my house for one day", "intent": "none"}
+{"text": "I want to hire your kitchen for my own cooking", "intent": "none"}
+{"text": "can I rent your party hall without ordering food", "intent": "none"}
+{"text": "can we use your hall for a meeting only", "intent": "none"}
+{"text": "do you rent out tables and chairs", "intent": "none"}
+{"text": "can I borrow your vessels for a function", "intent": "none"}
+{"text": "do you sell your sambar powder separately", "intent": "none"}
+{"text": "can I buy a packet of your masala", "intent": "none"}
+{"text": "do you sell dosa batter by the kilo", "intent": "none"}
+{"text": "can I buy sweets by weight to take home", "intent": "none"}
+{"text": "do you have gift boxes of sweets for diwali", "intent": "none"}
+{"text": "can you make a cake for my sons birthday", "intent": "none"}
+{"text": "do you take cake orders", "intent": "none"}
+{"text": "can you write happy birthday on a sweet", "intent": "none"}
+{"text": "do you arrange flowers on the table for an anniversary", "intent": "none"}
+{"text": "can you keep a ring hidden in the dessert", "intent": "none"}
+{"text": "is live music there in the evening", "intent": "none"}
+{"text": "do you have any cultural programme on festivals", "intent": "none"}
+{"text": "is there a tv in your restaurant to watch the match", "intent": "none"}
+{"text": "will you show the cricket match tonight", "intent": "none"}
+{"text": "can we come in a group and watch the game there", "intent": "none"}
+{"text": "is your restaurant a good place for a first date", "intent": "none"}
+{"text": "how romantic is the ambience", "intent": "none"}
+{"text": "what colour are the walls in your restaurant", "intent": "none"}
+{"text": "how does your restaurant look inside", "intent": "none"}
+{"text": "send me some photos of the dining area", "intent": "none"}
+{"text": "do you have an instagram page", "intent": "none"}
+{"text": "what is your website address", "intent": "none"}
+{"text": "is your website down right now", "intent": "none"}
+{"text": "your website is not loading on my phone whose problem is it", "intent": "none"}
+{"text": "can you fix my phone browser", "intent": "none"}
+{"text": "do you have an app of your own", "intent": "none"}
+{"text": "why is your app not on the play store", "intent": "none"}
+{"text": "can I order through facebook message", "intent": "none"}
+{"text": "do you take orders on whatsapp", "intent": "none"}
+{"text": "my whatsapp message to you was not answered", "intent": "none"}
+{"text": "I emailed you last week and nobody replied", "intent": "none"}
+{"text": "why does nobody pick up your branch phone", "intent": "none"}
+{"text": "what is the landline number of the kondapur branch", "intent": "none"}
+{"text": "give me the direct number of the jayanagar kitchen", "intent": "none"}
+{"text": "is there a toll free number for your restaurant", "intent": "none"}
+{"text": "I called yesterday and the line was busy all day", "intent": "none"}
+{"text": "do you have a customer care in hindi", "intent": "none"}
+{"text": "can somebody who speaks marathi talk to me", "intent": "none"}
+{"text": "is there anyone there who knows bengali", "intent": "none"}
+{"text": "do you have staff who speak kannada only", "intent": "none"}
+{"text": "my mother speaks only telugu can she order on the phone", "intent": "none"}
+{"text": "can you teach me how to say dosa in tamil", "intent": "none"}
+{"text": "what does suruchi mean", "intent": "none"}
+{"text": "why did you name the restaurant like this", "intent": "none"}
+{"text": "who designed your logo", "intent": "none"}
+{"text": "is your board green or blue in colour", "intent": "none"}
+{"text": "how big is your signboard", "intent": "none"}
+{"text": "did your restaurant win any award", "intent": "none"}
+{"text": "were you on a tv food show", "intent": "none"}
+{"text": "which newspaper wrote about your restaurant", "intent": "none"}
+{"text": "are you related to the suruchi hotel in pune", "intent": "none"}
+{"text": "is your restaurant the same as the one in delhi with this name", "intent": "none"}
+{"text": "there is another suruchi near my house is it yours", "intent": "none"}
+{"text": "do you have a branch inside the airport", "intent": "none"}
+{"text": "is the stall at the food festival yours", "intent": "none"}
+{"text": "will you set up a counter at our college fest", "intent": "none"}
+{"text": "do you participate in food exhibitions", "intent": "none"}
+{"text": "can my school visit your kitchen for a tour", "intent": "none"}
+{"text": "do you teach cooking classes", "intent": "none"}
+{"text": "can your chef come to my home and teach me", "intent": "none"}
+{"text": "I want to learn to make your rasam will you teach", "intent": "none"}
+{"text": "what is the secret of your filter coffee", "intent": "none"}
+{"text": "which coffee estate do you buy beans from", "intent": "none"}
+{"text": "how many cups of coffee do you sell a day", "intent": "none"}
+{"text": "what time is your busiest hour", "intent": "none"}
+{"text": "which branch does more business", "intent": "none"}
+{"text": "how many orders do you deliver in a day", "intent": "none"}
+{"text": "what percentage of your orders are delivery", "intent": "none"}
+{"text": "do you make profit on delivery orders", "intent": "none"}
+{"text": "how much do you spend on vegetables monthly", "intent": "none"}
+{"text": "do your prices go up during festivals", "intent": "none"}
+{"text": "when did you last increase your prices", "intent": "none"}
+{"text": "will the thali price go up next month", "intent": "none"}
+{"text": "will dosa become cheaper if I order ten", "intent": "none"}
+{"text": "is there a bulk rate for twenty dosas", "intent": "none"}
+{"text": "can my son get your food at half price as a student", "intent": "none"}
+{"text": "my daughter is a doctor do you give medical staff discount", "intent": "none"}
+{"text": "do you offer free meals to army people", "intent": "none"}
+{"text": "is there a discount for pensioners", "intent": "none"}
+{"text": "my grandfather is ninety do you give him anything free", "intent": "none"}
+{"text": "do you give a free sweet on wedding anniversaries", "intent": "none"}
+{"text": "mere ghar aake khana bana doge kya", "intent": "none"}
+{"text": "sambar powder bechte ho kya", "intent": "none"}
+{"text": "cake ka order lete ho", "intent": "none"}
+{"text": "aapke restaurant mein tv hai kya match dekhne ke liye", "intent": "none"}
+{"text": "aapka instagram page hai", "intent": "none"}
+{"text": "website kyun nahi khul rahi", "intent": "none"}
+{"text": "whatsapp pe order le loge kya", "intent": "none"}
+{"text": "kondapur branch ka landline number do", "intent": "none"}
+{"text": "suruchi naam kyun rakha", "intent": "none"}
+{"text": "koi award mila hai kya aapko", "intent": "none"}
+{"text": "dosa batter kilo mein milega kya", "intent": "none"}
+{"text": "thali mein kitni roti aati hai", "intent": "none"}
+{"text": "thali unlimited hai ya limited", "intent": "none"}
+{"text": "biryani ke saath raita aata hai kya", "intent": "none"}
+{"text": "sambar refill free hai kya", "intent": "none"}
+{"text": "aapke washroom saaf hai", "intent": "none"}
+{"text": "laptop leke baith sakte hain teen ghante", "intent": "none"}
+{"text": "paani free milega bina order kiye", "intent": "none"}
+{"text": "thali la ethana chapathi varum", "intent": "none"}
+{"text": "sambar refill free ah", "intent": "none"}
+{"text": "unga washroom clean ah irukka", "intent": "none"}
+{"text": "cake order pannalama", "intent": "none"}
+{"text": "sambar podi vikkireengala", "intent": "none"}
+{"text": "unga website open aagala enna panrathu", "intent": "none"}
+{"text": "thali lo enni chapathilu vastayi", "intent": "none"}
+{"text": "sambar refill free na", "intent": "none"}
+{"text": "mee washroom clean ga untunda", "intent": "none"}
+{"text": "cake order teesukuntara", "intent": "none"}
+{"text": "sambar podi ammutara", "intent": "none"}
+{"text": "mee website open avvatledu em cheyyali", "intent": "none"}
+{"text": "I want to speak about something personal with your staff", "intent": "none"}
+{"text": "my daughter works near your shop can you check on her", "intent": "none"}
+{"text": "can you keep an eye on my car parked outside", "intent": "none"}
+{"text": "can you water the plant outside your shop it is mine", "intent": "none"}
+{"text": "will you hold my dog outside while I eat", "intent": "none"}
+{"text": "can I leave my child there while I go shopping", "intent": "none"}
+{"text": "can your staff teach my son some manners", "intent": "none"}
+{"text": "my son is missing did he come to your restaurant", "intent": "none"}
+{"text": "can you help me find a flat near your branch", "intent": "none"}
+{"text": "do you know anyone who wants to buy my scooter", "intent": "none"}
+{"text": "I am selling my old fridge do you want it", "intent": "none"}
+{"text": "can I put up a to let notice in your restaurant", "intent": "none"}
+{"text": "do you know a good maid in that area", "intent": "none"}
+{"text": "my relative wants tuition work can your staff help", "intent": "none"}
+{"text": "can you lend your cook to my restaurant for a week", "intent": "none"}
+{"text": "I am opening a hotel can you give me advice", "intent": "none"}
+{"text": "how much money is needed to start a restaurant like yours", "intent": "none"}
+{"text": "which pos software do you use for billing", "intent": "none"}
+{"text": "who is your accountant", "intent": "none"}
+{"text": "do you file gst returns monthly", "intent": "none"}
+{"text": "the fire station near your branch is very busy these days", "intent": "none"}
+{"text": "did you hear about the accident on the main road yesterday", "intent": "none"}
+{"text": "my friend works in an ambulance service he likes your food", "intent": "none"}
+{"text": "I saw a fire safety notice outside your shop who put it", "intent": "none"}
+{"text": "is there a first aid certificate for your staff", "intent": "none"}
+{"text": "do your cooks wear gloves near the hot stove", "intent": "none"}
+{"text": "how do you keep the kitchen safe from fire", "intent": "none"}
+{"text": "what gas safety checks do you do", "intent": "none"}
+{"text": "do you have fire extinguishers in the restaurant", "intent": "none"}
+{"text": "where is the emergency exit in your branch", "intent": "none"}

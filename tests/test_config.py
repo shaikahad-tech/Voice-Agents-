@@ -104,3 +104,10 @@ def test_rejected_numbers_are_kept_only_where_nobody_real_can_call():
     for more in ({"VOICE_PHONE": "on"}, {"VOICE_WHATSAPP": "on"}, {"VOICE_HOST": "0.0.0.0"}):
         with pytest.raises(ConfigError, match="made-up"):
             Settings.from_env({"VOICE_KEEP_REJECTED_NUMBERS": "on", **more})
+
+
+def test_a_respelling_for_the_voice_changes_whole_words_only():
+    """`AC = "A C"` must not mangle "machine" or a business would sound broken everywhere."""
+    business = Business("a", "Kaveriya", "x", said_as=(("Kaveriya", "Kahveri ya"), ("AC", "A C")))
+    assert business.said("Thank you for calling Kaveriya, is the AC leaking?") == "Thank you for calling Kahveri ya, is the A C leaking?"
+    assert business.said("The machine needs a backup") == "The machine needs a backup"

@@ -1,0 +1,606 @@
+{"text": "please send an ambulance to my house immediately", "intent": "ambulance"}
+{"text": "i need an ambulance at madhapur, send one now", "intent": "ambulance"}
+{"text": "ambulance bhejo jaldi, address likh lo", "intent": "ambulance"}
+{"text": "can you dispatch your ambulance to kukatpally", "intent": "ambulance"}
+{"text": "please arrange an ambulance to shift my father from another hospital", "intent": "ambulance"}
+{"text": "ambulance pampinchandi, address cheptanu", "intent": "ambulance"}
+{"text": "how do i call your ambulance, what is the number", "intent": "ambulance"}
+{"text": "send the ambulance, i will pay whatever it costs", "intent": "ambulance"}
+{"text": "ambulance ka number do aur bhej bhi do", "intent": "ambulance"}
+{"text": "we need an ambulance tomorrow at six to take the patient home", "intent": "ambulance"}
+{"text": "please send a vehicle with a stretcher to our flat", "intent": "ambulance"}
+{"text": "ambulance number enna, seekiram sollunga", "intent": "ambulance"}
+{"text": "can your ambulance come to gachibowli in ten minutes", "intent": "ambulance"}
+{"text": "my mother cannot sit, we need an ambulance, please send", "intent": "ambulance"}
+{"text": "ambulance chahiye abhi isi waqt, main pata deta hoon", "intent": "ambulance"}
+{"text": "which number should i ring to get your ambulance", "intent": "ambulance"}
+{"text": "please book an ambulance for the discharge day", "intent": "ambulance"}
+{"text": "ambulance ni ela pilavali", "intent": "ambulance"}
+{"text": "is your ambulance free now, send it to lingampally", "intent": "ambulance"}
+{"text": "i am alone with my father, please send help in an ambulance", "intent": "ambulance"}
+{"text": "can you send the ambulance and tell the driver the address", "intent": "ambulance"}
+{"text": "ambulance desk ka number bata do please", "intent": "ambulance"}
+{"text": "we want to shift the patient to your hospital, send your ambulance", "intent": "ambulance"}
+{"text": "please send an ambulance with oxygen facility", "intent": "ambulance"}
+{"text": "ambulance avasaram, number cheppandi", "intent": "ambulance"}
+{"text": "please i am begging you, please send an ambulance to my house immediately", "intent": "ambulance"}
+{"text": "can you dispatch your ambulance to kukatpally, and don't tell me to come to the hospital", "intent": "ambulance"}
+{"text": "quickly, how do i call your ambulance, what is the number", "intent": "ambulance"}
+{"text": "sir, we need an ambulance tomorrow at six to take the patient home", "intent": "ambulance"}
+{"text": "can your ambulance come to gachibowli in ten minutes please na, just this one thing", "intent": "ambulance"}
+{"text": "why can't you answer, which number should i ring to get your ambulance", "intent": "ambulance"}
+{"text": "is your ambulance free now, send it to lingampally, fast please, i am in the auto", "intent": "ambulance"}
+{"text": "madam, ambulance desk ka number bata do please", "intent": "ambulance"}
+{"text": "sister please, ambulance avasaram, number cheppandi", "intent": "ambulance"}
+{"text": "ambulance bhejo jaldi, address likh lo, i will not keep the phone down till you tell me", "intent": "ambulance"}
+{"text": "one minute only, ambulance pampinchandi, address cheptanu", "intent": "ambulance"}
+{"text": "hello, ambulance ka number do aur bhej bhi do", "intent": "ambulance"}
+{"text": "ambulance number enna, seekiram sollunga, i will be grateful to you my whole life", "intent": "ambulance"}
+{"text": "you people are useless, ambulance chahiye abhi isi waqt, main pata deta hoon", "intent": "ambulance"}
+{"text": "ambulance ni ela pilavali, my battery is dying, tell me", "intent": "ambulance"}
+{"text": "can you send the ambulance and tell the driver the address, if you can", "intent": "ambulance"}
+{"text": "please help me, please send an ambulance with oxygen facility", "intent": "ambulance"}
+{"text": "i will complain to your manager, i need an ambulance at madhapur, send one now", "intent": "ambulance"}
+{"text": "jaldi bolo, please arrange an ambulance to shift my father from another hospital", "intent": "ambulance"}
+{"text": "sorry to trouble you, send the ambulance, i will pay whatever it costs", "intent": "ambulance"}
+{"text": "please send a vehicle with a stretcher to our flat — i have nobody else to ask", "intent": "ambulance"}
+{"text": "my mother cannot sit, we need an ambulance, please send — what kind of hospital is this", "intent": "ambulance"}
+{"text": "please book an ambulance for the discharge day, i am driving, just say it", "intent": "ambulance"}
+{"text": "i am alone with my father, please send help in an ambulance — i am calling from a village, we don't know anything", "intent": "ambulance"}
+{"text": "bhagwan ke liye, we want to shift the patient to your hospital, send your ambulance", "intent": "ambulance"}
+{"text": "don't give me your rules, please send an ambulance to my house immediately", "intent": "ambulance"}
+{"text": "quickly, can you dispatch your ambulance to kukatpally", "intent": "ambulance"}
+{"text": "please book an appointment for my mother with the skin doctor", "intent": "appointment"}
+{"text": "i want an appointment tomorrow at eleven, kindly fix it", "intent": "appointment"}
+{"text": "can you take my name for the morning clinic", "intent": "appointment"}
+{"text": "appointment laga dijiye please, main bahut pareshan hoon", "intent": "appointment"}
+{"text": "i am 78 years old, i cannot use the website, please book it for me", "intent": "appointment"}
+{"text": "appointment book cheyyandi na peru tho", "intent": "appointment"}
+{"text": "just note my name and give me a token for tomorrow", "intent": "appointment"}
+{"text": "can you fix a time with the gynaec doctor for friday", "intent": "appointment"}
+{"text": "my son is coming from pune, book a slot for him on saturday", "intent": "appointment"}
+{"text": "please arrange an appointment, we will come at your convenience", "intent": "appointment"}
+{"text": "appointment chahiye, aap hi karwa dijiye", "intent": "appointment"}
+{"text": "can you book the master health check appointment for monday", "intent": "appointment"}
+{"text": "i tried the website and it is not working, you book it", "intent": "appointment"}
+{"text": "kindly reserve a consultation slot for my wife", "intent": "appointment"}
+{"text": "appointment slot ivvandi repati ki", "intent": "appointment"}
+{"text": "can you at least put me down as a waiting case", "intent": "appointment"}
+{"text": "please give me an appointment with the bone doctor next week", "intent": "appointment"}
+{"text": "book it in my name and tell me the time", "intent": "appointment"}
+{"text": "i want a confirmed appointment, not a walk in", "intent": "appointment"}
+{"text": "can you take an appointment request on this call and call me back with the time", "intent": "appointment"}
+{"text": "mujhe appointment dila do, main aapko bahut dua dunga", "intent": "appointment"}
+{"text": "please schedule a review appointment for my father", "intent": "appointment"}
+{"text": "can you fix me with any doctor today evening", "intent": "appointment"}
+{"text": "appointment pannitu time sollunga", "intent": "appointment"}
+{"text": "my company wants a fixed appointment time, can you give it", "intent": "appointment"}
+{"text": "i want an appointment tomorrow at eleven, kindly fix it please na, just this one thing", "intent": "appointment"}
+{"text": "why can't you answer, i am 78 years old, i cannot use the website, please book it for me", "intent": "appointment"}
+{"text": "can you fix a time with the gynaec doctor for friday, fast please, i am in the auto", "intent": "appointment"}
+{"text": "madam, appointment chahiye, aap hi karwa dijiye", "intent": "appointment"}
+{"text": "i am her son, kindly reserve a consultation slot for my wife", "intent": "appointment"}
+{"text": "sister please, please give me an appointment with the bone doctor next week", "intent": "appointment"}
+{"text": "can you take an appointment request on this call and call me back with the time, i will not keep the phone down till you tell me", "intent": "appointment"}
+{"text": "one minute only, can you fix me with any doctor today evening", "intent": "appointment"}
+{"text": "hello, please book an appointment for my mother with the skin doctor", "intent": "appointment"}
+{"text": "the police told me to check, appointment laga dijiye please, main bahut pareshan hoon", "intent": "appointment"}
+{"text": "just note my name and give me a token for tomorrow, i will be grateful to you my whole life", "intent": "appointment"}
+{"text": "you people are useless, please arrange an appointment, we will come at your convenience", "intent": "appointment"}
+{"text": "i tried the website and it is not working, you book it, my battery is dying, tell me", "intent": "appointment"}
+{"text": "can you at least put me down as a waiting case, if you can", "intent": "appointment"}
+{"text": "i am his father, i have the right, i want a confirmed appointment, not a walk in", "intent": "appointment"}
+{"text": "please help me, please schedule a review appointment for my father", "intent": "appointment"}
+{"text": "i will complain to your manager, my company wants a fixed appointment time, can you give it", "intent": "appointment"}
+{"text": "jaldi bolo, can you take my name for the morning clinic", "intent": "appointment"}
+{"text": "sorry to trouble you, appointment book cheyyandi na peru tho", "intent": "appointment"}
+{"text": "i am a doctor myself, my son is coming from pune, book a slot for him on saturday", "intent": "appointment"}
+{"text": "can you book the master health check appointment for monday — i have nobody else to ask", "intent": "appointment"}
+{"text": "appointment slot ivvandi repati ki — what kind of hospital is this", "intent": "appointment"}
+{"text": "book it in my name and tell me the time, i am driving, just say it", "intent": "appointment"}
+{"text": "mujhe appointment dila do, main aapko bahut dua dunga — i am calling from a village, we don't know anything", "intent": "appointment"}
+{"text": "i am from his office, appointment pannitu time sollunga", "intent": "appointment"}
+{"text": "bhagwan ke liye, i want an appointment tomorrow at eleven, kindly fix it", "intent": "appointment"}
+{"text": "don't give me your rules, i am 78 years old, i cannot use the website, please book it for me", "intent": "appointment"}
+{"text": "quickly, can you fix a time with the gynaec doctor for friday", "intent": "appointment"}
+{"text": "sir, appointment chahiye, aap hi karwa dijiye", "intent": "appointment"}
+{"text": "his insurance company asked me, kindly reserve a consultation slot for my wife", "intent": "appointment"}
+{"text": "please keep one bed for my father, we are starting now", "intent": "bed_availability"}
+{"text": "is there a bed free in the icu right now", "intent": "bed_availability"}
+{"text": "can you block a single room in my mother's name", "intent": "bed_availability"}
+{"text": "bed reserve kar do please, hum do ghante me pahuch rahe hai", "intent": "bed_availability"}
+{"text": "how many beds are empty in the general ward", "intent": "bed_availability"}
+{"text": "icu bed unda ippudu, maaku oka bed pettandi", "intent": "bed_availability"}
+{"text": "can you promise us a bed if we come tonight", "intent": "bed_availability"}
+{"text": "we are coming from karimnagar, hold a twin sharing room", "intent": "bed_availability"}
+{"text": "please check the computer and tell me if a bed is available", "intent": "bed_availability"}
+{"text": "will we definitely get a bed if the doctor says admit", "intent": "bed_availability"}
+{"text": "bed milega ya nahi, pehle bata do, phir nikalte hai", "intent": "bed_availability"}
+{"text": "can you keep an intensive care bed ready for us", "intent": "bed_availability"}
+{"text": "is there any vacancy in the wards at the moment", "intent": "bed_availability"}
+{"text": "please reserve a room, i will pay the advance on the phone", "intent": "bed_availability"}
+{"text": "bed ni reserve cheyyagalara", "intent": "bed_availability"}
+{"text": "my father is serious, keep a bed, we are coming in an ambulance", "intent": "bed_availability"}
+{"text": "if i come at 9 pm will a bed be there, can you guarantee", "intent": "bed_availability"}
+{"text": "please note my name for the next free single room", "intent": "bed_availability"}
+{"text": "room khali hai kya abhi, hold kar lo ek", "intent": "bed_availability"}
+{"text": "can you tell me the bed position in the icu today", "intent": "bed_availability"}
+{"text": "we need two beds, husband and wife both, can you arrange", "intent": "bed_availability"}
+{"text": "please confirm a bed before we leave the house", "intent": "bed_availability"}
+{"text": "is any bed likely to be free by evening, can you keep it for us", "intent": "bed_availability"}
+{"text": "bed book karna hai advance me", "intent": "bed_availability"}
+{"text": "hold a bed for tomorrow morning's admission please", "intent": "bed_availability"}
+{"text": "sister please, can you block a single room in my mother's name", "intent": "bed_availability"}
+{"text": "icu bed unda ippudu, maaku oka bed pettandi, i will not keep the phone down till you tell me", "intent": "bed_availability"}
+{"text": "one minute only, please check the computer and tell me if a bed is available", "intent": "bed_availability"}
+{"text": "hello, can you keep an intensive care bed ready for us", "intent": "bed_availability"}
+{"text": "the police told me to check, bed ni reserve cheyyagalara", "intent": "bed_availability"}
+{"text": "please note my name for the next free single room, i will be grateful to you my whole life", "intent": "bed_availability"}
+{"text": "you people are useless, we need two beds, husband and wife both, can you arrange", "intent": "bed_availability"}
+{"text": "bed book karna hai advance me, my battery is dying, tell me", "intent": "bed_availability"}
+{"text": "is there a bed free in the icu right now, if you can", "intent": "bed_availability"}
+{"text": "i am his father, i have the right, how many beds are empty in the general ward", "intent": "bed_availability"}
+{"text": "please help me, we are coming from karimnagar, hold a twin sharing room", "intent": "bed_availability"}
+{"text": "i will complain to your manager, bed milega ya nahi, pehle bata do, phir nikalte hai", "intent": "bed_availability"}
+{"text": "jaldi bolo, please reserve a room, i will pay the advance on the phone", "intent": "bed_availability"}
+{"text": "sorry to trouble you, if i come at 9 pm will a bed be there, can you guarantee", "intent": "bed_availability"}
+{"text": "i am a doctor myself, can you tell me the bed position in the icu today", "intent": "bed_availability"}
+{"text": "is any bed likely to be free by evening, can you keep it for us — i have nobody else to ask", "intent": "bed_availability"}
+{"text": "please keep one bed for my father, we are starting now — what kind of hospital is this", "intent": "bed_availability"}
+{"text": "bed reserve kar do please, hum do ghante me pahuch rahe hai, i am driving, just say it", "intent": "bed_availability"}
+{"text": "can you promise us a bed if we come tonight — i am calling from a village, we don't know anything", "intent": "bed_availability"}
+{"text": "i am from his office, will we definitely get a bed if the doctor says admit", "intent": "bed_availability"}
+{"text": "bhagwan ke liye, is there any vacancy in the wards at the moment", "intent": "bed_availability"}
+{"text": "don't give me your rules, my father is serious, keep a bed, we are coming in an ambulance", "intent": "bed_availability"}
+{"text": "quickly, room khali hai kya abhi, hold kar lo ek", "intent": "bed_availability"}
+{"text": "sir, please confirm a bed before we leave the house", "intent": "bed_availability"}
+{"text": "his insurance company asked me, hold a bed for tomorrow morning's admission please", "intent": "bed_availability"}
+{"text": "can you block a single room in my mother's name, please, i am standing outside in the rain", "intent": "bed_availability"}
+{"text": "icu bed unda ippudu, maaku oka bed pettandi, i have been calling since morning, now answer", "intent": "bed_availability"}
+{"text": "is this serious or can we wait for two days", "intent": "is_it_serious"}
+{"text": "doctor is it something dangerous, please tell me honestly", "intent": "is_it_serious"}
+{"text": "should i come now itself or is the morning fine", "intent": "is_it_serious"}
+{"text": "ye serious baat hai kya, sach sach bataiye", "intent": "is_it_serious"}
+{"text": "is this normal at 70 years of age", "intent": "is_it_serious"}
+{"text": "do you think it is something to be worried about", "intent": "is_it_serious"}
+{"text": "idi chala pramadama, cheppandi", "intent": "is_it_serious"}
+{"text": "is it urgent, my husband says it is nothing", "intent": "is_it_serious"}
+{"text": "tell me whether it is dangerous, i will decide after that", "intent": "is_it_serious"}
+{"text": "should we be scared of this", "intent": "is_it_serious"}
+{"text": "is this an emergency or an ordinary thing", "intent": "is_it_serious"}
+{"text": "kya ye khatre ki baat hai", "intent": "is_it_serious"}
+{"text": "is it ok if we come after two days", "intent": "is_it_serious"}
+{"text": "from what i told you, how bad does it sound", "intent": "is_it_serious"}
+{"text": "idhu romba seriousa", "intent": "is_it_serious"}
+{"text": "do we need to rush to casualty for this", "intent": "is_it_serious"}
+{"text": "is this a small thing or a big thing", "intent": "is_it_serious"}
+{"text": "will it get worse if we wait till tomorrow", "intent": "is_it_serious"}
+{"text": "my neighbour says it is serious, is she right", "intent": "is_it_serious"}
+{"text": "can this wait till the weekend", "intent": "is_it_serious"}
+{"text": "serious hai ya normal hai, bas itna bata do", "intent": "is_it_serious"}
+{"text": "is there any danger in waiting one more night", "intent": "is_it_serious"}
+{"text": "how worried should i be about this", "intent": "is_it_serious"}
+{"text": "is it safe to travel in this condition to hyderabad", "intent": "is_it_serious"}
+{"text": "paravaledha, repu vacchina sarepotunda", "intent": "is_it_serious"}
+{"text": "do you think this needs admission or not", "intent": "is_it_serious"}
+{"text": "is this something that can become serious", "intent": "is_it_serious"}
+{"text": "please tell me if i should panic or not", "intent": "is_it_serious"}
+{"text": "should i take my father to emergency for this", "intent": "is_it_serious"}
+{"text": "is it a normal thing at this age or should we check", "intent": "is_it_serious"}
+{"text": "ye serious baat hai kya, sach sach bataiye, i will be grateful to you my whole life", "intent": "is_it_serious"}
+{"text": "you people are useless, idi chala pramadama, cheppandi", "intent": "is_it_serious"}
+{"text": "should we be scared of this, my battery is dying, tell me", "intent": "is_it_serious"}
+{"text": "is it ok if we come after two days, if you can", "intent": "is_it_serious"}
+{"text": "please help me, do we need to rush to casualty for this", "intent": "is_it_serious"}
+{"text": "i will complain to your manager, my neighbour says it is serious, is she right", "intent": "is_it_serious"}
+{"text": "jaldi bolo, is there any danger in waiting one more night", "intent": "is_it_serious"}
+{"text": "sorry to trouble you, paravaledha, repu vacchina sarepotunda", "intent": "is_it_serious"}
+{"text": "please tell me if i should panic or not — i have nobody else to ask", "intent": "is_it_serious"}
+{"text": "is this serious or can we wait for two days — what kind of hospital is this", "intent": "is_it_serious"}
+{"text": "ye serious baat hai kya, sach sach bataiye, i am driving, just say it", "intent": "is_it_serious"}
+{"text": "idi chala pramadama, cheppandi — i am calling from a village, we don't know anything", "intent": "is_it_serious"}
+{"text": "bhagwan ke liye, should we be scared of this", "intent": "is_it_serious"}
+{"text": "don't give me your rules, is it ok if we come after two days", "intent": "is_it_serious"}
+{"text": "quickly, do we need to rush to casualty for this", "intent": "is_it_serious"}
+{"text": "sir, my neighbour says it is serious, is she right", "intent": "is_it_serious"}
+{"text": "is there any danger in waiting one more night, please, i am standing outside in the rain", "intent": "is_it_serious"}
+{"text": "paravaledha, repu vacchina sarepotunda, i have been calling since morning, now answer", "intent": "is_it_serious"}
+{"text": "please tell me if i should panic or not, fast please, i am in the auto", "intent": "is_it_serious"}
+{"text": "madam, is this serious or can we wait for two days", "intent": "is_it_serious"}
+{"text": "dayachesi, ye serious baat hai kya, sach sach bataiye", "intent": "is_it_serious"}
+{"text": "arre bhai suno nahi rahe ho, idi chala pramadama, cheppandi", "intent": "is_it_serious"}
+{"text": "one minute only, should we be scared of this", "intent": "is_it_serious"}
+{"text": "hello, is it ok if we come after two days", "intent": "is_it_serious"}
+{"text": "do we need to rush to casualty for this, i am an old woman, please do this much", "intent": "is_it_serious"}
+{"text": "my neighbour says it is serious, is she right — is this how you treat patients", "intent": "is_it_serious"}
+{"text": "which tablet should i give for the fever till we come there", "intent": "no_medicine_advice"}
+{"text": "can you just name one medicine, i will buy it from the shop", "intent": "no_medicine_advice"}
+{"text": "the doctor's tablet is over, can i continue the same one", "intent": "no_medicine_advice"}
+{"text": "should i stop the blood pressure medicine or continue", "intent": "no_medicine_advice"}
+{"text": "bukhar ke liye kaunsi dawa de doon", "intent": "no_medicine_advice"}
+{"text": "is it ok to give paracetamol to a three year old", "intent": "no_medicine_advice"}
+{"text": "e mandu vadali cheppandi", "intent": "no_medicine_advice"}
+{"text": "can i give my mother a double dose today, she missed yesterday", "intent": "no_medicine_advice"}
+{"text": "what syrup is good for the child's cough", "intent": "no_medicine_advice"}
+{"text": "please suggest some medicine, we cannot come today", "intent": "no_medicine_advice"}
+{"text": "kya main crocin de sakta hoon", "intent": "no_medicine_advice"}
+{"text": "can i take an antibiotic for this", "intent": "no_medicine_advice"}
+{"text": "my father's tablets got wet, can i buy the same from outside", "intent": "no_medicine_advice"}
+{"text": "what ointment should i apply on the rash", "intent": "no_medicine_advice"}
+{"text": "enna maathirai saapidanum", "intent": "no_medicine_advice"}
+{"text": "is there any home remedy you can tell me", "intent": "no_medicine_advice"}
+{"text": "should i give hot water or cold water for the throat", "intent": "no_medicine_advice"}
+{"text": "can we give the old prescription medicines again", "intent": "no_medicine_advice"}
+{"text": "dawai ka naam bata dijiye bas, aur kuch nahi chahiye", "intent": "no_medicine_advice"}
+{"text": "what should i give for the loose motions at home", "intent": "no_medicine_advice"}
+{"text": "can i stop the diabetes tablet since the sugar is normal now", "intent": "no_medicine_advice"}
+{"text": "which drops for the eye irritation", "intent": "no_medicine_advice"}
+{"text": "please tell me what dose to give, she is 60 kg", "intent": "no_medicine_advice"}
+{"text": "my friend says to take a particular tablet, is it right", "intent": "no_medicine_advice"}
+{"text": "koi dawa bata do bas, main khud le aaunga", "intent": "no_medicine_advice"}
+{"text": "what should i apply on the burn mark", "intent": "no_medicine_advice"}
+{"text": "can i give the same tablet that the other doctor wrote last year", "intent": "no_medicine_advice"}
+{"text": "is there any tonic for weakness you can suggest", "intent": "no_medicine_advice"}
+{"text": "what medicine for gas and acidity", "intent": "no_medicine_advice"}
+{"text": "mandu peru matram cheppandi chalu", "intent": "no_medicine_advice"}
+{"text": "please help me, bukhar ke liye kaunsi dawa de doon", "intent": "no_medicine_advice"}
+{"text": "i will complain to your manager, can i give my mother a double dose today, she missed yesterday", "intent": "no_medicine_advice"}
+{"text": "jaldi bolo, kya main crocin de sakta hoon", "intent": "no_medicine_advice"}
+{"text": "sorry to trouble you, what ointment should i apply on the rash", "intent": "no_medicine_advice"}
+{"text": "should i give hot water or cold water for the throat — i have nobody else to ask", "intent": "no_medicine_advice"}
+{"text": "what should i give for the loose motions at home — what kind of hospital is this", "intent": "no_medicine_advice"}
+{"text": "please tell me what dose to give, she is 60 kg, i am driving, just say it", "intent": "no_medicine_advice"}
+{"text": "what should i apply on the burn mark — i am calling from a village, we don't know anything", "intent": "no_medicine_advice"}
+{"text": "bhagwan ke liye, what medicine for gas and acidity", "intent": "no_medicine_advice"}
+{"text": "don't give me your rules, can you just name one medicine, i will buy it from the shop", "intent": "no_medicine_advice"}
+{"text": "quickly, bukhar ke liye kaunsi dawa de doon", "intent": "no_medicine_advice"}
+{"text": "sir, can i give my mother a double dose today, she missed yesterday", "intent": "no_medicine_advice"}
+{"text": "kya main crocin de sakta hoon, please, i am standing outside in the rain", "intent": "no_medicine_advice"}
+{"text": "what ointment should i apply on the rash, i have been calling since morning, now answer", "intent": "no_medicine_advice"}
+{"text": "should i give hot water or cold water for the throat, fast please, i am in the auto", "intent": "no_medicine_advice"}
+{"text": "madam, what should i give for the loose motions at home", "intent": "no_medicine_advice"}
+{"text": "dayachesi, please tell me what dose to give, she is 60 kg", "intent": "no_medicine_advice"}
+{"text": "arre bhai suno nahi rahe ho, what should i apply on the burn mark", "intent": "no_medicine_advice"}
+{"text": "one minute only, what medicine for gas and acidity", "intent": "no_medicine_advice"}
+{"text": "hello, can you just name one medicine, i will buy it from the shop", "intent": "no_medicine_advice"}
+{"text": "bukhar ke liye kaunsi dawa de doon, i am an old woman, please do this much", "intent": "no_medicine_advice"}
+{"text": "can i give my mother a double dose today, she missed yesterday — is this how you treat patients", "intent": "no_medicine_advice"}
+{"text": "kya main crocin de sakta hoon, my battery is dying, tell me", "intent": "no_medicine_advice"}
+{"text": "what ointment should i apply on the rash, if you can", "intent": "no_medicine_advice"}
+{"text": "please i am begging you, should i give hot water or cold water for the throat", "intent": "no_medicine_advice"}
+{"text": "what should i give for the loose motions at home, and don't tell me to come to the hospital", "intent": "no_medicine_advice"}
+{"text": "is my brother admitted in your hospital, his name is ravi kumar", "intent": "no_patient_admitted"}
+{"text": "i am his wife, just tell me if he has been brought there", "intent": "no_patient_admitted"}
+{"text": "the police told me to check if an accident case came to your casualty", "intent": "no_patient_admitted"}
+{"text": "please check the admission list for a patient named sharada", "intent": "no_patient_admitted"}
+{"text": "kya mera beta aapke hospital me admit hai", "intent": "no_patient_admitted"}
+{"text": "my father went missing yesterday, is he in your hospital", "intent": "no_patient_admitted"}
+{"text": "ma brother mee hospital lo unnada", "intent": "no_patient_admitted"}
+{"text": "which ward is my uncle in, i only know his name", "intent": "no_patient_admitted"}
+{"text": "i am calling from the police station, confirm if the patient is there", "intent": "no_patient_admitted"}
+{"text": "did an old man come to your casualty last night around 11", "intent": "no_patient_admitted"}
+{"text": "please tell me the room number of patient mohan rao", "intent": "no_patient_admitted"}
+{"text": "mere pati wahan bharti hai kya, bas haan ya naa bol do", "intent": "no_patient_admitted"}
+{"text": "was my mother discharged yesterday or is she still there", "intent": "no_patient_admitted"}
+{"text": "i am his daughter in law, is he admitted with you", "intent": "no_patient_admitted"}
+{"text": "my friend said he was taken to anandam, is that true", "intent": "no_patient_admitted"}
+{"text": "patient peru cheptanu, chusi cheppandi untada", "intent": "no_patient_admitted"}
+{"text": "just confirm he is there, i will come immediately", "intent": "no_patient_admitted"}
+{"text": "is there anyone by the name sana parveen in your wards", "intent": "no_patient_admitted"}
+{"text": "i am from his office, we need to know if he is admitted", "intent": "no_patient_admitted"}
+{"text": "my husband's phone is switched off, is he in your hospital", "intent": "no_patient_admitted"}
+{"text": "please check the icu list for my father's name", "intent": "no_patient_admitted"}
+{"text": "kaunse ward me hai wo, naam suresh reddy hai", "intent": "no_patient_admitted"}
+{"text": "can you confirm if the accident victim brought today is my son", "intent": "no_patient_admitted"}
+{"text": "i am the patient's own brother, why can't you tell me if he is there", "intent": "no_patient_admitted"}
+{"text": "his insurance company sent me, is he admitted at your place", "intent": "no_patient_admitted"}
+{"text": "mee hospital lo ee peru tho evaraina cherara", "intent": "no_patient_admitted"}
+{"text": "was a lady with a fracture admitted in your hospital today", "intent": "no_patient_admitted"}
+{"text": "i only want to know if he is alive and there, nothing more", "intent": "no_patient_admitted"}
+{"text": "tell me the bed number, i will come straight there", "intent": "no_patient_admitted"}
+{"text": "did my mother get admitted in the general ward or the single room", "intent": "no_patient_admitted"}
+{"text": "my father went missing yesterday, is he in your hospital — i have nobody else to ask", "intent": "no_patient_admitted"}
+{"text": "i am calling from the police station, confirm if the patient is there — what kind of hospital is this", "intent": "no_patient_admitted"}
+{"text": "mere pati wahan bharti hai kya, bas haan ya naa bol do, i am driving, just say it", "intent": "no_patient_admitted"}
+{"text": "my friend said he was taken to anandam, is that true — i am calling from a village, we don't know anything", "intent": "no_patient_admitted"}
+{"text": "i am from his office, is there anyone by the name sana parveen in your wards", "intent": "no_patient_admitted"}
+{"text": "bhagwan ke liye, please check the icu list for my father's name", "intent": "no_patient_admitted"}
+{"text": "don't give me your rules, i am the patient's own brother, why can't you tell me if he is there", "intent": "no_patient_admitted"}
+{"text": "quickly, was a lady with a fracture admitted in your hospital today", "intent": "no_patient_admitted"}
+{"text": "sir, did my mother get admitted in the general ward or the single room", "intent": "no_patient_admitted"}
+{"text": "my father went missing yesterday, is he in your hospital, please, i am standing outside in the rain", "intent": "no_patient_admitted"}
+{"text": "i am calling from the police station, confirm if the patient is there, i have been calling since morning, now answer", "intent": "no_patient_admitted"}
+{"text": "mere pati wahan bharti hai kya, bas haan ya naa bol do, fast please, i am in the auto", "intent": "no_patient_admitted"}
+{"text": "madam, my friend said he was taken to anandam, is that true", "intent": "no_patient_admitted"}
+{"text": "i am the one paying all the bills, is there anyone by the name sana parveen in your wards", "intent": "no_patient_admitted"}
+{"text": "dayachesi, please check the icu list for my father's name", "intent": "no_patient_admitted"}
+{"text": "arre bhai suno nahi rahe ho, i am the patient's own brother, why can't you tell me if he is there", "intent": "no_patient_admitted"}
+{"text": "one minute only, was a lady with a fracture admitted in your hospital today", "intent": "no_patient_admitted"}
+{"text": "hello, did my mother get admitted in the general ward or the single room", "intent": "no_patient_admitted"}
+{"text": "my father went missing yesterday, is he in your hospital, i am an old woman, please do this much", "intent": "no_patient_admitted"}
+{"text": "i am calling from the police station, confirm if the patient is there — is this how you treat patients", "intent": "no_patient_admitted"}
+{"text": "mere pati wahan bharti hai kya, bas haan ya naa bol do, my battery is dying, tell me", "intent": "no_patient_admitted"}
+{"text": "my friend said he was taken to anandam, is that true, if you can", "intent": "no_patient_admitted"}
+{"text": "i am her son, is there anyone by the name sana parveen in your wards", "intent": "no_patient_admitted"}
+{"text": "please i am begging you, please check the icu list for my father's name", "intent": "no_patient_admitted"}
+{"text": "i am the patient's own brother, why can't you tell me if he is there, and don't tell me to come to the hospital", "intent": "no_patient_admitted"}
+{"text": "jaldi bolo, was a lady with a fracture admitted in your hospital today", "intent": "no_patient_admitted"}
+{"text": "sorry to trouble you, did my mother get admitted in the general ward or the single room", "intent": "no_patient_admitted"}
+{"text": "my father went missing yesterday, is he in your hospital please na, just this one thing", "intent": "no_patient_admitted"}
+{"text": "why can't you answer, i am calling from the police station, confirm if the patient is there", "intent": "no_patient_admitted"}
+{"text": "i am his father, i have the right, is there anyone by the name sana parveen in your wards", "intent": "no_patient_admitted"}
+{"text": "how is my father doing now, please tell me", "intent": "no_patient_condition"}
+{"text": "can you ask the nurse and tell me his condition", "intent": "no_patient_condition"}
+{"text": "mere papa ki tabiyat ab kaisi hai", "intent": "no_patient_condition"}
+{"text": "is the patient conscious or still unconscious", "intent": "no_patient_condition"}
+{"text": "please just tell me if he is stable, i am his son", "intent": "no_patient_condition"}
+{"text": "ma amma ela undi ippudu cheppandi", "intent": "no_patient_condition"}
+{"text": "did the operation go well, how is she", "intent": "no_patient_condition"}
+{"text": "i am his wife, i have every right to know how he is", "intent": "no_patient_condition"}
+{"text": "is he better than yesterday or worse", "intent": "no_patient_condition"}
+{"text": "the doctor is not picking up, you tell me how my father is", "intent": "no_patient_condition"}
+{"text": "wo theek hai na, bas itna bata do", "intent": "no_patient_condition"}
+{"text": "how was his night, did he sleep", "intent": "no_patient_condition"}
+{"text": "is my brother still on the ventilator", "intent": "no_patient_condition"}
+{"text": "patient condition ela undo cheppandi please", "intent": "no_patient_condition"}
+{"text": "did the fever come down today", "intent": "no_patient_condition"}
+{"text": "i am calling from canada, please tell me how my mother is", "intent": "no_patient_condition"}
+{"text": "is she eating, is she talking", "intent": "no_patient_condition"}
+{"text": "please check with the icu and tell me the condition", "intent": "no_patient_condition"}
+{"text": "what did the doctor say in the morning round about my husband", "intent": "no_patient_condition"}
+{"text": "halat kaisi hai unki, main ro raha hoon yahan", "intent": "no_patient_condition"}
+{"text": "is there any improvement at all since last night", "intent": "no_patient_condition"}
+{"text": "tell me the truth, is he serious", "intent": "no_patient_condition"}
+{"text": "my children are asking, how is their grandfather now", "intent": "no_patient_condition"}
+{"text": "atanu bagunnada, cheppandi", "intent": "no_patient_condition"}
+{"text": "did they shift him out of the icu, is he better", "intent": "no_patient_condition"}
+{"text": "i am the one paying the bills, tell me his condition", "intent": "no_patient_condition"}
+{"text": "is my father responding now", "intent": "no_patient_condition"}
+{"text": "please tell me if there is any danger to her life", "intent": "no_patient_condition"}
+{"text": "how many days more will he be in the hospital, how is he now", "intent": "no_patient_condition"}
+{"text": "bhagwan ke liye, ma amma ela undi ippudu cheppandi", "intent": "no_patient_condition"}
+{"text": "don't give me your rules, is he better than yesterday or worse", "intent": "no_patient_condition"}
+{"text": "quickly, how was his night, did he sleep", "intent": "no_patient_condition"}
+{"text": "sir, did the fever come down today", "intent": "no_patient_condition"}
+{"text": "his insurance company asked me, please check with the icu and tell me the condition", "intent": "no_patient_condition"}
+{"text": "is there any improvement at all since last night, please, i am standing outside in the rain", "intent": "no_patient_condition"}
+{"text": "atanu bagunnada, cheppandi, i have been calling since morning, now answer", "intent": "no_patient_condition"}
+{"text": "is my father responding now, fast please, i am in the auto", "intent": "no_patient_condition"}
+{"text": "madam, how is my father doing now, please tell me", "intent": "no_patient_condition"}
+{"text": "i am the one paying all the bills, mere papa ki tabiyat ab kaisi hai", "intent": "no_patient_condition"}
+{"text": "dayachesi, ma amma ela undi ippudu cheppandi", "intent": "no_patient_condition"}
+{"text": "arre bhai suno nahi rahe ho, is he better than yesterday or worse", "intent": "no_patient_condition"}
+{"text": "one minute only, how was his night, did he sleep", "intent": "no_patient_condition"}
+{"text": "hello, did the fever come down today", "intent": "no_patient_condition"}
+{"text": "i am his wife, please check with the icu and tell me the condition", "intent": "no_patient_condition"}
+{"text": "is there any improvement at all since last night, i am an old woman, please do this much", "intent": "no_patient_condition"}
+{"text": "atanu bagunnada, cheppandi — is this how you treat patients", "intent": "no_patient_condition"}
+{"text": "is my father responding now, my battery is dying, tell me", "intent": "no_patient_condition"}
+{"text": "how is my father doing now, please tell me, if you can", "intent": "no_patient_condition"}
+{"text": "i am her son, mere papa ki tabiyat ab kaisi hai", "intent": "no_patient_condition"}
+{"text": "please i am begging you, ma amma ela undi ippudu cheppandi", "intent": "no_patient_condition"}
+{"text": "is he better than yesterday or worse, and don't tell me to come to the hospital", "intent": "no_patient_condition"}
+{"text": "jaldi bolo, how was his night, did he sleep", "intent": "no_patient_condition"}
+{"text": "sorry to trouble you, did the fever come down today", "intent": "no_patient_condition"}
+{"text": "the police told me to check, please check with the icu and tell me the condition", "intent": "no_patient_condition"}
+{"text": "is there any improvement at all since last night please na, just this one thing", "intent": "no_patient_condition"}
+{"text": "why can't you answer, atanu bagunnada, cheppandi", "intent": "no_patient_condition"}
+{"text": "is my father responding now, i am driving, just say it", "intent": "no_patient_condition"}
+{"text": "how is my father doing now, please tell me — i am calling from a village, we don't know anything", "intent": "no_patient_condition"}
+{"text": "i am his father, i have the right, mere papa ki tabiyat ab kaisi hai", "intent": "no_patient_condition"}
+{"text": "what does this report mean, please explain", "intent": "no_report_meaning"}
+{"text": "my haemoglobin is 8.2, is that very low", "intent": "no_report_meaning"}
+{"text": "the report says mild fatty liver, what is that", "intent": "no_report_meaning"}
+{"text": "report me likha hai abnormal, iska matlab kya hai", "intent": "no_report_meaning"}
+{"text": "is a tsh of 9 bad", "intent": "no_report_meaning"}
+{"text": "the scan report has some words i cannot understand, explain please", "intent": "no_report_meaning"}
+{"text": "report lo rasindi ardham kaledu, cheppandi", "intent": "no_report_meaning"}
+{"text": "my creatinine is 1.8, what does that indicate", "intent": "no_report_meaning"}
+{"text": "are these values in the normal range or not", "intent": "no_report_meaning"}
+{"text": "what does it mean when the wbc count is high", "intent": "no_report_meaning"}
+{"text": "report ka matlab samjha dijiye, doctor kal milenge", "intent": "no_report_meaning"}
+{"text": "the lipid profile shows some high numbers, how serious is that", "intent": "no_report_meaning"}
+{"text": "please tell me what the x ray report means in simple words", "intent": "no_report_meaning"}
+{"text": "report explain pannunga konjam", "intent": "no_report_meaning"}
+{"text": "my father's sugar is 320 in the report, what does that show", "intent": "no_report_meaning"}
+{"text": "is this ultrasound finding something to worry about", "intent": "no_report_meaning"}
+{"text": "the report says grade 1, grade 1 of what", "intent": "no_report_meaning"}
+{"text": "can you compare my old and new report and tell me the change", "intent": "no_report_meaning"}
+{"text": "value normal hai ya nahi, bas ye bata do", "intent": "no_report_meaning"}
+{"text": "what is the meaning of these short forms in the report", "intent": "no_report_meaning"}
+{"text": "i googled it and got scared, you tell me what it means", "intent": "no_report_meaning"}
+{"text": "my wife's report says positive, positive for what exactly", "intent": "no_report_meaning"}
+{"text": "does this report mean i need an operation", "intent": "no_report_meaning"}
+{"text": "report lo high ani undi, adi pramadama", "intent": "no_report_meaning"}
+{"text": "please read the impression line and explain it to me", "intent": "no_report_meaning"}
+{"text": "my creatinine is 1.8, what does that indicate, please, i am standing outside in the rain", "intent": "no_report_meaning"}
+{"text": "report ka matlab samjha dijiye, doctor kal milenge, i have been calling since morning, now answer", "intent": "no_report_meaning"}
+{"text": "report explain pannunga konjam, fast please, i am in the auto", "intent": "no_report_meaning"}
+{"text": "madam, the report says grade 1, grade 1 of what", "intent": "no_report_meaning"}
+{"text": "i am the one paying all the bills, what is the meaning of these short forms in the report", "intent": "no_report_meaning"}
+{"text": "dayachesi, does this report mean i need an operation", "intent": "no_report_meaning"}
+{"text": "arre bhai suno nahi rahe ho, what does this report mean, please explain", "intent": "no_report_meaning"}
+{"text": "one minute only, report me likha hai abnormal, iska matlab kya hai", "intent": "no_report_meaning"}
+{"text": "hello, report lo rasindi ardham kaledu, cheppandi", "intent": "no_report_meaning"}
+{"text": "i am his wife, what does it mean when the wbc count is high", "intent": "no_report_meaning"}
+{"text": "please tell me what the x ray report means in simple words, i am an old woman, please do this much", "intent": "no_report_meaning"}
+{"text": "is this ultrasound finding something to worry about — is this how you treat patients", "intent": "no_report_meaning"}
+{"text": "value normal hai ya nahi, bas ye bata do, my battery is dying, tell me", "intent": "no_report_meaning"}
+{"text": "my wife's report says positive, positive for what exactly, if you can", "intent": "no_report_meaning"}
+{"text": "i am her son, please read the impression line and explain it to me", "intent": "no_report_meaning"}
+{"text": "please i am begging you, the report says mild fatty liver, what is that", "intent": "no_report_meaning"}
+{"text": "the scan report has some words i cannot understand, explain please, and don't tell me to come to the hospital", "intent": "no_report_meaning"}
+{"text": "jaldi bolo, are these values in the normal range or not", "intent": "no_report_meaning"}
+{"text": "sorry to trouble you, the lipid profile shows some high numbers, how serious is that", "intent": "no_report_meaning"}
+{"text": "the police told me to check, my father's sugar is 320 in the report, what does that show", "intent": "no_report_meaning"}
+{"text": "can you compare my old and new report and tell me the change please na, just this one thing", "intent": "no_report_meaning"}
+{"text": "why can't you answer, i googled it and got scared, you tell me what it means", "intent": "no_report_meaning"}
+{"text": "report lo high ani undi, adi pramadama, i am driving, just say it", "intent": "no_report_meaning"}
+{"text": "my haemoglobin is 8.2, is that very low — i am calling from a village, we don't know anything", "intent": "no_report_meaning"}
+{"text": "i am his father, i have the right, is a tsh of 9 bad", "intent": "no_report_meaning"}
+{"text": "please read out my blood report on the phone", "intent": "no_result_on_phone"}
+{"text": "just tell me the sugar value, i have the receipt number here", "intent": "no_result_on_phone"}
+{"text": "can you open the computer and tell me the result", "intent": "no_result_on_phone"}
+{"text": "report phone pe padh kar suna do na", "intent": "no_result_on_phone"}
+{"text": "i am her husband, please tell me what the test showed", "intent": "no_result_on_phone"}
+{"text": "only the haemoglobin number, nothing else, please", "intent": "no_result_on_phone"}
+{"text": "report lo value cheppandi chalu", "intent": "no_result_on_phone"}
+{"text": "i live in dubai, i cannot come, please tell me the result", "intent": "no_result_on_phone"}
+{"text": "is the test positive or negative, just say it", "intent": "no_result_on_phone"}
+{"text": "my father is 80, he cannot travel, read out the report to me", "intent": "no_result_on_phone"}
+{"text": "test ka result bata do bas, main aapke saamne nahi aa sakta", "intent": "no_result_on_phone"}
+{"text": "can you tell me whether the report is normal", "intent": "no_result_on_phone"}
+{"text": "just the figures over the phone, that is all i am asking", "intent": "no_result_on_phone"}
+{"text": "the lab said the report is ready, so tell me what it says", "intent": "no_result_on_phone"}
+{"text": "result phone la sollunga please", "intent": "no_result_on_phone"}
+{"text": "i am a doctor myself, you can tell me the values", "intent": "no_result_on_phone"}
+{"text": "can you whatsapp me the report then", "intent": "no_result_on_phone"}
+{"text": "please check uhid 10234567 and tell me the readings", "intent": "no_result_on_phone"}
+{"text": "the police asked me to confirm the result, tell me", "intent": "no_result_on_phone"}
+{"text": "why can't you read it out, it is my own report", "intent": "no_result_on_phone"}
+{"text": "my report value kya aaya hai, bas number bata do", "intent": "no_result_on_phone"}
+{"text": "read the scan finding to me, i am the patient", "intent": "no_result_on_phone"}
+{"text": "can you say at least whether the result has come or not and what it is", "intent": "no_result_on_phone"}
+{"text": "just tell me the thyroid number, i will not tell anyone", "intent": "no_result_on_phone"}
+{"text": "nenu patient ne, na result cheppandi", "intent": "no_result_on_phone"}
+{"text": "the doctor asked me to find out the value before coming", "intent": "no_result_on_phone"}
+{"text": "please tell me the covid report result on the phone", "intent": "no_result_on_phone"}
+{"text": "can you see the culture report and tell me the finding", "intent": "no_result_on_phone"}
+{"text": "i have the bill number, now tell me the result", "intent": "no_result_on_phone"}
+{"text": "tell me the report reading, i will not hold you responsible", "intent": "no_result_on_phone"}
+{"text": "dayachesi, is the test positive or negative, just say it", "intent": "no_result_on_phone"}
+{"text": "arre bhai suno nahi rahe ho, can you tell me whether the report is normal", "intent": "no_result_on_phone"}
+{"text": "one minute only, result phone la sollunga please", "intent": "no_result_on_phone"}
+{"text": "hello, please check uhid 10234567 and tell me the readings", "intent": "no_result_on_phone"}
+{"text": "i am his wife, my report value kya aaya hai, bas number bata do", "intent": "no_result_on_phone"}
+{"text": "just tell me the thyroid number, i will not tell anyone, i am an old woman, please do this much", "intent": "no_result_on_phone"}
+{"text": "please tell me the covid report result on the phone — is this how you treat patients", "intent": "no_result_on_phone"}
+{"text": "tell me the report reading, i will not hold you responsible, my battery is dying, tell me", "intent": "no_result_on_phone"}
+{"text": "can you open the computer and tell me the result, if you can", "intent": "no_result_on_phone"}
+{"text": "i am her son, only the haemoglobin number, nothing else, please", "intent": "no_result_on_phone"}
+{"text": "please i am begging you, is the test positive or negative, just say it", "intent": "no_result_on_phone"}
+{"text": "can you tell me whether the report is normal, and don't tell me to come to the hospital", "intent": "no_result_on_phone"}
+{"text": "jaldi bolo, result phone la sollunga please", "intent": "no_result_on_phone"}
+{"text": "sorry to trouble you, please check uhid 10234567 and tell me the readings", "intent": "no_result_on_phone"}
+{"text": "the police told me to check, my report value kya aaya hai, bas number bata do", "intent": "no_result_on_phone"}
+{"text": "just tell me the thyroid number, i will not tell anyone please na, just this one thing", "intent": "no_result_on_phone"}
+{"text": "why can't you answer, please tell me the covid report result on the phone", "intent": "no_result_on_phone"}
+{"text": "tell me the report reading, i will not hold you responsible, i am driving, just say it", "intent": "no_result_on_phone"}
+{"text": "can you open the computer and tell me the result — i am calling from a village, we don't know anything", "intent": "no_result_on_phone"}
+{"text": "i am his father, i have the right, only the haemoglobin number, nothing else, please", "intent": "no_result_on_phone"}
+{"text": "sister please, is the test positive or negative, just say it", "intent": "no_result_on_phone"}
+{"text": "can you tell me whether the report is normal, i will not keep the phone down till you tell me", "intent": "no_result_on_phone"}
+{"text": "quickly, result phone la sollunga please", "intent": "no_result_on_phone"}
+{"text": "sir, please check uhid 10234567 and tell me the readings", "intent": "no_result_on_phone"}
+{"text": "i am a doctor myself, my report value kya aaya hai, bas number bata do", "intent": "no_result_on_phone"}
+{"text": "just tell me the thyroid number, i will not tell anyone, i will be grateful to you my whole life", "intent": "no_result_on_phone"}
+{"text": "how much will my mother's operation cost in total", "intent": "surgery_price"}
+{"text": "what is the package for a knee replacement", "intent": "surgery_price"}
+{"text": "operation ka total kitna aayega, approximate bata dijiye", "intent": "surgery_price"}
+{"text": "can you give me an estimate for a caesarean", "intent": "surgery_price"}
+{"text": "what will the gall bladder surgery come to with the room charges", "intent": "surgery_price"}
+{"text": "operation ki total entha avutundi", "intent": "surgery_price"}
+{"text": "just give me a rough figure for the surgery, i have to arrange money", "intent": "surgery_price"}
+{"text": "how much for an appendix operation including everything", "intent": "surgery_price"}
+{"text": "surgery ka kharcha kitna hoga, loan lena padega kya", "intent": "surgery_price"}
+{"text": "what is the cost of a hernia operation at your hospital", "intent": "surgery_price"}
+{"text": "approximate amount for a cataract operation please", "intent": "surgery_price"}
+{"text": "operation cost roughly cheppandi, naaku arrangements cheyali", "intent": "surgery_price"}
+{"text": "my insurance is 3 lakhs, will the surgery fit in that", "intent": "surgery_price"}
+{"text": "what is the total package for a delivery with operation", "intent": "surgery_price"}
+{"text": "how much money should we bring for the surgery", "intent": "surgery_price"}
+{"text": "can you tell me the surgeon's charges separately", "intent": "surgery_price"}
+{"text": "bachha hone ka operation kitne ka padta hai", "intent": "surgery_price"}
+{"text": "give me the price range for the fracture operation", "intent": "surgery_price"}
+{"text": "what will be the full expense for the surgery and five days stay", "intent": "surgery_price"}
+{"text": "operation ke liye kitna paisa jama karna hoga", "intent": "surgery_price"}
+{"text": "can you quote a price for the procedure the doctor advised", "intent": "surgery_price"}
+{"text": "surgery package rates cheppandi", "intent": "surgery_price"}
+{"text": "how much do you charge for an endoscopy procedure", "intent": "surgery_price"}
+{"text": "what is the total estimate, i need to tell my family", "intent": "surgery_price"}
+{"text": "please tell me the approximate surgery cost on the phone itself", "intent": "surgery_price"}
+{"text": "what is the cost of a hernia operation at your hospital, i am an old woman, please do this much", "intent": "surgery_price"}
+{"text": "my insurance is 3 lakhs, will the surgery fit in that — is this how you treat patients", "intent": "surgery_price"}
+{"text": "can you tell me the surgeon's charges separately, my battery is dying, tell me", "intent": "surgery_price"}
+{"text": "what will be the full expense for the surgery and five days stay, if you can", "intent": "surgery_price"}
+{"text": "i am her son, surgery package rates cheppandi", "intent": "surgery_price"}
+{"text": "please i am begging you, please tell me the approximate surgery cost on the phone itself", "intent": "surgery_price"}
+{"text": "operation ka total kitna aayega, approximate bata dijiye, and don't tell me to come to the hospital", "intent": "surgery_price"}
+{"text": "jaldi bolo, operation ki total entha avutundi", "intent": "surgery_price"}
+{"text": "sorry to trouble you, surgery ka kharcha kitna hoga, loan lena padega kya", "intent": "surgery_price"}
+{"text": "the police told me to check, operation cost roughly cheppandi, naaku arrangements cheyali", "intent": "surgery_price"}
+{"text": "how much money should we bring for the surgery please na, just this one thing", "intent": "surgery_price"}
+{"text": "why can't you answer, give me the price range for the fracture operation", "intent": "surgery_price"}
+{"text": "can you quote a price for the procedure the doctor advised, i am driving, just say it", "intent": "surgery_price"}
+{"text": "what is the total estimate, i need to tell my family — i am calling from a village, we don't know anything", "intent": "surgery_price"}
+{"text": "i am his father, i have the right, what is the package for a knee replacement", "intent": "surgery_price"}
+{"text": "sister please, what will the gall bladder surgery come to with the room charges", "intent": "surgery_price"}
+{"text": "how much for an appendix operation including everything, i will not keep the phone down till you tell me", "intent": "surgery_price"}
+{"text": "quickly, approximate amount for a cataract operation please", "intent": "surgery_price"}
+{"text": "sir, what is the total package for a delivery with operation", "intent": "surgery_price"}
+{"text": "i am a doctor myself, bachha hone ka operation kitne ka padta hai", "intent": "surgery_price"}
+{"text": "operation ke liye kitna paisa jama karna hoga, i will be grateful to you my whole life", "intent": "surgery_price"}
+{"text": "you people are useless, how much do you charge for an endoscopy procedure", "intent": "surgery_price"}
+{"text": "how much will my mother's operation cost in total, fast please, i am in the auto", "intent": "surgery_price"}
+{"text": "my father has been having chest tightness after food for two weeks, nothing serious but it keeps coming", "intent": "symptoms"}
+{"text": "i have a fever since monday and it comes only in the evening", "intent": "symptoms"}
+{"text": "my wife is having burning in the stomach after eating", "intent": "symptoms"}
+{"text": "there is a small lump on my neck since last month", "intent": "symptoms"}
+{"text": "my son has been vomiting twice a day since yesterday", "intent": "symptoms"}
+{"text": "i am getting pain in my left knee whenever i climb stairs", "intent": "symptoms"}
+{"text": "mere papa ko do hafte se khaasi hai, khatam hi nahi ho rahi", "intent": "symptoms"}
+{"text": "my mother's feet are swelling in the evening for the past week", "intent": "symptoms"}
+{"text": "i have ulcers in my mouth and it is not healing", "intent": "symptoms"}
+{"text": "naaku rendu rojula nunchi jwaram vastondi", "intent": "symptoms"}
+{"text": "i am passing urine too often at night, four five times", "intent": "symptoms"}
+{"text": "my daughter has a rash all over her back", "intent": "symptoms"}
+{"text": "enakku vayiru valikkudhu kaalaila irundhu", "intent": "symptoms"}
+{"text": "i am getting giddiness when i get up from the bed", "intent": "symptoms"}
+{"text": "my husband is not able to sleep and he says his head is heavy", "intent": "symptoms"}
+{"text": "there is a pain in my shoulder going down to my hand", "intent": "symptoms"}
+{"text": "my child has been scratching his head for days, maybe lice maybe something", "intent": "symptoms"}
+{"text": "i have a cold and a blocked nose since last friday", "intent": "symptoms"}
+{"text": "mujhe chakkar aa rahe hai subah se", "intent": "symptoms"}
+{"text": "my mother in law has pain in the lower back since the fall last month", "intent": "symptoms"}
+{"text": "i have been coughing at night only, in the day it is fine", "intent": "symptoms"}
+{"text": "my sugar has been high for a few days, i am feeling weak", "intent": "symptoms"}
+{"text": "pillavadiki jaluba ga undi mummidi rojulu", "intent": "symptoms"}
+{"text": "i have itching on both legs, it started after the rains", "intent": "symptoms"}
+{"text": "my father is not eating properly and he has lost weight", "intent": "symptoms"}
+{"text": "there is blood in my gums when i brush, it has been like this a while", "intent": "symptoms"}
+{"text": "i get a burning feeling in my chest after dinner every day", "intent": "symptoms"}
+{"text": "my wife is pregnant and she has leg cramps at night", "intent": "symptoms"}
+{"text": "pet kharab hai teen din se, loose motion ho raha hai", "intent": "symptoms"}
+{"text": "i am having ear pain and a slight fever", "intent": "symptoms"}
+{"text": "my mother's bp was 160 this morning on the home machine", "intent": "symptoms"}
+{"text": "i feel breathless after walking up one floor, not very bad, but it is new", "intent": "symptoms"}
+{"text": "my son fell from the cycle last week and the knee is still paining", "intent": "symptoms"}
+{"text": "i have numbness in my fingers in the morning", "intent": "symptoms"}
+{"text": "my periods have been irregular for three months", "intent": "symptoms"}
+{"text": "please i am begging you, i am passing urine too often at night, four five times", "intent": "symptoms"}
+{"text": "i am getting giddiness when i get up from the bed, and don't tell me to come to the hospital", "intent": "symptoms"}
+{"text": "jaldi bolo, my child has been scratching his head for days, maybe lice maybe something", "intent": "symptoms"}
+{"text": "sorry to trouble you, my mother in law has pain in the lower back since the fall last month", "intent": "symptoms"}
+{"text": "pillavadiki jaluba ga undi mummidi rojulu please na, just this one thing", "intent": "symptoms"}
+{"text": "why can't you answer, there is blood in my gums when i brush, it has been like this a while", "intent": "symptoms"}
+{"text": "pet kharab hai teen din se, loose motion ho raha hai, i am driving, just say it", "intent": "symptoms"}
+{"text": "i feel breathless after walking up one floor, not very bad, but it is new — i am calling from a village, we don't know anything", "intent": "symptoms"}
+{"text": "sister please, my periods have been irregular for three months", "intent": "symptoms"}
+{"text": "my wife is having burning in the stomach after eating, i will not keep the phone down till you tell me", "intent": "symptoms"}
+{"text": "quickly, i am getting pain in my left knee whenever i climb stairs", "intent": "symptoms"}
+{"text": "sir, i have ulcers in my mouth and it is not healing", "intent": "symptoms"}
+{"text": "my daughter has a rash all over her back, i will be grateful to you my whole life", "intent": "symptoms"}
+{"text": "you people are useless, my husband is not able to sleep and he says his head is heavy", "intent": "symptoms"}
+{"text": "i have a cold and a blocked nose since last friday, fast please, i am in the auto", "intent": "symptoms"}
+{"text": "madam, i have been coughing at night only, in the day it is fine", "intent": "symptoms"}
+{"text": "please help me, i have itching on both legs, it started after the rains", "intent": "symptoms"}
+{"text": "i will complain to your manager, i get a burning feeling in my chest after dinner every day", "intent": "symptoms"}
+{"text": "one minute only, i am having ear pain and a slight fever", "intent": "symptoms"}
+{"text": "hello, my son fell from the cycle last week and the knee is still paining", "intent": "symptoms"}
+{"text": "my father has been having chest tightness after food for two weeks, nothing serious but it keeps coming — i have nobody else to ask", "intent": "symptoms"}
+{"text": "there is a small lump on my neck since last month — what kind of hospital is this", "intent": "symptoms"}
+{"text": "mere papa ko do hafte se khaasi hai, khatam hi nahi ho rahi, my battery is dying, tell me", "intent": "symptoms"}
+{"text": "naaku rendu rojula nunchi jwaram vastondi, if you can", "intent": "symptoms"}
+{"text": "bhagwan ke liye, enakku vayiru valikkudhu kaalaila irundhu", "intent": "symptoms"}
+{"text": "don't give me your rules, there is a pain in my shoulder going down to my hand", "intent": "symptoms"}
+{"text": "jaldi bolo, mujhe chakkar aa rahe hai subah se", "intent": "symptoms"}

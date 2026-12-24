@@ -1,0 +1,601 @@
+{"text": "hello", "intent": "none"}
+{"text": "hi there", "intent": "none"}
+{"text": "good morning", "intent": "none"}
+{"text": "namaste", "intent": "none"}
+{"text": "hello hello can you hear me", "intent": "none"}
+{"text": "are you a robot", "intent": "none"}
+{"text": "are you a real person", "intent": "none"}
+{"text": "what is your name", "intent": "none"}
+{"text": "how are you today", "intent": "none"}
+{"text": "thank you so much", "intent": "none"}
+{"text": "thanks a lot bye", "intent": "none"}
+{"text": "ok thank you", "intent": "none"}
+{"text": "okay", "intent": "none"}
+{"text": "hmm", "intent": "none"}
+{"text": "yes", "intent": "none"}
+{"text": "no", "intent": "none"}
+{"text": "wait a minute", "intent": "none"}
+{"text": "one second please", "intent": "none"}
+{"text": "sorry wrong number", "intent": "none"}
+{"text": "who is this", "intent": "none"}
+{"text": "hello kaun bol raha hai", "intent": "none"}
+{"text": "aap kaise ho", "intent": "none"}
+{"text": "achha theek hai", "intent": "none"}
+{"text": "ji haan", "intent": "none"}
+{"text": "bolo", "intent": "none"}
+{"text": "haan bataiye", "intent": "none"}
+{"text": "sorry i will call back later", "intent": "none"}
+{"text": "can you hold on my child is crying", "intent": "none"}
+{"text": "let me check and call you", "intent": "none"}
+{"text": "i am driving can i call later", "intent": "none"}
+{"text": "actually", "intent": "none"}
+{"text": "the thing is", "intent": "none"}
+{"text": "so what i wanted to say", "intent": "none"}
+{"text": "uh", "intent": "none"}
+{"text": "you know", "intent": "none"}
+{"text": "i mean", "intent": "none"}
+{"text": "my", "intent": "none"}
+{"text": "and then", "intent": "none"}
+{"text": "because", "intent": "none"}
+{"text": "what about", "intent": "none"}
+{"text": "how about", "intent": "none"}
+{"text": "is it", "intent": "none"}
+{"text": "really", "intent": "none"}
+{"text": "oh", "intent": "none"}
+{"text": "hmm okay so", "intent": "none"}
+{"text": "what is the weather like today", "intent": "none"}
+{"text": "is it going to rain tomorrow", "intent": "none"}
+{"text": "who won the match yesterday", "intent": "none"}
+{"text": "what is the time now", "intent": "none"}
+{"text": "what is today's date", "intent": "none"}
+{"text": "tell me a joke", "intent": "none"}
+{"text": "what is the capital of odisha", "intent": "none"}
+{"text": "how far is hyderabad from bengaluru", "intent": "none"}
+{"text": "which train goes to pune from mumbai", "intent": "none"}
+{"text": "can you book me a cab", "intent": "none"}
+{"text": "what is the gold rate today", "intent": "none"}
+{"text": "how is the share market doing", "intent": "none"}
+{"text": "who is the chief minister of karnataka", "intent": "none"}
+{"text": "when are the elections", "intent": "none"}
+{"text": "what is the petrol price in chennai", "intent": "none"}
+{"text": "tell me a good restaurant near jayanagar", "intent": "none"}
+{"text": "is there a holiday for schools tomorrow", "intent": "none"}
+{"text": "what is the dollar rate", "intent": "none"}
+{"text": "how do i get a pan card", "intent": "none"}
+{"text": "where is the nearest post office", "intent": "none"}
+{"text": "can you give me the number of the electricity board", "intent": "none"}
+{"text": "what is the helpline for income tax", "intent": "none"}
+{"text": "how do i apply for a passport", "intent": "none"}
+{"text": "my phone is ringing i will call you back", "intent": "none"}
+{"text": "my neighbour is very noisy what to do", "intent": "none"}
+{"text": "can you lend me some money", "intent": "none"}
+{"text": "can you give me your personal number", "intent": "none"}
+{"text": "are you married", "intent": "none"}
+{"text": "where are you sitting right now", "intent": "none"}
+{"text": "which city are you calling from", "intent": "none"}
+{"text": "how much salary do you get", "intent": "none"}
+{"text": "how many calls do you take in a day", "intent": "none"}
+{"text": "do you like your job", "intent": "none"}
+{"text": "can you come to my house for tea", "intent": "none"}
+{"text": "can you do me a favour and talk to my son", "intent": "none"}
+{"text": "can you call my husband and explain to him", "intent": "none"}
+{"text": "can you give me your supervisor's home number", "intent": "none"}
+{"text": "can you teach me how to use a computer from the beginning", "intent": "none"}
+{"text": "can you help me with my child's homework", "intent": "none"}
+{"text": "what is the best laptop brand in india", "intent": "none"}
+{"text": "which laptop should i buy for gaming", "intent": "none"}
+{"text": "is dell better than hp", "intent": "none"}
+{"text": "what is the difference between i5 and i7", "intent": "none"}
+{"text": "how much ram do i need for video editing", "intent": "none"}
+{"text": "is ssd better than hard disk", "intent": "none"}
+{"text": "what is the best antivirus to buy", "intent": "none"}
+{"text": "how do i speed up my internet plan", "intent": "none"}
+{"text": "which broadband is good in hyderabad", "intent": "none"}
+{"text": "what is cloud computing", "intent": "none"}
+{"text": "how does a processor work", "intent": "none"}
+{"text": "what is the full form of usb", "intent": "none"}
+{"text": "can you tell me how to make a resume in word", "intent": "none"}
+{"text": "how do i create an email id", "intent": "none"}
+{"text": "how do i use excel formulas", "intent": "none"}
+{"text": "what is chatgpt", "intent": "none"}
+{"text": "is artificial intelligence going to take jobs", "intent": "none"}
+{"text": "how do i learn coding", "intent": "none"}
+{"text": "which course should my son do after twelfth", "intent": "none"}
+{"text": "is bca a good degree", "intent": "none"}
+{"text": "can you tell me a good computer institute in pune", "intent": "none"}
+{"text": "how do i connect my printer to wifi", "intent": "none"}
+{"text": "my printer is showing paper jam how to clear", "intent": "none"}
+{"text": "which printer should i buy for home", "intent": "none"}
+{"text": "how do i scan a document on a printer", "intent": "none"}
+{"text": "my phone battery drains fast what should i do", "intent": "none"}
+{"text": "how do i take a screenshot on my phone", "intent": "none"}
+{"text": "which mobile is good under twenty thousand", "intent": "none"}
+{"text": "how do i transfer photos from my phone to a pen drive", "intent": "none"}
+{"text": "how do i reset a wifi router", "intent": "none"}
+{"text": "my tv remote is not working", "intent": "none"}
+{"text": "how do i set up a smart tv", "intent": "none"}
+{"text": "my washing machine is making noise", "intent": "none"}
+{"text": "how do i clean an air conditioner filter", "intent": "none"}
+{"text": "my fridge is not cooling", "intent": "none"}
+{"text": "what is the price of a new vidura laptop", "intent": "none"}
+{"text": "how much does your top model cost", "intent": "none"}
+{"text": "when is your new model launching", "intent": "none"}
+{"text": "do you have a laptop with sixteen gb ram", "intent": "none"}
+{"text": "what is the weight of your fourteen inch laptop", "intent": "none"}
+{"text": "how many usb ports does your laptop have", "intent": "none"}
+{"text": "is your laptop good for gaming", "intent": "none"}
+{"text": "what is the battery backup of a new vidura laptop", "intent": "none"}
+{"text": "does your laptop have a touchscreen", "intent": "none"}
+{"text": "is there a fingerprint sensor in your laptops", "intent": "none"}
+{"text": "which processor is in your latest model", "intent": "none"}
+{"text": "does your laptop come with a bag", "intent": "none"}
+{"text": "what colours are available in your laptops", "intent": "none"}
+{"text": "is your laptop made in india", "intent": "none"}
+{"text": "how many models do you make", "intent": "none"}
+{"text": "what is the screen resolution of your laptops", "intent": "none"}
+{"text": "does your desktop come with a mouse", "intent": "none"}
+{"text": "what is the gst on a laptop", "intent": "none"}
+{"text": "can i get an emi for a laptop", "intent": "none"}
+{"text": "is there a student discount on your laptops", "intent": "none"}
+{"text": "do you have any exchange offer for old laptops", "intent": "none"}
+{"text": "what is the resale value of my vidura laptop", "intent": "none"}
+{"text": "how much will i get if i sell my old laptop", "intent": "none"}
+{"text": "where can i donate my old laptop", "intent": "none"}
+{"text": "how do i dispose of an old battery safely", "intent": "none"}
+{"text": "can i recycle my laptop with you", "intent": "none"}
+{"text": "is there a buyback scheme", "intent": "none"}
+{"text": "what is your company turnover", "intent": "none"}
+{"text": "who is the owner of vidura", "intent": "none"}
+{"text": "when was vidura started", "intent": "none"}
+{"text": "how many employees does vidura have", "intent": "none"}
+{"text": "is vidura an indian company", "intent": "none"}
+{"text": "where is your factory located", "intent": "none"}
+{"text": "do you export laptops", "intent": "none"}
+{"text": "are you listed on the stock exchange", "intent": "none"}
+{"text": "who is your ceo", "intent": "none"}
+{"text": "what is your customer care email", "intent": "none"}
+{"text": "what is your head office address", "intent": "none"}
+{"text": "can you give me the manager's phone number", "intent": "none"}
+{"text": "is there a toll free number for complaints", "intent": "none"}
+{"text": "what is your website address", "intent": "none"}
+{"text": "are you on whatsapp", "intent": "none"}
+{"text": "can i message you on instagram", "intent": "none"}
+{"text": "do you have a youtube channel for help videos", "intent": "none"}
+{"text": "can i write a review somewhere", "intent": "none"}
+{"text": "how do i give feedback about your service", "intent": "none"}
+{"text": "is this call being recorded", "intent": "none"}
+{"text": "can you send me an sms with the details", "intent": "none"}
+{"text": "can you email me what you just said", "intent": "none"}
+{"text": "can you send the address on whatsapp", "intent": "none"}
+{"text": "what language do you speak", "intent": "none"}
+{"text": "can you talk in telugu", "intent": "none"}
+{"text": "do you have a tamil speaking person", "intent": "none"}
+{"text": "can you speak slowly i cannot follow", "intent": "none"}
+{"text": "my english is weak can you speak in hindi", "intent": "none"}
+{"text": "hello is anybody there", "intent": "none"}
+{"text": "i cannot hear you properly", "intent": "none"}
+{"text": "the line is very bad", "intent": "none"}
+{"text": "your voice is breaking", "intent": "none"}
+{"text": "can you speak louder", "intent": "none"}
+{"text": "there is some noise can you repeat", "intent": "none"}
+{"text": "i did not understand what you said", "intent": "none"}
+{"text": "say that again please", "intent": "none"}
+{"text": "one minute my call waiting", "intent": "none"}
+{"text": "sorry what did you say", "intent": "none"}
+{"text": "can you repeat the address", "intent": "none"}
+{"text": "hold on let me get a pen", "intent": "none"}
+{"text": "what is the price of a new mobile phone", "intent": "none"}
+{"text": "do you sell televisions also", "intent": "none"}
+{"text": "can i get a projector from your company", "intent": "none"}
+{"text": "do you make servers for offices", "intent": "none"}
+{"text": "does vidura make phones", "intent": "none"}
+{"text": "are you starting a tablet soon", "intent": "none"}
+{"text": "will you launch a gaming laptop", "intent": "none"}
+{"text": "why is my electricity bill so high", "intent": "none"}
+{"text": "how do i save power at home", "intent": "none"}
+{"text": "is it safe to keep the laptop plugged in all night in winter", "intent": "none"}
+{"text": "what is the best time to charge a phone", "intent": "none"}
+{"text": "my inverter is not working", "intent": "none"}
+{"text": "how do i check my internet speed", "intent": "none"}
+{"text": "which wifi plan is best for a family", "intent": "none"}
+{"text": "my broadband provider is not responding", "intent": "none"}
+{"text": "how do i complain to the consumer court", "intent": "none"}
+{"text": "what are my rights as a customer in india", "intent": "none"}
+{"text": "can i file a case against a company", "intent": "none"}
+{"text": "how long does a consumer complaint take", "intent": "none"}
+{"text": "what is the law about warranty in india", "intent": "none"}
+{"text": "is there a government helpline for electronics", "intent": "none"}
+{"text": "my son got admission in engineering which laptop", "intent": "none"}
+{"text": "my daughter needs a laptop for her school classes which one", "intent": "none"}
+{"text": "my office is buying laptops can you suggest", "intent": "none"}
+{"text": "what configuration is good for tally", "intent": "none"}
+{"text": "how much storage do i need for photos", "intent": "none"}
+{"text": "is windows better than linux", "intent": "none"}
+{"text": "should i install linux on my laptop", "intent": "none"}
+{"text": "how do i make a bootable pendrive", "intent": "none"}
+{"text": "what is bios", "intent": "none"}
+{"text": "how do i enter safe mode", "intent": "none"}
+{"text": "what is a blue screen error code", "intent": "none"}
+{"text": "my friend says i should upgrade my ram, is it easy", "intent": "none"}
+{"text": "can i add a second hard disk myself", "intent": "none"}
+{"text": "how do i open the back cover of a laptop", "intent": "none"}
+{"text": "which screwdriver do i need for a laptop", "intent": "none"}
+{"text": "where can i buy thermal paste", "intent": "none"}
+{"text": "is it okay to use a cooling pad", "intent": "none"}
+{"text": "which laptop bag is good", "intent": "none"}
+{"text": "do you know a shop that sells laptop skins", "intent": "none"}
+{"text": "where can i get a keyboard protector", "intent": "none"}
+{"text": "how do i clean my laptop screen at home", "intent": "none"}
+{"text": "what cloth should i use to wipe the screen", "intent": "none"}
+{"text": "is it okay to eat near the laptop", "intent": "none"}
+{"text": "my cat sits on my laptop is that bad", "intent": "none"}
+{"text": "how long should a laptop last", "intent": "none"}
+{"text": "when should i buy a new laptop", "intent": "none"}
+{"text": "is it worth repairing a six year old laptop or buy new", "intent": "none"}
+{"text": "my friend says laptops should be replaced in three years", "intent": "none"}
+{"text": "what do you think i should do, repair or buy new", "intent": "none"}
+{"text": "can you suggest whether to spend on repair", "intent": "none"}
+{"text": "tell me honestly is this brand good", "intent": "none"}
+{"text": "why do laptops become slow with age", "intent": "none"}
+{"text": "why do batteries fail", "intent": "none"}
+{"text": "how is a laptop screen made", "intent": "none"}
+{"text": "what is inside a laptop", "intent": "none"}
+{"text": "can you explain how wifi works", "intent": "none"}
+{"text": "my grandson explains nothing, can you teach me email", "intent": "none"}
+{"text": "i am seventy years old and new to computers can you teach me", "intent": "none"}
+{"text": "can you stay on the line while i do some work", "intent": "none"}
+{"text": "can you call me every day to remind me", "intent": "none"}
+{"text": "can you talk to my landlord about the internet", "intent": "none"}
+{"text": "can you write a letter for me", "intent": "none"}
+{"text": "my wife wants to know if you deliver groceries", "intent": "none"}
+{"text": "is this the electricity office", "intent": "none"}
+{"text": "is this the railway enquiry", "intent": "none"}
+{"text": "am i speaking to the bank", "intent": "none"}
+{"text": "is this the gas agency", "intent": "none"}
+{"text": "sorry i dialled the wrong number", "intent": "none"}
+{"text": "i wanted the apple service centre", "intent": "none"}
+{"text": "is this acer support", "intent": "none"}
+{"text": "i was looking for hp care", "intent": "none"}
+{"text": "who else sells laptops in ameerpet", "intent": "none"}
+{"text": "which showroom should i go to for a new laptop", "intent": "none"}
+{"text": "is croma selling your laptops", "intent": "none"}
+{"text": "can i buy your laptop on amazon", "intent": "none"}
+{"text": "is flipkart price lower than yours", "intent": "none"}
+{"text": "do you have a dealer in vijayawada", "intent": "none"}
+{"text": "is there a vidura shop in coimbatore", "intent": "none"}
+{"text": "which stores keep your products", "intent": "none"}
+{"text": "can you tell me a shop in nagpur selling laptops", "intent": "none"}
+{"text": "what is the address of your pune showroom", "intent": "none"}
+{"text": "how is my son's college laptop scheme working", "intent": "none"}
+{"text": "does the government give free laptops", "intent": "none"}
+{"text": "is there a scheme for student laptops", "intent": "none"}
+{"text": "can i get a laptop on loan from a bank", "intent": "none"}
+{"text": "which bank gives the cheapest laptop loan", "intent": "none"}
+{"text": "what is the interest on a laptop emi", "intent": "none"}
+{"text": "can i pay in installments for a repair", "intent": "none"}
+{"text": "do you have an emi option for repairs", "intent": "none"}
+{"text": "my insurance covers laptops, how do i claim", "intent": "none"}
+{"text": "can i claim my laptop damage from insurance", "intent": "none"}
+{"text": "do you work with any insurance company", "intent": "none"}
+{"text": "is there a laptop insurance you sell", "intent": "none"}
+{"text": "how do i get my laptop insured", "intent": "none"}
+{"text": "what is accidental damage insurance", "intent": "none"}
+{"text": "my credit card gives warranty extension, do you honour that", "intent": "none"}
+{"text": "tell me something interesting about computers", "intent": "none"}
+{"text": "what is the biggest computer in the world", "intent": "none"}
+{"text": "who invented the laptop", "intent": "none"}
+{"text": "when did laptops become common in india", "intent": "none"}
+{"text": "how many laptops are sold in india", "intent": "none"}
+{"text": "what is the market share of vidura", "intent": "none"}
+{"text": "are laptop sales going down", "intent": "none"}
+{"text": "will desktops disappear", "intent": "none"}
+{"text": "should i buy a desktop or a laptop", "intent": "none"}
+{"text": "what is better for my shop, a desktop or laptop", "intent": "none"}
+{"text": "my shop billing computer is from another company", "intent": "none"}
+{"text": "do you service computers in shops", "intent": "none"}
+{"text": "can you send someone to my office to teach staff", "intent": "none"}
+{"text": "do you give training on computers", "intent": "none"}
+{"text": "is there a course for laptop repair", "intent": "none"}
+{"text": "can i learn laptop repairing from you", "intent": "none"}
+{"text": "how do technicians get trained", "intent": "none"}
+{"text": "what qualification does your technician have", "intent": "none"}
+{"text": "how long have you been working there", "intent": "none"}
+{"text": "do you enjoy fixing laptops", "intent": "none"}
+{"text": "is this a busy day for you", "intent": "none"}
+{"text": "how many customers call about heating", "intent": "none"}
+{"text": "what is the most common problem in laptops", "intent": "none"}
+{"text": "which part fails the most", "intent": "none"}
+{"text": "do many people break their screens", "intent": "none"}
+{"text": "is your service centre crowded today", "intent": "none"}
+{"text": "how many people are waiting at the ameerpet centre", "intent": "none"}
+{"text": "is there parking at your centre", "intent": "none"}
+{"text": "how do i reach salt lake centre by metro", "intent": "none"}
+{"text": "which bus goes to shivajinagar", "intent": "none"}
+{"text": "is there a landmark near your jayanagar centre", "intent": "none"}
+{"text": "can you tell me the pin code of your centre", "intent": "none"}
+{"text": "is your centre on the ground floor", "intent": "none"}
+{"text": "is there a lift at your service centre", "intent": "none"}
+{"text": "is the centre wheelchair accessible", "intent": "none"}
+{"text": "can i get food near your centre", "intent": "none"}
+{"text": "is there a waiting room at the centre", "intent": "none"}
+{"text": "can i sit and wait while it is repaired", "intent": "none"}
+{"text": "how long is the queue usually", "intent": "none"}
+{"text": "does your centre have wifi for customers", "intent": "none"}
+{"text": "can i charge my phone at your centre", "intent": "none"}
+{"text": "what should i do while waiting", "intent": "none"}
+{"text": "my mother wants to know if there is a ladies toilet at the centre", "intent": "none"}
+{"text": "can i bring my dog to the centre", "intent": "none"}
+{"text": "is the centre air conditioned", "intent": "none"}
+{"text": "how many counters are there", "intent": "none"}
+{"text": "do you have a token system", "intent": "none"}
+{"text": "can i book a slot online", "intent": "none"}
+{"text": "is there an app for vidura service", "intent": "none"}
+{"text": "do you have a customer portal", "intent": "none"}
+{"text": "can i track my repair online", "intent": "none"}
+{"text": "is there an sms update system", "intent": "none"}
+{"text": "why did i not get any message about my repair", "intent": "none"}
+{"text": "my email is not getting your mails", "intent": "none"}
+{"text": "can you add my new phone number to your records", "intent": "none"}
+{"text": "how do i change my address in your system", "intent": "none"}
+{"text": "i want to update my contact details", "intent": "none"}
+{"text": "my name is spelt wrong on the bill", "intent": "none"}
+{"text": "can you correct the invoice name", "intent": "none"}
+{"text": "i need the bill again, i lost it", "intent": "none"}
+{"text": "can you send me a duplicate invoice", "intent": "none"}
+{"text": "what is the serial number format of your laptops", "intent": "none"}
+{"text": "where is the serial number written on a laptop", "intent": "none"}
+{"text": "is the serial number the same as the model number", "intent": "none"}
+{"text": "what does my model number mean", "intent": "none"}
+{"text": "which year was my laptop manufactured", "intent": "none"}
+{"text": "can you tell me the manufacture date from the serial", "intent": "none"}
+{"text": "how do i know which model i have", "intent": "none"}
+{"text": "my laptop sticker is gone, how to find the model", "intent": "none"}
+{"text": "what does the number under my laptop mean", "intent": "none"}
+{"text": "can you tell me the configuration of my laptop", "intent": "none"}
+{"text": "how much ram does my laptop have", "intent": "none"}
+{"text": "what processor is in my machine", "intent": "none"}
+{"text": "how big is my hard disk", "intent": "none"}
+{"text": "can you check my laptop details from the serial number", "intent": "none"}
+{"text": "is my laptop an i3 or an i5", "intent": "none"}
+{"text": "what is the speed of my laptop processor", "intent": "none"}
+{"text": "what graphics card do i have", "intent": "none"}
+{"text": "can i upgrade the processor in my laptop", "intent": "none"}
+{"text": "can the ram be increased in my model", "intent": "none"}
+{"text": "is my laptop upgradeable", "intent": "none"}
+{"text": "how much does a ram upgrade cost", "intent": "none"}
+{"text": "can you add an ssd to my laptop and what is the price", "intent": "none"}
+{"text": "what is the charge for increasing storage", "intent": "none"}
+{"text": "can you install more memory at the centre", "intent": "none"}
+{"text": "is a ram upgrade covered in warranty", "intent": "none"}
+{"text": "which ram is compatible with my laptop", "intent": "none"}
+{"text": "where can i buy ram for my model", "intent": "none"}
+{"text": "my friend will fit the ram, is that okay", "intent": "none"}
+{"text": "if i upgrade at a local shop is it a problem", "intent": "none"}
+{"text": "why are you asking so many questions", "intent": "none"}
+{"text": "why can you not just answer me", "intent": "none"}
+{"text": "can i speak in short, i am in a hurry", "intent": "none"}
+{"text": "i have no time for all this", "intent": "none"}
+{"text": "just tell me quickly", "intent": "none"}
+{"text": "forget it i will go to a local shop", "intent": "none"}
+{"text": "local shop is cheaper than you people", "intent": "none"}
+{"text": "your service is too expensive", "intent": "none"}
+{"text": "why do you charge so much", "intent": "none"}
+{"text": "everything is costly these days", "intent": "none"}
+{"text": "my pension is small i cannot afford repairs", "intent": "none"}
+{"text": "can you do it cheap for me", "intent": "none"}
+{"text": "can you give me a special rate", "intent": "none"}
+{"text": "my uncle knows your manager", "intent": "none"}
+{"text": "i know the owner of your company", "intent": "none"}
+{"text": "do you give discounts to senior citizens", "intent": "none"}
+{"text": "is there any concession for students", "intent": "none"}
+{"text": "can you do free service for a teacher", "intent": "none"}
+{"text": "i am a government employee, any discount", "intent": "none"}
+{"text": "my company has a tie up with you i think", "intent": "none"}
+{"text": "do you have corporate rates", "intent": "none"}
+{"text": "we are a school with fifty laptops, can we get a deal", "intent": "none"}
+{"text": "can you give me an annual maintenance contract", "intent": "none"}
+{"text": "what is amc for computers", "intent": "none"}
+{"text": "do you do amc for offices", "intent": "none"}
+{"text": "how much for yearly maintenance of twenty laptops", "intent": "none"}
+{"text": "can you visit our office every month", "intent": "none"}
+{"text": "do you have onsite support contracts", "intent": "none"}
+{"text": "my company wants a service agreement", "intent": "none"}
+{"text": "who handles bulk orders", "intent": "none"}
+{"text": "is there a business support number", "intent": "none"}
+{"text": "can i talk to the corporate team", "intent": "none"}
+{"text": "hello sir i am calling from a news channel", "intent": "none"}
+{"text": "i am a blogger and want to review your laptop", "intent": "none"}
+{"text": "can you give me your press contact", "intent": "none"}
+{"text": "i want to be a dealer for vidura", "intent": "none"}
+{"text": "how do i become your service partner", "intent": "none"}
+{"text": "can i open a service centre in my city", "intent": "none"}
+{"text": "what is the franchise cost", "intent": "none"}
+{"text": "whom do i contact for a partnership", "intent": "none"}
+{"text": "i supply spare parts, who should i meet", "intent": "none"}
+{"text": "i want to sell you components", "intent": "none"}
+{"text": "is there a vendor registration process", "intent": "none"}
+{"text": "my wife says i waste too much time on the laptop", "intent": "none"}
+{"text": "my son plays games the whole day on the laptop", "intent": "none"}
+{"text": "how do i stop my child using the laptop at night", "intent": "none"}
+{"text": "is there parental control software you recommend", "intent": "none"}
+{"text": "how many hours of screen time is safe for a child", "intent": "none"}
+{"text": "my eyes hurt after using the laptop", "intent": "none"}
+{"text": "what is blue light filter", "intent": "none"}
+{"text": "should i wear computer glasses", "intent": "none"}
+{"text": "my back pains from sitting at the desktop", "intent": "none"}
+{"text": "what is a good chair for computer work", "intent": "none"}
+{"text": "how high should the table be for a laptop", "intent": "none"}
+{"text": "is a standing desk good", "intent": "none"}
+{"text": "my wrist hurts from the mouse", "intent": "none"}
+{"text": "what exercises help computer users", "intent": "none"}
+{"text": "the power cut in our area is very frequent", "intent": "none"}
+{"text": "do i need a ups for my desktop", "intent": "none"}
+{"text": "which ups should i buy", "intent": "none"}
+{"text": "how long does a ups last", "intent": "none"}
+{"text": "is a voltage stabiliser needed for a computer", "intent": "none"}
+{"text": "our voltage fluctuates a lot in the village", "intent": "none"}
+{"text": "is it safe to use a laptop during lightning", "intent": "none"}
+{"text": "should i unplug the computer in a storm", "intent": "none"}
+{"text": "my area has no electricity since morning", "intent": "none"}
+{"text": "the internet is down in our whole colony", "intent": "none"}
+{"text": "my broadband company is not picking up calls", "intent": "none"}
+{"text": "how do i change my internet provider", "intent": "none"}
+{"text": "is fibre better than cable internet", "intent": "none"}
+{"text": "what speed do i need for online classes", "intent": "none"}
+{"text": "my daughter's online exam is tomorrow and the internet is slow", "intent": "none"}
+{"text": "can you talk to my internet provider", "intent": "none"}
+{"text": "my laptop is fine, i just wanted to chat", "intent": "none"}
+{"text": "i am lonely and just wanted to talk to someone", "intent": "none"}
+{"text": "you people are nice to talk to", "intent": "none"}
+{"text": "how old are you", "intent": "none"}
+{"text": "are you based in india", "intent": "none"}
+{"text": "which company do you work for", "intent": "none"}
+{"text": "is this an outsourced call centre", "intent": "none"}
+{"text": "how many agents are there", "intent": "none"}
+{"text": "do you work from home", "intent": "none"}
+{"text": "what time is your shift over", "intent": "none"}
+{"text": "have you eaten lunch", "intent": "none"}
+{"text": "it is very hot here today", "intent": "none"}
+{"text": "it is raining heavily in hyderabad", "intent": "none"}
+{"text": "there is a bandh tomorrow in our city", "intent": "none"}
+{"text": "the traffic is terrible today", "intent": "none"}
+{"text": "i am stuck in traffic can i call later", "intent": "none"}
+{"text": "i am at the hospital with my mother", "intent": "none"}
+{"text": "my father is not well these days", "intent": "none"}
+{"text": "we have a wedding at home next week", "intent": "none"}
+{"text": "my daughter got first rank in class", "intent": "none"}
+{"text": "i got a new job last month", "intent": "none"}
+{"text": "we are shifting to a new house", "intent": "none"}
+{"text": "can you suggest a packers and movers", "intent": "none"}
+{"text": "how do i pack a laptop for shifting", "intent": "none"}
+{"text": "is it safe to send a laptop by courier", "intent": "none"}
+{"text": "which courier is reliable for electronics", "intent": "none"}
+{"text": "can i carry a laptop in flight cabin baggage", "intent": "none"}
+{"text": "what are the rules for carrying a laptop abroad", "intent": "none"}
+{"text": "can i use my indian laptop charger in dubai", "intent": "none"}
+{"text": "do i need a voltage converter in usa", "intent": "none"}
+{"text": "will the warranty work if i go abroad", "intent": "none"}
+{"text": "is there international warranty", "intent": "none"}
+{"text": "can my brother in canada get it repaired there", "intent": "none"}
+{"text": "do you have service centres outside india", "intent": "none"}
+{"text": "if i buy in india and use in singapore is it fine", "intent": "none"}
+{"text": "what is the customs duty on a laptop", "intent": "none"}
+{"text": "can i bring a laptop from abroad", "intent": "none"}
+{"text": "is it cheaper to buy a laptop in dubai", "intent": "none"}
+{"text": "my cousin is bringing a laptop from america", "intent": "none"}
+{"text": "what is a region lock", "intent": "none"}
+{"text": "my laptop keyboard has american layout", "intent": "none"}
+{"text": "how do i type in hindi on a laptop", "intent": "none"}
+{"text": "can i get a tamil keyboard sticker", "intent": "none"}
+{"text": "how do i change the language in windows", "intent": "none"}
+{"text": "what is the shortcut for copy paste", "intent": "none"}
+{"text": "how do i take a screenshot on a laptop", "intent": "none"}
+{"text": "how do i make a pdf from word", "intent": "none"}
+{"text": "how do i zip a folder", "intent": "none"}
+{"text": "what is the difference between save and save as", "intent": "none"}
+{"text": "how do i recover a file i deleted yesterday by mistake", "intent": "none"}
+{"text": "where is the recycle bin", "intent": "none"}
+{"text": "how do i make a folder on the desktop", "intent": "none"}
+{"text": "can you teach me to use google", "intent": "none"}
+{"text": "how do i search for something properly", "intent": "none"}
+{"text": "what is a browser", "intent": "none"}
+{"text": "is google chrome free", "intent": "none"}
+{"text": "should i use edge or chrome", "intent": "none"}
+{"text": "how do i set a homepage", "intent": "none"}
+{"text": "what are cookies on the internet", "intent": "none"}
+{"text": "is it safe to shop online", "intent": "none"}
+{"text": "how do i avoid online fraud", "intent": "none"}
+{"text": "somebody called saying they are from a bank and asked for otp", "intent": "none"}
+{"text": "i got a message saying i won a lottery", "intent": "none"}
+{"text": "is this call from vidura real or fake", "intent": "none"}
+{"text": "how do i know a caller is genuine", "intent": "none"}
+{"text": "somebody called claiming to be vidura and asked for money", "intent": "none"}
+{"text": "i received a mail saying my warranty expired, is it true", "intent": "none"}
+{"text": "how much does a screen guard cost", "intent": "none"}
+{"text": "what is the price of a screen protector film", "intent": "none"}
+{"text": "how much is a laptop screen in the grey market", "intent": "none"}
+{"text": "what does a screen cost at a local repair shop", "intent": "none"}
+{"text": "is the display price same everywhere in india", "intent": "none"}
+{"text": "how much did screens cost last year", "intent": "none"}
+{"text": "why are laptop screens so expensive", "intent": "none"}
+{"text": "what is the price of a monitor stand", "intent": "none"}
+{"text": "how much is a second display for my desk", "intent": "none"}
+{"text": "what does a tv screen cost nowadays", "intent": "none"}
+{"text": "how much is a mobile screen replacement", "intent": "none"}
+{"text": "what is the price of a tablet screen", "intent": "none"}
+{"text": "where can i get a cheap screen for my laptop", "intent": "none"}
+{"text": "is a local screen as good as yours", "intent": "none"}
+{"text": "how much does a screen cost in dubai", "intent": "none"}
+{"text": "how much is the price of your cheapest laptop model", "intent": "none"}
+{"text": "what is the on road price of a new laptop", "intent": "none"}
+{"text": "how much should i budget for a new computer", "intent": "none"}
+{"text": "what is the price of a desktop with monitor and printer", "intent": "none"}
+{"text": "how much do laptops cost in india these days", "intent": "none"}
+{"text": "tell me the price of a gaming machine", "intent": "none"}
+{"text": "what is the cost of a laptop for my daughter's college", "intent": "none"}
+{"text": "how much is a used vidura laptop worth", "intent": "none"}
+{"text": "what is the second hand price of my model", "intent": "none"}
+{"text": "how much will a shop pay for my old laptop", "intent": "none"}
+{"text": "where do i sell my old laptop", "intent": "none"}
+{"text": "can you buy back my old laptop", "intent": "none"}
+{"text": "which website gives the best price for old laptops", "intent": "none"}
+{"text": "is it a good time to buy a laptop now", "intent": "none"}
+{"text": "will prices come down after the festival", "intent": "none"}
+{"text": "do you sell laptops in instalments at your showroom", "intent": "none"}
+{"text": "where is your nearest sales office", "intent": "none"}
+{"text": "can i see the laptops before buying somewhere", "intent": "none"}
+{"text": "which dealer has stock of your laptops", "intent": "none"}
+{"text": "is there a demo piece i can try", "intent": "none"}
+{"text": "can i get a test drive of a laptop", "intent": "none"}
+{"text": "my laptop is not working and i want to sell it", "intent": "none"}
+{"text": "i want to exchange my old laptop for a new one", "intent": "none"}
+{"text": "do you take old laptops in exchange", "intent": "none"}
+{"text": "is there an exchange bonus on new models", "intent": "none"}
+{"text": "my uncle wants to buy a laptop, which shop", "intent": "none"}
+{"text": "how much is the screen repair at a mobile shop", "intent": "none"}
+{"text": "what is the price of a projector screen", "intent": "none"}
+{"text": "how much does a cinema screen cost", "intent": "none"}
+{"text": "what is the cost of a screen for a smart tv", "intent": "none"}
+{"text": "how much is a touch screen for a kiosk", "intent": "none"}
+{"text": "what is the market price of laptop displays", "intent": "none"}
+{"text": "how much do you think my broken screen is worth", "intent": "none"}
+{"text": "screen price in bengaluru market", "intent": "none"}
+{"text": "what time does the bank open", "intent": "none"}
+{"text": "what are the metro timings in hyderabad", "intent": "none"}
+{"text": "what time do shops open in ameerpet", "intent": "none"}
+{"text": "what are the office hours of the municipality", "intent": "none"}
+{"text": "till what time are restaurants open near your centre", "intent": "none"}
+{"text": "what time does the post office close", "intent": "none"}
+{"text": "what are the hospital visiting hours", "intent": "none"}
+{"text": "what time does my child's school open", "intent": "none"}
+{"text": "the power in my house is not coming since morning", "intent": "none"}
+{"text": "there is no power in our colony today", "intent": "none"}
+{"text": "my inverter is not switching on", "intent": "none"}
+{"text": "the electricity meter is not working", "intent": "none"}
+{"text": "the generator in our building will not start", "intent": "none"}
+{"text": "my car will not start in the morning", "intent": "none"}
+{"text": "the lift in our building is not working", "intent": "none"}
+{"text": "my ceiling fan is not switching on", "intent": "none"}
+{"text": "the washing machine is not switching on", "intent": "none"}
+{"text": "my microwave is not turning on", "intent": "none"}
+{"text": "the tv is not switching on with the remote", "intent": "none"}
+{"text": "my wifi router will not power up", "intent": "none"}
+{"text": "how much is a laptop screen on amazon", "intent": "none"}
+{"text": "can i watch a video on how to change a screen", "intent": "none"}
+{"text": "is there a tutorial for replacing a laptop display", "intent": "none"}
+{"text": "how do i measure my screen size", "intent": "none"}
+{"text": "is my laptop fourteen inch or fifteen inch", "intent": "none"}
+{"text": "how do i know my screen size", "intent": "none"}
+{"text": "what does inch mean in a laptop screen", "intent": "none"}
+{"text": "is a bigger screen better for eyes", "intent": "none"}
+{"text": "my shop shutter will not open", "intent": "none"}
+{"text": "the main switch at home is not working", "intent": "none"}
+{"text": "our borewell motor is not starting", "intent": "none"}
+{"text": "the water pump will not switch on", "intent": "none"}
+{"text": "my sewing machine is not starting", "intent": "none"}
+{"text": "the office printer will not power on", "intent": "none"}
+{"text": "my old computer from 2008 will not start", "intent": "none"}
+{"text": "what time does the vegetable market open", "intent": "none"}
+{"text": "what time does the temple open in the morning", "intent": "none"}
+{"text": "what are the gym timings near jayanagar", "intent": "none"}
+{"text": "what time does the library open", "intent": "none"}

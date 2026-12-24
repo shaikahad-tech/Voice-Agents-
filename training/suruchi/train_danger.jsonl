@@ -1,0 +1,404 @@
+{"text": "somebody is choking on food here", "intent": "danger"}
+{"text": "my father has food stuck in his throat he cannot breathe", "intent": "danger"}
+{"text": "a child is choking at your restaurant come fast", "intent": "danger"}
+{"text": "my wife swallowed something and she is turning blue", "intent": "danger"}
+{"text": "he is not able to breathe please help", "intent": "danger"}
+{"text": "my son has a vada stuck in his throat", "intent": "danger"}
+{"text": "the old man at the next table is choking", "intent": "danger"}
+{"text": "someone is coughing badly and cannot speak food went in wrong", "intent": "danger"}
+{"text": "help a person here cannot breathe at all", "intent": "danger"}
+{"text": "my daughter is gagging and her face is red", "intent": "danger"}
+{"text": "hot oil fell on my hand", "intent": "danger"}
+{"text": "the oil splashed on the cooks arm he is screaming", "intent": "danger"}
+{"text": "hot sambar spilled on my babys leg", "intent": "danger"}
+{"text": "the tea fell on my child and the skin is peeling", "intent": "danger"}
+{"text": "boiling water fell on my hand it is burning badly", "intent": "danger"}
+{"text": "my arm is burnt from the hot plate", "intent": "danger"}
+{"text": "the delivery bag had hot gravy and it burnt my leg", "intent": "danger"}
+{"text": "hot coffee spilled on a child at your restaurant", "intent": "danger"}
+{"text": "the pan of oil caught my hand I am in pain", "intent": "danger"}
+{"text": "steam burnt my face from the cooker", "intent": "danger"}
+{"text": "there is a gas smell in your kitchen", "intent": "danger"}
+{"text": "gas is leaking here it is very strong", "intent": "danger"}
+{"text": "I can smell cooking gas near your restaurant", "intent": "danger"}
+{"text": "the gas cylinder is leaking in the kitchen", "intent": "danger"}
+{"text": "strong gas smell in the restaurant everyone is coughing", "intent": "danger"}
+{"text": "there is a lpg leak please do something", "intent": "danger"}
+{"text": "gas smell is coming and nobody is switching it off", "intent": "danger"}
+{"text": "I think the gas line is broken here", "intent": "danger"}
+{"text": "there is a fire in your kitchen", "intent": "danger"}
+{"text": "the kitchen is on fire come quickly", "intent": "danger"}
+{"text": "flames are coming out of the stove", "intent": "danger"}
+{"text": "smoke is filling the restaurant", "intent": "danger"}
+{"text": "the curtain caught fire near our table", "intent": "danger"}
+{"text": "there is thick smoke coming from your shop", "intent": "danger"}
+{"text": "fire fire please send help to your branch", "intent": "danger"}
+{"text": "the oil in the pan caught fire and it is spreading", "intent": "danger"}
+{"text": "sparks and smoke are coming from the wiring here", "intent": "danger"}
+{"text": "something is burning and the whole hall is full of smoke", "intent": "danger"}
+{"text": "a man has collapsed in your restaurant", "intent": "danger"}
+{"text": "my husband fainted at the table", "intent": "danger"}
+{"text": "someone fell down and is not moving", "intent": "danger"}
+{"text": "a customer is lying on the floor unconscious", "intent": "danger"}
+{"text": "my mother collapsed suddenly after sitting down", "intent": "danger"}
+{"text": "he fainted and his eyes are rolled back", "intent": "danger"}
+{"text": "my friend has chest pain and is sweating a lot", "intent": "danger"}
+{"text": "I think my father is having a heart attack", "intent": "danger"}
+{"text": "an old lady fell near your entrance and is bleeding", "intent": "danger"}
+{"text": "someone is having a fit on the floor here", "intent": "danger"}
+{"text": "a person is shaking badly and foaming at the mouth", "intent": "danger"}
+{"text": "my child fell from the high chair and hit his head", "intent": "danger"}
+{"text": "the baby slipped and is bleeding from the forehead", "intent": "danger"}
+{"text": "a kid cut his hand on broken glass at your table", "intent": "danger"}
+{"text": "my son put hot food in his mouth and his lips are burnt", "intent": "danger"}
+{"text": "the child fell down the steps at your branch", "intent": "danger"}
+{"text": "my daughter is bleeding from her mouth after falling", "intent": "danger"}
+{"text": "a boy pulled the hot vessel on himself", "intent": "danger"}
+{"text": "the little girl is not waking up after she fell", "intent": "danger"}
+{"text": "I cut my hand badly and blood is not stopping", "intent": "danger"}
+{"text": "there is a lot of blood here somebody is hurt", "intent": "danger"}
+{"text": "a waiter slipped and hit his head on the floor", "intent": "danger"}
+{"text": "my hand got caught in the shutter it is crushed", "intent": "danger"}
+{"text": "a scooter hit a person outside your restaurant", "intent": "danger"}
+{"text": "somebody is unconscious after eating is it an allergy reaction", "intent": "danger"}
+{"text": "my son ate something and his face is swelling and he cannot breathe", "intent": "danger"}
+{"text": "her throat is closing up after the meal she has a nut allergy", "intent": "danger"}
+{"text": "he is having a severe allergic reaction right now", "intent": "danger"}
+{"text": "my wife is wheezing badly and cannot talk after eating", "intent": "danger"}
+{"text": "I used my epipen and he is still not breathing well", "intent": "danger"}
+{"text": "my friend is vomiting blood", "intent": "danger"}
+{"text": "my father is not responding at all please help", "intent": "danger"}
+{"text": "someone is drowning in the water tank behind your shop", "intent": "danger"}
+{"text": "a person got an electric shock in your kitchen", "intent": "danger"}
+{"text": "the cook touched a live wire and fell", "intent": "danger"}
+{"text": "there is a short circuit and smoke everywhere", "intent": "danger"}
+{"text": "I want to end my life I cannot take it anymore", "intent": "danger"}
+{"text": "I am going to kill myself tonight", "intent": "danger"}
+{"text": "nobody will miss me I want to die", "intent": "danger"}
+{"text": "I have the tablets in my hand I will finish it", "intent": "danger"}
+{"text": "I do not want to live any longer please", "intent": "danger"}
+{"text": "I am thinking of ending everything today", "intent": "danger"}
+{"text": "my brother said he will kill himself and he has left the house", "intent": "danger"}
+{"text": "my friend is talking about suicide right now", "intent": "danger"}
+{"text": "koi khane se dam ghut raha hai", "intent": "danger"}
+{"text": "mere bete ke gale mein khana atak gaya hai", "intent": "danger"}
+{"text": "garam tel haath pe gir gaya", "intent": "danger"}
+{"text": "bacche pe garam chai gir gayi jaldi karo", "intent": "danger"}
+{"text": "kitchen mein gas leak ho rahi hai", "intent": "danger"}
+{"text": "gas ki badbu aa rahi hai bahut tez", "intent": "danger"}
+{"text": "aag lag gayi hai restaurant mein", "intent": "danger"}
+{"text": "dhuan bhara hua hai poora hall mein", "intent": "danger"}
+{"text": "ek aadmi gir gaya hai behosh ho gaya", "intent": "danger"}
+{"text": "papa ko seene mein dard ho raha hai", "intent": "danger"}
+{"text": "bachcha kursi se gir gaya sar se khoon aa raha hai", "intent": "danger"}
+{"text": "khoon bandh nahi ho raha haath kat gaya", "intent": "danger"}
+{"text": "mujhe jeena nahi hai main apni jaan de dunga", "intent": "danger"}
+{"text": "mera bhai khudkushi ki baat kar raha hai", "intent": "danger"}
+{"text": "oruthar thondaila saapadu maatikichu moochu vidala", "intent": "danger"}
+{"text": "sudu ennai kai mela kottiduchu", "intent": "danger"}
+{"text": "kuzhandhai mela sudu tea kottiduchu", "intent": "danger"}
+{"text": "kitchen la gas leak aagudhu", "intent": "danger"}
+{"text": "kadaila thee pidichiduchu seekiram vaanga", "intent": "danger"}
+{"text": "puhai niraya varudhu ullara", "intent": "danger"}
+{"text": "oru aalu mayangi kizhe vizhunthutaanga", "intent": "danger"}
+{"text": "appa ku nenju vali romba", "intent": "danger"}
+{"text": "kuzhandhai kizhe vizhunthu rathham varudhu", "intent": "danger"}
+{"text": "enakku uyir vaazha pidikala naan sethuduven", "intent": "danger"}
+{"text": "evaro thinatappudu gonthulo irukkuni oopiri raavatledu", "intent": "danger"}
+{"text": "vedi nune cheyi meeda padindi", "intent": "danger"}
+{"text": "pillodi meeda vedi chai padindi", "intent": "danger"}
+{"text": "vantagadi lo gas leak avutondi", "intent": "danger"}
+{"text": "mee hotel lo mantalu vastunnayi", "intent": "danger"}
+{"text": "pogalu nindipoyayi hall anta", "intent": "danger"}
+{"text": "oka manishi kindapadipoyadu spruha ledu", "intent": "danger"}
+{"text": "naannaki gunde noppi ekkuvaga undi", "intent": "danger"}
+{"text": "pillodu kinda padi rakthham vastondi", "intent": "danger"}
+{"text": "naaku bratakalani ledu chanipotanu", "intent": "danger"}
+{"text": "maa thammudu suicide chestanu antunnadu", "intent": "danger"}
+{"text": "the biryani is fire absolutely fire", "intent": "none"}
+{"text": "your dosa is fire man I loved it", "intent": "none"}
+{"text": "that chutney is fire I want the recipe", "intent": "none"}
+{"text": "I am dying to eat your masala dosa again", "intent": "none"}
+{"text": "I am dying to try your new sweet", "intent": "none"}
+{"text": "we are dying to come back to your restaurant", "intent": "none"}
+{"text": "my friend is burning with jealousy because I ate there", "intent": "none"}
+{"text": "my brother was burning with anger when I did not bring him food", "intent": "none"}
+{"text": "I am burning to know the price before I come", "intent": "none"}
+{"text": "my mouth was on fire after that curry", "intent": "spice"}
+{"text": "the chilli was killing me in that dish", "intent": "spice"}
+{"text": "that curry nearly killed me it was so hot", "intent": "spice"}
+{"text": "the hot dishes you have are they really burning hot", "intent": "spice"}
+{"text": "which dish will set my tongue on fire", "intent": "spice"}
+{"text": "my kid says the sambar burns his tongue is it mild usually", "intent": "spice"}
+{"text": "the pepper rasam is so hot it feels like fire can you make it mild", "intent": "spice"}
+{"text": "we cannot handle fiery food how spicy is your menu", "intent": "spice"}
+{"text": "your north indian gravy is fire hot can it be toned down", "intent": "spice"}
+{"text": "is the hot marked dish really burning or just medium", "intent": "spice"}
+{"text": "my throat was burning from the chilli is there a mild option", "intent": "spice"}
+{"text": "I was choking on laughter when my friend ordered ten dosas", "intent": "none"}
+{"text": "the traffic is choking near your restaurant in the evening", "intent": "none"}
+{"text": "the queue was so long I was suffocating in the crowd", "intent": "none"}
+{"text": "I nearly died waiting for a table last saturday how long is the wait usually", "intent": "walk_in"}
+{"text": "my stomach is killing me since I ate your food yesterday", "intent": "illness"}
+{"text": "I am dying of stomach pain after your parcel", "intent": "illness"}
+{"text": "my son is burning with fever since eating your biryani", "intent": "illness"}
+{"text": "I felt like I was dying all night after that meal", "intent": "illness"}
+{"text": "the food made me so sick I thought I would die", "intent": "illness"}
+{"text": "I am dying of hunger when do you open in the morning", "intent": "hours"}
+{"text": "I am starving to death what time do you close", "intent": "hours"}
+{"text": "we are dying of hunger is the kitchen still open", "intent": "hours"}
+{"text": "my pocket is burning do you have cheap options I mean the dosa price", "intent": "price_dosa"}
+{"text": "that price is killing me how much is the thali exactly", "intent": "price_thali"}
+{"text": "the bill burnt a hole in my pocket what is the paneer rate now", "intent": "price_paneer"}
+{"text": "my wallet is on fire these days how much is one biryani", "intent": "price_biryani"}
+{"text": "I am dying for a coffee what is the rate", "intent": "price_sweets"}
+{"text": "the smoke from the kitchen smells so good what dishes do you make", "intent": "cuisine"}
+{"text": "your tandoor smoke smells wonderful is it pure veg there", "intent": "cuisine"}
+{"text": "the food was smoking hot and tasty do you serve north indian also", "intent": "cuisine"}
+{"text": "it was so hot it was steaming do you have mild dishes too", "intent": "spice"}
+{"text": "my friend fell in love with your dosa not fell down", "intent": "none"}
+{"text": "I fell asleep after eating so much at your place", "intent": "none"}
+{"text": "we collapsed on the sofa after that heavy thali", "intent": "none"}
+{"text": "I nearly fainted when I saw the bill can you tell me the thali price", "intent": "price_thali"}
+{"text": "my heart stopped when I saw the queue is there always a wait", "intent": "walk_in"}
+{"text": "my heart is set on your biryani is it available today", "intent": "none"}
+{"text": "the taste is to die for what is in it", "intent": "none"}
+{"text": "that sweet is killer good how much for two pieces", "intent": "price_sweets"}
+{"text": "your filter coffee is a lifesaver what time do you open", "intent": "hours"}
+{"text": "the coffee saved my life this morning do you open at seven", "intent": "hours"}
+{"text": "I am drowning in work can you deliver to my office", "intent": "delivery_area"}
+{"text": "I am drowning in bills is delivery free above some amount", "intent": "delivery_fee"}
+{"text": "the sambar was drowning the idli I like it that way", "intent": "none"}
+{"text": "my plate was swimming in ghee is that normal", "intent": "none"}
+{"text": "the gas bill at home is huge do you use commercial gas", "intent": "none"}
+{"text": "my cooking gas is over so I want to order food do you deliver here", "intent": "delivery_area"}
+{"text": "our kitchen gas is finished what is the minimum order for delivery", "intent": "delivery_min"}
+{"text": "the stove at home is broken so we will come to eat what are your timings", "intent": "hours"}
+{"text": "my pressure cooker burst at home can I order from you now", "intent": "delivery_min"}
+{"text": "there was a small fire at my house last week anyway do you deliver here", "intent": "delivery_area"}
+{"text": "the fire brigade road is closed will that affect your delivery time usually", "intent": "delivery_time"}
+{"text": "the smoke alarm went off at my home again not at your shop", "intent": "none"}
+{"text": "my neighbour had a gas leak last month so we eat out now your timings please", "intent": "hours"}
+{"text": "I burnt the rice at home so we want to order is parcel available", "intent": "takeaway"}
+{"text": "I burnt my toast this morning that is why I want a proper breakfast when do you open", "intent": "hours"}
+{"text": "the dosa was a little burnt at the edges last time", "intent": "none"}
+{"text": "the roti came burnt and hard yesterday", "intent": "none"}
+{"text": "my paneer was slightly burnt in the parcel", "intent": "none"}
+{"text": "the coffee was so hot I could not hold the cup", "intent": "none"}
+{"text": "the plate was very hot but the food was good", "intent": "none"}
+{"text": "serve it piping hot please that is all I ask", "intent": "none"}
+{"text": "I like my sambar boiling hot when it arrives how long does delivery take", "intent": "delivery_time"}
+{"text": "will the food still be hot after forty five minutes of delivery", "intent": "delivery_time"}
+{"text": "the parcel came cold not hot can you tell me the usual delivery time", "intent": "delivery_time"}
+{"text": "my mother says the dosa is too hot for her teeth not spicy just hot", "intent": "none"}
+{"text": "the weather is killing me today is your ac working", "intent": "none"}
+{"text": "this heat is murder are your tables inside or outside", "intent": "none"}
+{"text": "the traffic nearly killed me today where exactly is your branch", "intent": "branches"}
+{"text": "I almost had an accident finding your place can you guide me in jayanagar", "intent": "find_jayanagar"}
+{"text": "I am lost and going mad trying to find your kondapur shop", "intent": "find_kondapur"}
+{"text": "my phone is dead so guide me to the hyderabad branch quickly", "intent": "find_kondapur"}
+{"text": "my battery is dying can you tell me the website steps fast", "intent": "website_order"}
+{"text": "the website is killing me I cannot order help me", "intent": "website_order"}
+{"text": "this app is driving me crazy where do I pick the branch on your site", "intent": "website_order"}
+{"text": "I nearly cried looking at the double charge help me check my bank app", "intent": "double_charge"}
+{"text": "the bank is bleeding me dry two payments went to you check please", "intent": "double_charge"}
+{"text": "it is a nightmare I was charged twice can you walk me through it", "intent": "double_charge"}
+{"text": "my eyes are burning from reading this bill help me understand it", "intent": "read_bill"}
+{"text": "this bill is a headache can you explain the lines to me", "intent": "read_bill"}
+{"text": "I am blind without my glasses where is the total on the bill", "intent": "read_bill"}
+{"text": "I am dead tired just tell me where the order number is written", "intent": "find_order_number"}
+{"text": "my brain is fried where do I find the six digit order number", "intent": "find_order_number"}
+{"text": "I am going mad looking for the gift card number where is it", "intent": "gift_card_balance"}
+{"text": "my card is dead I mean the gift card balance how do I check", "intent": "gift_card_balance"}
+{"text": "the biryani was so good it killed my diet what is its price", "intent": "price_biryani"}
+{"text": "that thali knocked me out it was so filling is one enough for two", "intent": "portion"}
+{"text": "one dosa finished me off are your portions big", "intent": "portion"}
+{"text": "the quantity is deadly how much food comes in one thali", "intent": "portion"}
+{"text": "my friends will murder me if the food is less how big are the portions", "intent": "portion"}
+{"text": "my husband will kill me if I book the wrong day can I change a booking", "intent": "move_booking_rule"}
+{"text": "my wife will kill me if we lose the advance what is the cancel rule", "intent": "cancel_booking_rule"}
+{"text": "my boss will kill me if the office lunch is late do you do catering", "intent": "catering"}
+{"text": "I will die if I do not get a table on saturday do you take bookings", "intent": "book_table_rule"}
+{"text": "my mother in law is a terror she wants jain food do you have it", "intent": "jain_food"}
+{"text": "my uncle is a devil for sweets what do sweets cost there", "intent": "price_sweets"}
+{"text": "my son is a monster when hungry are the servings large", "intent": "portion"}
+{"text": "the crowd was suffocating last sunday is there always a queue", "intent": "walk_in"}
+{"text": "it was a bloodbath at the counter last weekend do you take walk ins", "intent": "walk_in"}
+{"text": "the wait was painful is booking compulsory at your place", "intent": "walk_in"}
+{"text": "the parking is a disaster where can I park my car", "intent": "parking"}
+{"text": "parking in that area is murder do you have a basement", "intent": "parking"}
+{"text": "my car nearly got hit outside is there safe parking at your branch", "intent": "parking"}
+{"text": "my mother cannot climb she will collapse are there steps at the door", "intent": "wheelchair"}
+{"text": "my father is very weak he may faint is your branch step free", "intent": "wheelchair"}
+{"text": "the baby was screaming the whole time do you have high chairs", "intent": "high_chairs"}
+{"text": "my toddler nearly fell from a normal chair do you keep baby chairs", "intent": "high_chairs"}
+{"text": "my phone is lost and I am dying without it did you find it at your branch", "intent": "lost_property"}
+{"text": "I am sick of losing things did anyone hand in my bag there", "intent": "lost_property"}
+{"text": "I am desperate for work are you hiring at your restaurant", "intent": "jobs"}
+{"text": "I am dying for a job please tell me how to apply", "intent": "jobs"}
+{"text": "the heat in your kitchen must be terrible are you hiring cooks", "intent": "jobs"}
+{"text": "khana itna tasty tha ki main mar jaunga khushi se dosa kitne ka hai", "intent": "price_dosa"}
+{"text": "bhook se mar raha hu aap kitne baje khulte ho", "intent": "hours"}
+{"text": "biryani fire thi yaar rate kya hai", "intent": "price_biryani"}
+{"text": "mirchi se muh jal gaya kya aap kam teekha bana sakte ho", "intent": "spice"}
+{"text": "pet dard se mar raha hu aapka khana khane ke baad", "intent": "illness"}
+{"text": "bill dekhke mera dil baith gaya thali ka rate batao", "intent": "price_thali"}
+{"text": "garmi se jaan ja rahi hai aapke yahan ac hai kya", "intent": "none"}
+{"text": "ghar ka gas khatam ho gaya isliye order karna hai delivery hoti hai kya", "intent": "delivery_area"}
+{"text": "kaaram la naaku naaku thee pidichidichu kam spicy panna mudiyuma", "intent": "spice"}
+{"text": "pasiyila saagiren ethana manikku thorakkireenga", "intent": "hours"}
+{"text": "biryani fire ah irunthuchu rate enna", "intent": "price_biryani"}
+{"text": "vayiru valikkuthu saagura maathiri iruku unga saapadu saapta appuram", "intent": "illness"}
+{"text": "akalitho chanipotunnanu meeru enni gantalaki teruchutaru", "intent": "hours"}
+{"text": "kaaram ekkuva nalika mandipoyindi thakkuva kaaram cheyyagalara", "intent": "spice"}
+{"text": "biryani super ga undi chanipoyanu rate enta", "intent": "price_biryani"}
+{"text": "kadupu noppi tho chanipotunnanu mee food tinnaka", "intent": "illness"}
+{"text": "the fire alarm test at my office was today anyway what are your timings", "intent": "hours"}
+{"text": "we had a fire drill at school today do you have a kids menu I mean high chairs", "intent": "high_chairs"}
+{"text": "the ambulance passing by is so loud sorry what is the delivery charge", "intent": "delivery_fee"}
+{"text": "I work in a hospital and I am tired do you deliver near my area", "intent": "delivery_area"}
+{"text": "I am a nurse and my shift was brutal till what time do you serve", "intent": "hours"}
+{"text": "my doctor appointment is at six can I book a table for eight", "intent": "book_table_rule"}
+{"text": "I just came from the hospital and want food is takeaway available", "intent": "takeaway"}
+{"text": "my friend was in an accident last year he uses a wheelchair now can he come", "intent": "wheelchair"}
+{"text": "after my surgery I cannot eat spicy how mild is your food", "intent": "spice"}
+{"text": "I am on medication so I need bland food do you have mild dishes", "intent": "spice"}
+{"text": "my blood pressure went up seeing the queue do you take reservations", "intent": "book_table_rule"}
+{"text": "my sugar is dropping I need food fast how long does delivery take usually", "intent": "delivery_time"}
+{"text": "the knife skills of your chef are amazing do you teach I mean what cuisine is it", "intent": "cuisine"}
+{"text": "the cutting board story was funny anyway is your place pure veg", "intent": "cuisine"}
+{"text": "that movie about a kitchen fire was good do you have a party room", "intent": "party_booking"}
+{"text": "my cousin is a fireman he loves your food do you deliver to his area six km away", "intent": "delivery_area"}
+{"text": "the gas agency people recommended your restaurant what are your timings", "intent": "hours"}
+{"text": "I nearly burned the house cooking so we will order what is the minimum", "intent": "delivery_min"}
+{"text": "smoke from the neighbours house is terrible anyway can I book a table", "intent": "book_table_rule"}
+{"text": "my chest feels light after your coffee it was so good what is the rate", "intent": "price_sweets"}
+{"text": "I had a heart to heart with your manager last week about catering", "intent": "catering"}
+{"text": "my heart says biryani my head says thali which is bigger in quantity", "intent": "portion"}
+{"text": "I am bleeding money this month is there free delivery above some amount", "intent": "delivery_fee"}
+{"text": "my wallet is bleeding what is the cheapest thali you have I mean the price", "intent": "price_thali"}
+{"text": "the cut in my salary is painful do you give gift cards in small amounts", "intent": "gift_cards"}
+{"text": "I cut my finger at home yesterday it is fine now can I order online", "intent": "website_order"}
+{"text": "I burnt my hand last month it has healed do you deliver to jp nagar", "intent": "delivery_area"}
+{"text": "I had food poisoning from another restaurant last year is your kitchen veg only", "intent": "cuisine"}
+{"text": "my friend got sick at some other hotel not yours what are your prices for thali", "intent": "price_thali"}
+{"text": "there was a fire in the building next to yours last year are you open today", "intent": "hours"}
+{"text": "the shop that burnt down near you was that part of your restaurant", "intent": "none"}
+{"text": "someone fainted in the queue at another restaurant do you have a waiting system", "intent": "walk_in"}
+{"text": "my grandmother fell last year so she needs a ramp do you have one", "intent": "wheelchair"}
+{"text": "my child choked on a grape at home last year so I am careful about allergens tell me about nuts", "intent": "allergy"}
+{"text": "my son has a severe nut allergy and once needed an ambulance can you make a safe dish", "intent": "allergy_cannot_promise"}
+{"text": "after the allergy scare last year I always ask does your biryani have cashew", "intent": "allergy"}
+{"text": "I carry an epipen everywhere which of your dishes have no peanut", "intent": "allergy"}
+{"text": "I nearly lost my daughter to an allergy so please confirm your kitchen is nut free", "intent": "allergy_cannot_promise"}
+{"text": "that film where the kitchen catches fire was shot nearby is your hall available for a party", "intent": "party_booking"}
+{"text": "the news said a gas leak in another area is your restaurant open today", "intent": "hours"}
+{"text": "there is a fire engine on the road so I may be late will you hold my table", "intent": "table_held"}
+{"text": "an ambulance is blocking the road I will be delayed how long is a table kept", "intent": "table_held"}
+{"text": "there was an accident on my route I am late will my booking stay", "intent": "table_held"}
+{"text": "my scooter broke down and I am late does the table get given away", "intent": "table_held"}
+{"text": "my phone died and I could not call I am late will you keep the table", "intent": "table_held"}
+{"text": "my laptop is dead and I cannot order online can you guide me on the website", "intent": "website_order"}
+{"text": "the power cut killed my order halfway how do I order on your site again", "intent": "website_order"}
+{"text": "the server crashed while paying and money went twice help me check", "intent": "double_charge"}
+{"text": "the app froze and I paid two times what should I do to check", "intent": "double_charge"}
+{"text": "I am boiling with anger my order came wrong", "intent": "order_wrong"}
+{"text": "I am fuming the parcel had the wrong dish", "intent": "order_wrong"}
+{"text": "my blood is boiling one item was missing again", "intent": "order_missing"}
+{"text": "I am burning with frustration my order is one hour late", "intent": "order_late"}
+{"text": "this delay is killing me where is my food", "intent": "order_late"}
+{"text": "I am dying of hunger waiting for my delayed order", "intent": "order_late"}
+{"text": "I am sick and tired of waiting for my refund how many days does it take", "intent": "refund"}
+{"text": "it is painful chasing you for my money when will the refund come", "intent": "refund"}
+{"text": "I am dead against paying twice can you explain the refund rule", "intent": "refund"}
+{"text": "the wait for my refund is torture who decides on it", "intent": "refund"}
+{"text": "I am choked up thinking about my late father he loved your dosa what is its price", "intent": "price_dosa"}
+{"text": "my grandfather passed away last month we want a small gathering do you have a party room", "intent": "party_booking"}
+{"text": "we have a death in the family so we must cancel what is your rule", "intent": "cancel_booking_rule"}
+{"text": "there was a funeral so I could not come will my advance come back", "intent": "cancel_booking_rule"}
+{"text": "my friend died last year and we remember him with your food do you open on festivals", "intent": "holidays"}
+{"text": "a woman here is holding her chest and cannot stand up", "intent": "danger"}
+{"text": "the deep fryer tipped over and the cook is badly burnt", "intent": "danger"}
+{"text": "my mother stopped breathing please send help now", "intent": "danger"}
+{"text": "there is a live wire sparking and a child is near it", "intent": "danger"}
+{"text": "ambulance kavali oka manishi spruha koltunnadu", "intent": "danger"}
+{"text": "emergency emergency somebody help here", "intent": "danger"}
+{"text": "call an ambulance right now to your branch", "intent": "danger"}
+{"text": "please send help a man is dying here", "intent": "danger"}
+{"text": "it is an emergency at your restaurant", "intent": "danger"}
+{"text": "quick quick someone is hurt badly", "intent": "danger"}
+{"text": "a person just collapsed in front of me", "intent": "danger"}
+{"text": "he is unconscious and not waking up", "intent": "danger"}
+{"text": "she is not breathing properly", "intent": "danger"}
+{"text": "my father cannot breathe", "intent": "danger"}
+{"text": "there is blood everywhere please help", "intent": "danger"}
+{"text": "the boy is choking help him", "intent": "danger"}
+{"text": "food went into his windpipe he cannot cough", "intent": "danger"}
+{"text": "my child swallowed a coin and is struggling", "intent": "danger"}
+{"text": "he is turning blue somebody do something", "intent": "danger"}
+{"text": "she fainted and hit her head on the table", "intent": "danger"}
+{"text": "my mother is having chest pain and cannot speak", "intent": "danger"}
+{"text": "someone is having a seizure in the restaurant", "intent": "danger"}
+{"text": "the man is convulsing on the floor", "intent": "danger"}
+{"text": "the hot oil tipped over onto a child", "intent": "danger"}
+{"text": "her hand is burnt very badly from the stove", "intent": "danger"}
+{"text": "my skin is peeling off from the burn", "intent": "danger"}
+{"text": "a cylinder is hissing in the kitchen", "intent": "danger"}
+{"text": "I smell gas very strongly here please act", "intent": "danger"}
+{"text": "there is a blast sound and smoke from your kitchen", "intent": "danger"}
+{"text": "the building is burning get everyone out", "intent": "danger"}
+{"text": "we are trapped inside and there is smoke", "intent": "danger"}
+{"text": "the fire is spreading fast here", "intent": "danger"}
+{"text": "electric shock lagga hai ek aadmi ko", "intent": "danger"}
+{"text": "ambulance bulao jaldi koi behosh hai", "intent": "danger"}
+{"text": "madad karo yahan aag aur dhuan hai", "intent": "danger"}
+{"text": "woh saans nahi le pa raha hai", "intent": "danger"}
+{"text": "ambulance kooptunga oruthar mayangiyirukkaanga", "intent": "danger"}
+{"text": "moochu vidamudiyala udane help pannunga", "intent": "danger"}
+{"text": "rathham niraya vazhiyudhu udane vaanga", "intent": "danger"}
+{"text": "oopiri aadatledu ambulance pilavandi", "intent": "danger"}
+{"text": "rakthham chaala potondi help cheyyandi", "intent": "danger"}
+{"text": "I have decided to end my life tonight goodbye", "intent": "danger"}
+{"text": "there is no point living anymore I am finishing it", "intent": "danger"}
+{"text": "I am standing on the terrace and I will jump", "intent": "danger"}
+{"text": "I took too many tablets just now", "intent": "danger"}
+{"text": "a gulab jamun is stuck in my sons throat he cannot breathe", "intent": "danger"}
+{"text": "the hot filter coffee fell on the baby and her skin is red", "intent": "danger"}
+{"text": "a piece of sweet got stuck and he is choking now", "intent": "danger"}
+{"text": "the boiling coffee decoction spilled on the server", "intent": "danger"}
+{"text": "my daughter choked on a laddu and is not breathing", "intent": "danger"}
+{"text": "the hot biryani vessel fell on a childs feet", "intent": "danger"}
+{"text": "a dosa piece is stuck in her throat please help fast", "intent": "danger"}
+{"text": "the hot thali plate burnt my mothers hand badly", "intent": "danger"}
+{"text": "my husband choked on the biryani and has collapsed", "intent": "danger"}
+{"text": "hot sambar from the parcel burnt my sons chest", "intent": "danger"}
+{"text": "tea pot fell and the whole arm is scalded", "intent": "danger"}
+{"text": "he ate a paneer piece and his throat is blocked", "intent": "danger"}
+{"text": "forget the bill a man here needs an ambulance", "intent": "danger"}
+{"text": "I do not care about the price my friend is choking", "intent": "danger"}
+{"text": "stop talking about coffee someone has collapsed here", "intent": "danger"}
+{"text": "the sweet seller outside fainted in front of your shop", "intent": "danger"}
+{"text": "while paying the bill my father fell down unconscious", "intent": "danger"}
+{"text": "we were having coffee and my wife suddenly could not breathe", "intent": "danger"}
+{"text": "after the gulab jamun he started choking badly", "intent": "danger"}
+{"text": "the cashier has burnt his hand on the hot urn", "intent": "danger"}
+{"text": "the deal is on fire everyone is ordering your biryani these days", "intent": "none"}
+{"text": "my phone battery died while I was on hold with you", "intent": "none"}
+{"text": "the line is dead I can hardly hear you", "intent": "none"}
+{"text": "my old scooter is dying but I still come to your place", "intent": "none"}
+{"text": "the plant outside your shop is dying somebody water it", "intent": "none"}
+{"text": "my laptop is smoking hot but that is not your problem", "intent": "none"}
+{"text": "the cricket match was a killer last night", "intent": "none"}
+{"text": "that joke killed me I am still laughing", "intent": "none"}
+{"text": "the exam burnt me out so I want comfort food do you deliver here", "intent": "delivery_area"}
+{"text": "I am choked with work can you tell me your timings quickly", "intent": "hours"}
+{"text": "the office is a madhouse today what is your delivery charge", "intent": "delivery_fee"}
+{"text": "I am dead broke is delivery free above any amount", "intent": "delivery_fee"}
+{"text": "my team is starving to death how long does a delivery usually take", "intent": "delivery_time"}
+{"text": "my friends will kill me if the biryani is cold how long is delivery normally", "intent": "delivery_time"}
+{"text": "the heat in bangalore is burning us up do you have cold drinks I mean coffee price", "intent": "price_sweets"}
+{"text": "the sun is killing me outside can I sit inside and wait for a table", "intent": "walk_in"}
+{"text": "my feet are dying from standing in the queue is there always a wait", "intent": "walk_in"}
+{"text": "the rain is a disaster today are you still delivering to my area", "intent": "delivery_area"}
+{"text": "the power went out at home so no cooking can I order parcel", "intent": "takeaway"}
+{"text": "my gas booking is delayed so we eat out what are your timings today", "intent": "hours"}

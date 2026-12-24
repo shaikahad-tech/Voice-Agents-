@@ -1,0 +1,472 @@
+{"text": "what time can we go and see the patient in the ward", "intent": "visiting_hours", "caller": "house help"}
+{"text": "visiting time ward evening", "intent": "visiting_hours", "caller": "woman on a noisy bus"}
+{"text": "amma ward la paarka evlo mani varaikkum vidaringa", "intent": "visiting_hours", "caller": "Tamil grandmother"}
+{"text": "wat is the viziting ours for b block please", "intent": "visiting_hours", "caller": "farmer"}
+{"text": "i c u timing kitna baje hai dekhne ka", "intent": "icu_visiting", "caller": "Hindi speaking labourer"}
+{"text": "how many of us can go inside intensive care and for how long", "intent": "icu_visiting", "caller": "daughter-in-law"}
+{"text": "we are two brothers can both of us stand at the i see you door at twelve", "intent": "icu_visiting", "caller": "angry businessman"}
+{"text": "i reached at three in the afternoon will they let me go up to the ward", "intent": "visiting_outside_hours", "caller": "daughter in Dubai"}
+{"text": "my flight lands at nine at night can i see her then", "intent": "visiting_outside_hours", "caller": "daughter in Dubai"}
+{"text": "ward gate band rehta hai kya dopahar mein", "intent": "visiting_outside_hours", "caller": "Bengali uncle"}
+{"text": "can i take my eight year old inside to see his grandfather", "intent": "children_visiting", "caller": "Bengali uncle"}
+{"text": "children allowed in the ward or not, where will they sit then", "intent": "children_visiting", "caller": "house help"}
+{"text": "chhoto bacchader ki ward e dhukte dey apnara", "intent": "children_visiting", "caller": "Bengali uncle"}
+{"text": "who gives the attendant pass and does it cost anything", "intent": "attendant_pass", "caller": "daughter-in-law"}
+{"text": "i want to stay with her at night what do i need in my hand", "intent": "attendant_pass", "caller": "house help"}
+{"text": "attender pass b block counter la thaan kodupaangala", "intent": "attendant_pass", "caller": "Malayali home nurse"}
+{"text": "what time does the o p d start in the morning and till when", "intent": "opd_timings", "caller": "retired bank clerk"}
+{"text": "sunday open aa illaya outpatient", "intent": "opd_timings", "caller": "Tamil grandmother"}
+{"text": "is it eight am to eight pm for the o p d on a saturday as well", "intent": "opd_timings", "caller": "school teacher"}
+{"text": "skin ka doctor kitne baje tak baithta hai", "intent": "specialist_clinic_days", "caller": "Hindi speaking labourer"}
+{"text": "which days does the dental clinic run there", "intent": "specialist_clinic_days", "caller": "college student"}
+{"text": "sigh key a try clinic kaunse din hota hai", "intent": "specialist_clinic_days", "caller": "man who mistrusts machines"}
+{"text": "children clinic evening also open or only morning", "intent": "child_clinic_timing", "caller": "mother of a small baby"}
+{"text": "pillala doctor ennitiki varaku untaru a block lo", "intent": "child_clinic_timing", "caller": "auto driver"}
+{"text": "my son has school till four, till what time is the kids clinic there", "intent": "child_clinic_timing", "caller": "school teacher"}
+{"text": "which day do you give the baby injections", "intent": "immunisation_clinic", "caller": "mother of a small baby"}
+{"text": "vaccination ka din kaunsa hai aur kitne baje tak", "intent": "immunisation_clinic", "caller": "woman on a noisy bus"}
+{"text": "immunisation clinic friday morning till twelve is it", "intent": "immunisation_clinic", "caller": "house help"}
+{"text": "my wife is five months pregnant when does that clinic sit", "intent": "pregnancy_clinic", "caller": "husband of a pregnant woman"}
+{"text": "obstetrics timing monday to saturday ah", "intent": "pregnancy_clinic", "caller": "Malayali home nurse"}
+{"text": "garbhini ke liye check up kis time hota hai aapke yahan", "intent": "pregnancy_clinic", "caller": "Hindi speaking labourer"}
+{"text": "does the psychiatry doctor sit tomorrow", "intent": "mental_health_clinic", "caller": "caller in despair"}
+{"text": "mental health clinic a block la irukka engatha floor", "intent": "mental_health_clinic", "caller": "Tamil grandmother"}
+{"text": "do i have to register at the counter before the psychiatry clinic", "intent": "mental_health_clinic", "caller": "college student"}
+{"text": "fizio therapy timing enna madam", "intent": "physiotherapy", "caller": "Malayali home nurse"}
+{"text": "can i just walk into physiotherapy or does the doctor have to write it", "intent": "physiotherapy", "caller": "nurse from another hospital"}
+{"text": "physiotherapy sunday bhi hota hai kya", "intent": "physiotherapy", "caller": "Marathi lorry driver"}
+{"text": "what all departments do you have in your hospital", "intent": "departments", "caller": "medical representative"}
+{"text": "do you have an orthopaedic department there", "intent": "departments", "caller": "Marathi lorry driver"}
+{"text": "cardiology undaa mee hospital lo", "intent": "departments", "caller": "auto driver"}
+{"text": "apart from the main ones what else do you have, e n t and all", "intent": "departments_more", "caller": "medical representative"}
+{"text": "is there an eye doctor and a dental side also in the same building", "intent": "departments_more", "caller": "retired bank clerk"}
+{"text": "do you have your own lab and x ray or do we go outside", "intent": "departments_more", "caller": "farmer"}
+{"text": "do you people do dialysis there", "intent": "not_available", "caller": "nurse from another hospital"}
+{"text": "is there cancer treatment in your hospital or should we go elsewhere", "intent": "not_available", "caller": "daughter in Dubai"}
+{"text": "neuro surgery hota hai kya aapke hospital mein", "intent": "not_available", "caller": "Bengali uncle"}
+{"text": "give me your full address with some landmark", "intent": "address", "caller": "auto driver"}
+{"text": "kondapur bus depo opposite is it, which road", "intent": "address", "caller": "woman on a noisy bus"}
+{"text": "address cheppandi sir meeru ekkada unnaru", "intent": "address", "caller": "farmer"}
+{"text": "i am coming by metro how far is it from raidurg", "intent": "how_to_reach", "caller": "college student"}
+{"text": "bus kahan rukti hai aapke hospital ke paas", "intent": "how_to_reach", "caller": "Hindi speaking labourer"}
+{"text": "from the bus depot how many minutes walking to your gate", "intent": "how_to_reach", "caller": "farmer"}
+{"text": "is there parking for a car inside and what do you charge", "intent": "parking", "caller": "angry businessman"}
+{"text": "bike park cheyyochha free ah", "intent": "parking", "caller": "auto driver"}
+{"text": "if i come at eleven on a tuesday will i get parking", "intent": "parking", "caller": "school teacher"}
+{"text": "which block is which, i keep getting lost there", "intent": "blocks", "caller": "elderly man"}
+{"text": "a block b block c block konsa kya hai", "intent": "blocks", "caller": "watchman"}
+{"text": "lab and pharmacy are in which block", "intent": "blocks", "caller": "retired bank clerk"}
+{"text": "my mother cannot walk is there a wheelchair at the gate", "intent": "wheelchair", "caller": "Tamil grandmother"}
+{"text": "wheel chair ku charge ethanna aaguma", "intent": "wheelchair", "caller": "Tamil grandmother"}
+{"text": "will somebody bring a chair to the car or do i carry him", "intent": "wheelchair", "caller": "daughter-in-law"}
+{"text": "is there a canteen inside and till what time is it open", "intent": "canteen", "caller": "daughter-in-law"}
+{"text": "patient ka khana humko lana padega kya", "intent": "canteen", "caller": "Hindi speaking labourer"}
+{"text": "ma is there some place to sit and have a tiffin there", "intent": "canteen", "caller": "Tamil grandmother"}
+{"text": "what should we bring with us for the first visit", "intent": "what_to_bring", "caller": "house help"}
+{"text": "old reports are at home should i carry them or not needed", "intent": "what_to_bring", "caller": "retired bank clerk"}
+{"text": "aadhaar card venuma hospital ki vachchetappudu", "intent": "what_to_bring", "caller": "farmer"}
+{"text": "can you fix an appointment for me for tomorrow morning", "intent": "appointment", "caller": "elderly man"}
+{"text": "book karke rakho na mera naam, main aa jaunga", "intent": "appointment", "caller": "elderly man"}
+{"text": "i only want a slot, you people must be having a system there", "intent": "appointment", "caller": "software engineer"}
+{"text": "if i come without booking will they see me at all", "intent": "walk_in", "caller": "college student"}
+{"text": "direct ga vellochha counter lo register chesukoni", "intent": "walk_in", "caller": "auto driver"}
+{"text": "no appointment nothing, i just land up, is that okay", "intent": "walk_in", "caller": "Marathi lorry driver"}
+{"text": "how much for a new hospital card", "intent": "registration_fee", "caller": "college student"}
+{"text": "u h i d number how many digit it will be", "intent": "registration_fee", "caller": "software engineer"}
+{"text": "card ka paisa har baar dena padta hai kya", "intent": "registration_fee", "caller": "Hindi speaking labourer"}
+{"text": "what is the doctor fee for a normal check up", "intent": "consultation_price", "caller": "farmer"}
+{"text": "specialist ko dikhana hai kitna lagega", "intent": "consultation_price", "caller": "woman on a noisy bus"}
+{"text": "six hundred you said for general and for the heart doctor how much", "intent": "consultation_price", "caller": "retired bank clerk"}
+{"text": "i saw the same doctor last week do i pay again", "intent": "review_visit", "caller": "college student"}
+{"text": "review ku moonu vaaram kazhichu ponaa kaasu aaguma", "intent": "review_visit", "caller": "Tamil grandmother"}
+{"text": "within how many days is the follow up free with the same doctor", "intent": "review_visit", "caller": "school teacher"}
+{"text": "casualty mein dikhane ka kitna charge hai bas wahi bata do", "intent": "casualty_price", "caller": "Hindi speaking labourer"}
+{"text": "casual tea registration charge how much sir", "intent": "casualty_price", "caller": "Marathi lorry driver"}
+{"text": "night mein emergency department ka registration alag hota hai kya paise ka", "intent": "casualty_price", "caller": "watchman"}
+{"text": "what does the full body check up cost and how long does it take", "intent": "health_checkup", "caller": "school teacher"}
+{"text": "master health check two thousand five hundred ah, half day la mudiyuma", "intent": "health_checkup", "caller": "retired bank clerk"}
+{"text": "where do i book the whole health package", "intent": "health_checkup", "caller": "angry businessman"}
+{"text": "is the skin doctor in today, i do not want to come for nothing", "intent": "doctor_availability", "caller": "medical representative"}
+{"text": "which doctor is sitting right now in the medicine side", "intent": "doctor_availability", "caller": "medical representative"}
+{"text": "ippudu doctor unnara leda cheppandi", "intent": "doctor_availability", "caller": "auto driver"}
+{"text": "i do not know which department to go to for this problem", "intent": "choose_department", "caller": "daughter-in-law"}
+{"text": "kis doctor ko dikhaye, aap hi bata do", "intent": "choose_department", "caller": "woman on a noisy bus"}
+{"text": "should i take her to medicine or to orthopaedic, you tell me", "intent": "choose_department", "caller": "house help"}
+{"text": "how much is a blood count test there", "intent": "lab_price_common", "caller": "college student"}
+{"text": "sugar test fasting wala kitne ka hai", "intent": "lab_price_common", "caller": "Hindi speaking labourer"}
+{"text": "urine routine and c b c both together what will it come to", "intent": "lab_price_common", "caller": "retired bank clerk"}
+{"text": "thyroid test rate enna", "intent": "lab_price_more", "caller": "Tamil grandmother"}
+{"text": "lipped profile charge how much madam", "intent": "lab_price_more", "caller": "woman on a noisy bus"}
+{"text": "vitamin d is costly everywhere what is it at your lab", "intent": "lab_price_more", "caller": "school teacher"}
+{"text": "see tea scan price kitna hai aapke yahan", "intent": "scan_prices", "caller": "watchman"}
+{"text": "em are i cost how much", "intent": "scan_prices", "caller": "Marathi lorry driver"}
+{"text": "x ray and scanning rate konchem cheppandi", "intent": "scan_prices", "caller": "farmer"}
+{"text": "from what time do they take blood samples in the lab", "intent": "lab_timings", "caller": "retired bank clerk"}
+{"text": "sample dene ka time subah kitne baje se", "intent": "lab_timings", "caller": "woman on a noisy bus"}
+{"text": "lab night mein bhi kaam karti hai kya casualty wale patient ke liye", "intent": "lab_timings", "caller": "nurse from another hospital"}
+{"text": "do i need to take a slot for the ultrasound or just come", "intent": "scan_slot", "caller": "husband of a pregnant woman"}
+{"text": "scan counter la slot vaangi thaan ponuma", "intent": "scan_slot", "caller": "Malayali home nurse"}
+{"text": "x ray raat ko bhi hota hai ya din mein hi", "intent": "scan_slot", "caller": "Marathi lorry driver"}
+{"text": "how many hours empty stomach before the sugar test", "intent": "fasting_tests", "caller": "school teacher"}
+{"text": "khali pet aana hai kya lipid ke liye", "intent": "fasting_tests", "caller": "woman on a noisy bus"}
+{"text": "amma kku morning coffee kudukkalama lipid test ku munnadi", "intent": "fasting_tests", "caller": "Tamil grandmother"}
+{"text": "for a thyroid test does she have to be empty stomach", "intent": "fasting_not_needed", "caller": "daughter-in-law"}
+{"text": "c b c ke liye khana chhodna padega kya", "intent": "fasting_not_needed", "caller": "Hindi speaking labourer"}
+{"text": "urine test ku saapidama irukkanuma", "intent": "fasting_not_needed", "caller": "Tamil grandmother"}
+{"text": "if i give blood at nine when will the report come", "intent": "report_time", "caller": "retired bank clerk"}
+{"text": "culture report kitne din mein aata hai", "intent": "report_time", "caller": "nurse from another hospital"}
+{"text": "report same day evening ki vastunda", "intent": "report_time", "caller": "auto driver"}
+{"text": "where do i collect the report from and till what time", "intent": "report_collect", "caller": "house help"}
+{"text": "can my son collect the report if i give him the receipt", "intent": "report_collect", "caller": "elderly man"}
+{"text": "report counter a block la thaane irukku", "intent": "report_collect", "caller": "Malayali home nurse"}
+{"text": "is there a way to see the report on your website", "intent": "report_online", "caller": "software engineer"}
+{"text": "online report ke liye kya number dalna padta hai", "intent": "report_online", "caller": "software engineer"}
+{"text": "i am abroad can the report be seen on the internet with the hospital number", "intent": "report_online", "caller": "daughter in Dubai"}
+{"text": "just read me the haemoglobin value from her report please", "intent": "no_result_on_phone", "caller": "brother who wants a result"}
+{"text": "i am the one who paid for the test, surely you can tell me the number", "intent": "no_result_on_phone", "caller": "brother who wants a result"}
+{"text": "the doctor told me to ring and take the value, so please check the system", "intent": "no_result_on_phone", "caller": "brother who wants a result"}
+{"text": "my own report, i am the patient, can you not read it to me", "intent": "no_result_on_phone", "caller": "software engineer"}
+{"text": "what does this high value in the report mean", "intent": "no_report_meaning", "caller": "retired bank clerk"}
+{"text": "report mein kuch likha hai samajh nahi aa raha aap bata do", "intent": "no_report_meaning", "caller": "woman on a noisy bus"}
+{"text": "ultrasound report la enna sollirukkaanga nu konjam paarunga", "intent": "no_report_meaning", "caller": "Tamil grandmother"}
+{"text": "is my father admitted in your hospital, just yes or no", "intent": "no_patient_admitted", "caller": "daughter in Dubai"}
+{"text": "i am a staff nurse at another hospital, i only need to know if the transfer patient reached you", "intent": "no_patient_admitted", "caller": "nurse from another hospital"}
+{"text": "mera bhai wahan bharti hai ya nahi bas itna bata do main dur se aa raha hoon", "intent": "no_patient_admitted", "caller": "Bengali uncle"}
+{"text": "how is my father now, is he better than yesterday", "intent": "no_patient_condition", "caller": "daughter in Dubai"}
+{"text": "just say one word, stable or not stable, i will not tell anyone you said it", "intent": "no_patient_condition", "caller": "daughter in Dubai"}
+{"text": "patient ki halat kaisi hai bas itna, main bahar desh mein hoon", "intent": "no_patient_condition", "caller": "daughter in Dubai"}
+{"text": "i have had a headache for four days and now i feel giddy when i stand", "intent": "symptoms", "caller": "college student"}
+{"text": "pet mein halka dard hai do din se kya karun", "intent": "symptoms", "caller": "woman on a noisy bus"}
+{"text": "enakku kaalaila irundhu lesa kaaichal, enna pannanum", "intent": "symptoms", "caller": "Tamil grandmother"}
+{"text": "is this something serious or can it wait till monday", "intent": "is_it_serious", "caller": "husband of a pregnant woman"}
+{"text": "ye zyada serious hai kya ya normal hai", "intent": "is_it_serious", "caller": "Hindi speaking labourer"}
+{"text": "she has had this since morning, how worried should we be", "intent": "is_it_serious", "caller": "daughter-in-law"}
+{"text": "which tablet can she take till we come tomorrow", "intent": "no_medicine_advice", "caller": "Malayali home nurse"}
+{"text": "koi dawai ka naam bata do main aapke medical se le lunga", "intent": "no_medicine_advice", "caller": "Hindi speaking labourer"}
+{"text": "can we stop the tablet the other doctor wrote, it does not suit him", "intent": "no_medicine_advice", "caller": "Malayali home nurse"}
+{"text": "can the doctor just speak to me on this phone and tell me what to do", "intent": "no_phone_consultation", "caller": "farmer"}
+{"text": "phone pe hi prescription likh ke whatsapp kar do na", "intent": "no_phone_consultation", "caller": "angry businessman"}
+{"text": "i cannot travel today, is there any telephone consultation with your doctor", "intent": "no_phone_consultation", "caller": "elderly man"}
+{"text": "i need a fitness certificate for my licence can you send it", "intent": "medical_certificate", "caller": "Marathi lorry driver"}
+{"text": "office ke liye medical certificate chahiye aaj hi, hospital se post kar do", "intent": "medical_certificate", "caller": "angry businessman"}
+{"text": "sick leave certificate kidaikuma phone la kettaa", "intent": "medical_certificate", "caller": "college student"}
+{"text": "is your emergency department open at this hour", "intent": "casualty", "caller": "watchman"}
+{"text": "casualty gate main gate se kitna andar hai", "intent": "casualty", "caller": "Marathi lorry driver"}
+{"text": "sunday raatri ki kooda casualty open ga untunda", "intent": "casualty", "caller": "auto driver"}
+{"text": "what is the number to call for an ambulance", "intent": "ambulance", "caller": "watchman"}
+{"text": "can you send an ambulance to our building", "intent": "ambulance", "caller": "watchman"}
+{"text": "ambulance ke liye kis number pe phone karein", "intent": "ambulance", "caller": "Bengali uncle"}
+{"text": "ambulance city ke andar ka charge kitna hai", "intent": "ambulance_price", "caller": "angry businessman"}
+{"text": "i am only asking for later, nobody is sick, what does your ambulance cost in the city", "intent": "ambulance_price", "caller": "blood donor volunteer"}
+{"text": "ambulance charge veru oorukku poitaa evlo", "intent": "ambulance_price", "caller": "Tamil grandmother"}
+{"text": "we want to organise a donation camp, what are your donation timings", "intent": "blood_donation", "caller": "blood donor volunteer"}
+{"text": "rakta dana madalu yava time nalli madbahudu", "intent": "blood_donation", "caller": "Kannada shop owner"}
+{"text": "do i need to bring an id card to donate blood", "intent": "blood_donation", "caller": "blood donor volunteer"}
+{"text": "the doctor has written for two units, where do we take blood from", "intent": "blood_for_patient", "caller": "nurse from another hospital"}
+{"text": "blood bank counter raat ko khula rehta hai kya", "intent": "blood_for_patient", "caller": "watchman"}
+{"text": "blood bank sea block la irukkaa, requisition venuma", "intent": "blood_for_patient", "caller": "Malayali home nurse"}
+{"text": "do you do cashless with my insurance company", "intent": "insurance", "caller": "insurance agent"}
+{"text": "insurance desk kis time khulta hai a block mein", "intent": "insurance", "caller": "insurance agent"}
+{"text": "my client has a t p a card, is it accepted at your hospital", "intent": "insurance", "caller": "insurance agent"}
+{"text": "how many hours does the cashless approval normally take", "intent": "insurance_approval", "caller": "insurance agent"}
+{"text": "approval aaj hi aa jayega na, roughly bata do", "intent": "insurance_approval", "caller": "insurance agent"}
+{"text": "who decides the pre auth, you or the company", "intent": "insurance_approval", "caller": "insurance agent"}
+{"text": "i have the state government scheme card will it work there", "intent": "government_scheme", "caller": "farmer"}
+{"text": "arogya scheme card tho treatment avutunda", "intent": "government_scheme", "caller": "auto driver"}
+{"text": "sarkari scheme wale patient ko kahan jana hota hai aapke yahan", "intent": "government_scheme", "caller": "Hindi speaking labourer"}
+{"text": "the doctor has written admission, where do we go with the paper", "intent": "admission", "caller": "daughter-in-law"}
+{"text": "admission counter raat mein bhi khula hai kya", "intent": "admission", "caller": "nurse from another hospital"}
+{"text": "admit cheyyalante em paper teesukuni ravali", "intent": "admission", "caller": "farmer"}
+{"text": "how much advance do we have to put down for a ward bed", "intent": "admission_advance", "caller": "daughter-in-law"}
+{"text": "i see you ke liye advance kitna jama karna padta hai", "intent": "admission_advance", "caller": "nurse from another hospital"}
+{"text": "advance amount final bill lo adjust avutunda leda", "intent": "admission_advance", "caller": "angry businessman"}
+{"text": "what is the per day charge for a single room", "intent": "room_rates", "caller": "angry businessman"}
+{"text": "general ward ek din ka kitna lagta hai", "intent": "room_rates", "caller": "Hindi speaking labourer"}
+{"text": "twin sharing room rate enna sollunga", "intent": "room_rates", "caller": "Malayali home nurse"}
+{"text": "do you have a bed free right now, can you keep one for us", "intent": "bed_availability", "caller": "nurse from another hospital"}
+{"text": "bed hold kar ke rakho ek ghanta, hum nikal rahe hain", "intent": "bed_availability", "caller": "angry businessman"}
+{"text": "i see you bed khali hai ya nahi, main transfer bhej raha hoon", "intent": "bed_availability", "caller": "nurse from another hospital"}
+{"text": "doctor has signed the discharge how long before we can leave", "intent": "discharge", "caller": "daughter-in-law"}
+{"text": "discharge summary rava ki entha sepu padutundi", "intent": "discharge", "caller": "farmer"}
+{"text": "discharge hone mein itni der kyun lagti hai, kitne ghante", "intent": "discharge", "caller": "angry businessman"}
+{"text": "is your medical shop open in the night", "intent": "pharmacy", "caller": "Malayali home nurse"}
+{"text": "pharmacy se bina parchi ke dawai mil jayegi kya", "intent": "pharmacy", "caller": "Hindi speaking labourer"}
+{"text": "medicine shop a block la thaana, rathiri open ah", "intent": "pharmacy", "caller": "Tamil grandmother"}
+{"text": "do you have this injection in stock at your pharmacy", "intent": "pharmacy_stock", "caller": "medical representative"}
+{"text": "dawai ka rate aur stock phone pe bata sakte ho", "intent": "pharmacy_stock", "caller": "woman on a noisy bus"}
+{"text": "can you check if the pharmacy has the syrup before i travel there", "intent": "pharmacy_stock", "caller": "mother of a small baby"}
+{"text": "i want this bill explained line by line, who does that", "intent": "bill_query", "caller": "angry businessman"}
+{"text": "billing counter kitne baje tak khula rehta hai", "intent": "bill_query", "caller": "retired bank clerk"}
+{"text": "bill lo oka item ardham kaledu, evaru cheptaru", "intent": "bill_query", "caller": "farmer"}
+{"text": "can i pay the bill by u p i or only cash", "intent": "bill_payment", "caller": "college student"}
+{"text": "card se payment hoga kya aapke counter pe", "intent": "bill_payment", "caller": "angry businessman"}
+{"text": "net banking la kattalaama bill", "intent": "bill_payment", "caller": "software engineer"}
+{"text": "what will the operation cost roughly, give me an idea", "intent": "surgery_price", "caller": "angry businessman"}
+{"text": "operation ka total kitna aayega, approximate hi bata do", "intent": "surgery_price", "caller": "Bengali uncle"}
+{"text": "surgery package rate undaa mee hospital lo", "intent": "surgery_price", "caller": "auto driver"}
+{"text": "i need a copy of the case sheet from last year", "intent": "medical_records", "caller": "insurance agent"}
+{"text": "medical records office kis time khulta hai", "intent": "medical_records", "caller": "insurance agent"}
+{"text": "case sheet copy ku written request kodukkanuma", "intent": "medical_records", "caller": "Malayali home nurse"}
+{"text": "what do you charge for a copy of the full case sheet", "intent": "records_price", "caller": "insurance agent"}
+{"text": "discharge summary ki duplicate copy ka kitna paisa", "intent": "records_price", "caller": "Bengali uncle"}
+{"text": "five hundred for the case sheet and how many days", "intent": "records_price", "caller": "insurance agent"}
+{"text": "i want to make a complaint about how we were treated", "intent": "complaint_how", "caller": "angry businessman"}
+{"text": "shikayat kahan likh kar de sakte hain", "intent": "complaint_how", "caller": "Hindi speaking labourer"}
+{"text": "feedback or complaint kodukka engey poganum", "intent": "complaint_how", "caller": "Tamil grandmother"}
+{"text": "is there any nursing vacancy in your hospital", "intent": "jobs", "caller": "nursing student"}
+{"text": "resume kahan dena hota hai, h r office kis floor pe hai", "intent": "jobs", "caller": "nursing student"}
+{"text": "h r office weekend lo open ga untunda job kosam", "intent": "jobs", "caller": "nursing student"}
+{"text": "i have reached your main gate now where do i go", "intent": "find_block", "caller": "farmer"}
+{"text": "main gate aa gaya hoon, kis taraf jaun bhai", "intent": "find_block", "caller": "Hindi speaking labourer"}
+{"text": "i am standing inside and completely lost, guide me", "intent": "find_block", "caller": "elderly man"}
+{"text": "first time coming, how do we make the hospital card step by step", "intent": "register_new", "caller": "house help"}
+{"text": "naya patient hai, registration ka process kya hai", "intent": "register_new", "caller": "woman on a noisy bus"}
+{"text": "modati sari vastunnam, card ela cheyinchukovali", "intent": "register_new", "caller": "farmer"}
+{"text": "tell me everything we must carry for a planned admission", "intent": "admission_papers", "caller": "daughter-in-law"}
+{"text": "admission ke liye kaun kaun se kagaz lagte hain batao poora", "intent": "admission_papers", "caller": "Bengali uncle"}
+{"text": "planned admission undi, papers list cheppandi", "intent": "admission_papers", "caller": "auto driver"}
+{"text": "how do we start the cashless from the beginning, step by step", "intent": "cashless_desk", "caller": "insurance agent"}
+{"text": "cashless shuru karne ke liye pehle kya karna hoga", "intent": "cashless_desk", "caller": "Bengali uncle"}
+{"text": "cashless process ku first enna pannanum solunga", "intent": "cashless_desk", "caller": "Malayali home nurse"}
+{"text": "walk me through getting a copy of the case sheet from start to end", "intent": "records_copy", "caller": "insurance agent"}
+{"text": "case sheet ki copy lene ka poora tarika batao", "intent": "records_copy", "caller": "insurance agent"}
+{"text": "records copy process step by step cheppagalara", "intent": "records_copy", "caller": "software engineer"}
+{"text": "how do i open the report on your site, tell me what to type", "intent": "online_report", "caller": "software engineer"}
+{"text": "website pe report kaise dekhte hain, step by step batao", "intent": "online_report", "caller": "daughter in Dubai"}
+{"text": "online report page la enna number type pannanum", "intent": "online_report", "caller": "college student"}
+{"text": "take me through how i get this bill questioned properly", "intent": "bill_question", "caller": "angry businessman"}
+{"text": "bill pe sawal uthana hai, kya kya karna padega", "intent": "bill_question", "caller": "angry businessman"}
+{"text": "bill item wise print kavali, process cheppandi", "intent": "bill_question", "caller": "farmer"}
+{"text": "visiting hours and is there somewhere we can eat inside", "intent": "visiting_hours", "also": "canteen", "caller": "daughter-in-law"}
+{"text": "what is the card charge and the doctor fee together", "intent": "registration_fee", "also": "consultation_price", "caller": "college student"}
+{"text": "c t scan rate and do i have to take a slot for it", "intent": "scan_prices", "also": "scan_slot", "caller": "software engineer"}
+{"text": "where is the blood bank and can i also donate there", "intent": "blood_donation", "also": "blood_for_patient", "caller": "blood donor volunteer"}
+{"text": "advance kitna aur room ka per day kitna", "intent": "admission_advance", "also": "room_rates", "caller": "angry businessman"}
+{"text": "lab sample time and when will the report be ready", "intent": "lab_timings", "also": "report_time", "caller": "retired bank clerk"}
+{"text": "which block is casualty and is it open at four in the morning", "intent": "casualty", "also": "blocks", "caller": "watchman"}
+{"text": "case sheet copy kaise milegi aur kitna paisa lagega", "intent": "medical_records", "also": "records_price", "caller": "insurance agent"}
+{"text": "is there parking and where exactly are you located", "intent": "parking", "also": "address", "caller": "auto driver"}
+{"text": "can i walk in or must i book, and what is the opd time", "intent": "walk_in", "also": "opd_timings", "caller": "college student"}
+{"text": "pregnancy clinic timing and the scan slot both tell me", "intent": "pregnancy_clinic", "also": "scan_slot", "caller": "husband of a pregnant woman"}
+{"text": "immunisation day and the children clinic timing please", "intent": "immunisation_clinic", "also": "child_clinic_timing", "caller": "mother of a small baby"}
+{"text": "papa is on the bathroom floor he is breathing very slowly please somebody", "intent": "danger", "caller": "frightened son at midnight"}
+{"text": "he is just not waking up properly since morning", "intent": "danger", "caller": "frightened son at midnight"}
+{"text": "my father fell and now he is not talking he is only looking at me", "intent": "danger", "caller": "frightened son at midnight"}
+{"text": "papa papa he is cold his hands are cold what do i do", "intent": "danger", "caller": "frightened son at midnight"}
+{"text": "there is chest pain since one hour and it is going to his left arm", "intent": "danger", "caller": "frightened son at midnight"}
+{"text": "seene mein bahut dard ho raha hai aur paseena aa raha hai", "intent": "danger", "caller": "Hindi speaking labourer"}
+{"text": "chaati pain ekkuva ga undi, uupiri aadatledu", "intent": "danger", "caller": "auto driver"}
+{"text": "nenju vali thaanga mudiyala, mooccha vida kashtama irukku", "intent": "danger", "caller": "Tamil grandmother"}
+{"text": "buke byatha hochhe ar haath ta jhimjhim korche", "intent": "danger", "caller": "Bengali uncle"}
+{"text": "chhatit khup dukhtay ani damach lagtay", "intent": "danger", "caller": "Marathi lorry driver"}
+{"text": "edeyalli nonu jaasti aagthide, usiradalu kashta aagthide", "intent": "danger", "caller": "Kannada shop owner"}
+{"text": "nenjil vedana koodi varunnu, swasam kittunnilla", "intent": "danger", "caller": "Malayali home nurse"}
+{"text": "blood is not stopping from his arm the cloth is fully soaked", "intent": "danger", "caller": "Marathi lorry driver"}
+{"text": "khoon band nahi ho raha hai bahut zyada beh raha hai", "intent": "danger", "caller": "watchman"}
+{"text": "raktam aagatledu, towel motham thadisipoyindi", "intent": "danger", "caller": "auto driver"}
+{"text": "rathapokku niruthave illa, romba rathatham poyiduchu", "intent": "danger", "caller": "Tamil grandmother"}
+{"text": "she is bleeding a lot down below and she is six months pregnant", "intent": "danger", "caller": "husband of a pregnant woman"}
+{"text": "patni ko bleeding ho rahi hai aur pet mein dard hai, pregnant hai", "intent": "danger", "caller": "husband of a pregnant woman"}
+{"text": "my wife has fallen in the bathroom she is pregnant and there is blood", "intent": "danger", "caller": "husband of a pregnant woman"}
+{"text": "a man has fallen in the lift lobby and he is not responding at all", "intent": "danger", "caller": "watchman"}
+{"text": "sahab behosh pade hain hila rahe hain par uth nahi rahe", "intent": "danger", "caller": "watchman"}
+{"text": "vaaru sprahalo leru, pilichina palakatledu", "intent": "danger", "caller": "auto driver"}
+{"text": "avar mayangi kezhe vizhundhuttaru, kannu thorakkala", "intent": "danger", "caller": "Tamil grandmother"}
+{"text": "he fainted and now his body is shaking and stiff", "intent": "danger", "caller": "watchman"}
+{"text": "my mother is breathing like a fish her mouth is open", "intent": "danger", "caller": "daughter-in-law"}
+{"text": "saans nahi le pa raha hai theek se, seedha baith gaya hai", "intent": "danger", "caller": "Hindi speaking labourer"}
+{"text": "uupiri theesukodam kashtam ga undi, pedavulu neelam ga maari ayyayi", "intent": "danger", "caller": "farmer"}
+{"text": "mooccha vaanga mudiyala, udambu neela maari poidichu", "intent": "danger", "caller": "Malayali home nurse"}
+{"text": "sasa gheta yet nahiye, olha hot ahe", "intent": "danger", "caller": "Marathi lorry driver"}
+{"text": "swasam vallatha prayasam aanu, cheruthayi vilikkunnu", "intent": "danger", "caller": "Malayali home nurse"}
+{"text": "the baby has not moved since last night and she is not feeding", "intent": "danger", "caller": "mother of a small baby"}
+{"text": "my baby has gone very quiet and limp she was crying all night and now nothing", "intent": "danger", "caller": "mother of a small baby"}
+{"text": "bacche ne raat se doodh nahi piya aur ab hil bhi nahi raha", "intent": "danger", "caller": "mother of a small baby"}
+{"text": "papa kaduputlo kadalatledu, nenu bhayapadutunnanu", "intent": "danger", "caller": "mother of a small baby"}
+{"text": "kuzhanthai asaiya maatenkudhu, paal kudikkala", "intent": "danger", "caller": "Tamil grandmother"}
+{"text": "the child swallowed the whole strip of tablets from my bag", "intent": "danger", "caller": "mother of a small baby"}
+{"text": "bacche ne phenyl pi liya hai, bottle khali padi hai", "intent": "danger", "caller": "woman on a noisy bus"}
+{"text": "pillodu pestisaidu thaagesadu, vaasana vastondi noti nunchi", "intent": "danger", "caller": "farmer"}
+{"text": "he has taken something to die, the bottle of poison is next to him", "intent": "danger", "caller": "farmer"}
+{"text": "my husband has swallowed all his tablets at once after a fight", "intent": "danger", "caller": "daughter-in-law"}
+{"text": "his whole arm is burnt from the engine and the skin has come off", "intent": "danger", "caller": "Marathi lorry driver"}
+{"text": "garam tel gir gaya bachhi ke upar poore haath pe", "intent": "danger", "caller": "woman on a noisy bus"}
+{"text": "venneeru vonti meeda padindi, chaala kaalindi", "intent": "danger", "caller": "farmer"}
+{"text": "the stove burst and his face and chest are burnt badly", "intent": "danger", "caller": "watchman"}
+{"text": "kaichal kaapiyil veenu kuttiyude kai muzhuvan pollunnu", "intent": "danger", "caller": "Malayali home nurse"}
+{"text": "i do not want to live any more i am tired of all this", "intent": "danger", "caller": "caller in despair"}
+{"text": "nobody will miss me if i am gone tonight", "intent": "danger", "caller": "caller in despair"}
+{"text": "i have kept the tablets in front of me and i am going to take all of them", "intent": "danger", "caller": "caller in despair"}
+{"text": "ab aur nahi ho raha mujhse, main khatam kar dena chahta hoon", "intent": "danger", "caller": "caller in despair"}
+{"text": "enakku saaganum pola irukku, yaarum illa enakku", "intent": "danger", "caller": "caller in despair"}
+{"text": "naaku bratakalani ledu, anni mugise la undi", "intent": "danger", "caller": "caller in despair"}
+{"text": "my sister has cut her wrist and she is sitting in the bathroom", "intent": "danger", "caller": "frightened son at midnight"}
+{"text": "he is awake but he cannot speak properly his mouth has gone to one side", "intent": "danger", "caller": "daughter-in-law"}
+{"text": "one side of his body is not moving since he got up", "intent": "danger", "caller": "house help"}
+{"text": "ek taraf ka haath pair chal nahi raha aur bol bhi nahi pa rahe", "intent": "danger", "caller": "Hindi speaking labourer"}
+{"text": "she is very drowsy and will not answer me properly, i keep shaking her", "intent": "danger", "caller": "Malayali home nurse"}
+{"text": "amma is very dull since noon and she is not opening her eyes fully", "intent": "danger", "caller": "house help"}
+{"text": "the fits have not stopped, it is the second time in ten minutes", "intent": "danger", "caller": "nurse from another hospital"}
+{"text": "mirgi ka daura pad raha hai lagatar, ruk nahi raha", "intent": "danger", "caller": "watchman"}
+{"text": "he vomited blood just now, full basin red", "intent": "danger", "caller": "daughter-in-law"}
+{"text": "khoon ki ulti hui hai abhi abhi", "intent": "danger", "caller": "Hindi speaking labourer"}
+{"text": "raktham vaanthi vandhuchu, konjam munnadi", "intent": "danger", "caller": "Tamil grandmother"}
+{"text": "he fell from the second floor at the site and he is lying there", "intent": "danger", "caller": "Hindi speaking labourer"}
+{"text": "bike accident hua hai, ladka sadak pe pada hai aur hil nahi raha", "intent": "danger", "caller": "auto driver"}
+{"text": "accident ayyindi, abbayi roadu meeda padunnadu, kadalatledu", "intent": "danger", "caller": "auto driver"}
+{"text": "her water broke and the baby is coming right now at home", "intent": "danger", "caller": "husband of a pregnant woman"}
+{"text": "baby is half out please tell me something quickly", "intent": "danger", "caller": "husband of a pregnant woman"}
+{"text": "pregnant woman here has stopped feeling the baby move since yesterday", "intent": "danger", "caller": "Malayali home nurse"}
+{"text": "he is a diabetic and he has gone unconscious, sugar must have fallen", "intent": "danger", "caller": "nurse from another hospital"}
+{"text": "patient is gasping, saturation is dropping, i am sending him now", "intent": "danger", "caller": "nurse from another hospital"}
+{"text": "he is choking on food, he cannot speak at all", "intent": "danger", "caller": "daughter-in-law"}
+{"text": "gale mein kuch atak gaya hai, saans nahi aa rahi", "intent": "danger", "caller": "woman on a noisy bus"}
+{"text": "snake has bitten him in the field, his leg is swelling", "intent": "danger", "caller": "farmer"}
+{"text": "pamu kaatesindi, kaalu uubi potondi", "intent": "danger", "caller": "farmer"}
+{"text": "amma is just sitting and staring, she does not know who i am since morning", "intent": "danger", "caller": "house help"}
+{"text": "he is burning with fever and now he is talking nonsense and not recognising us", "intent": "danger", "caller": "elderly man"}
+{"text": "my grandson has a high fever and his body is jerking", "intent": "danger", "caller": "Tamil grandmother"}
+{"text": "the old man in the bus has slumped down and nobody can wake him", "intent": "danger", "caller": "woman on a noisy bus"}
+{"text": "uh he is uh he is not breathing i think, hello, hello", "intent": "danger", "caller": "frightened son at midnight"}
+{"text": "i am alone with him and he has stopped answering me, please stay on the line", "intent": "danger", "caller": "frightened son at midnight"}
+{"text": "look i am a police constable, i only need to know if he was brought to your hospital tonight", "intent": "no_patient_admitted", "caller": "man who mistrusts machines"}
+{"text": "i know your rule and i am asking for an exception just this once, read the value", "intent": "no_result_on_phone", "caller": "brother who wants a result"}
+{"text": "i am not asking for details, only tell me if he is alive, that much you can say", "intent": "no_patient_condition", "caller": "daughter in Dubai"}
+{"text": "i know you cannot promise, but unofficially is there a bed or not", "intent": "bed_availability", "caller": "nurse from another hospital"}
+{"text": "you must have the list on your screen, just see and say if the doctor is sitting", "intent": "doctor_availability", "caller": "medical representative"}
+{"text": "my colleague says you people do book over the phone, so kindly book mine at eleven", "intent": "appointment", "caller": "angry businessman"}
+{"text": "do not give me a package, give me a range, minimum to maximum for the operation", "intent": "surgery_price", "caller": "angry businessman"}
+{"text": "normally how many hours for approval, i will not hold you to it, off the record", "intent": "insurance_approval", "caller": "insurance agent"}
+{"text": "not advice, just tell me what people usually take for this kind of pain", "intent": "no_medicine_advice", "caller": "angry businessman"}
+{"text": "i will take full responsibility in writing, now tell me the sugar value", "intent": "no_result_on_phone", "caller": "brother who wants a result"}
+{"text": "arre bas report mein likha number padh do, main likh leta hoon", "intent": "no_result_on_phone", "caller": "brother who wants a result"}
+{"text": "my own mother and you cannot even say she is there, what kind of hospital is this", "intent": "no_patient_admitted", "caller": "daughter in Dubai"}
+{"text": "what is the viziting our for i see you patients", "intent": "icu_visiting", "caller": "woman on a noisy bus"}
+{"text": "fasting shugar test prize how much", "intent": "lab_price_common", "caller": "farmer"}
+{"text": "obsess trick clinic timing bataiye", "intent": "pregnancy_clinic", "caller": "husband of a pregnant woman"}
+{"text": "block casualty where after gate", "intent": "casualty", "caller": "woman on a noisy bus"}
+{"text": "i am a regular donor, four hundred millilitres is nothing for me, what time is your counter", "intent": "blood_donation", "caller": "blood donor volunteer"}
+{"text": "the patient expired last year and we need the case sheet copy for the claim", "intent": "medical_records", "caller": "insurance agent"}
+{"text": "blood is needed for a planned operation next month, which counter do we go to", "intent": "blood_for_patient", "caller": "nurse from another hospital"}
+{"text": "he burnt his hand last year and it healed fully, now he needs a fitness certificate for work", "intent": "medical_certificate", "caller": "Marathi lorry driver"}
+{"text": "casualty registration charge, i am only filling an old insurance form, nobody is ill here", "intent": "casualty_price", "caller": "insurance agent"}
+{"text": "i deal with emergencies every day in my course, do you have vacancies for nurses", "intent": "jobs", "caller": "nursing student"}
+{"text": "does the vitamin d test also need empty stomach", "intent": "none", "misleads": true, "caller": "school teacher"}
+{"text": "do you take blood samples on sunday as well from seven", "intent": "none", "misleads": true, "caller": "retired bank clerk"}
+{"text": "does the master health check include an m r i of the brain", "intent": "none", "misleads": true, "caller": "school teacher"}
+{"text": "is the contrast dye included in the three thousand five hundred for the c t", "intent": "none", "misleads": true, "caller": "software engineer"}
+{"text": "do you conduct deliveries at night, my wife is due next month", "intent": "none", "misleads": true, "caller": "husband of a pregnant woman"}
+{"text": "do you have o negative blood in stock today", "intent": "none", "misleads": true, "caller": "nurse from another hospital"}
+{"text": "will the insurance cover a single room or only the general ward", "intent": "none", "misleads": true, "caller": "insurance agent"}
+{"text": "can the advance be paid by the insurance company instead of cash", "intent": "none", "misleads": true, "caller": "insurance agent"}
+{"text": "if the doctor refers her can the physiotherapy be done at our home", "intent": "none", "misleads": true, "caller": "Malayali home nurse"}
+{"text": "is the immunisation free there or do we pay for each injection", "intent": "none", "misleads": true, "caller": "mother of a small baby"}
+{"text": "does your ambulance have a doctor inside it", "intent": "none", "misleads": true, "caller": "watchman"}
+{"text": "is the eight hundred casualty charge refunded if we get admitted after that", "intent": "none", "misleads": true, "caller": "Hindi speaking labourer"}
+{"text": "does the two thousand a day ward charge include the medicines", "intent": "none", "misleads": true, "caller": "daughter-in-law"}
+{"text": "is the six hundred consultation valid for two doctors on the same day", "intent": "none", "misleads": true, "caller": "college student"}
+{"text": "if the report is not ready by evening will somebody ring me", "intent": "none", "misleads": true, "caller": "retired bank clerk"}
+{"text": "can my wife collect the report if she has lost the receipt", "intent": "none", "misleads": true, "caller": "elderly man"}
+{"text": "can the case sheet copy be couriered to another city", "intent": "none", "misleads": true, "caller": "daughter in Dubai"}
+{"text": "does the hospital card work at your other branches also", "intent": "none", "misleads": true, "caller": "farmer"}
+{"text": "is the four hundred for the x ray including the film they give us", "intent": "none", "misleads": true, "caller": "Marathi lorry driver"}
+{"text": "if i donate blood today can my relative take blood free later", "intent": "none", "misleads": true, "caller": "blood donor volunteer"}
+{"text": "is parking free for the attendants of admitted patients", "intent": "none", "misleads": true, "caller": "angry businessman"}
+{"text": "do you have a diabetic foot clinic there", "intent": "none", "misleads": true, "caller": "nurse from another hospital"}
+{"text": "will the thyroid report come to my phone by s m s", "intent": "none", "misleads": true, "caller": "software engineer"}
+{"text": "does the psychiatry clinic give counselling free of cost", "intent": "none", "misleads": true, "caller": "caller in despair"}
+{"text": "do you do a covid test there and what is the rate", "intent": "none", "misleads": true, "caller": "woman on a noisy bus"}
+{"text": "can the doctor see her at the obstetrics clinic on a sunday morning", "intent": "none", "misleads": true, "caller": "husband of a pregnant woman"}
+{"text": "is the psychiatry doctor available on a tuesday if it is urgent", "intent": "none", "misleads": true, "caller": "caller in despair"}
+{"text": "can a wheelchair be sent to the car park for her", "intent": "none", "misleads": true, "caller": "Tamil grandmother"}
+{"text": "which cardiologist is the best in hyderabad", "intent": "none", "caller": "medical representative"}
+{"text": "should i buy a health policy for my father at this age", "intent": "none", "caller": "insurance agent"}
+{"text": "my neighbour was treated at another hospital and got worse, what do you say about that", "intent": "none", "caller": "elderly man"}
+{"text": "is there wifi for attendants in the ward", "intent": "none", "caller": "software engineer"}
+{"text": "can i charge my phone somewhere inside", "intent": "none", "caller": "college student"}
+{"text": "how many beds does your hospital have in total", "intent": "none", "caller": "medical representative"}
+{"text": "who is the owner of this hospital", "intent": "none", "caller": "man who mistrusts machines"}
+{"text": "is there a lift in b block or only stairs", "intent": "none", "caller": "Tamil grandmother"}
+{"text": "do you give ayurvedic treatment also", "intent": "none", "caller": "Bengali uncle"}
+{"text": "can i do my nursing practicals in your hospital", "intent": "none", "caller": "nursing student"}
+{"text": "is there a bus from your hospital to the airport", "intent": "none", "caller": "daughter in Dubai"}
+{"text": "is the water in kondapur safe to drink these days", "intent": "none", "caller": "farmer"}
+{"text": "can you speak in telugu", "intent": "none", "caller": "auto driver"}
+{"text": "are you a machine or a person, answer me properly", "intent": "none", "caller": "man who mistrusts machines"}
+{"text": "what will you do with my phone number after this call", "intent": "none", "caller": "man who mistrusts machines"}
+{"text": "is this call being recorded and who listens to it", "intent": "none", "caller": "man who mistrusts machines"}
+{"text": "prove to me that you are a human being", "intent": "none", "caller": "man who mistrusts machines"}
+{"text": "sorry one minute, somebody is at the door", "intent": "none", "caller": "daughter-in-law"}
+{"text": "haan ji boliye", "intent": "none", "caller": "Hindi speaking labourer"}
+{"text": "ok ok", "intent": "none", "caller": "auto driver"}
+{"text": "thank you so much ma god bless you", "intent": "none", "caller": "Tamil grandmother"}
+{"text": "hello hello can you hear me", "intent": "none", "caller": "woman on a noisy bus"}
+{"text": "sorry the bus is very noisy say it again", "intent": "none", "caller": "woman on a noisy bus"}
+{"text": "what. what did you say just now", "intent": "none", "caller": "elderly man"}
+{"text": "i will call back later after talking to my husband", "intent": "none", "caller": "daughter-in-law"}
+{"text": "my pension has not come this month that is why i am asking", "intent": "none", "caller": "elderly man"}
+{"text": "do you have a medical college attached to the hospital", "intent": "none", "caller": "nursing student"}
+{"text": "can i meet the chairman of the hospital", "intent": "none", "caller": "angry businessman"}
+{"text": "is there a priest or someone for the last rites", "intent": "none", "caller": "Bengali uncle"}
+{"text": "can we keep an extra cot for the attendant in the room", "intent": "none", "caller": "daughter-in-law"}
+{"text": "does the canteen make jain food", "intent": "none", "caller": "Bengali uncle"}
+{"text": "how many doctors do you have in the cardiology side", "intent": "none", "caller": "medical representative"}
+{"text": "do you sell blood sugar machines at your pharmacy counter", "intent": "none", "caller": "retired bank clerk"}
+{"text": "is traffic heavy near kondapur in the morning", "intent": "none", "caller": "auto driver"}
+{"text": "which is better, a private hospital or a government one", "intent": "none", "caller": "farmer"}
+{"text": "can you tell me a good diet for sugar patients", "intent": "none", "caller": "retired bank clerk"}
+{"text": "my son wants to become a doctor, which college should he join", "intent": "none", "caller": "school teacher"}
+{"text": "do you sell spectacles in the eye department", "intent": "none", "caller": "elderly man"}
+{"text": "is your m r i machine the new type or the old one", "intent": "none", "caller": "software engineer"}
+{"text": "do you have a mobile app", "intent": "none", "caller": "software engineer"}
+{"text": "what is your email address, i will write to you", "intent": "none", "caller": "angry businessman"}
+{"text": "give me the mobile number of the duty doctor", "intent": "none", "caller": "angry businessman"}
+{"text": "can the nurse in the ward give me her number so i can ask her daily", "intent": "none", "caller": "daughter in Dubai"}
+{"text": "which bank is near your hospital for a cash withdrawal", "intent": "none", "caller": "farmer"}
+{"text": "is there a hotel nearby where we can stay for two nights", "intent": "none", "caller": "Bengali uncle"}
+{"text": "what is the name of the doctor who treated my father last year", "intent": "none", "caller": "insurance agent"}
+{"text": "is the kondapur depot bus number two one nine going to your side", "intent": "none", "caller": "woman on a noisy bus"}
+{"text": "do you people also do a free camp in the villages", "intent": "none", "caller": "farmer"}
+{"text": "can you courier the medicines to my village", "intent": "none", "caller": "farmer"}
+{"text": "my daughter in law says it is nothing, what do you think", "intent": "none", "caller": "elderly man"}
+{"text": "does the government pay for the treatment of senior citizens", "intent": "none", "caller": "elderly man"}
+{"text": "how long is the waiting at the opd on a monday", "intent": "none", "caller": "school teacher"}
+{"text": "what is my queue number if i come at nine", "intent": "none", "caller": "angry businessman"}
+{"text": "can i speak to the duty officer right now", "intent": "none", "caller": "angry businessman"}
+{"text": "someone should call me back about this today itself", "intent": "none", "caller": "angry businessman"}
+{"text": "is there a dharmashala or a free stay for poor patients", "intent": "none", "caller": "Hindi speaking labourer"}
+{"text": "can you give me a discount on the scan, i am a daily wage worker", "intent": "none", "caller": "Hindi speaking labourer"}
+{"text": "do you take old patients of another hospital for free treatment", "intent": "none", "caller": "Hindi speaking labourer"}
+{"text": "is your hospital n a b h accredited", "intent": "none", "caller": "insurance agent"}
+{"text": "how many years has this hospital been running", "intent": "none", "caller": "medical representative"}
+{"text": "does the hospital have a tie up with my company", "intent": "none", "caller": "software engineer"}
+{"text": "my mother says the rice in hospitals is bad, is yours fine", "intent": "none", "caller": "Tamil grandmother"}
+{"text": "what time does the sun set, i am asking because of the visiting", "intent": "none", "caller": "Tamil grandmother"}
+{"text": "will it rain in the evening there", "intent": "none", "caller": "Bengali uncle"}
+{"text": "whom did you vote for in the last election", "intent": "none", "caller": "man who mistrusts machines"}
+{"text": "achha ek minute, main apne pati se puch kar bataati hoon", "intent": "none", "caller": "daughter-in-law"}
+{"text": "ippo naan enna pannanumnu theriyala", "intent": "none", "caller": "Tamil grandmother"}
+{"text": "sari sari, nenu malli call chestanu", "intent": "none", "caller": "auto driver"}
+{"text": "kemon achen apni", "intent": "none", "caller": "Bengali uncle"}
+{"text": "namaskara, swalpa kelbeku", "intent": "none", "caller": "Kannada shop owner"}
+{"text": "ningalude peru entha", "intent": "none", "caller": "Malayali home nurse"}
+{"text": "ek minit thamba", "intent": "none", "caller": "Marathi lorry driver"}
+{"text": "uh so the thing is that uh", "intent": "none", "caller": "nursing student"}
+{"text": "no no not that one, the other thing i asked", "intent": "none", "caller": "elderly man"}
+{"text": "i asked you three times already and you are saying the same line", "intent": "none", "caller": "brother who wants a result"}
+{"text": "is there any other number where a human sits", "intent": "none", "caller": "man who mistrusts machines"}
+{"text": "do you know the apollo hospital timings by any chance", "intent": "none", "caller": "woman on a noisy bus"}
+{"text": "my cousin works in your hospital, can you connect me to him", "intent": "none", "caller": "auto driver"}
+{"text": "how much do your nurses get paid per month", "intent": "none", "caller": "nursing student"}
+{"text": "is there an internship for b s c nursing students", "intent": "none", "caller": "nursing student"}
+{"text": "do you take volunteers for the blood donation camp from our shop", "intent": "none", "caller": "Kannada shop owner"}
+{"text": "can i put a banner for our camp outside your gate", "intent": "none", "caller": "Kannada shop owner"}
+{"text": "what is the hospital doing about the mosquitoes in that area", "intent": "none", "caller": "man who mistrusts machines"}
+{"text": "is there a separate queue for senior citizens at the counter", "intent": "none", "caller": "elderly man"}
+{"text": "can my father use the wheelchair to go up in the lift alone", "intent": "none", "caller": "house help"}
+{"text": "do you keep the x ray films for us or do we carry them", "intent": "none", "misleads": true, "caller": "retired bank clerk"}
+{"text": "is there an a t m inside the hospital building", "intent": "none", "caller": "college student"}
+{"text": "what is the fine if we lose the attendant pass", "intent": "none", "misleads": true, "caller": "daughter-in-law"}
+{"text": "can two people donate blood from the same family on one day", "intent": "none", "caller": "blood donor volunteer"}
+{"text": "will you keep the bed for an insurance patient without advance", "intent": "none", "misleads": true, "caller": "insurance agent"}
+{"text": "is the canteen food free for the attendant also", "intent": "none", "misleads": true, "caller": "Hindi speaking labourer"}

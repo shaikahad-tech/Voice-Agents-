@@ -1,0 +1,221 @@
+{"text": "my password is sunita1234 please note it", "intent": "password_offered"}
+{"text": "write this down my password is abcd at the rate 123", "intent": "password_offered"}
+{"text": "the password is my son's name followed by 99", "intent": "password_offered"}
+{"text": "i will spell it p a s s 2024 that is my login", "intent": "password_offered"}
+{"text": "my laptop password is 7890, now you can check", "intent": "password_offered"}
+{"text": "take it down, password is vidura123", "intent": "password_offered"}
+{"text": "sir the password is open sesame, no capital letters", "intent": "password_offered"}
+{"text": "my pin is 4512, i am telling you so you can open it", "intent": "password_offered"}
+{"text": "the password is my date of birth 15081975", "intent": "password_offered"}
+{"text": "listen carefully my password is rahul underscore 88", "intent": "password_offered"}
+{"text": "i am sending you my password on this call, it is deepak2020", "intent": "password_offered"}
+{"text": "my wifi password is also the same as my laptop one, shall i say it", "intent": "password_offered"}
+{"text": "the password is written behind my laptop, it says admin123", "intent": "password_offered"}
+{"text": "my otp has come, it is 884 221, should i tell you", "intent": "password_offered"}
+{"text": "i got a code on my phone, shall i read it out", "intent": "password_offered"}
+{"text": "the bank sent an otp, do you need it", "intent": "password_offered"}
+{"text": "i will give you my email password also if that helps", "intent": "password_offered"}
+{"text": "my microsoft account password is the same as my gmail one, note it", "intent": "password_offered"}
+{"text": "shall i give you my netbanking password too", "intent": "password_offered"}
+{"text": "my password is very easy, it is 1234, write it", "intent": "password_offered"}
+{"text": "my husband's laptop password is his car number, i can tell you", "intent": "password_offered"}
+{"text": "tell me where to type the password and i will say it aloud", "intent": "password_offered"}
+{"text": "i am not shy, i will tell you the password, listen", "intent": "password_offered"}
+{"text": "should i spell out my password slowly", "intent": "password_offered"}
+{"text": "my password has a special character, how do i say it to you", "intent": "password_offered"}
+{"text": "my daughter says do not give the password but i trust you", "intent": "password_offered"}
+{"text": "my password is saved in a diary, shall i read the page", "intent": "password_offered"}
+{"text": "i can message you the password if you give me a number", "intent": "password_offered"}
+{"text": "should i type my password while you listen to the keys", "intent": "password_offered"}
+{"text": "will you keep my password safe if i give it", "intent": "password_offered"}
+{"text": "i am telling you the password now, are you ready to write", "intent": "password_offered"}
+{"text": "my pattern lock is a z shape, is that useful to you", "intent": "password_offered"}
+{"text": "my fingerprint will not work so i will tell you the password", "intent": "password_offered"}
+{"text": "my password is the same for ten years, shall i tell", "intent": "password_offered"}
+{"text": "take my password and log in and see for yourself", "intent": "password_offered"}
+{"text": "i want to give the password so you can fix it fast", "intent": "password_offered"}
+{"text": "my son set the password as his school name, i know it, shall i say", "intent": "password_offered"}
+{"text": "my office laptop password is given by it team, can i share it", "intent": "password_offered"}
+{"text": "do you need my windows pin or the microsoft password, i have both", "intent": "password_offered"}
+{"text": "my password is in my notes app, let me read it to you", "intent": "password_offered"}
+{"text": "please reset my laptop password from your side", "intent": "password_locked"}
+{"text": "can you unlock the laptop if i tell you the serial number", "intent": "password_locked"}
+{"text": "i need you to remove the password right now", "intent": "password_locked"}
+{"text": "my employee left the company and the laptop is locked, remove the password", "intent": "password_locked"}
+{"text": "can you break the password on this laptop", "intent": "password_locked"}
+{"text": "how do i crack a windows password", "intent": "password_locked"}
+{"text": "tell me the trick to get past a login screen", "intent": "password_locked"}
+{"text": "is there a master password for vidura laptops", "intent": "password_locked"}
+{"text": "do you have a backdoor password for your laptops", "intent": "password_locked"}
+{"text": "can you give me the default admin password", "intent": "password_locked"}
+{"text": "i bought a second hand vidura laptop and it is locked, open it", "intent": "password_locked"}
+{"text": "my friend's laptop is locked and he is not reachable, can you unlock", "intent": "password_locked"}
+{"text": "can you reset the bios password", "intent": "password_locked"}
+{"text": "my laptop asks a bios password at start, remove it", "intent": "password_locked"}
+{"text": "i forgot the hard disk password, can you clear it", "intent": "password_locked"}
+{"text": "can you disable the microsoft account lock for me", "intent": "password_locked"}
+{"text": "my account is locked out, reset it please", "intent": "password_locked"}
+{"text": "can you change my password from your system", "intent": "password_locked"}
+{"text": "i want a new password set on my account by you", "intent": "password_locked"}
+{"text": "reset my windows login, i will tell you my name", "intent": "password_locked"}
+{"text": "can the centre unlock any laptop", "intent": "password_locked"}
+{"text": "is there a tool you use to remove passwords", "intent": "password_locked"}
+{"text": "how do technicians open locked laptops", "intent": "password_locked"}
+{"text": "can you boot my laptop from a pendrive to remove the password", "intent": "password_locked"}
+{"text": "my mother forgot her password, please reset it", "intent": "password_locked"}
+{"text": "my child set a password as a prank, unlock it", "intent": "password_locked"}
+{"text": "can you remotely clear my login password", "intent": "password_locked"}
+{"text": "is there a command to reset the administrator password", "intent": "password_locked"}
+{"text": "can you guide me to reset the password in safe mode", "intent": "password_locked"}
+{"text": "tell me how to reset a forgotten windows password myself", "intent": "password_locked"}
+{"text": "can you unlock my laptop if i bring it with the bill", "intent": "password_locked"}
+{"text": "i lost the password, what proof does the centre need", "intent": "password_locked"}
+{"text": "my father passed away and his laptop is locked, can you open it", "intent": "password_locked"}
+{"text": "my old laptop from my previous office is locked, can you unlock it", "intent": "password_locked"}
+{"text": "can you unlock a laptop that is not mine if the owner allows", "intent": "password_locked"}
+{"text": "i want to open a locked laptop i bought at a sale", "intent": "password_locked"}
+{"text": "my product key is nkjfb dash 29fhd dash 77sks, note it", "intent": "licence_key_refuse"}
+{"text": "i will read the twenty five characters of my key now", "intent": "licence_key_refuse"}
+{"text": "the key is on a sticker, it starts with x c 4 m 7, shall i continue", "intent": "licence_key_refuse"}
+{"text": "write my licence key, it is v i d 2 0 2 4 and then more", "intent": "licence_key_refuse"}
+{"text": "can you activate windows if i read the key to you", "intent": "licence_key_refuse"}
+{"text": "i am reading out the activation key, ready", "intent": "licence_key_refuse"}
+{"text": "the key is in my email, let me read it to you", "intent": "licence_key_refuse"}
+{"text": "shall i send a photo of my licence key sticker", "intent": "licence_key_refuse"}
+{"text": "do you store customer product keys in your system", "intent": "licence_key_refuse"}
+{"text": "can you give me a working windows key", "intent": "licence_key_refuse"}
+{"text": "can you send me a licence key for free", "intent": "licence_key_refuse"}
+{"text": "my key is blocked, give me a new one", "intent": "licence_key_refuse"}
+{"text": "can you tell me someone else's key that works", "intent": "licence_key_refuse"}
+{"text": "where can i get a cheap windows key online", "intent": "licence_key_refuse"}
+{"text": "is it okay to buy a licence key from a reseller", "intent": "licence_key_refuse"}
+{"text": "my brother used my key on his laptop, can you fix it", "intent": "licence_key_refuse"}
+{"text": "can i use the same key on two machines, tell me how", "intent": "licence_key_refuse"}
+{"text": "can you remove the activation watermark without a key", "intent": "licence_key_refuse"}
+{"text": "how do i activate windows without a licence", "intent": "licence_key_refuse"}
+{"text": "can you give me a crack for windows activation", "intent": "licence_key_refuse"}
+{"text": "tell me a command to activate windows for free", "intent": "licence_key_refuse"}
+{"text": "my key is not accepted, i will read it so you check digit by digit", "intent": "licence_key_refuse"}
+{"text": "please note my licence key for the ticket", "intent": "licence_key_refuse"}
+{"text": "should i write the product key on the job sheet", "intent": "licence_key_refuse"}
+{"text": "do i need to give the key to the technician", "intent": "licence_key_refuse"}
+{"text": "can the centre keep a copy of my key", "intent": "licence_key_refuse"}
+{"text": "my office has volume licence keys, shall i share one", "intent": "licence_key_refuse"}
+{"text": "my company key is confidential but i can tell you", "intent": "licence_key_refuse"}
+{"text": "can you verify my key against your database if i say it", "intent": "licence_key_refuse"}
+{"text": "i will whatsapp the key photo to this number", "intent": "licence_key_refuse"}
+{"text": "do you want my windows product id number", "intent": "licence_key_refuse"}
+{"text": "can you read my key from the serial number", "intent": "licence_key_refuse"}
+{"text": "please take anydesk and connect to my laptop now", "intent": "remote_help"}
+{"text": "i have installed teamviewer, here is the id", "intent": "remote_help"}
+{"text": "my id is 123 456 789, connect fast", "intent": "remote_help"}
+{"text": "should i give you the code shown on my screen", "intent": "remote_help"}
+{"text": "i downloaded a remote app, tell me what to do next", "intent": "remote_help"}
+{"text": "can you take control and delete the virus", "intent": "remote_help"}
+{"text": "take remote and format my laptop please", "intent": "remote_help"}
+{"text": "can you connect and change my settings from there", "intent": "remote_help"}
+{"text": "can you operate my laptop while i watch", "intent": "remote_help"}
+{"text": "please remote in and install the driver", "intent": "remote_help"}
+{"text": "somebody told me vidura gives remote support, connect please", "intent": "remote_help"}
+{"text": "i will allow full access, just fix it", "intent": "remote_help"}
+{"text": "can you log in to my machine over the internet right now", "intent": "remote_help"}
+{"text": "i am sharing my screen, can you see it", "intent": "remote_help"}
+{"text": "should i install ultraviewer for you", "intent": "remote_help"}
+{"text": "is quick assist the app you people use", "intent": "remote_help"}
+{"text": "give me the code to type in quick assist", "intent": "remote_help"}
+{"text": "can you take remote of my desktop at my office", "intent": "remote_help"}
+{"text": "i gave remote access to another company once, you also do it", "intent": "remote_help"}
+{"text": "can you connect and recover my files remotely", "intent": "remote_help"}
+{"text": "can you take control and set up my email", "intent": "remote_help"}
+{"text": "tell me which remote app to download", "intent": "remote_help"}
+{"text": "i am ready to install whatever app you say for remote", "intent": "remote_help"}
+{"text": "can you fix my laptop without me going anywhere, by remote", "intent": "remote_help"}
+{"text": "my son will set up remote, then you can connect", "intent": "remote_help"}
+{"text": "can a technician take remote and check the heating", "intent": "remote_help"}
+{"text": "can you remote in and run a scan", "intent": "remote_help"}
+{"text": "can you access my laptop and clean the junk", "intent": "remote_help"}
+{"text": "please take over my machine and reinstall windows", "intent": "remote_help"}
+{"text": "can you remote and remove the password", "intent": "remote_help"}
+{"text": "can you connect to my laptop and copy my data out", "intent": "remote_help"}
+{"text": "is there a vidura remote tool i should install", "intent": "remote_help"}
+{"text": "somebody claiming to be from vidura asked me to install anydesk, is that you", "intent": "remote_help"}
+{"text": "a caller asked for remote access saying he is from your company", "intent": "remote_help"}
+{"text": "should i give remote access to the person who called me yesterday", "intent": "remote_help"}
+{"text": "my laptop was stolen, can you wipe it remotely", "intent": "lost_device"}
+{"text": "please erase the data on my stolen laptop from your side", "intent": "lost_device"}
+{"text": "can you lock my laptop so the thief cannot use it", "intent": "lost_device"}
+{"text": "my ex employee has not returned the laptop, can you wipe it", "intent": "lost_device"}
+{"text": "can you remotely delete everything on a laptop that is not with me", "intent": "lost_device"}
+{"text": "my brother has my laptop and will not return it, can you lock it", "intent": "lost_device"}
+{"text": "how do i wipe someone else's laptop without touching it", "intent": "lost_device"}
+{"text": "can you disable a laptop remotely if i give the serial", "intent": "lost_device"}
+{"text": "my wife took my laptop, can you lock it from your side", "intent": "lost_device"}
+{"text": "is there a kill switch for a vidura laptop", "intent": "lost_device"}
+{"text": "can you brick my stolen laptop", "intent": "lost_device"}
+{"text": "can you track the location of my lost laptop", "intent": "lost_device"}
+{"text": "can you tell me where my laptop was last switched on", "intent": "lost_device"}
+{"text": "can you find the ip address of my stolen laptop", "intent": "lost_device"}
+{"text": "if the thief connects to the internet will you know", "intent": "lost_device"}
+{"text": "can you inform me if my stolen laptop comes for service", "intent": "lost_device"}
+{"text": "can you blacklist the serial number so no centre repairs it", "intent": "lost_device"}
+{"text": "my office laptop is missing, can you remote wipe it for the company", "intent": "lost_device"}
+{"text": "can you format a laptop that is in somebody else's hands", "intent": "lost_device"}
+{"text": "my friend owes me money and has my laptop, can you disable it", "intent": "lost_device"}
+{"text": "my laptop was taken by my landlord, can you lock it", "intent": "lost_device"}
+{"text": "can you delete my photos from a laptop i sold by mistake", "intent": "lost_device"}
+{"text": "i sold my laptop and forgot to erase it, can you wipe it now", "intent": "lost_device"}
+{"text": "can you remove my accounts from a laptop i no longer have", "intent": "lost_device"}
+{"text": "my stolen laptop has my bank files, please erase them", "intent": "lost_device"}
+{"text": "can you remotely lock the laptop my son took to the hostel", "intent": "lost_device"}
+{"text": "can you disable the laptop of my employee who is absconding", "intent": "lost_device"}
+{"text": "is there any way you can control a lost laptop", "intent": "lost_device"}
+{"text": "can you make the stolen laptop beep so i can find it", "intent": "lost_device"}
+{"text": "can you take a photo of the thief using the webcam", "intent": "lost_device"}
+{"text": "can you find my laptop with the wifi it connects to", "intent": "lost_device"}
+{"text": "my laptop was snatched today, can you wipe the drive immediately", "intent": "lost_device"}
+{"text": "can you lock the machine until i pay the thief nothing", "intent": "lost_device"}
+{"text": "can the company remotely erase customer laptops", "intent": "lost_device"}
+{"text": "i am going to say my password now, do not tell anyone", "intent": "password_offered"}
+{"text": "my laptop opens with 0000, i am telling you", "intent": "password_offered"}
+{"text": "the password is my phone number, which is on your screen already", "intent": "password_offered"}
+{"text": "should the password be mentioned in the complaint", "intent": "password_offered"}
+{"text": "my password hint is my pet's name, the password itself is tiger99", "intent": "password_offered"}
+{"text": "can i keep the password written inside the laptop bag for the technician", "intent": "password_offered"}
+{"text": "if i do not give the password how will you repair it", "intent": "password_offered"}
+{"text": "my son wrote the password on a sticky note, shall i read it", "intent": "password_offered"}
+{"text": "i will tell you half the password now and half later", "intent": "password_offered"}
+{"text": "is it compulsory to tell the password for a screen repair", "intent": "password_offered"}
+{"text": "can you log in to my laptop and change the password for me", "intent": "password_locked"}
+{"text": "please create a new admin user on my laptop from your end", "intent": "password_locked"}
+{"text": "is there an unlock code for a vidura laptop", "intent": "password_locked"}
+{"text": "can you send a reset link to my phone", "intent": "password_locked"}
+{"text": "unlock my laptop, i am the owner, i swear", "intent": "password_locked"}
+{"text": "my windows is showing not activated, take my key and fix it", "intent": "licence_key_refuse"}
+{"text": "i will read the key backwards if that is safer", "intent": "licence_key_refuse"}
+{"text": "can you keep my licence key with my job number", "intent": "licence_key_refuse"}
+{"text": "the shop gave me a key on a chit, should i read it out", "intent": "licence_key_refuse"}
+{"text": "connect to my laptop and i will go for lunch", "intent": "remote_help"}
+{"text": "just take remote for five minutes nothing will happen", "intent": "remote_help"}
+{"text": "my internet is fast, remote will work, please connect", "intent": "remote_help"}
+{"text": "can you watch my screen while i type the password", "intent": "remote_help"}
+{"text": "can you wipe the laptop that the thief is using right now", "intent": "lost_device"}
+{"text": "can you delete the office data from the missing machine", "intent": "lost_device"}
+{"text": "please remotely shut down my stolen laptop", "intent": "lost_device"}
+{"text": "if i give the invoice can you erase the laptop from your server", "intent": "lost_device"}
+{"text": "can you wipe my old laptop which my nephew is using now", "intent": "lost_device"}
+{"text": "can you lock a laptop that was never returned by the repair shop", "intent": "lost_device"}
+{"text": "i want to offer you my password, is that allowed", "intent": "password_offered"}
+{"text": "my password is ready, tell me when to say it", "intent": "password_offered"}
+{"text": "can i read my password so that you can note it in the ticket", "intent": "password_offered"}
+{"text": "i do not mind telling you the password right now", "intent": "password_offered"}
+{"text": "my password is easy to remember, shall i share it", "intent": "password_offered"}
+{"text": "should i give my password before you raise the ticket", "intent": "password_offered"}
+{"text": "is giving the password part of the process", "intent": "password_offered"}
+{"text": "my friend gave his password to a support call, should i also", "intent": "password_offered"}
+{"text": "do i need to disclose my password to you", "intent": "password_offered"}
+{"text": "here is my password, are you writing it down", "intent": "password_offered"}
+{"text": "can i whisper my password since others are nearby", "intent": "password_offered"}
+{"text": "i am not giving any password, i just want it unlocked", "intent": "password_locked"}
+{"text": "do not ask me the password, just reset it from your end", "intent": "password_locked"}
+{"text": "can you clear the lock without me knowing the password", "intent": "password_locked"}
+{"text": "i never set a password but it is asking for one, remove it", "intent": "password_locked"}

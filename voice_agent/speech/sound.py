@@ -95,6 +95,14 @@ async def hear(pool, pcm: bytes) -> str:
 NUMBERS = r"\d[\d,]*|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirty|hundred|thousand|and)\b"
 
 
+def digits_heard(text: str) -> str:
+    """The digits in what was heard, whole words only: "ninety eight four" is 84, not 984, which is the mistake read-backs make."""
+    from voice_agent.numbers import SAY
+
+    found = re.findall(rf"\b(?:\d|{'|'.join(SAY)})\b", text.lower())
+    return "".join(d if d.isdigit() else str(SAY.index(d)) for d in found)
+
+
 def likeness(text: str, heard: str) -> float:
     """By letters, so that a name nobody can spell still counts for how close it came. Figures are written in too many ways to compare."""
     a, b = (re.sub(rf"{NUMBERS}|[^a-z]", "", t.lower()) for t in (text, heard))

@@ -1,0 +1,322 @@
+{"text": "my laptop is not switching on", "intent": "no_power"}
+{"text": "the laptop does not start at all", "intent": "no_power"}
+{"text": "laptop on nahi ho raha", "intent": "no_power"}
+{"text": "i press the power button and nothing happens", "intent": "no_power"}
+{"text": "my desktop will not turn on", "intent": "no_power"}
+{"text": "no light no sound when i press power", "intent": "no_power"}
+{"text": "the machine is completely dead", "intent": "no_power"}
+{"text": "laptop start hi nahi ho raha hai sir", "intent": "no_power"}
+{"text": "it was working yesterday, today it will not power up", "intent": "no_power"}
+{"text": "nothing happens when i press the button", "intent": "no_power"}
+{"text": "my laptop is not booting at all, no lights", "intent": "no_power"}
+{"text": "the power button does nothing", "intent": "no_power"}
+{"text": "my father's laptop does not switch on", "intent": "no_power"}
+{"text": "dead laptop, no response", "intent": "no_power"}
+{"text": "machine on aagala", "intent": "no_power"}
+{"text": "the laptop shows no sign of life", "intent": "no_power"}
+{"text": "i charged it all night and it still does not start", "intent": "no_power"}
+{"text": "my desktop is not powering up, the cpu is silent", "intent": "no_power"}
+{"text": "switch dabane se kuch nahi hota", "intent": "no_power"}
+{"text": "no power in my laptop since morning", "intent": "no_power"}
+{"text": "it will not come on even with the charger plugged", "intent": "no_power"}
+{"text": "the laptop is not responding to the power key", "intent": "no_power"}
+{"text": "my laptop suddenly stopped turning on", "intent": "no_power"}
+{"text": "there is no light at all on my laptop", "intent": "no_power"}
+{"text": "nothing at all, the laptop is like a brick", "intent": "no_power"}
+{"text": "my son's laptop will not start today", "intent": "no_power"}
+{"text": "the machine does not boot, no fan no light", "intent": "no_power"}
+{"text": "my laptop is not opening, totally dead", "intent": "no_power"}
+{"text": "it is not getting on even after holding the button", "intent": "no_power"}
+{"text": "laptop band ho gaya aur ab on nahi ho raha", "intent": "no_power"}
+{"text": "i cannot switch my laptop on", "intent": "no_power"}
+{"text": "no response from the laptop at all", "intent": "no_power"}
+{"text": "my desktop does not start when i press the switch", "intent": "no_power"}
+{"text": "my laptop is not working, it will not even turn on", "intent": "no_power"}
+{"text": "the laptop is not coming on, nothing on the screen and no lights", "intent": "no_power"}
+{"text": "something is wrong with my laptop it will not switch on", "intent": "no_power"}
+{"text": "the laptop starts but the screen is black", "intent": "no_display"}
+{"text": "my screen stays dark but the fan is running", "intent": "no_display"}
+{"text": "display nahi aa raha", "intent": "no_display"}
+{"text": "the power light is on but nothing on the screen", "intent": "no_display"}
+{"text": "blank screen when i start the laptop", "intent": "no_display"}
+{"text": "i can hear it starting but the screen shows nothing", "intent": "no_display"}
+{"text": "my monitor is black though the desktop is on", "intent": "no_display"}
+{"text": "screen is completely dark, machine is on", "intent": "no_display"}
+{"text": "screen kuch nahi dikha raha", "intent": "no_display"}
+{"text": "the laptop turns on but no picture", "intent": "no_display"}
+{"text": "my display is not coming, the keyboard light is on", "intent": "no_display"}
+{"text": "nothing shows on my screen but i hear the fan", "intent": "no_display"}
+{"text": "black screen after switching on", "intent": "no_display"}
+{"text": "my screen is dead but the laptop is running", "intent": "no_display"}
+{"text": "display black irukku", "intent": "no_display"}
+{"text": "the laptop boots but the screen is blank", "intent": "no_display"}
+{"text": "my screen shows nothing at all when i start it", "intent": "no_display"}
+{"text": "the machine is on but i see only black", "intent": "no_display"}
+{"text": "no image on the display", "intent": "no_display"}
+{"text": "my laptop screen stays off though it is powered", "intent": "no_display"}
+{"text": "it starts, lights come, but the display is empty", "intent": "no_display"}
+{"text": "i get no picture on my monitor from my vidura desktop", "intent": "no_display"}
+{"text": "my son says the screen is black but the laptop is on", "intent": "no_display"}
+{"text": "screen blank hai lekin fan chal raha hai", "intent": "no_display"}
+{"text": "no display when i open the lid", "intent": "no_display"}
+{"text": "the screen does not light up though the machine is working", "intent": "no_display"}
+{"text": "my display is dark, i can only hear sounds", "intent": "no_display"}
+{"text": "nothing on the screen even after waiting", "intent": "no_display"}
+{"text": "my laptop runs but shows a black screen", "intent": "no_display"}
+{"text": "the screen is not showing anything, the power light is blue", "intent": "no_display"}
+{"text": "screen on nahi ho raha par laptop chal raha hai", "intent": "no_display"}
+{"text": "i see a completely black screen after login sound", "intent": "no_display"}
+{"text": "my display went blank and never came back", "intent": "no_display"}
+{"text": "the laptop is working but the screen stays black", "intent": "no_display"}
+{"text": "my monitor shows no signal from the desktop", "intent": "no_display"}
+{"text": "there is no sound from my laptop", "intent": "no_sound"}
+{"text": "the speakers are not working", "intent": "no_sound"}
+{"text": "awaaz nahi aa rahi laptop se", "intent": "no_sound"}
+{"text": "i cannot hear anything from my laptop", "intent": "no_sound"}
+{"text": "no audio when i play a video", "intent": "no_sound"}
+{"text": "my laptop sound is gone", "intent": "no_sound"}
+{"text": "sound not coming at all", "intent": "no_sound"}
+{"text": "speaker se koi awaaz nahi", "intent": "no_sound"}
+{"text": "my volume is full but no sound", "intent": "no_sound"}
+{"text": "the laptop has become mute", "intent": "no_sound"}
+{"text": "sound varala", "intent": "no_sound"}
+{"text": "no sound even in youtube", "intent": "no_sound"}
+{"text": "my laptop speakers stopped working yesterday", "intent": "no_sound"}
+{"text": "i hear nothing from the laptop speakers", "intent": "no_sound"}
+{"text": "audio is not working on my laptop", "intent": "no_sound"}
+{"text": "the sound is missing after i unplugged my earphones", "intent": "no_sound"}
+{"text": "my laptop plays video but no sound comes", "intent": "no_sound"}
+{"text": "no sound in my vidura laptop", "intent": "no_sound"}
+{"text": "the speakers are silent even at full volume", "intent": "no_sound"}
+{"text": "my daughter cannot hear her online class on the laptop", "intent": "no_sound"}
+{"text": "sound band ho gaya hai laptop ka", "intent": "no_sound"}
+{"text": "the audio stopped suddenly", "intent": "no_sound"}
+{"text": "no sound from the desktop speakers that came with it", "intent": "no_sound"}
+{"text": "i get no sound in any app", "intent": "no_sound"}
+{"text": "my laptop went silent, nothing plays", "intent": "no_sound"}
+{"text": "speaker is not giving sound after a restart", "intent": "no_sound"}
+{"text": "the audio icon is there but no sound comes out", "intent": "no_sound"}
+{"text": "my son's laptop has no sound for his classes", "intent": "no_sound"}
+{"text": "there is no voice in my meetings on the laptop", "intent": "no_sound"}
+{"text": "i cannot hear the music on my laptop", "intent": "no_sound"}
+{"text": "sound is not coming from the laptop only from headphones", "intent": "no_sound"}
+{"text": "my laptop audio is dead", "intent": "no_sound"}
+{"text": "no sound at all from the machine", "intent": "no_sound"}
+{"text": "the speakers do not play anything", "intent": "no_sound"}
+{"text": "my wifi is not connecting", "intent": "wifi_not_connecting"}
+{"text": "laptop wifi se connect nahi ho raha", "intent": "wifi_not_connecting"}
+{"text": "the internet is not working on my laptop", "intent": "wifi_not_connecting"}
+{"text": "wifi shows but it will not connect", "intent": "wifi_not_connecting"}
+{"text": "my laptop does not see any network", "intent": "wifi_not_connecting"}
+{"text": "wifi connect aagala", "intent": "wifi_not_connecting"}
+{"text": "i cannot connect to my home wifi", "intent": "wifi_not_connecting"}
+{"text": "the wifi keeps disconnecting", "intent": "wifi_not_connecting"}
+{"text": "my laptop is not catching the wifi", "intent": "wifi_not_connecting"}
+{"text": "no internet on the laptop but the phone works fine", "intent": "wifi_not_connecting"}
+{"text": "wifi ka option hi nahi dikh raha", "intent": "wifi_not_connecting"}
+{"text": "the laptop says cannot connect to this network", "intent": "wifi_not_connecting"}
+{"text": "my wifi is off and i cannot switch it on", "intent": "wifi_not_connecting"}
+{"text": "internet nahi chal raha laptop mein", "intent": "wifi_not_connecting"}
+{"text": "wifi connected but no internet on my laptop", "intent": "wifi_not_connecting"}
+{"text": "my laptop will not join the office wifi", "intent": "wifi_not_connecting"}
+{"text": "i am not able to get wifi on my vidura laptop", "intent": "wifi_not_connecting"}
+{"text": "the network list is empty on my laptop", "intent": "wifi_not_connecting"}
+{"text": "my son cannot connect his laptop to the router", "intent": "wifi_not_connecting"}
+{"text": "wifi is not working since the power cut", "intent": "wifi_not_connecting"}
+{"text": "the laptop does not connect to wifi but the mobile does", "intent": "wifi_not_connecting"}
+{"text": "my internet drops every few minutes on the laptop", "intent": "wifi_not_connecting"}
+{"text": "i cannot get online on my laptop", "intent": "wifi_not_connecting"}
+{"text": "wifi connection problem in my laptop", "intent": "wifi_not_connecting"}
+{"text": "the wifi symbol has a cross on it", "intent": "wifi_not_connecting"}
+{"text": "my laptop shows no networks available", "intent": "wifi_not_connecting"}
+{"text": "cannot connect to wifi on my new vidura laptop", "intent": "wifi_not_connecting"}
+{"text": "wifi band ho gaya laptop ka", "intent": "wifi_not_connecting"}
+{"text": "my laptop is not connecting to the hotspot either", "intent": "wifi_not_connecting"}
+{"text": "there is no network connection on my laptop", "intent": "wifi_not_connecting"}
+{"text": "my wifi was fine yesterday and today it will not connect", "intent": "wifi_not_connecting"}
+{"text": "the laptop is unable to connect to the internet", "intent": "wifi_not_connecting"}
+{"text": "my wife's laptop will not connect to our wifi", "intent": "wifi_not_connecting"}
+{"text": "i changed the router and now the laptop will not connect", "intent": "wifi_not_connecting"}
+{"text": "my laptop is very slow", "intent": "very_slow"}
+{"text": "laptop bahut slow ho gaya hai", "intent": "very_slow"}
+{"text": "everything takes forever to open", "intent": "very_slow"}
+{"text": "my machine hangs all the time", "intent": "very_slow"}
+{"text": "it takes ten minutes just to start", "intent": "very_slow"}
+{"text": "slow irukku romba", "intent": "very_slow"}
+{"text": "my laptop has become very sluggish", "intent": "very_slow"}
+{"text": "the laptop freezes when i open two things", "intent": "very_slow"}
+{"text": "it is so slow i cannot work", "intent": "very_slow"}
+{"text": "laptop hang ho raha hai baar baar", "intent": "very_slow"}
+{"text": "my desktop takes ages to open a folder", "intent": "very_slow"}
+{"text": "the system is crawling", "intent": "very_slow"}
+{"text": "my laptop has slowed down after a year", "intent": "very_slow"}
+{"text": "every program takes long to respond", "intent": "very_slow"}
+{"text": "my laptop is lagging badly", "intent": "very_slow"}
+{"text": "browsing is very slow on my laptop", "intent": "very_slow"}
+{"text": "the machine takes five minutes to shut down", "intent": "very_slow"}
+{"text": "my laptop is slow and keeps freezing", "intent": "very_slow"}
+{"text": "it stops responding every few minutes", "intent": "very_slow"}
+{"text": "my son says the laptop is too slow for his classes", "intent": "very_slow"}
+{"text": "the laptop is slow while typing even", "intent": "very_slow"}
+{"text": "my computer is dragging, what can i do", "intent": "very_slow"}
+{"text": "slow ho gaya hai bahut, kya karu", "intent": "very_slow"}
+{"text": "my laptop takes long to wake up from sleep", "intent": "very_slow"}
+{"text": "the performance has gone down a lot", "intent": "very_slow"}
+{"text": "my laptop is slow after the windows update", "intent": "very_slow"}
+{"text": "it is slow, something is wrong with my laptop", "intent": "very_slow"}
+{"text": "my machine is not responding quickly anymore", "intent": "very_slow"}
+{"text": "excel takes forever to open on my laptop", "intent": "very_slow"}
+{"text": "the laptop is very slow, can we try something", "intent": "very_slow"}
+{"text": "my old vidura laptop has become too slow", "intent": "very_slow"}
+{"text": "everything is stuck and slow on my laptop", "intent": "very_slow"}
+{"text": "my laptop is slow and the mouse moves late", "intent": "very_slow"}
+{"text": "the desktop is very slow since last week", "intent": "very_slow"}
+{"text": "my laptop gets very hot", "intent": "overheating"}
+{"text": "the fan is very loud all the time", "intent": "overheating"}
+{"text": "laptop bahut garam ho raha hai", "intent": "overheating"}
+{"text": "my laptop heats up near the keyboard", "intent": "overheating"}
+{"text": "the fan runs at full speed always", "intent": "overheating"}
+{"text": "it becomes hot after half an hour of use", "intent": "overheating"}
+{"text": "fan ki awaaz bahut aa rahi hai", "intent": "overheating"}
+{"text": "my laptop is warm on the bottom", "intent": "overheating"}
+{"text": "the machine heats up and the fan roars", "intent": "overheating"}
+{"text": "my laptop becomes hot when i watch videos", "intent": "overheating"}
+{"text": "heating problem in my vidura laptop", "intent": "overheating"}
+{"text": "the fan noise is like an aeroplane", "intent": "overheating"}
+{"text": "my laptop is hot to touch on the left side", "intent": "overheating"}
+{"text": "it gets heated and then slows down", "intent": "overheating"}
+{"text": "laptop heat ho raha hai use karte waqt", "intent": "overheating"}
+{"text": "my desktop cabinet is getting warm and noisy", "intent": "overheating"}
+{"text": "the laptop is hot and the fan never stops", "intent": "overheating"}
+{"text": "my son's laptop gets hot during games", "intent": "overheating"}
+{"text": "the bottom of my laptop is burning hot to hold", "intent": "overheating"}
+{"text": "my laptop temperature seems high, the fan is constant", "intent": "overheating"}
+{"text": "the fan is roaring even when i am just typing", "intent": "overheating"}
+{"text": "heating issue since the weather got warm", "intent": "overheating"}
+{"text": "my laptop feels hot after charging", "intent": "overheating"}
+{"text": "the fan sound is loud and the laptop is warm", "intent": "overheating"}
+{"text": "my laptop warms up and the keyboard is uncomfortable", "intent": "overheating"}
+{"text": "it heats up when kept on the bed", "intent": "overheating"}
+{"text": "my laptop is getting hot and shutting down sometimes", "intent": "overheating"}
+{"text": "the cooling fan runs loudly all day", "intent": "overheating"}
+{"text": "my laptop becomes very hot in one hour", "intent": "overheating"}
+{"text": "fan tez chalta hai aur laptop garam hota hai", "intent": "overheating"}
+{"text": "the machine is heating a lot while charging", "intent": "overheating"}
+{"text": "my laptop is hot and noisy, something is wrong", "intent": "overheating"}
+{"text": "the laptop is too warm on my lap", "intent": "overheating"}
+{"text": "my vidura laptop gets heated very fast", "intent": "overheating"}
+{"text": "my keyboard is not working", "intent": "keyboard_touchpad"}
+{"text": "some keys are not typing", "intent": "keyboard_touchpad"}
+{"text": "touchpad kaam nahi kar raha", "intent": "keyboard_touchpad"}
+{"text": "the mouse pad is dead on my laptop", "intent": "keyboard_touchpad"}
+{"text": "my laptop keys do not respond", "intent": "keyboard_touchpad"}
+{"text": "keyboard type nahi ho raha", "intent": "keyboard_touchpad"}
+{"text": "the touchpad cursor does not move", "intent": "keyboard_touchpad"}
+{"text": "a few letters are not coming when i type", "intent": "keyboard_touchpad"}
+{"text": "my whole keyboard stopped working suddenly", "intent": "keyboard_touchpad"}
+{"text": "touchpad work aagala", "intent": "keyboard_touchpad"}
+{"text": "the keys type the wrong letters", "intent": "keyboard_touchpad"}
+{"text": "my laptop touchpad is frozen", "intent": "keyboard_touchpad"}
+{"text": "the keyboard works sometimes and not other times", "intent": "keyboard_touchpad"}
+{"text": "my enter key is not working", "intent": "keyboard_touchpad"}
+{"text": "cursor is not moving on my laptop", "intent": "keyboard_touchpad"}
+{"text": "the touchpad click does not work", "intent": "keyboard_touchpad"}
+{"text": "my keyboard stopped after i cleaned it", "intent": "keyboard_touchpad"}
+{"text": "none of the keys are working on my laptop", "intent": "keyboard_touchpad"}
+{"text": "touchpad aur keyboard dono band hai", "intent": "keyboard_touchpad"}
+{"text": "the arrow keys do not respond", "intent": "keyboard_touchpad"}
+{"text": "my daughter's laptop keyboard is not typing", "intent": "keyboard_touchpad"}
+{"text": "the space bar is not working on my laptop", "intent": "keyboard_touchpad"}
+{"text": "my touchpad scroll is not working", "intent": "keyboard_touchpad"}
+{"text": "keys are stuck and not pressing", "intent": "keyboard_touchpad"}
+{"text": "my laptop keyboard types double letters", "intent": "keyboard_touchpad"}
+{"text": "the touchpad stopped after a restart", "intent": "keyboard_touchpad"}
+{"text": "i cannot type anything on my laptop", "intent": "keyboard_touchpad"}
+{"text": "the keyboard is dead but the touchpad works", "intent": "keyboard_touchpad"}
+{"text": "my trackpad is not responding at all", "intent": "keyboard_touchpad"}
+{"text": "some keys stopped working after my son pressed hard", "intent": "keyboard_touchpad"}
+{"text": "the keyboard and mouse pad are not responding", "intent": "keyboard_touchpad"}
+{"text": "my laptop keypad is not functioning", "intent": "keyboard_touchpad"}
+{"text": "typing is not happening on the laptop keyboard", "intent": "keyboard_touchpad"}
+{"text": "the touchpad is not working, i have to use a mouse", "intent": "keyboard_touchpad"}
+{"text": "my laptop is stuck on the vidura logo", "intent": "stuck_starting"}
+{"text": "it hangs while starting", "intent": "stuck_starting"}
+{"text": "laptop logo pe atak gaya hai", "intent": "stuck_starting"}
+{"text": "the loading circle keeps spinning forever", "intent": "stuck_starting"}
+{"text": "my laptop does not go past the starting screen", "intent": "stuck_starting"}
+{"text": "it is stuck on the windows logo", "intent": "stuck_starting"}
+{"text": "start hone mein atak jata hai", "intent": "stuck_starting"}
+{"text": "the laptop restarts again and again while starting", "intent": "stuck_starting"}
+{"text": "my machine freezes at the boot screen", "intent": "stuck_starting"}
+{"text": "logo pe hi ruk jata hai laptop", "intent": "stuck_starting"}
+{"text": "it shows the brand name and stops there", "intent": "stuck_starting"}
+{"text": "my laptop is stuck on preparing automatic repair", "intent": "stuck_starting"}
+{"text": "the dots keep moving but it never starts", "intent": "stuck_starting"}
+{"text": "my desktop hangs on the starting screen", "intent": "stuck_starting"}
+{"text": "it does not finish booting", "intent": "stuck_starting"}
+{"text": "my laptop is on the logo since twenty minutes", "intent": "stuck_starting"}
+{"text": "it gets stuck before the login screen", "intent": "stuck_starting"}
+{"text": "my laptop keeps loading and never opens windows", "intent": "stuck_starting"}
+{"text": "the startup is stuck, nothing happens after the logo", "intent": "stuck_starting"}
+{"text": "laptop boot nahi ho raha logo pe ruka hai", "intent": "stuck_starting"}
+{"text": "it goes on and off in a loop while starting", "intent": "stuck_starting"}
+{"text": "my laptop is frozen at the starting screen", "intent": "stuck_starting"}
+{"text": "the machine shows the logo and then goes black and repeats", "intent": "stuck_starting"}
+{"text": "my son's laptop is stuck while starting up", "intent": "stuck_starting"}
+{"text": "it will not start fully, just the circle keeps going", "intent": "stuck_starting"}
+{"text": "my laptop hangs during boot every time", "intent": "stuck_starting"}
+{"text": "it stops at the vidura screen and does nothing", "intent": "stuck_starting"}
+{"text": "the laptop will not load windows", "intent": "stuck_starting"}
+{"text": "it is stuck starting since the power went off", "intent": "stuck_starting"}
+{"text": "my machine is hanging on startup after an update", "intent": "stuck_starting"}
+{"text": "the laptop never reaches the desktop screen", "intent": "stuck_starting"}
+{"text": "it keeps trying to start and fails", "intent": "stuck_starting"}
+{"text": "my laptop is stuck on a blue screen while booting", "intent": "stuck_starting"}
+{"text": "startup pe hang ho jata hai har baar", "intent": "stuck_starting"}
+{"text": "not switching on", "intent": "no_power"}
+{"text": "on nahi ho raha", "intent": "no_power"}
+{"text": "dead laptop", "intent": "no_power"}
+{"text": "power nahi aa raha", "intent": "no_power"}
+{"text": "my mother's laptop is not starting at all", "intent": "no_power"}
+{"text": "laptop not starting and also how much will repair cost", "intent": "no_power", "also": "out_of_warranty"}
+{"text": "nat switching on", "intent": "no_power"}
+{"text": "screen black", "intent": "no_display"}
+{"text": "no display", "intent": "no_display"}
+{"text": "display nahi", "intent": "no_display"}
+{"text": "blank screen", "intent": "no_display"}
+{"text": "my son says the laptop starts but the screen is black", "intent": "no_display"}
+{"text": "skreen is black", "intent": "no_display"}
+{"text": "no sound", "intent": "no_sound"}
+{"text": "awaaz nahi", "intent": "no_sound"}
+{"text": "sound gone", "intent": "no_sound"}
+{"text": "speaker not working", "intent": "no_sound"}
+{"text": "my daughter's online class has no sound on the laptop", "intent": "no_sound"}
+{"text": "sownd not coming", "intent": "no_sound"}
+{"text": "wifi not working", "intent": "wifi_not_connecting"}
+{"text": "internet nahi chal raha", "intent": "wifi_not_connecting"}
+{"text": "wifi connect nahi ho raha", "intent": "wifi_not_connecting"}
+{"text": "no network", "intent": "wifi_not_connecting"}
+{"text": "my son cannot connect the laptop to our wifi", "intent": "wifi_not_connecting"}
+{"text": "wify problem", "intent": "wifi_not_connecting"}
+{"text": "very slow", "intent": "very_slow"}
+{"text": "slow hai", "intent": "very_slow"}
+{"text": "hang ho raha", "intent": "very_slow"}
+{"text": "laptop slow", "intent": "very_slow"}
+{"text": "my father says the laptop is too slow to use", "intent": "very_slow"}
+{"text": "heating", "intent": "overheating"}
+{"text": "garam ho raha", "intent": "overheating"}
+{"text": "fan loud", "intent": "overheating"}
+{"text": "laptop hot", "intent": "overheating"}
+{"text": "my son's laptop gets very hot while studying", "intent": "overheating"}
+{"text": "hiting problem", "intent": "overheating"}
+{"text": "keyboard not working", "intent": "keyboard_touchpad"}
+{"text": "touchpad dead", "intent": "keyboard_touchpad"}
+{"text": "keys not typing", "intent": "keyboard_touchpad"}
+{"text": "mouse pad not moving", "intent": "keyboard_touchpad"}
+{"text": "my daughter's keyboard stopped working suddenly", "intent": "keyboard_touchpad"}
+{"text": "keybord not working", "intent": "keyboard_touchpad"}
+{"text": "stuck on logo", "intent": "stuck_starting"}
+{"text": "logo pe atka", "intent": "stuck_starting"}
+{"text": "hanging while starting", "intent": "stuck_starting"}
+{"text": "not booting", "intent": "stuck_starting"}
+{"text": "my son's laptop is stuck on the starting screen", "intent": "stuck_starting"}
