@@ -92,7 +92,7 @@
 {"text": "nau saal purana desktop hai part milega", "intent": "old_parts", "caller": "kirana shop owner"}
 {"text": "for how long after a model is discontinued do you stock spares", "intent": "old_parts", "caller": "software tester"}
 {"text": "my laptop is six years old is a keyboard still available", "intent": "old_parts", "caller": "retired bank clerk"}
-{"text": "bahut der ho gayi mera laptop kab milega", "intent": "repair_late", "caller": "kirana shop owner"}
+{"text": "bahut der ho gayi mera laptop kab milega", "intent": "repair_late", "also": "visit_status", "caller": "kirana shop owner"}
 {"text": "it is three weeks and the centre has gone quiet", "intent": "repair_late", "caller": "chartered accountant"}
 {"text": "you are past the promised date what happens now", "intent": "repair_late", "caller": "lawyer"}
 {"text": "my repair is late and i want a new machine instead", "intent": "repair_late", "also": "refund_replacement", "caller": "BPO team leader"}

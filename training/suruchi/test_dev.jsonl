@@ -31,7 +31,7 @@
 {"text": "we would like to bring one bottle for a birthday is that allowed", "intent": "alcohol", "caller": "school principal"}
 {"text": "do you have a liquor licence or is it a dry place", "intent": "alcohol", "caller": "IT engineer"}
 {"text": "drinks matlab alcohol allowed hai kya aapke yahan", "intent": "alcohol", "caller": "Marathi-speaking visitor"}
-{"text": "can i book a table for four tomorrow evening", "intent": "book_table_rule", "caller": "office admin"}
+{"text": "can i book a table for four tomorrow evening", "intent": "book_table_rule", "also": "book_visit", "caller": "office admin"}
 {"text": "how many days before can i reserve a table", "intent": "book_table_rule", "caller": "software tester"}
 {"text": "table reservation phone pe hota hai kya", "intent": "book_table_rule", "caller": "Marathi-speaking visitor"}
 {"text": "for how many people may a single table be reserved", "intent": "book_table_rule", "caller": "school principal"}
@@ -51,14 +51,14 @@
 {"text": "how much advance for a party booking tell me properly", "intent": "party_booking", "caller": "bargaining uncle"}
 {"text": "party hall la evlo per ukkara mudiyum", "intent": "party_booking", "caller": "temple volunteer"}
 {"text": "my daughters birthday twenty people can you host it", "intent": "party_booking", "caller": "office admin"}
-{"text": "i want to shift my table booking to another day", "intent": "move_booking_rule", "caller": "office admin"}
+{"text": "i want to shift my table booking to another day", "intent": "move_booking_rule", "also": "move_visit", "caller": "office admin"}
 {"text": "can the booking time be changed and is there a charge", "intent": "move_booking_rule", "caller": "software tester"}
-{"text": "we want a different date for the function", "intent": "move_booking_rule", "caller": "wedding planner"}
+{"text": "we want a different date for the function", "intent": "move_booking_rule", "also": "move_visit", "caller": "wedding planner"}
 {"text": "booking ni vere roju ki marchukovacha", "intent": "move_booking_rule", "caller": "grandmother in Hyderabad"}
 {"text": "how much before should i tell you to move a reservation", "intent": "move_booking_rule", "caller": "NRI son in Dubai"}
 {"text": "if i cancel the booking do i lose the advance", "intent": "cancel_booking_rule", "caller": "school principal"}
 {"text": "is cancelling a table free of cost or you cut money", "intent": "cancel_booking_rule", "caller": "bargaining uncle"}
-{"text": "we have to call off the function what about the two thousand", "intent": "cancel_booking_rule", "caller": "wedding planner"}
+{"text": "we have to call off the function what about the two thousand", "intent": "cancel_booking_rule", "also": "cancel_visit", "caller": "wedding planner"}
 {"text": "how much notice do you need if i want to cancel", "intent": "cancel_booking_rule", "caller": "IT engineer"}
 {"text": "cancel panna charge ethavathu irukka", "intent": "cancel_booking_rule", "caller": "temple volunteer"}
 {"text": "do you deliver to whitefield side", "intent": "delivery_area", "caller": "IT engineer"}
@@ -235,11 +235,11 @@
 {"text": "bill me gst kahan likha hai dikhao", "intent": "read_bill", "caller": "Marathi-speaking visitor"}
 {"text": "where is the bill number on the paper", "intent": "read_bill", "caller": "bank clerk"}
 {"text": "bill lo em rasaro ardham kaavatledu cheppandi", "intent": "read_bill", "caller": "grandmother in Hyderabad"}
-{"text": "money was taken twice for my order", "intent": "double_charge", "caller": "bank clerk"}
-{"text": "two payments to you have gone from my account", "intent": "double_charge", "caller": "office admin"}
-{"text": "i paid once but the amount got deducted two times", "intent": "double_charge", "caller": "software tester"}
-{"text": "bank lo rendu sarlu debit ayindi mee peru meeda", "intent": "double_charge", "caller": "grandmother in Hyderabad"}
-{"text": "my bank statement shows your name twice help me check it", "intent": "double_charge", "caller": "small business owner"}
+{"text": "money was taken twice for my order", "intent": "double_charge", "also": "charged_wrong", "caller": "bank clerk"}
+{"text": "two payments to you have gone from my account", "intent": "double_charge", "also": "charged_wrong", "caller": "office admin"}
+{"text": "i paid once but the amount got deducted two times", "intent": "double_charge", "also": "charged_wrong", "caller": "software tester"}
+{"text": "bank lo rendu sarlu debit ayindi mee peru meeda", "intent": "double_charge", "also": "charged_wrong", "caller": "grandmother in Hyderabad"}
+{"text": "my bank statement shows your name twice help me check it", "intent": "double_charge", "also": "charged_wrong", "caller": "small business owner"}
 {"text": "how much is left on my gift card", "intent": "gift_card_balance", "caller": "small business owner"}
 {"text": "where is the number written on the gift card", "intent": "gift_card_balance", "caller": "office admin"}
 {"text": "i want to check my gift voucher balance", "intent": "gift_card_balance", "caller": "NRI son in Dubai"}
@@ -309,7 +309,7 @@
 {"text": "is the water you serve mineral water", "intent": "none", "caller": "night shift nurse"}
 {"text": "which oil do you use for cooking palm or groundnut", "intent": "none", "caller": "Jain shopkeeper"}
 {"text": "how many staff work in your kitchen", "intent": "none", "caller": "school principal"}
-{"text": "can i speak to the chef about a recipe", "intent": "none", "caller": "first-time teenager"}
+{"text": "can i speak to the chef about a recipe", "intent": "wants_person", "caller": "first-time teenager"}
 {"text": "do you have a loyalty points programme", "intent": "none", "caller": "small business owner"}
 {"text": "what is your fssai licence number", "intent": "none", "caller": "software tester"}
 {"text": "yoga class ku unga hall rent ku kodupeengala", "intent": "none", "caller": "temple volunteer"}

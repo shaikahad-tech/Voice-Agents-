@@ -138,7 +138,7 @@
 {"text": "medical records office b block lo unda, time entha", "intent": "medical_records", "caller": "farmer"}
 {"text": "discharge summary duplicate ka kitna charge hai", "intent": "records_price", "caller": "insurance agent"}
 {"text": "full case sheet copy ready avvadaniki enni rojulu", "intent": "records_price", "caller": "auto driver"}
-{"text": "the staff behaved very badly with us, where do i report this", "intent": "complaint_how", "caller": "angry businessman"}
+{"text": "the staff behaved very badly with us, where do i report this", "intent": "complaint_how", "also": "complaint", "caller": "angry businessman"}
 {"text": "complaint desk kahan hai aapke hospital mein", "intent": "complaint_how", "caller": "Hindi speaking labourer"}
 {"text": "h r office ka time kya hai, resume dene jaana hai", "intent": "jobs", "caller": "nursing student"}
 {"text": "are you taking any ward boys or technicians now", "intent": "jobs", "caller": "nursing student"}
@@ -302,8 +302,8 @@
 {"text": "is there any concession for a bpl ration card holder", "intent": "none", "caller": "Hindi speaking labourer"}
 {"text": "how long will i have to wait in the queue on a saturday", "intent": "none", "caller": "school teacher"}
 {"text": "what is my token number going to be", "intent": "none", "caller": "angry businessman"}
-{"text": "put me through to a real person, not this", "intent": "none", "caller": "man who mistrusts machines"}
-{"text": "i want someone to ring me back this evening", "intent": "none", "caller": "angry businessman"}
+{"text": "put me through to a real person, not this", "intent": "wants_person", "caller": "man who mistrusts machines"}
+{"text": "i want someone to ring me back this evening", "intent": "callback", "caller": "angry businessman"}
 {"text": "are your doctors available for a second opinion by email", "intent": "none", "caller": "software engineer"}
 {"text": "is your hospital insurance panel approved for government employees", "intent": "none", "caller": "insurance agent"}
 {"text": "how old is this hospital building", "intent": "none", "caller": "medical representative"}

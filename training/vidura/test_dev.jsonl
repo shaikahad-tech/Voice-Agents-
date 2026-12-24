@@ -144,7 +144,7 @@
 {"text": "my model is not sold any more can it still be repaired", "intent": "old_parts", "caller": "retired bank clerk"}
 {"text": "is a display still available for an eight year old vidura", "intent": "old_parts", "caller": "army officer"}
 {"text": "eleven days gone and nobody has called me about my laptop", "intent": "repair_late", "caller": "chartered accountant"}
-{"text": "you said five days it is two weeks now where is my machine", "intent": "repair_late", "caller": "journalist on deadline"}
+{"text": "you said five days it is two weeks now where is my machine", "intent": "repair_late", "also": "visit_status", "caller": "journalist on deadline"}
 {"text": "repair abhi tak nahi hua aur mera job number sheet pe kahan dekhu", "intent": "repair_late", "also": "job_number", "caller": "kirana shop owner"}
 {"text": "the centre is not picking up and my desktop is still lying with them", "intent": "repair_late", "caller": "cyber cafe owner"}
 {"text": "i am burning with anger my repair is a full week overdue", "intent": "repair_late", "caller": "lawyer"}

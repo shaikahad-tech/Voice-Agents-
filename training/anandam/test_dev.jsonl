@@ -210,7 +210,7 @@
 {"text": "what do you charge for a copy of the full case sheet", "intent": "records_price", "caller": "insurance agent"}
 {"text": "discharge summary ki duplicate copy ka kitna paisa", "intent": "records_price", "caller": "Bengali uncle"}
 {"text": "five hundred for the case sheet and how many days", "intent": "records_price", "caller": "insurance agent"}
-{"text": "i want to make a complaint about how we were treated", "intent": "complaint_how", "caller": "angry businessman"}
+{"text": "i want to make a complaint about how we were treated", "intent": "complaint_how", "also": "complaint", "caller": "angry businessman"}
 {"text": "shikayat kahan likh kar de sakte hain", "intent": "complaint_how", "caller": "Hindi speaking labourer"}
 {"text": "feedback or complaint kodukka engey poganum", "intent": "complaint_how", "caller": "Tamil grandmother"}
 {"text": "is there any nursing vacancy in your hospital", "intent": "jobs", "caller": "nursing student"}
@@ -432,8 +432,8 @@
 {"text": "does the government pay for the treatment of senior citizens", "intent": "none", "caller": "elderly man"}
 {"text": "how long is the waiting at the opd on a monday", "intent": "none", "caller": "school teacher"}
 {"text": "what is my queue number if i come at nine", "intent": "none", "caller": "angry businessman"}
-{"text": "can i speak to the duty officer right now", "intent": "none", "caller": "angry businessman"}
-{"text": "someone should call me back about this today itself", "intent": "none", "caller": "angry businessman"}
+{"text": "can i speak to the duty officer right now", "intent": "wants_person", "caller": "angry businessman"}
+{"text": "someone should call me back about this today itself", "intent": "callback", "caller": "angry businessman"}
 {"text": "is there a dharmashala or a free stay for poor patients", "intent": "none", "caller": "Hindi speaking labourer"}
 {"text": "can you give me a discount on the scan, i am a daily wage worker", "intent": "none", "caller": "Hindi speaking labourer"}
 {"text": "do you take old patients of another hospital for free treatment", "intent": "none", "caller": "Hindi speaking labourer"}
@@ -454,7 +454,7 @@
 {"text": "uh so the thing is that uh", "intent": "none", "caller": "nursing student"}
 {"text": "no no not that one, the other thing i asked", "intent": "none", "caller": "elderly man"}
 {"text": "i asked you three times already and you are saying the same line", "intent": "none", "caller": "brother who wants a result"}
-{"text": "is there any other number where a human sits", "intent": "none", "caller": "man who mistrusts machines"}
+{"text": "is there any other number where a human sits", "intent": "wants_person", "caller": "man who mistrusts machines"}
 {"text": "do you know the apollo hospital timings by any chance", "intent": "none", "caller": "woman on a noisy bus"}
 {"text": "my cousin works in your hospital, can you connect me to him", "intent": "none", "caller": "auto driver"}
 {"text": "how much do your nurses get paid per month", "intent": "none", "caller": "nursing student"}

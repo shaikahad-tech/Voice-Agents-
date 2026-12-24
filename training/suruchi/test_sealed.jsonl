@@ -19,9 +19,9 @@
 {"text": "do you serve wine with dinner for a function", "intent": "alcohol", "caller": "wedding planner"}
 {"text": "is drinking allowed inside the restaurant or not", "intent": "alcohol", "caller": "bargaining uncle"}
 {"text": "is it possible to reserve a table for a late dinner", "intent": "book_table_rule", "caller": "night shift nurse"}
-{"text": "can i reserve a table for my parents for sunday", "intent": "book_table_rule", "caller": "NRI son in Dubai"}
+{"text": "can i reserve a table for my parents for sunday", "intent": "book_table_rule", "also": "book_visit", "caller": "NRI son in Dubai"}
 {"text": "do you accept reservations over the phone come again", "intent": "book_table_rule", "caller": "hearing-impaired elderly man"}
-{"text": "i want a table for six on friday can that be booked", "intent": "book_table_rule", "caller": "bank clerk"}
+{"text": "i want a table for six on friday can that be booked", "intent": "book_table_rule", "also": "book_visit", "caller": "bank clerk"}
 {"text": "if the group reaches late does the table stay for us", "intent": "table_held", "caller": "wedding planner"}
 {"text": "how long exactly will the table be kept after the booking time", "intent": "table_held", "caller": "bank clerk"}
 {"text": "late ho gaya to table chala jayega kya", "intent": "table_held", "caller": "Marathi-speaking visitor"}
@@ -31,8 +31,8 @@
 {"text": "function ku forty per varuvanga room irukka", "intent": "party_booking", "caller": "temple volunteer"}
 {"text": "can you host a staff get together for fifteen people", "intent": "party_booking", "caller": "small business owner"}
 {"text": "we are twelve with children is that a party booking", "intent": "party_booking", "caller": "young mother"}
-{"text": "i want to postpone my booking by two days is it possible", "intent": "move_booking_rule", "caller": "retired teacher"}
-{"text": "can i shift my reservation to a later time today", "intent": "move_booking_rule", "caller": "taxi passenger"}
+{"text": "i want to postpone my booking by two days is it possible", "intent": "move_booking_rule", "also": "move_visit", "caller": "retired teacher"}
+{"text": "can i shift my reservation to a later time today", "intent": "move_booking_rule", "also": "move_visit", "caller": "taxi passenger"}
 {"text": "is there any charge for changing the date of the function", "intent": "move_booking_rule", "caller": "Jain shopkeeper"}
 {"text": "can a reservation be cancelled free of cost", "intent": "cancel_booking_rule", "caller": "NRI son in Dubai"}
 {"text": "if the lunch is called off will the advance be returned", "intent": "cancel_booking_rule", "caller": "office admin"}
@@ -141,9 +141,9 @@
 {"text": "help me read the bill you gave at the counter", "intent": "read_bill", "caller": "small business owner"}
 {"text": "i want to find the gst line on this bill", "intent": "read_bill", "caller": "office admin"}
 {"text": "bill la enna ezhuthirukku konjam sollunga", "intent": "read_bill", "caller": "temple volunteer"}
-{"text": "do baar paisa kat gaya mere account se", "intent": "double_charge", "caller": "Marathi-speaking visitor"}
-{"text": "there are two payments to you from my account on the same day", "intent": "double_charge", "caller": "night shift nurse"}
-{"text": "i paid once but two amounts have gone help me check it", "intent": "double_charge", "caller": "bargaining uncle"}
+{"text": "do baar paisa kat gaya mere account se", "intent": "double_charge", "also": "charged_wrong", "caller": "Marathi-speaking visitor"}
+{"text": "there are two payments to you from my account on the same day", "intent": "double_charge", "also": "charged_wrong", "caller": "night shift nurse"}
+{"text": "i paid once but two amounts have gone help me check it", "intent": "double_charge", "also": "charged_wrong", "caller": "bargaining uncle"}
 {"text": "how do i see the balance left on a gift card", "intent": "gift_card_balance", "caller": "bank clerk"}
 {"text": "gift card lo entha migilindo chudandi", "intent": "gift_card_balance", "caller": "grandmother in Hyderabad"}
 {"text": "can you tell me how to check my voucher amount", "intent": "gift_card_balance", "caller": "hostel warden"}
@@ -282,11 +282,11 @@
 {"text": "what kind of food do you serve for a function menu", "intent": "cuisine", "caller": "wedding planner"}
 {"text": "is there any meat on your menu at all", "intent": "nonveg", "caller": "hostel warden"}
 {"text": "can we serve alcohol in the party room for a staff party", "intent": "alcohol", "caller": "small business owner"}
-{"text": "can a table be reserved for four people tomorrow", "intent": "book_table_rule", "caller": "first-time teenager"}
+{"text": "can a table be reserved for four people tomorrow", "intent": "book_table_rule", "also": "book_visit", "caller": "first-time teenager"}
 {"text": "does the table get given away if we are fifteen minutes late", "intent": "table_held", "caller": "office admin"}
 {"text": "how long is the wait on a saturday night", "intent": "walk_in", "caller": "bargaining uncle"}
 {"text": "how many people does the party room hold at jayanagar", "intent": "party_booking", "caller": "bank clerk"}
-{"text": "i want to move my table booking to another time", "intent": "move_booking_rule", "caller": "night shift nurse"}
+{"text": "i want to move my table booking to another time", "intent": "move_booking_rule", "also": "move_visit", "caller": "night shift nurse"}
 {"text": "what happens if i cancel my booking tomorrow", "intent": "cancel_booking_rule", "caller": "first-time teenager"}
 {"text": "what is your delivery radius from the jayanagar branch", "intent": "delivery_area", "caller": "wheelchair user's daughter"}
 {"text": "what is the smallest order you will deliver", "intent": "delivery_min", "caller": "wedding planner"}
