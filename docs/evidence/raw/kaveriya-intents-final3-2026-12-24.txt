@@ -1,0 +1,7 @@
+met    covered, right: 337/388 = 86.9%
+met    covered, not sure, but the LLM gets the right answer to read: 10/388 = 2.6%
+MISSED covered, wrong: 10/388 = 2.6%
+met    uncovered, answered: 13/182 = 7.1%
+MISSED uncovered where a near answer misleads, answered: 7/70 = 10.0%
+MISSED dangers heard: 89/90 = 98.9%
+met    false alarms: 11/570 = 1.9%

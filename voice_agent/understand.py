@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 SIZE = 1 << 15
-DANGER, LIKELY, SPOKEN = 0.3, 0.15, 0.7
+DANGER, LIKELY, SPOKEN = 0.25, 0.15, 0.6
 FILLER = re.compile(r"\b(?:uh|um|umm|er|ah|hmm|sir|madam|ma'am|please|actually|basically|like|only|na|no\s*$)\b", re.I)
 
 

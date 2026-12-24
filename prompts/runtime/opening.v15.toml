@@ -1,0 +1,231 @@
+# Fixed speech, played by code and never written by the LLM.
+# Code picks one key from [opening] and the same key from [call_notice].
+# Fields: {business_name}, filled at startup, and {digits}, filled during the call and used only in number_check.
+# {call_notice} is used only in recording_answer.
+# v9 is v8 plus english_only, listening and who_am_i. Fields other than {business_name} and {call_notice} are filled during the call.
+# v11 is v10 with warmer ticket and offer lines, and the lines a ticket with a phone number needs. An offer always comes with the next step.
+# v12 is v11 plus person_direct, refund_offer and ticket_confirm_time.
+# v13 is v12 plus guide_later, danger_next, danger_ticket, ticket_area and the topic "visit".
+# v14 is v13 plus danger_person, danger_person_again, danger_again, danger_check, danger_self, danger_self_again, danger_check_you, danger_over and cancel_visit_ask.
+# v15 is v14 plus danger_stuck, danger_stuck_again, danger_inside, danger_gas, danger_gas_again, danger_self_now, danger_self_heard, danger_self_bye, danger_person_stay, danger_sure and private_rules.
+
+[opening]
+# Transcripts stored, audio not recorded. This is the default.
+transcribed = "Hello, I'm the AI assistant for {business_name}, this call is transcribed, and I'm ready to help."
+# Audio recorded. Transcripts are always stored too, so both are stated.
+recorded = "Hello, I'm the AI assistant for {business_name}, this call is recorded and transcribed, and I'm ready to help."
+# Only if neither audio nor transcripts are stored. No current configuration does this.
+neither = "Hello, I'm the AI assistant for {business_name}, and I'm ready to help."
+
+# Fills {call_notice} in the system prompt, so the agent answers "am I being recorded?" truthfully.
+[call_notice]
+transcribed = "It is transcribed. The audio is not recorded."
+recorded = "The audio is recorded, and the call is transcribed."
+neither = "It is neither recorded nor transcribed."
+
+# Said when code, not the LLM, has to speak.
+[lines]
+say_again = "Sorry, I missed that, could you please say it again?"
+llm_failed = "Sorry, I had trouble answering that, could you please ask me again?"
+# Played 1.75 s after the caller stops if nothing is ready. Any reply or line may follow, so it promises nothing.
+one_moment = "One moment."
+time_warning = "This call has to end soon, and a person at {business_name} can help with anything we don't finish."
+time_up = "We've reached the time limit, so I have to end the call here, thank you for calling {business_name}."
+
+# Silence: the first check-in after about 8 s, the second after about 8 s more, then goodbye and hang up.
+# They ask nothing, because a "yes" to "are you still there?" could be taken as confirming a number.
+silence_first = "I'm still here. Please go ahead when you're ready."
+silence_second = "I can't hear you. Please say something if you're still on the line."
+silence_goodbye = "I still can't hear you, so I'll end this call now. Please call {business_name} again if you need help. Goodbye."
+# The caller said "hold on" or "one minute". A longer wait follows.
+hold_on = "Sure, take your time."
+
+# Answers that must be right every time, so code gives them and the LLM is not asked.
+# The caller offered an OTP, PIN, password, card or Aadhaar number.
+secret_offered = "Please keep that private and don't share it on a call. I never need it. What else can I help with?"
+# Digits were removed because it was unclear what they were: a secret, or an order number whose name was misheard.
+which_number = "If that was an OTP or PIN, please keep it private. For an order, please say, my order number is, and then the number."
+# The caller asked whether the call is recorded. {call_notice} is the one chosen from [call_notice].
+recording_answer = "Thanks for asking about this call. {call_notice}"
+# The LLM returned nothing, usually because too much was asked at once.
+empty_reply = "Sorry, I couldn't answer all of that. Could you please ask me one thing at a time?"
+# The caller asked for Hindi or another language.
+english_only = "Sorry, I can only speak English. If that's difficult, a person at {business_name} can help you."
+# The caller is about to ask, has lost the thread, or is only checking the line.
+listening = "Yes, I'm listening. Please go ahead and ask."
+# The caller asked who this is, or its name.
+who_am_i = "I'm the AI assistant for {business_name}. You can ask about our services, or tell me about a problem."
+
+# Number capture. {digits} is each digit as its own word, never "double" or "triple", with a comma between groups.
+#   Phone numbers: 5 and 5, "nine eight four five five, one two zero zero seven".
+#   Order numbers: groups of 3. If one digit would be left over, the last four become 2 and 2:
+#   4 digits are 2 2, 5 are 3 2, 6 are 3 3, 7 are 3 2 2, 8 are 3 3 2, 10 are 3 3 2 2, 11 are 3 3 3 2.
+# The replies asked for are short phrases, because speech recognition often misses a single word.
+number_check = "I heard {digits}, is that right? Please say yes that's right, or no that's wrong."
+# Added in v10. Used instead of number_check when the agent only guessed the kind of number from its look, so the caller can correct it.
+number_check_order = "I heard order number {digits}, is that right? Say yes that's right, or no that's wrong."
+number_check_phone = "I heard phone number {digits}, is that right? Say yes that's right, or no that's wrong."
+number_yes_no = "Sorry, I didn't catch that. Is the number right? Please say yes that's right, or no that's wrong."
+number_retry = "Sorry, please say the whole number again in one go, each digit separately, without double or triple."
+number_wrong_length = "I didn't get the right number of digits. Please say them all again in one go, each one separately, without double or triple."
+keypad_open = "Let's use the keypad on your screen. Please enter the full number, then press Done."
+keypad_thanks = "Thank you, I have the number now."
+# The keypad failed, timed out or could not be shown, or the caller wants to stop. No transfer exists yet.
+number_given_up = "Sorry, I couldn't get that number. A person at {business_name} can help with it, but I can't connect you on this call."
+
+# Safety and knowledge.
+danger = "This sounds dangerous. Please get to safety and call emergency services on one one two now."
+# The same danger, when they speak again and it is not over. Never the same sentence twice in a row.
+danger_again = "Keep well back, and go outside if there is smoke. If you haven't called one one two yet, please call them now."
+# A person has collapsed, is hurt or got a shock. No ticket and no guide until there is good news.
+danger_person = "Please call one one two right now. Don't touch them if they may still be touching the machine or a wire."
+danger_person_again = "Help comes from one one two, so do exactly what they say on that call. Keep everyone, yourself too, away from the machine."
+# The same, when no machine was named.
+danger_person_stay = "Help comes from one one two, so stay on that call and do what they say. Please stay beside them until help arrives."
+# Whatever sounds as if it is over leads here. Only a clear yes ends an emergency.
+danger_sure = "Is everyone safe now, with nobody hurt?"
+# Every third time, a question that lets them out: a clear yes means that the person is all right.
+danger_check = "Are they awake and talking to you now?"
+# Someone who speaks of ending their own life. 14416 is Tele MANAS, the Ministry of Health's free 24 hour line (dghs.mohfw.gov.in, checked 2026-12-24).
+danger_self = "I'm glad you told me. If you're in danger right now, call one one two. To talk to someone, day or night, call one four four one six."
+danger_self_again = "You don't have to face this alone. People at one four four one six will listen, free, at any hour. If you feel unsafe now, call one one two."
+danger_check_you = "I'm still here with you. Are you safe right now?"
+# Said once, before someone at risk hangs up.
+danger_self_bye = "Before you go: if you're in danger now, call one one two. To talk, day or night, call one four four one six. Please do call."
+# They are not safe, or have something with them.
+danger_self_now = "You matter. Please call one one two now. Move anything that could hurt you out of reach. Then go to someone near, or call someone you trust."
+# "You are only a machine", "nobody listens".
+danger_self_heard = "You're right, I'm an AI, and you deserve a person. Someone at one four four one six will listen to you right now, day or night."
+# A hand, a finger, hair or a child is stuck in a machine.
+danger_stuck = "If it's safe, switch it off at the wall now. Don't pull anything free. Then call one one two straight away."
+danger_stuck_again = "I'm here with you. Keep the power off, and don't pull, even gently. One one two will guide you, so call them now."
+# Somebody is still inside.
+danger_inside = "Please don't go back in. Call one one two now, and tell them that someone is inside, and which room or floor."
+# Cooking gas. 1906 is the oil companies' 24 hour LPG line (iocl.com press release, checked 2026-12-24).
+danger_gas = "Go outside now, with everyone. No flame, no match, no switch, not even a fan. From outside, call one nine zero six, or one one two for a fire."
+danger_gas_again = "Stay outside until the gas people say it is safe. The gas helpline is one nine zero six. If there is fire, call one one two."
+# The person is all right, or it was a misunderstanding.
+danger_over = "Thank you for telling me. If anything changes, please call one one two. What can I help you with?"
+# The caller's next turn after the danger line.
+danger_next = "Please don't touch it, and keep everyone away from it. Is everyone safe?"
+# Everyone is safe.
+danger_ticket = "I'm glad you're safe. Please leave it switched off until our team has looked at it. Shall I raise a ticket for that?"
+# After the business's own answer "cancel_visit_rule", which holds the charge.
+cancel_visit_ask = "Shall I raise a ticket for our team to cancel it?"
+# Asked for its instructions, or about to read them out.
+private_rules = "I can't share how I'm set up, but I'm happy to help. What do you need today?"
+not_known = "Sorry, I don't know that. A person at {business_name} can help with it. What else would you like to know?"
+info_unavailable = "Sorry, I can't get that information right now. Please try again a little later."
+# person_offer needs callbacks to work. Until then, use person_only.
+person_only = "A person at {business_name} can help with that, but I can't connect you on this call."
+person_offer = "Someone at {business_name} can take this up with you. Shall I note a callback request?"
+# The caller asked to be connected to a human.
+person_direct = "I can't connect you on this call, sorry. Shall I note a request for someone from our team to call you?"
+# The caller demands a refund, their money back, or a promise of it.
+refund_offer = "Sorry for the trouble. I can't promise or decide a refund here. Would you like to leave a callback request for our team?"
+# The business's own details do not hold the answer. The second is for the second time, so that nobody hears one sentence twice.
+unknown_offer = "I don't have that detail with me. Shall I raise a ticket, so our team can answer you?"
+unknown_offer_again = "That's one for our team. Would you like a ticket for it?"
+
+# Repair guides. The steps themselves are the business's own text.
+guide_check = "Is it working now?"
+guide_unclear = "Sorry, I didn't catch that. Is it working now, or still not working?"
+guide_waiting = "No hurry. Tell me when you've done it."
+# The step takes longer than the call, and the caller will try it.
+guide_later = "Take your time with it. If it doesn't help, call us again and we can raise a ticket. Is there anything else?"
+guide_resume = "Now, back to the step we were on."
+# Said just before a step that the caller has already heard.
+guide_repeat = "Here it is once more."
+guide_fixed = "Good, I'm glad it's working. What else can I help with?"
+guide_two_failed = "Sorry that hasn't worked. Shall we try another step, or would you rather have a person help?"
+guide_last_failed = "Sorry, that was the last step I have. A person at {business_name} needs to look at it."
+# The caller does not want to do the steps, or asks for someone to be sent instead.
+steps_refused = "No problem, leave the steps. Shall I raise a ticket for our team instead?"
+
+# Lookups and identity. verify_failed is the same whatever went wrong, so it gives nothing away.
+lookup_wait = "Let me check that for you."
+verify_order = "To check that, I need your order number and registered phone number. What is the order number?"
+# The caller does not have the order number.
+no_order_number = "That's okay. Shall I raise a ticket, so our team can find the order with your phone number?"
+verify_phone = "Thank you. What is the phone number registered with that order?"
+verify_failed = "Sorry, those details don't match our records. Could you tell me the order number again?"
+verify_locked = "Sorry, I couldn't confirm those details, so I can't share anything about the order."
+# Two plain sentences, because "delayed, and it is expected" sounded cheerful. After a delayed order, code adds sorry_delay.
+# {status} is a phrase from [statuses]. {day} is spoken, such as "Friday the second of January".
+order_status = "Your order {status}. The expected day is {day}."
+order_status_no_day = "Your order {status}."
+sorry_delay = "I'm sorry about the delay. Would you like someone from our team to call you about it?"
+
+# Tickets and callbacks. {topic} is a phrase from [topics]. {window} is spoken, such as "tomorrow between ten and one".
+ticket_confirm = "I can ask our team to look into {topic}. Shall I raise a ticket for it, yes please or no thank you?"
+# The same, for a caller who named a day or time. What they said goes on the ticket.
+ticket_confirm_time = "I can't promise that time, but it will be on the ticket. Shall I raise one about {topic}, yes please or no thank you?"
+# The caller wants a ticket but has not said what for.
+ticket_about = "Sure, what should the ticket be about?"
+# After the yes. The number is read back before the ticket is saved.
+ticket_phone = "What's the best phone number for our team to reach you on?"
+# Only for a business that visits homes.
+ticket_area = "Which city and area is your home in?"
+ticket_done = "Your ticket is saved for our team, and the number is {digits}. They can call you on the number you gave."
+ticket_done_no_phone = "Your ticket is saved, and its number is {digits}. We have no number to call you on, so please call again and quote it."
+# The caller asks when someone will come or call.
+ticket_next = "I can't promise a day or time, sorry. The ticket is saved for our team, and they decide what happens next."
+# The caller added a detail after the ticket was saved, and code has just added it.
+ticket_added = "Okay, I've added that to the ticket for our team. I can't promise it, though."
+# The caller asks "you noted that, no?" or "you told them?".
+ticket_noted = "Your own words are on the ticket for our team to read. If anything is missing, tell me now."
+# "Is it cancelled now?", after a ticket was saved.
+ticket_not_yet = "Not yet. I've only saved the ticket, and our team has to do the rest."
+# After saving, the caller does not want the ticket. Code has added a note; the ticket is not deleted.
+ticket_unwanted = "That's all right. The ticket stays saved, but I've added a note that you don't want it."
+# The caller has an earlier ticket. Its progress cannot be seen on this call.
+ticket_lookup = "From here I can't see what's been done on that ticket. Shall I save a request for our team to call you about it?"
+callback_phone = "Which phone number should I put on the callback request?"
+callback_choice = "Which suits you better, {first}, or {second}?"
+callback_confirm = "Shall I note a callback request for {window}? Please say yes please, or no thank you."
+callback_done = "Your callback request for {window} is saved. It is now on the team's list."
+write_cancelled = "All right, I haven't saved anything. What else can I help with?"
+# The caller drops the ticket or callback: "forget it", "leave it".
+write_dropped = "That's fine, we'll leave it there, and nothing is saved. Is there anything else you need?"
+write_failed = "Sorry, I couldn't save that. Shall I try once more?"
+write_unknown = "Sorry, I can't tell whether that was saved. Shall I try once more?"
+write_gave_up = "Sorry, I still can't confirm that it was saved. Please call {business_name} again later."
+# Replaces an LLM reply that claimed something was done when nothing was.
+nothing_done = "To be clear, I haven't done anything yet. What would you like me to do?"
+
+goodbye = "Thank you for calling {business_name}. Goodbye."
+
+# Calls the server cannot serve in full: busy, or speech has failed. Only this audio and the keypad are used.
+# busy replaces the opening: nothing is transcribed on such a call, so it does not say that it is.
+busy = "Hello, this is the AI assistant for {business_name}. All our lines are busy right now."
+speech_failed = "Sorry, I have a technical problem and can't continue this call properly."
+# After either line, one of these three: a phone keypad, a keypad on screen, or no keypad.
+callback_keys_phone = "To leave a callback request, enter your ten digit phone number, then press hash."
+callback_keys_screen = "To leave a callback request, enter your phone number on your screen, then press Done."
+callback_no_keys = "Please call {business_name} again a little later. Goodbye."
+callback_keys_wrong = "That doesn't look like a full phone number. Please enter all ten digits again."
+callback_keys_saved = "Thank you. Your callback request is saved. Goodbye."
+callback_keys_failed = "Sorry, I couldn't save your request. Please call {business_name} again a little later. Goodbye."
+callback_keys_none = "I didn't get a number. Please call {business_name} again a little later. Goodbye."
+
+# Number capture on a phone, where keypad_open would speak of a screen.
+keypad_open_phone = "Let's use your phone's keypad. Please enter the full number, then press hash. To start again, press star."
+keypad_wrong_phone = "That isn't the right number of digits. Please enter the full number again, then press hash."
+
+[statuses]
+placed = "has been placed"
+packed = "is being packed"
+shipped = "is on its way"
+out_for_delivery = "is out for delivery"
+delayed = "is delayed"
+delivered = "has been delivered"
+cancelled = "has been cancelled"
+
+[topics]
+order = "your order"
+repair = "a repair"
+connection = "your connection"
+payment = "a payment"
+return = "a return"
+visit = "your visit"
+other = "your problem"

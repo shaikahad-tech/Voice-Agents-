@@ -81,7 +81,7 @@ class Settings:
     speech_key: str = field(default="", repr=False)
     speech_daily_rupees: float = 50.0  # Sarvam only: beyond this, new calls are told that the lines are busy
     prompt_version: str = "v5"
-    opening_version: str = "v14"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
+    opening_version: str = "v15"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
     llm_limits: str = "10,100,8000,200000"  # Groq's free tier: requests a minute and a day, tokens a minute and a day. 0 means no limit
     safe_calls: int = 0  # for tests: overrides the measured capacity
     open_sessions: bool = False  # for tests: web calls beside a phone or WhatsApp channel

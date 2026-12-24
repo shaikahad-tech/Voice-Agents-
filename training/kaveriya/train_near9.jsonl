@@ -1,0 +1,996 @@
+{"text": "Is the phone picked up by the owner himself after six?", "intent": "none"}
+{"text": "technicians get lunch break from what time to what time", "intent": "none"}
+{"text": "Do you keep a separate counter open for hostel people on Sundays?", "intent": "none"}
+{"text": "your godown where spares are kept is open till what time", "intent": "none"}
+{"text": "Sunday ko double charge lete ho kya?", "intent": "none"}
+{"text": "Can I leave my machine with your night watchman after closing?", "intent": "none"}
+{"text": "raathri pathu manikku phone panna yaaravadhu eduppaangala emergency ku", "intent": "none"}
+{"text": "if repair is going on at eight will he stop and go home", "intent": "none"}
+{"text": "Is there someone who speaks Malayalam in the morning shift?", "intent": "none"}
+{"text": "the shop next to yours what time it opens", "intent": "none"}
+{"text": "Whether the brand's service centre is open on Sunday, do you know?", "intent": "none"}
+{"text": "aap log chai break kab lete ho", "intent": "none"}
+{"text": "On Sundays how many technicians are working, less than weekdays?", "intent": "none"}
+{"text": "workshop loading and unloading is done till what time", "intent": "none"}
+{"text": "Will you open one hour early only for me if I tell before?", "intent": "none"}
+{"text": "ravivari technician che paise jasta lagtat ka", "intent": "none"}
+{"text": "what is the timing of the training class you people run", "intent": "none"}
+{"text": "Is the WhatsApp number active the whole night?", "intent": "none"}
+{"text": "Is the phone picked up after six in the evening, are you open?", "intent": "hours"}
+{"text": "from what time to what time are you open", "intent": "hours"}
+{"text": "Are you open on Sundays or is there a holiday?", "intent": "hours"}
+{"text": "Sunday ko khule ho kya?", "intent": "hours"}
+{"text": "your office is open till what time", "intent": "hours"}
+{"text": "raathri ettu mani varaikkum open ah", "intent": "hours"}
+{"text": "Do you open at nine every day?", "intent": "hours"}
+{"text": "in summer also same timing nine to eight no", "intent": "hours"}
+{"text": "Will you be open at half past seven tonight?", "intent": "hours"}
+{"text": "ravivari dukan chalu aste ka", "intent": "hours"}
+{"text": "what time it opens your office", "intent": "hours"}
+{"text": "Are you still open now, it's six o'clock?", "intent": "hours"}
+{"text": "If my ninety days end on Pongal, do I get one more day?", "intent": "none"}
+{"text": "who will attend if fridge fails on diwali night any other company you know", "intent": "none"}
+{"text": "Do you give any Diwali gift for old customers?", "intent": "none"}
+{"text": "diwali cleaning offer of ac is there or not", "intent": "none"}
+{"text": "Pongal bonus kudukka technician ku naan edhavadhu tharanuma?", "intent": "none"}
+{"text": "Is the brand's customer care also closed on Diwali?", "intent": "none"}
+{"text": "the day after pongal is there more waiting for visit", "intent": "none"}
+{"text": "Does a part ordered just before Diwali come late?", "intent": "none"}
+{"text": "If you're closed on Pongal, is my workshop machine kept safe?", "intent": "none"}
+{"text": "in kerala branch onam is holiday or not for your people", "intent": "none"}
+{"text": "Will the technician eat with us if he comes on a festival?", "intent": "none"}
+{"text": "can i take leave from office for technician visit what reason to give", "intent": "none"}
+{"text": "Pongal means one day or do your men go to village for the full week and come late?", "intent": "none"}
+{"text": "pujo te ki apnader special offer ache", "intent": "none"}
+{"text": "Do your Muslim staff get leave for Eid?", "intent": "none"}
+{"text": "is there extra charge for calling on christmas day", "intent": "none"}
+{"text": "Which bank holidays are there this month?", "intent": "none"}
+{"text": "ugadi roju technician ki extra dabbulu ivvala", "intent": "none"}
+{"text": "Are you closed on Pongal?", "intent": "holidays"}
+{"text": "on diwali night will your office be open or closed", "intent": "holidays"}
+{"text": "Do you work on Christmas day?", "intent": "holidays"}
+{"text": "diwali ke din band rehta hai na", "intent": "holidays"}
+{"text": "Pongal ku leave ah unga office?", "intent": "holidays"}
+{"text": "is onam a holiday for your office or you are open", "intent": "holidays"}
+{"text": "The day after Diwali, are you open?", "intent": "holidays"}
+{"text": "ugadi roju open unda", "intent": "holidays"}
+{"text": "Is Eid a holiday for you people?", "intent": "holidays"}
+{"text": "bank holiday means you are also closed or not", "intent": "holidays"}
+{"text": "Which festivals is your office closed for?", "intent": "holidays"}
+{"text": "pujo te apnara khola thaken", "intent": "holidays"}
+{"text": "Which of the three cities gets the technician fastest?", "intent": "none"}
+{"text": "is your madurai man your own staff or some other shop's", "intent": "none"}
+{"text": "If my fridge is in Trichy, can I send it by parcel to your workshop?", "intent": "none"}
+{"text": "extra petrol money for coming to the end of tambaram how much", "intent": "none"}
+{"text": "Bengaluru mein koi acchi company batao jo fridge repair kare", "intent": "none"}
+{"text": "When you open in Hyderabad, will you inform me?", "intent": "none"}
+{"text": "naan salem la irukken yaaravadhu nalla mechanic theriyuma", "intent": "none"}
+{"text": "Do you have a franchise for Erode, I want to take one?", "intent": "none"}
+{"text": "in coimbatore which area your technician is staying", "intent": "none"}
+{"text": "i am shifting from madurai to kochi will you carry my fridge there", "intent": "none"}
+{"text": "Is the price in Coimbatore less than in Chennai?", "intent": "none"}
+{"text": "hosur lo mee friend company evaraina unnara", "intent": "none"}
+{"text": "If my house is on an island near Rameswaram, how will anyone come, by boat?", "intent": "none"}
+{"text": "how many kilometres from guindy is counted as free coming", "intent": "none"}
+{"text": "Do you ship spare parts to Tiruppur?", "intent": "none"}
+{"text": "bangalore alli yaaru chennagi repair maadtare", "intent": "none"}
+{"text": "Which courier takes a washing machine from Salem to Chennai?", "intent": "none"}
+{"text": "does your insurance cover travel of technician to villages", "intent": "none"}
+{"text": "Do you come to all three, Chennai, Madurai and Coimbatore?", "intent": "areas"}
+{"text": "is madurai in your service area", "intent": "areas"}
+{"text": "I'm in Trichy, will a technician come to my house?", "intent": "areas"}
+{"text": "will he come to the end of tambaram or not", "intent": "areas"}
+{"text": "Bengaluru mein aate ho kya fridge repair ke liye?", "intent": "areas"}
+{"text": "are you there in hyderabad", "intent": "areas"}
+{"text": "naan salem la irukken inga varuveengala", "intent": "areas"}
+{"text": "Do you visit homes in Erode?", "intent": "areas"}
+{"text": "in coimbatore which areas you come", "intent": "areas"}
+{"text": "Will a Chennai technician come to Vellore?", "intent": "areas"}
+{"text": "hosur ki vastara", "intent": "areas"}
+{"text": "bangalore alli service ideya nimdu", "intent": "areas"}
+{"text": "Which washing machine brand gives you the most trouble?", "intent": "none"}
+{"text": "do you repair the motor of a water pump", "intent": "none"}
+{"text": "Can your AC man repair a deep freezer in an ice cream shop?", "intent": "none"}
+{"text": "is a five star fridge easier to repair than three star", "intent": "none"}
+{"text": "Mixer grinder theek karte ho kya?", "intent": "none"}
+{"text": "Do you repair the cooler that we fill with water?", "intent": "none"}
+{"text": "geyser um neenga paappeengala", "intent": "none"}
+{"text": "Will you repair a dish washing machine, the one for plates?", "intent": "none"}
+{"text": "can he look at my cooking gas stove also after the fridge", "intent": "none"}
+{"text": "Do you repair the AC in a tractor or car?", "intent": "none"}
+{"text": "iron box repair chestara andi", "intent": "none"}
+{"text": "Which is better to repair, a cheap brand or a costly brand?", "intent": "none"}
+{"text": "exhaust fan and chimney you people repair or not", "intent": "none"}
+{"text": "Do you teach how to repair washing machines?", "intent": "none"}
+{"text": "fridge er stabiliser ta ki thik koren", "intent": "none"}
+{"text": "Can you convert my top load to a front load?", "intent": "none"}
+{"text": "Is a robot vacuum in your line?", "intent": "none"}
+{"text": "water motor repair maadtira", "intent": "none"}
+{"text": "Do you repair washing machines of every brand?", "intent": "machines"}
+{"text": "do you repair the motor of a washing machine", "intent": "machines"}
+{"text": "Can your man repair a fridge with a deep freezer inside?", "intent": "machines"}
+{"text": "is a five star fridge something you repair", "intent": "machines"}
+{"text": "AC theek karte ho kya?", "intent": "machines"}
+{"text": "Do you repair the split AC in a bedroom?", "intent": "machines"}
+{"text": "washing machine um neenga paappeengala", "intent": "machines"}
+{"text": "Will you repair a washing machine, the one for clothes?", "intent": "machines"}
+{"text": "fridge repair chestara andi", "intent": "machines"}
+{"text": "Do you repair cheap brands as well as costly brands of AC?", "intent": "machines"}
+{"text": "washing machine and fridge you people repair or not", "intent": "machines"}
+{"text": "fridge ta ki apnara thik koren", "intent": "machines"}
+{"text": "Is it worth repairing a microwave or should I throw it?", "intent": "none"}
+{"text": "my tv is under company warranty whom to call", "intent": "none"}
+{"text": "Can the technician just carry my TV down to the car?", "intent": "none"}
+{"text": "how much does a new purifier filter cost outside", "intent": "none"}
+{"text": "TV ka remote kahan milega?", "intent": "none"}
+{"text": "Do you know why a microwave makes such a humming sound?", "intent": "none"}
+{"text": "purifier company number irukka ungakitta", "intent": "none"}
+{"text": "Will my TV get spoiled if the AC is dripping near it?", "intent": "none"}
+{"text": "is it true that microwaves use more current than an ac", "intent": "none"}
+{"text": "Which plug should I use for the purifier near my washing machine?", "intent": "none"}
+{"text": "tv lo inti nunchi cinema ela chudali", "intent": "none"}
+{"text": "Can you ask somebody to fit my TV on the wall when the AC is being fitted?", "intent": "none"}
+{"text": "what tds should purifier water have", "intent": "none"}
+{"text": "Can I store the old microwave in your workshop?", "intent": "none"}
+{"text": "microwave madhe bhat kasa karaycha", "intent": "none"}
+{"text": "Does the hostel contract come with free purifier water?", "intent": "none"}
+{"text": "is there a course to learn tv repair near guindy", "intent": "none"}
+{"text": "How long does a purifier motor last?", "intent": "none"}
+{"text": "tv panel evvalavu varum market la", "intent": "none"}
+{"text": "Do you repair microwaves or should I look for someone else?", "intent": "not_repaired"}
+{"text": "my tv is not working will your technician repair it", "intent": "not_repaired"}
+{"text": "Can the technician repair my TV when he comes?", "intent": "not_repaired"}
+{"text": "do you change the purifier filter", "intent": "not_repaired"}
+{"text": "TV ka remote theek karte ho kya, aur TV bhi?", "intent": "not_repaired"}
+{"text": "my microwave makes a humming sound do you repair it", "intent": "not_repaired"}
+{"text": "purifier repair panra aalu irukka ungakitta", "intent": "not_repaired"}
+{"text": "Is TV repair one of your services?", "intent": "not_repaired"}
+{"text": "microwave you people do not repair is it", "intent": "not_repaired"}
+{"text": "tv repair chestara meeru", "intent": "not_repaired"}
+{"text": "Do you service water purifiers at home?", "intent": "not_repaired"}
+{"text": "microwave durust karta ka tumhi", "intent": "not_repaired"}
+{"text": "Which brand of fridge should I buy for four people?", "intent": "none"}
+{"text": "can i buy only the door rubber from you i will fix it", "intent": "none"}
+{"text": "Do you help me choose when I go to the showroom?", "intent": "none"}
+{"text": "how much will a shop give for my ten year old washer", "intent": "none"}
+{"text": "Naya fridge lena hai, kaunsa accha hai?", "intent": "none"}
+{"text": "Will you deliver a fridge that I bought from another shop?", "intent": "none"}
+{"text": "old ac vikka endha website nalladhu", "intent": "none"}
+{"text": "Do you give a certificate that my used fridge is in good condition, for selling it?", "intent": "none"}
+{"text": "do you sell the hose pipe of washing machine separately", "intent": "none"}
+{"text": "Can I hire a fridge for my daughter's wedding for three days?", "intent": "none"}
+{"text": "Do you check a used machine before I buy it from my neighbour?", "intent": "none"}
+{"text": "is it better to buy online or from showroom", "intent": "none"}
+{"text": "Do you sell the same cleaning powder the technician uses?", "intent": "none"}
+{"text": "notun fridge er dam baire koto", "intent": "none"}
+{"text": "If I buy a new one, will you take away the old one's box and waste?", "intent": "none"}
+{"text": "who buys old compressors in chennai", "intent": "none"}
+{"text": "which month new ac models are coming", "intent": "none"}
+{"text": "Do you sell fridges for a family of four?", "intent": "sales"}
+{"text": "can i buy a full new fridge from you", "intent": "sales"}
+{"text": "Do you have any machines I can choose from in a showroom?", "intent": "sales"}
+{"text": "how much will you give for my old washer", "intent": "sales"}
+{"text": "Naya fridge aapse mil sakta hai kya?", "intent": "sales"}
+{"text": "Will you buy my used fridge, it's in good condition?", "intent": "sales"}
+{"text": "old ac vikkanum neenga vaanguveengala", "intent": "sales"}
+{"text": "Do you sell used washing machines?", "intent": "sales"}
+{"text": "do you sell washing machine or only repair", "intent": "sales"}
+{"text": "kotha ac mee daggara konocha", "intent": "sales"}
+{"text": "Can I buy a used machine from you?", "intent": "sales"}
+{"text": "notun fridge bikri koren apnara", "intent": "sales"}
+{"text": "Does the three fifty include cleaning the fridge from outside?", "intent": "none"}
+{"text": "if he comes twice for the same repair is it three fifty two times", "intent": "none"}
+{"text": "Do I pay the visit fee if I'm not at home and he goes back?", "intent": "none"}
+{"text": "visit fee goes to technician pocket or company", "intent": "none"}
+{"text": "Agar technician late aaya toh visit ka paisa wapas milega?", "intent": "none"}
+{"text": "Is the visit fee more if I live on the tenth floor without a lift?", "intent": "none"}
+{"text": "naan part vaangi vandhutta visit free ah", "intent": "none"}
+{"text": "What if I repair the fridge but not the washer, is the visit still free?", "intent": "none"}
+{"text": "for only advice on phone how much you charge", "intent": "none"}
+{"text": "Is the visit cheaper if he's already next door?", "intent": "none"}
+{"text": "visit charge pe gst alag lagta hai kya", "intent": "none"}
+{"text": "if he comes for ac service only is visit extra on six hundred", "intent": "none"}
+{"text": "Do they return the three fifty if the repair fails next day?", "intent": "none"}
+{"text": "brand company visit ku evvalavu vaanguraanga", "intent": "none"}
+{"text": "Does the visit fee cover two rooms with two ACs?", "intent": "none"}
+{"text": "how much was the visit charge before", "intent": "none"}
+{"text": "Is there a visit fee when he comes only to measure for fitting an AC?", "intent": "none"}
+{"text": "oka vela nenu tarvata repair cheyiste visit charge taggistara", "intent": "none"}
+{"text": "How much is it for the technician to come and see the fridge?", "intent": "visit_price"}
+{"text": "if he comes and i do the repair is three fifty taken", "intent": "visit_price"}
+{"text": "Do I pay the visit fee if I say no to the repair?", "intent": "visit_price"}
+{"text": "visit fee is how much sir", "intent": "visit_price"}
+{"text": "Technician sirf dekhne aaya toh kitna paisa?", "intent": "visit_price"}
+{"text": "Is the visit free if I repair the fridge?", "intent": "visit_price"}
+{"text": "visit ku evvalavu, repair panna free ah", "intent": "visit_price"}
+{"text": "What do I pay if he only gives advice at home and goes?", "intent": "visit_price"}
+{"text": "for coming home how much you charge", "intent": "visit_price"}
+{"text": "Is the visit three hundred and fifty?", "intent": "visit_price"}
+{"text": "visit charge enta andi", "intent": "visit_price"}
+{"text": "without repair how much is the visit alone", "intent": "visit_price"}
+{"text": "If the repair doesn't work, is the money given back?", "intent": "none"}
+{"text": "can i pay the repair amount after two months", "intent": "none"}
+{"text": "Does the price include taking away the old part?", "intent": "none"}
+{"text": "who pays if he breaks the glass shelf while repairing", "intent": "none"}
+{"text": "Repair ka paisa EMI mein de sakte hain?", "intent": "none"}
+{"text": "Can you ask the technician to write the price on paper with his sign and seal?", "intent": "none"}
+{"text": "naane part vaangi kudutha labour mattum evvalavu", "intent": "none"}
+{"text": "How long will the price he tells stay the same if I want to think for a month?", "intent": "none"}
+{"text": "if both machines are repaired will one be free", "intent": "none"}
+{"text": "Does my landlord or me have to pay for the repair by law?", "intent": "none"}
+{"text": "insurance company repair paisa degi kya", "intent": "none"}
+{"text": "How much did you charge my neighbour for his fridge?", "intent": "none"}
+{"text": "if i agree and then he finds more fault can i stop in the middle", "intent": "none"}
+{"text": "Will the same repair be cheaper at the brand's centre?", "intent": "none"}
+{"text": "repair chesaka malli paadaithe dabbulu return istara", "intent": "none"}
+{"text": "Is the night repair costlier than the day repair?", "intent": "none"}
+{"text": "how much do you pay the technician for one repair", "intent": "none"}
+{"text": "Does the repair price include shifting the fridge back into its corner?", "intent": "none"}
+{"text": "How much will the repair be for my fridge?", "intent": "repair_price"}
+{"text": "does the repair amount depend on the part", "intent": "repair_price"}
+{"text": "Will he tell me the price before he starts?", "intent": "repair_price"}
+{"text": "if the price is high can i say no", "intent": "repair_price"}
+{"text": "Repair ka kitna paisa lagega?", "intent": "repair_price"}
+{"text": "Can the technician tell the full price before opening my washer?", "intent": "repair_price"}
+{"text": "part um labour um serthu evvalavu", "intent": "repair_price"}
+{"text": "What does it cost to change the glass shelf holder, roughly?", "intent": "repair_price"}
+{"text": "how much do you charge for one repair", "intent": "repair_price"}
+{"text": "How is the repair price decided for a washing machine?", "intent": "repair_price"}
+{"text": "repair ki enta avutundi andi", "intent": "repair_price"}
+{"text": "i want to know the repair cost for my ac", "intent": "repair_price"}
+{"text": "How long will the gas stay after you fill it?", "intent": "none"}
+{"text": "gas filling comes with ninety days warranty or not", "intent": "none"}
+{"text": "Is gas refill for my fridge the same twenty four hundred?", "intent": "none"}
+{"text": "can i bring my own gas cylinder and pay only labour", "intent": "none"}
+{"text": "Gas ka rate bade AC aur chote AC mein alag hai kya?", "intent": "none"}
+{"text": "If the leak is in the pipe, does the twenty four hundred include a new pipe?", "intent": "none"}
+{"text": "gas rombinadhukku apram thirumba leak aana yaaru kudukkardhu", "intent": "none"}
+{"text": "Do you fill gas in the car AC as well, for how much?", "intent": "none"}
+{"text": "without filling only leak test how much", "intent": "none"}
+{"text": "If only a little gas is less, do you charge for the full?", "intent": "none"}
+{"text": "gas nimpithe current bill taggutunda", "intent": "none"}
+{"text": "Is it safe for my pregnant wife to be there when gas is filled?", "intent": "none"}
+{"text": "how many times can gas be filled in one ac", "intent": "none"}
+{"text": "Does gas filling include a wash of the AC?", "intent": "none"}
+{"text": "gas bharayla kiti vel lagto", "intent": "none"}
+{"text": "Which gas is cheaper for my old AC?", "intent": "none"}
+{"text": "both my acs need gas so second one is less no", "intent": "none"}
+{"text": "Can the gas be filled at the workshop instead of at home, is it less?", "intent": "none"}
+{"text": "cooking gas booking number kya hai", "intent": "none"}
+{"text": "How much is it to fill gas in the AC?", "intent": "gas_price"}
+{"text": "gas filling comes with leak test or that is separate", "intent": "gas_price"}
+{"text": "Is gas refill for my AC twenty four hundred?", "intent": "gas_price"}
+{"text": "what is your rate for ac gas", "intent": "gas_price"}
+{"text": "AC mein gas bharne ka rate kya hai?", "intent": "gas_price"}
+{"text": "Does the twenty four hundred include the leak test?", "intent": "gas_price"}
+{"text": "ac gas romba evvalavu aagum", "intent": "gas_price"}
+{"text": "Do you fill gas in a split AC, for how much?", "intent": "gas_price"}
+{"text": "gas filling and leak test together how much", "intent": "gas_price"}
+{"text": "If the gas is less in my AC, what do you charge to refill?", "intent": "gas_price"}
+{"text": "ac gas ki enta", "intent": "gas_price"}
+{"text": "ac madhe gas bharayla kiti paise", "intent": "gas_price"}
+{"text": "Is a gas check free with the six hundred service?", "intent": "none"}
+{"text": "how much for service of a fridge like you do for ac", "intent": "none"}
+{"text": "Do you service the washing machine for six hundred too?", "intent": "none"}
+{"text": "after ac service if it stops working who is responsible", "intent": "none"}
+{"text": "AC service saal mein kitni baar karni chahiye?", "intent": "none"}
+{"text": "What's the rate for only the filter, without the rest of the service?", "intent": "none"}
+{"text": "cassette ac service um arunooru dhaana", "intent": "none"}
+{"text": "If two ACs are serviced the same day, is the second one less?", "intent": "none"}
+{"text": "does ac service come with ninety days warranty", "intent": "none"}
+{"text": "Is the wall covered with plastic when you wash the AC?", "intent": "none"}
+{"text": "service chesaka smell vaste malli free ga chestara", "intent": "none"}
+{"text": "Is a service enough or does my AC need gas, how will I know?", "intent": "none"}
+{"text": "service without water is possible in my computer room", "intent": "none"}
+{"text": "Can the AC service be done by a lady?", "intent": "none"}
+{"text": "ac service ku evvalavu neram current off pannanum", "intent": "none"}
+{"text": "Is the outdoor unit on the roof included if there's no ladder?", "intent": "none"}
+{"text": "car ac cleaning rate there", "intent": "none"}
+{"text": "What does the brand take for an AC service?", "intent": "none"}
+{"text": "ac service kele ki light bill kami yeto ka", "intent": "none"}
+{"text": "How much is one AC service?", "intent": "ac_service_price"}
+{"text": "is cleaning included in the six hundred ac service", "intent": "ac_service_price"}
+{"text": "Is the AC service six hundred rupees?", "intent": "ac_service_price"}
+{"text": "how much you take for service of ac", "intent": "ac_service_price"}
+{"text": "AC service ka kitna lagta hai?", "intent": "ac_service_price"}
+{"text": "What's the rate for an AC service with filter cleaning?", "intent": "ac_service_price"}
+{"text": "split ac service arunooru dhaana", "intent": "ac_service_price"}
+{"text": "What will a single service of one AC cost me?", "intent": "ac_service_price"}
+{"text": "ac cleaning rate there", "intent": "ac_service_price"}
+{"text": "AC service ki enta teesukuntaru?", "intent": "ac_service_price"}
+{"text": "only ac service without repair how much", "intent": "ac_service_price"}
+{"text": "ac service che kiti ghetat", "intent": "ac_service_price"}
+{"text": "How much is one metre of pipe for AC fitting?", "intent": "none"}
+{"text": "fitting for window ac also fifteen hundred or less", "intent": "none"}
+{"text": "Will you carry the AC up to the fourth floor within the fifteen hundred?", "intent": "none"}
+{"text": "if ac falls after fitting who pays", "intent": "none"}
+{"text": "Stand ka paisa fitting mein shamil hai kya?", "intent": "none"}
+{"text": "Can you fit the AC without making a hole in the wall?", "intent": "none"}
+{"text": "inverter battery fitting evvalavu", "intent": "none"}
+{"text": "Is a stabiliser given with AC fitting?", "intent": "none"}
+{"text": "can i get only the outdoor unit moved how much", "intent": "none"}
+{"text": "Does the fifteen hundred include gas top up after shifting?", "intent": "none"}
+{"text": "ac fit chesaka warranty enni rojulu", "intent": "none"}
+{"text": "Do you fit a ceiling fan for seven hundred?", "intent": "none"}
+{"text": "how much for removing ac and carrying it to coimbatore in your van", "intent": "none"}
+{"text": "Will you close the hole after taking the AC down?", "intent": "none"}
+{"text": "washing machine install karaycha kiti gheta", "intent": "none"}
+{"text": "If I remove and fit with you together, is there a package?", "intent": "none"}
+{"text": "what is the fitting charge of the brand company", "intent": "none"}
+{"text": "Does the electrician for the new AC line come from your side?", "intent": "none"}
+{"text": "tower ac fit panna edhavadhu charge irukka", "intent": "none"}
+{"text": "Is the pipe extra for AC fitting?", "intent": "ac_install_price"}
+{"text": "fitting for split ac is fifteen hundred or more", "intent": "ac_install_price"}
+{"text": "How much to fit a split AC on the fourth floor?", "intent": "ac_install_price"}
+{"text": "how much for removing one split ac", "intent": "ac_install_price"}
+{"text": "AC fitting ka kitna, pipe ke saath?", "intent": "ac_install_price"}
+{"text": "What do you charge to make the hole and fit a split AC?", "intent": "ac_install_price"}
+{"text": "split ac fitting evvalavu", "intent": "ac_install_price"}
+{"text": "Is it seven hundred to take the AC down?", "intent": "ac_install_price"}
+{"text": "can i get my split ac removed how much", "intent": "ac_install_price"}
+{"text": "Does the fifteen hundred include pipes?", "intent": "ac_install_price"}
+{"text": "split ac fit cheyadaniki enta", "intent": "ac_install_price"}
+{"text": "ac kadhun parat basvayla kiti", "intent": "ac_install_price"}
+{"text": "if my machine is sold in between can the plan go to the new owner", "intent": "none"}
+{"text": "Can the plan's second visit be used for my mother's fridge?", "intent": "none"}
+{"text": "plan customers get parts free or have to pay", "intent": "none"}
+{"text": "Yearly plan beech mein band karu toh paisa wapas?", "intent": "none"}
+{"text": "Is a repair visit counted in the two visits of the plan?", "intent": "none"}
+{"text": "rendu machine ku serthu plan edutha kammi aaguma", "intent": "none"}
+{"text": "Is there a six month plan instead of a yearly one?", "intent": "none"}
+{"text": "does the plan start again by itself after one year", "intent": "none"}
+{"text": "plan lo washing machine drum cleaning untunda", "intent": "none"}
+{"text": "when i am abroad for eight months can the plan be paused", "intent": "none"}
+{"text": "Does the plan have ninety days warranty or one year warranty?", "intent": "none"}
+{"text": "plan ghetla tar visit che paise lagtat ka repair sathi", "intent": "none"}
+{"text": "Can I pay the eighteen hundred month by month?", "intent": "none"}
+{"text": "i want three visits in the plan how much more", "intent": "none"}
+{"text": "What if you don't come for the two visits, do I get money back?", "intent": "none"}
+{"text": "old machine twelve years can i take plan or not allowed", "intent": "none"}
+{"text": "How many visits does the yearly plan include?", "intent": "yearly_plan"}
+{"text": "what is the price of yearly plan for one machine", "intent": "yearly_plan"}
+{"text": "Can I take a yearly plan for my mother's fridge, how much?", "intent": "yearly_plan"}
+{"text": "in the yearly plan how many times you come", "intent": "yearly_plan"}
+{"text": "Yearly plan ka paisa kitna hai?", "intent": "yearly_plan"}
+{"text": "Is the plan for one machine or two?", "intent": "yearly_plan"}
+{"text": "oru machine ku yearly plan evvalavu", "intent": "yearly_plan"}
+{"text": "Is there a yearly plan, and what does it cost?", "intent": "yearly_plan"}
+{"text": "do you have a service plan for one full year", "intent": "yearly_plan"}
+{"text": "Is it two visits in the eighteen hundred plan?", "intent": "yearly_plan"}
+{"text": "yearly plan lo enni visits untayi", "intent": "yearly_plan"}
+{"text": "varshacha plan kiti rupayancha ahe", "intent": "yearly_plan"}
+{"text": "If I bring three new customers, do I get a free repair?", "intent": "none"}
+{"text": "Can I get the pipe free if I fit two ACs?", "intent": "none"}
+{"text": "is there extra money if i call urgently", "intent": "none"}
+{"text": "Purane part ke badle kuch paisa kam hoga kya?", "intent": "none"}
+{"text": "technician ku thaniya tip kudutha seekiram mudippaara", "intent": "none"}
+{"text": "Does the hostel contract get a lower rate per machine?", "intent": "none"}
+{"text": "your price went up from last year why", "intent": "none"}
+{"text": "Can I get points on my credit card for paying you?", "intent": "none"}
+{"text": "maa daggara old customer card undi adi pani chestunda", "intent": "none"}
+{"text": "who gives better discount you or the brand", "intent": "none"}
+{"text": "If my repair is delayed, do you reduce the bill?", "intent": "none"}
+{"text": "coupon from newspaper of another company will you take", "intent": "none"}
+{"text": "Is there a free gift with the yearly plan?", "intent": "none"}
+{"text": "referral che paise miltat ka mala", "intent": "none"}
+{"text": "donation for temple function you people give", "intent": "none"}
+{"text": "If I give you two repairs, do I get a discount?", "intent": "discount"}
+{"text": "do your charges come down if i ask", "intent": "discount"}
+{"text": "Can I get a discount if I repair two ACs?", "intent": "discount"}
+{"text": "is there any money off for old customers", "intent": "discount"}
+{"text": "Kuch paisa kam karo na.", "intent": "discount"}
+{"text": "Will you reduce the price a little?", "intent": "discount"}
+{"text": "konjam kammi pannunga sir", "intent": "discount"}
+{"text": "Is there an offer this month?", "intent": "discount"}
+{"text": "your price is high give me less", "intent": "discount"}
+{"text": "Can I get a concession as a senior citizen?", "intent": "discount"}
+{"text": "dabbulu konchem tagginchandi", "intent": "discount"}
+{"text": "kahi discount milel ka mala", "intent": "discount"}
+{"text": "Does the ninety days start again after a second repair?", "intent": "none"}
+{"text": "if i shift to hyderabad will your warranty come with me", "intent": "none"}
+{"text": "Is the warranty also there on a machine you only cleaned?", "intent": "none"}
+{"text": "warranty is from the date of bill or date of visit", "intent": "none"}
+{"text": "Paani gir gaya machine pe, toh warranty mein aayega?", "intent": "none"}
+{"text": "Can I buy extra months of warranty from you?", "intent": "none"}
+{"text": "veedu maathum bodhu machine keezha vizhundha warranty irukkuma", "intent": "none"}
+{"text": "If another mechanic touches it, does your warranty stop?", "intent": "none"}
+{"text": "is there warranty on the pipe you give for ac fitting", "intent": "none"}
+{"text": "Does the warranty cover a high voltage problem?", "intent": "none"}
+{"text": "warranty lo unnappudu machine ammithe konna vallaki vastunda", "intent": "none"}
+{"text": "Will you give me another machine to use during the warranty repair?", "intent": "none"}
+{"text": "my part is changed and the other part fails is that in warranty", "intent": "none"}
+{"text": "Which company gives one year warranty on repairs?", "intent": "none"}
+{"text": "warranty card haravla tar nava milel ka", "intent": "none"}
+{"text": "Is the ninety days counting Sundays and holidays?", "intent": "none"}
+{"text": "does warranty cover rat bite", "intent": "none"}
+{"text": "Is the warranty on the AC gas also for ninety days?", "intent": "none"}
+{"text": "can the warranty be put in my son's name", "intent": "none"}
+{"text": "How many days' warranty is there after a repair?", "intent": "warranty"}
+{"text": "will your warranty be there on the part also", "intent": "warranty"}
+{"text": "Is there warranty on your work or only on the part?", "intent": "warranty"}
+{"text": "warranty is for how many months", "intent": "warranty"}
+{"text": "Repair ke baad warranty kitni milti hai?", "intent": "warranty"}
+{"text": "Do I get a warranty if you change the motor?", "intent": "warranty"}
+{"text": "repair panna warranty irukka", "intent": "warranty"}
+{"text": "Does your repair come with ninety days' warranty?", "intent": "warranty"}
+{"text": "is there warranty on the part you give", "intent": "warranty"}
+{"text": "What's your warranty on a fridge repair?", "intent": "warranty"}
+{"text": "repair chesaka warranty enni rojulu", "intent": "warranty"}
+{"text": "repair nantar kiti divas warranty", "intent": "warranty"}
+{"text": "A different fault came within ninety days, is that free too?", "intent": "none"}
+{"text": "The fault came back but I'm in Bengaluru now, who will do it?", "intent": "none"}
+{"text": "i got it fixed outside in ninety days will you give that money", "intent": "none"}
+{"text": "Bill kisi aur ke naam pe hai, toh warranty milegi?", "intent": "none"}
+{"text": "If the same fault comes three times, do you replace the machine?", "intent": "none"}
+{"text": "adhe fault thirumba vandha saapadu kettadhukku kaasu kudupeengala", "intent": "none"}
+{"text": "For the free repair, can I get the senior technician instead?", "intent": "none"}
+{"text": "same fault came because of my mistake is it still free", "intent": "none"}
+{"text": "If you repair it again, do I get a fresh ninety days?", "intent": "none"}
+{"text": "same problem maa rendo fridge lo vachindi adi kuda free na", "intent": "none"}
+{"text": "How quickly do you come for a warranty repair, any time limit?", "intent": "none"}
+{"text": "in place of free repair can i take cash back", "intent": "none"}
+{"text": "Who decides whether it's the same fault?", "intent": "none"}
+{"text": "company ne repair kela hota tyacha same fault tumhi free karal ka", "intent": "none"}
+{"text": "The free repair, does it include cleaning the whole machine?", "intent": "none"}
+{"text": "brand's repair failed in one month will you do it free", "intent": "none"}
+{"text": "Will the free repair be done if the machine is now in my office?", "intent": "none"}
+{"text": "same fault but part not available now then what", "intent": "none"}
+{"text": "The same fault came within ninety days, is that free?", "intent": "warranty_claim"}
+{"text": "same fault came after fifty days will you do it free", "intent": "warranty_claim"}
+{"text": "The fault you fixed came back. Do I pay again?", "intent": "warranty_claim"}
+{"text": "i have the bill and the same problem is there again is it free", "intent": "warranty_claim"}
+{"text": "Wahi fault phir aaya toh free mein karoge?", "intent": "warranty_claim"}
+{"text": "If the same fault comes back, do you repair the machine again without charge?", "intent": "warranty_claim"}
+{"text": "adhe fault thirumba vandha kaasu kudukkanuma", "intent": "warranty_claim"}
+{"text": "Should I keep the bill for a free repair?", "intent": "warranty_claim"}
+{"text": "same fault in ninety days free or not", "intent": "warranty_claim"}
+{"text": "If your repair fails in one month, what do I pay?", "intent": "warranty_claim"}
+{"text": "same problem malli vaste free na", "intent": "warranty_claim"}
+{"text": "tumhi repair kelela same fault parat ala tar paise lagtil ka", "intent": "warranty_claim"}
+{"text": "How do I know if my company warranty is still there?", "intent": "none"}
+{"text": "brand said no to warranty can you fight for me", "intent": "none"}
+{"text": "If you end my company warranty, will you give the same yourself?", "intent": "none"}
+{"text": "company warranty is there but they want money is that correct", "intent": "none"}
+{"text": "Company ka number do, warranty wala.", "intent": "none"}
+{"text": "Does the brand's warranty cover the door rubber?", "intent": "none"}
+{"text": "warranty card la shop seal illa company othukkuvaangala", "intent": "none"}
+{"text": "Can you do only cleaning so that the company warranty isn't disturbed?", "intent": "none"}
+{"text": "brand is charging for extended warranty should i take it", "intent": "none"}
+{"text": "Will the company take back my fridge in warranty and give a new one?", "intent": "none"}
+{"text": "company warranty lo unte vaallu enni rojulu lo vastaru", "intent": "none"}
+{"text": "My AC's company warranty is only on the compressor, so what about the rest?", "intent": "none"}
+{"text": "is brand warranty valid in another state", "intent": "none"}
+{"text": "If the brand delays for a month, can I send them a legal notice?", "intent": "none"}
+{"text": "company chi warranty kashi register karaychi", "intent": "none"}
+{"text": "Is it wise to buy a brand with ten years' warranty?", "intent": "none"}
+{"text": "who pays visit charge if company comes in warranty", "intent": "none"}
+{"text": "Can you write a letter to the brand saying the part is bad?", "intent": "none"}
+{"text": "company warranty without bill possible", "intent": "none"}
+{"text": "My company warranty is still there, should I call them or you?", "intent": "brand_warranty"}
+{"text": "brand warranty is not over can you repair", "intent": "brand_warranty"}
+{"text": "If you repair it, does my company warranty end?", "intent": "brand_warranty"}
+{"text": "company warranty is there but they are slow so can you come", "intent": "brand_warranty"}
+{"text": "Company ki warranty hai, aap kar doge repair?", "intent": "brand_warranty"}
+{"text": "Will the brand's warranty be spoiled if you open the machine?", "intent": "brand_warranty"}
+{"text": "company warranty irukku neenga repair panna adhu poyiduma", "intent": "brand_warranty"}
+{"text": "Can you repair it while the company warranty is on?", "intent": "brand_warranty"}
+{"text": "fridge is in brand warranty whom should i call first", "intent": "brand_warranty"}
+{"text": "Is it okay to repair with you when it's in company warranty?", "intent": "brand_warranty"}
+{"text": "company warranty undi meeru repair cheyocha", "intent": "brand_warranty"}
+{"text": "company chi warranty ahe tari tumhi repair karta ka", "intent": "brand_warranty"}
+{"text": "Can I get the old part's price cut from the bill?", "intent": "none"}
+{"text": "Will you give the part's own company bill to me?", "intent": "none"}
+{"text": "original part i bought online will he fix it", "intent": "none"}
+{"text": "Purana part main bech sakta hoon kya?", "intent": "none"}
+{"text": "Which country does the original part come from?", "intent": "none"}
+{"text": "original part ku thani warranty card varuma", "intent": "none"}
+{"text": "can i take the old part to another shop and check if it was really bad", "intent": "none"}
+{"text": "If the original isn't available, what do you do?", "intent": "none"}
+{"text": "original part ani telusukovadaniki app edaina unda", "intent": "none"}
+{"text": "Are original pipes also used for AC fitting?", "intent": "none"}
+{"text": "after repair with original part will the machine value go up", "intent": "none"}
+{"text": "Does the brand allow you to buy its parts?", "intent": "none"}
+{"text": "juna part tumhi kuthe takta", "intent": "none"}
+{"text": "Can you fit a bigger original motor instead of the same size?", "intent": "none"}
+{"text": "how much is original compressor in the market", "intent": "none"}
+{"text": "Is the detergent you suggest original?", "intent": "none"}
+{"text": "both old and new part photo you send to my son abroad", "intent": "none"}
+{"text": "Will I see the old part after you change it?", "intent": "parts_original"}
+{"text": "do you put original part or a cheaper one", "intent": "parts_original"}
+{"text": "Are the parts you fit from the original company?", "intent": "parts_original"}
+{"text": "original part only you will fix no", "intent": "parts_original"}
+{"text": "Purana part dikhaoge kya mujhe?", "intent": "parts_original"}
+{"text": "Do you use original spare parts for the fridge?", "intent": "parts_original"}
+{"text": "original part thaan poduveengala illa duplicate ah", "intent": "parts_original"}
+{"text": "Is the new part original?", "intent": "parts_original"}
+{"text": "can i see the old part you took out", "intent": "parts_original"}
+{"text": "Do you use original parts for AC repair as well?", "intent": "parts_original"}
+{"text": "original parts vestara", "intent": "parts_original"}
+{"text": "juna part dakhavta ka tumhi", "intent": "parts_original"}
+{"text": "If the part comes late, will you lend me a fridge?", "intent": "none"}
+{"text": "can i collect the part myself from the supplier to save time", "intent": "none"}
+{"text": "Do I pay for the part before it's ordered?", "intent": "none"}
+{"text": "part came but technician is on leave then who fixes", "intent": "none"}
+{"text": "Part Coimbatore pahunchne mein zyada time lagta hai kya?", "intent": "none"}
+{"text": "What if the ordered part doesn't fit my machine?", "intent": "none"}
+{"text": "part varra varaikkum fridge a on la vechukkalaama", "intent": "none"}
+{"text": "Will the part arrive on a Sunday?", "intent": "none"}
+{"text": "part for a machine you don't have in india how will you get", "intent": "none"}
+{"text": "If I don't want to wait, can he make the old part work for now?", "intent": "none"}
+{"text": "part vachaka malli visit charge kattala", "intent": "none"}
+{"text": "Can I return the part after it's ordered?", "intent": "none"}
+{"text": "part ordered from another mechanic can you fix when it comes", "intent": "none"}
+{"text": "Will you message me when the part leaves the company?", "intent": "none"}
+{"text": "part yeiparyant kapde kuthe dhuvayche", "intent": "none"}
+{"text": "Does a part come faster if I pay for courier?", "intent": "none"}
+{"text": "how many days brand takes for the same part", "intent": "none"}
+{"text": "If the part takes more than three days, what do you give me?", "intent": "none"}
+{"text": "part stock list of yours can i see", "intent": "none"}
+{"text": "How many days does the part take to come?", "intent": "parts_time"}
+{"text": "can the repair finish in the same visit if you have the part", "intent": "parts_time"}
+{"text": "Do I have to wait long for the part?", "intent": "parts_time"}
+{"text": "part is not with him then when will it come", "intent": "parts_time"}
+{"text": "Part aane mein kitne din lagte hain?", "intent": "parts_time"}
+{"text": "If the part has to be ordered, how long is it?", "intent": "parts_time"}
+{"text": "part vara ethana naal aagum", "intent": "parts_time"}
+{"text": "Will the part arrive within three days?", "intent": "parts_time"}
+{"text": "part for my fridge in how many days you will get", "intent": "parts_time"}
+{"text": "If the part is in his bag, is it done today itself?", "intent": "parts_time"}
+{"text": "part raavadaniki enni rojulu", "intent": "parts_time"}
+{"text": "part yayla kiti divas lagtat", "intent": "parts_time"}
+{"text": "If you don't come the same day, will the visit be free?", "intent": "none"}
+{"text": "can i pay extra to be first today", "intent": "none"}
+{"text": "Is the part also fixed on the same day for sure?", "intent": "none"}
+{"text": "can two men come same day one for ac one for fridge", "intent": "none"}
+{"text": "Aaj machine workshop gayi toh aaj hi wapas milegi?", "intent": "none"}
+{"text": "innaikku mazhai na varradha nirutthiduveengala", "intent": "none"}
+{"text": "Is AC fitting also done on the same day I buy it?", "intent": "none"}
+{"text": "brand people also come same day or not", "intent": "none"}
+{"text": "If I book before noon, can I still choose who comes?", "intent": "none"}
+{"text": "ee roju current ledu ayina vastara", "intent": "none"}
+{"text": "Can I book by noon for my neighbour without telling him?", "intent": "none"}
+{"text": "same day visit for the free warranty repair also promised or not", "intent": "none"}
+{"text": "If I book at eleven fifty nine and the line cuts, does it count?", "intent": "none"}
+{"text": "aaj technician kiti gharat jato", "intent": "none"}
+{"text": "Do you come the same day without a phone number?", "intent": "none"}
+{"text": "one hour delivery like grocery can you do for repair", "intent": "none"}
+{"text": "How many bookings do you take before noon?", "intent": "none"}
+{"text": "same day refund you give or not", "intent": "none"}
+{"text": "If I book before noon, will he come the same day?", "intent": "same_day"}
+{"text": "can i get a visit today", "intent": "same_day"}
+{"text": "Is the visit usually on the same day?", "intent": "same_day"}
+{"text": "do you come same day for ac and fridge", "intent": "same_day"}
+{"text": "Aaj book karun toh aaj hi aaoge?", "intent": "same_day"}
+{"text": "Will he come on the same day if I book for a house in Chennai?", "intent": "same_day"}
+{"text": "innaikku book panna innaikke varuveengala", "intent": "same_day"}
+{"text": "Is it the same day if I book at eleven?", "intent": "same_day"}
+{"text": "in how much time after booking you come", "intent": "same_day"}
+{"text": "If I book after noon, is it still the same day?", "intent": "same_day"}
+{"text": "ee roju vastara book cheste", "intent": "same_day"}
+{"text": "aaj book kela tar aajach yenar ka", "intent": "same_day"}
+{"text": "If he misses the three to six slot, what do I get?", "intent": "none"}
+{"text": "can i have a slot without giving my address now", "intent": "none"}
+{"text": "Is the nine to twelve slot costlier?", "intent": "none"}
+{"text": "which slot the senior technician comes", "intent": "none"}
+{"text": "Do slot ek saath le sakta hoon kya, dono machine ke liye?", "intent": "none"}
+{"text": "Can he come between two slots, say eleven thirty to twelve thirty?", "intent": "none"}
+{"text": "slot ku munnadiye vandha naan veliya irundha enna aagum", "intent": "none"}
+{"text": "Will he wait if I reach home at the end of the slot?", "intent": "none"}
+{"text": "workshop pick up also comes in same slots or different", "intent": "none"}
+{"text": "Do you keep a slot free for old people?", "intent": "none"}
+{"text": "slot lo repair avvakapothe marusati roju vastara", "intent": "none"}
+{"text": "Are there separate slots for shops and restaurants?", "intent": "none"}
+{"text": "what is the slot of the brand service people", "intent": "none"}
+{"text": "Can my neighbour use the remaining time of my slot?", "intent": "none"}
+{"text": "slot madhe technician jevayla jato ka", "intent": "none"}
+{"text": "If I take the last slot, is he in a hurry to go?", "intent": "none"}
+{"text": "parking slot is there near your workshop", "intent": "none"}
+{"text": "Can I block the same slot every month?", "intent": "none"}
+{"text": "how many people are before me in the noon slot", "intent": "none"}
+{"text": "Is there a three to six slot?", "intent": "visit_slots"}
+{"text": "can i have a slot in the afternoon", "intent": "visit_slots"}
+{"text": "What time does the nine to twelve slot end and which is the next?", "intent": "visit_slots"}
+{"text": "which slots technician comes", "intent": "visit_slots"}
+{"text": "Shaam ko kaunsa slot hai visit ke liye?", "intent": "visit_slots"}
+{"text": "Can he come between twelve and three?", "intent": "visit_slots"}
+{"text": "kaalaila endha slot irukku", "intent": "visit_slots"}
+{"text": "Will he come at any time within a slot of three hours?", "intent": "visit_slots"}
+{"text": "visit comes in what slots", "intent": "visit_slots"}
+{"text": "Do you have a slot in the morning?", "intent": "visit_slots"}
+{"text": "technician ye slot lo vastaru", "intent": "visit_slots"}
+{"text": "sakali konta slot ahe", "intent": "visit_slots"}
+{"text": "If the repair takes more than two hours, do I pay more?", "intent": "none"}
+{"text": "how long does ac fitting take from start to finish", "intent": "none"}
+{"text": "Can he do two machines within the two hours?", "intent": "none"}
+{"text": "how many hours fridge should be off after repair", "intent": "none"}
+{"text": "Kitne saal chalega repair ke baad?", "intent": "none"}
+{"text": "Will he finish faster if my son helps him?", "intent": "none"}
+{"text": "repair nadakkum bodhu naan veliya poyittu varalaama", "intent": "none"}
+{"text": "How long does the gas filling alone take?", "intent": "none"}
+{"text": "if work is not over by evening will he sleep here or what", "intent": "none"}
+{"text": "How long before I can put the food back in?", "intent": "none"}
+{"text": "service ki washing machine ki enta time teesukuntaru rendu kalipi", "intent": "none"}
+{"text": "Is the visit shorter if I skip the cleaning?", "intent": "none"}
+{"text": "how long was the longest repair last year", "intent": "none"}
+{"text": "How long will the noise of drilling go on when you fit the AC?", "intent": "none"}
+{"text": "repair zalyavar kiti velane machine lavaychi", "intent": "none"}
+{"text": "How much time do brand technicians take for a compressor?", "intent": "none"}
+{"text": "can he take lunch break in my house during repair", "intent": "none"}
+{"text": "How many minutes does he test the machine after repair?", "intent": "none"}
+{"text": "two hours without water supply i can manage or not", "intent": "none"}
+{"text": "Does the repair take more than two hours?", "intent": "visit_length"}
+{"text": "how long does a repair take from start to finish", "intent": "visit_length"}
+{"text": "Can he finish my repair within two hours?", "intent": "visit_length"}
+{"text": "how many hours he needs for one repair", "intent": "visit_length"}
+{"text": "Kitne ghante lagenge repair mein?", "intent": "visit_length"}
+{"text": "Will he finish in one hour?", "intent": "visit_length"}
+{"text": "repair mudiya evvalavu neram aagum", "intent": "visit_length"}
+{"text": "How long does a fridge repair take at home?", "intent": "visit_length"}
+{"text": "work will be over by evening if he starts at three no", "intent": "visit_length"}
+{"text": "How long will he be in my house?", "intent": "visit_length"}
+{"text": "repair ki enta time padutundi", "intent": "visit_length"}
+{"text": "repair la kiti vel lagto", "intent": "visit_length"}
+{"text": "Should I give the technician food or tea before he starts?", "intent": "none"}
+{"text": "before he comes should i buy the part and keep", "intent": "none"}
+{"text": "Do I have to clean the wall behind the fridge first?", "intent": "none"}
+{"text": "need to get permission from house owner before repair or not", "intent": "none"}
+{"text": "Technician ke liye parking ka intezaam karna hai kya?", "intent": "none"}
+{"text": "Can the adult at home be someone who doesn't know Tamil or English?", "intent": "none"}
+{"text": "avar varradhukku munnadi inverter a off pannanuma", "intent": "none"}
+{"text": "Should I keep a bucket and old towels for him?", "intent": "none"}
+{"text": "is there a form to fill before technician comes", "intent": "none"}
+{"text": "Must I disconnect the pipe before he comes?", "intent": "none"}
+{"text": "kukkani kattesi unchala technician vachinappudu", "intent": "none"}
+{"text": "If only my bedridden father is at home, who opens the door for him?", "intent": "none"}
+{"text": "before he comes should i download any app", "intent": "none"}
+{"text": "Do I need to move the sofa for the AC fitting?", "intent": "none"}
+{"text": "technician yenya adhi photo pathvaycha ka", "intent": "none"}
+{"text": "Do I keep the fridge on or off the night before?", "intent": "none"}
+{"text": "should i keep cash change ready before he comes", "intent": "none"}
+{"text": "Can the adult leave in the middle to pick up a child?", "intent": "none"}
+{"text": "without gate pass our security won't allow what to do before", "intent": "none"}
+{"text": "Should I take the food out before he starts?", "intent": "before_visit"}
+{"text": "before he comes should i empty the washing machine", "intent": "before_visit"}
+{"text": "Do I have to clear the fridge first?", "intent": "before_visit"}
+{"text": "need to have an adult at home for the repair or not", "intent": "before_visit"}
+{"text": "Technician ke aane se pehle kya karna hai?", "intent": "before_visit"}
+{"text": "Can the person at home be under eighteen?", "intent": "before_visit"}
+{"text": "avar varradhukku munnadi fridge a kaali pannanuma", "intent": "before_visit"}
+{"text": "Should I keep the clothes out of the washer for him?", "intent": "before_visit"}
+{"text": "is there anything to do before technician comes", "intent": "before_visit"}
+{"text": "If only my twelve year old is at home, is that okay for the visit?", "intent": "before_visit"}
+{"text": "technician vachinappudu evaraina pedda vallu undala", "intent": "before_visit"}
+{"text": "technician yenya adhi machine rikami karaychi ka", "intent": "before_visit"}
+{"text": "Is the technician's home address written on the card?", "intent": "none"}
+{"text": "can i keep a xerox of his card", "intent": "none"}
+{"text": "Do you check police records before giving the card?", "intent": "none"}
+{"text": "what if card is expired should i allow him", "intent": "none"}
+{"text": "Technician ka phone number mil sakta hai kya?", "intent": "none"}
+{"text": "Can I get the technician's name and photo before he comes?", "intent": "none"}
+{"text": "avar kooda varra helper kitta um card irukkuma", "intent": "none"}
+{"text": "Does he wear gloves and shoe covers?", "intent": "none"}
+{"text": "if he steals something who is responsible", "intent": "none"}
+{"text": "Is the card given by the government?", "intent": "none"}
+{"text": "card lekapothe visit charge ivvala vadda", "intent": "none"}
+{"text": "Can a card be made for my own mechanic from your side?", "intent": "none"}
+{"text": "same technician as last time can i ask for", "intent": "none"}
+{"text": "What qualification do they need to get your card?", "intent": "none"}
+{"text": "technician marathi bolto ka", "intent": "none"}
+{"text": "Do the brand's technicians carry cards too?", "intent": "none"}
+{"text": "your technician is on contract or permanent", "intent": "none"}
+{"text": "Can I scan the card with my phone to check it?", "intent": "none"}
+{"text": "lady technician is there for ladies hostel", "intent": "none"}
+{"text": "Does the technician carry an identity card?", "intent": "technician_id"}
+{"text": "can i ask to see his card", "intent": "technician_id"}
+{"text": "How do I check he's your man before I let him in?", "intent": "technician_id"}
+{"text": "what card should i ask before i allow him inside", "intent": "technician_id"}
+{"text": "Technician ke paas ID hoga kya?", "intent": "technician_id"}
+{"text": "Will he show me a card with your company's name when he comes?", "intent": "technician_id"}
+{"text": "avar kitta unga company card irukkuma", "intent": "technician_id"}
+{"text": "Does he have an ID or a badge?", "intent": "technician_id"}
+{"text": "if someone comes how to know he is your technician", "intent": "technician_id"}
+{"text": "Is the company card with every technician?", "intent": "technician_id"}
+{"text": "technician daggara ID card untunda", "intent": "technician_id"}
+{"text": "technician kade olakhpatra aste ka", "intent": "technician_id"}
+{"text": "Can I call the technician back on the same number?", "intent": "none"}
+{"text": "will he call my husband instead of me", "intent": "none"}
+{"text": "If I miss his call, will he still come?", "intent": "none"}
+{"text": "which language technician talks when he calls", "intent": "none"}
+{"text": "Kya woh aane se pehle WhatsApp pe photo bhejega?", "intent": "none"}
+{"text": "avar phone panna call ku kaasu pogumaa enakku", "intent": "none"}
+{"text": "Does the workshop van also call before coming to pick up?", "intent": "none"}
+{"text": "if my phone is switched off will he ring the bell", "intent": "none"}
+{"text": "Can he call from the gate, not thirty minutes before?", "intent": "none"}
+{"text": "technician number naaku mundu ga istara", "intent": "none"}
+{"text": "Will he call before coming for the second time with the part?", "intent": "none"}
+{"text": "after the visit will somebody call to ask feedback", "intent": "none"}
+{"text": "How many times will he try calling me?", "intent": "none"}
+{"text": "technician che call record hotat ka", "intent": "none"}
+{"text": "Can I ask him questions about the price on that call?", "intent": "none"}
+{"text": "does the brand's technician also call before", "intent": "none"}
+{"text": "If he calls and I say come later, is that allowed?", "intent": "none"}
+{"text": "call without internet will work no", "intent": "none"}
+{"text": "Will the technician call before he comes?", "intent": "technician_call"}
+{"text": "will he call me first or come straight", "intent": "technician_call"}
+{"text": "How long before the visit will he call?", "intent": "technician_call"}
+{"text": "technician calls when he is coming or not", "intent": "technician_call"}
+{"text": "Kya woh aane se pehle phone karega?", "intent": "technician_call"}
+{"text": "Will he call thirty minutes before?", "intent": "technician_call"}
+{"text": "avar varradhukku munnadi phone pannuvaara", "intent": "technician_call"}
+{"text": "Do I get a call before the technician reaches?", "intent": "technician_call"}
+{"text": "how many minutes before he will call", "intent": "technician_call"}
+{"text": "Will he ring me before coming for the visit?", "intent": "technician_call"}
+{"text": "technician vachhe mundu call chestara", "intent": "technician_call"}
+{"text": "yenya adhi technician phone karel ka", "intent": "technician_call"}
+{"text": "Can I change the visit to a different machine instead of a different day?", "intent": "none"}
+{"text": "if you people change the date what do i get", "intent": "none"}
+{"text": "Can I move a visit to my friend's name?", "intent": "none"}
+{"text": "is there a limit for how many times date can be changed", "intent": "none"}
+{"text": "Visit ka pata badal sakte hain kya, din nahi?", "intent": "none"}
+{"text": "If I move the visit, will the same technician come?", "intent": "none"}
+{"text": "naal maathina discount poyiduma", "intent": "none"}
+{"text": "Can I shift the visit to a date three months later?", "intent": "none"}
+{"text": "after he starts work can i shift the balance to tomorrow", "intent": "none"}
+{"text": "Can I change the date without calling, on some website?", "intent": "none"}
+{"text": "date marchite malli confirm message vastunda", "intent": "none"}
+{"text": "Can both my visits be moved together with one call?", "intent": "none"}
+{"text": "workshop return date can be changed or not", "intent": "none"}
+{"text": "If I change the date, do I lose my place in the parts order?", "intent": "none"}
+{"text": "technician la dusrya gharat pathvu shakto ka", "intent": "none"}
+{"text": "Is there a charge for keeping the visit open with no date?", "intent": "none"}
+{"text": "brand company charges for changing date or not", "intent": "none"}
+{"text": "Can the yearly plan visit be moved to next year?", "intent": "none"}
+{"text": "if holiday comes in between who changes the date", "intent": "none"}
+{"text": "Can I change the visit to a different day?", "intent": "move_visit_rule"}
+{"text": "if i change the date do i pay", "intent": "move_visit_rule"}
+{"text": "Can I move a visit without a charge?", "intent": "move_visit_rule"}
+{"text": "is there a time limit before which date can be changed", "intent": "move_visit_rule"}
+{"text": "Visit ka din badal sakte hain kya, bina paise ke?", "intent": "move_visit_rule"}
+{"text": "If I move the visit to Monday, is there a fee?", "intent": "move_visit_rule"}
+{"text": "naal maathina kaasu irukka", "intent": "move_visit_rule"}
+{"text": "Can a visit be shifted to another day after booking?", "intent": "move_visit_rule"}
+{"text": "how many hours before i can shift the day", "intent": "move_visit_rule"}
+{"text": "Is changing the date free up to two hours before?", "intent": "move_visit_rule"}
+{"text": "date marchite charge unda", "intent": "move_visit_rule"}
+{"text": "visit chi tarikh badalta yete ka", "intent": "move_visit_rule"}
+{"text": "If you cancel on me, do I get a hundred rupees?", "intent": "none"}
+{"text": "can i cancel the yearly plan without a charge", "intent": "none"}
+{"text": "Can I cancel only one machine out of two in the same visit?", "intent": "none"}
+{"text": "if i cancel after part is ordered what happens", "intent": "none"}
+{"text": "Cancel karne ke baad wahi slot wapas milega kya?", "intent": "none"}
+{"text": "How is the hundred rupees collected if I've already cancelled?", "intent": "none"}
+{"text": "cancel panna technician ku kaasu cut aaguma", "intent": "none"}
+{"text": "Can I cancel the workshop repair after the machine has gone?", "intent": "none"}
+{"text": "if i cancel many times will you stop coming to my house", "intent": "none"}
+{"text": "Is the hundred taken if he was late and so I cancelled?", "intent": "none"}
+{"text": "cancel chesina proof message vastunda", "intent": "none"}
+{"text": "Can my neighbour take my visit if I cancel?", "intent": "none"}
+{"text": "without calling can i just not open the door instead of cancelling", "intent": "none"}
+{"text": "Can I cancel the free warranty repair and take money?", "intent": "none"}
+{"text": "brand booking cancel kela tar charge asto ka", "intent": "none"}
+{"text": "Can the tenant cancel a visit booked by the owner?", "intent": "none"}
+{"text": "ac fitting cancel in the middle what to pay", "intent": "none"}
+{"text": "Is the hundred rupees added to my next bill?", "intent": "none"}
+{"text": "both cancel and move on the same day possible", "intent": "none"}
+{"text": "If I cancel late, do I pay a hundred rupees?", "intent": "cancel_visit_rule"}
+{"text": "can i cancel the visit without a charge", "intent": "cancel_visit_rule"}
+{"text": "Until when can I cancel a visit for free?", "intent": "cancel_visit_rule"}
+{"text": "if i cancel after booking what do i pay", "intent": "cancel_visit_rule"}
+{"text": "Visit cancel karne ka paisa lagta hai kya?", "intent": "cancel_visit_rule"}
+{"text": "How much is taken if I cancel one hour before?", "intent": "cancel_visit_rule"}
+{"text": "visit cancel panna kaasu cut aaguma", "intent": "cancel_visit_rule"}
+{"text": "Can a visit be cancelled three hours before for free?", "intent": "cancel_visit_rule"}
+{"text": "if i cancel on that day itself is there charge", "intent": "cancel_visit_rule"}
+{"text": "Is there a charge to cancel a visit?", "intent": "cancel_visit_rule"}
+{"text": "visit cancel cheste charge enta", "intent": "cancel_visit_rule"}
+{"text": "visit cancel kela tar charge asto ka", "intent": "cancel_visit_rule"}
+{"text": "If the UPI goes to the wrong number, will you help?", "intent": "none"}
+{"text": "can i pay in parts one now one next month", "intent": "none"}
+{"text": "Do I get the money back if I return the part?", "intent": "none"}
+{"text": "is there extra percent on card", "intent": "none"}
+{"text": "Paise dene ke baad technician bhaag gaya toh?", "intent": "none"}
+{"text": "Can I pay your company by monthly bill like for milk?", "intent": "none"}
+{"text": "vera yaaro number ku upi panna solraaru adhu safe ah", "intent": "none"}
+{"text": "Can I pay half to the technician and half to the company?", "intent": "none"}
+{"text": "upi pampaka fail ayithe dabbulu enni rojulu lo vastayi", "intent": "none"}
+{"text": "Is the card machine working without network in my basement?", "intent": "none"}
+{"text": "can the company pay me for the old part by upi", "intent": "none"}
+{"text": "Does the payment show my name on your bank statement?", "intent": "none"}
+{"text": "jast paise gele tar kiti divsat parat yetil", "intent": "none"}
+{"text": "Can I leave the cash with the watchman?", "intent": "none"}
+{"text": "for jobs also you take any payment or deposit", "intent": "none"}
+{"text": "Is there a cash limit by law?", "intent": "none"}
+{"text": "both me and my flatmate want to share on two cards", "intent": "none"}
+{"text": "Can I pay by UPI?", "intent": "payment"}
+{"text": "do i pay now or after the work", "intent": "payment"}
+{"text": "Do I give the money after the repair is done?", "intent": "payment"}
+{"text": "is card okay for paying", "intent": "payment"}
+{"text": "Paise kaam ke baad dene hain kya?", "intent": "payment"}
+{"text": "Can I pay your technician in cash?", "intent": "payment"}
+{"text": "upi la kaasu kudukkalaama", "intent": "payment"}
+{"text": "Can I give cash instead of card?", "intent": "payment"}
+{"text": "pay before or after the repair", "intent": "payment"}
+{"text": "Do you take card, or only UPI?", "intent": "payment"}
+{"text": "upi teesukuntara andi", "intent": "payment"}
+{"text": "paise kadhi dyayche adhi ki nantar", "intent": "payment"}
+{"text": "Can the bill be made in my company's name with an old date?", "intent": "none"}
+{"text": "how many years will you keep my bill in computer", "intent": "none"}
+{"text": "Can I get the bill by post instead of WhatsApp?", "intent": "none"}
+{"text": "if gst is not wanted is the price less", "intent": "none"}
+{"text": "Bill mein amount zyada likh doge kya?", "intent": "none"}
+{"text": "Will the bill show the technician's full name and number?", "intent": "none"}
+{"text": "bill English la illama Tamil la varuma", "intent": "none"}
+{"text": "Can I get a bill for a repair done by another shop?", "intent": "none"}
+{"text": "bill with company stamp needed for court is it enough", "intent": "none"}
+{"text": "Does the bill work as a guarantee for the brand?", "intent": "none"}
+{"text": "bill lo part serial number untunda", "intent": "none"}
+{"text": "Can one bill be made for both my houses?", "intent": "none"}
+{"text": "before work can you send a dummy bill for office approval", "intent": "none"}
+{"text": "Can the GST number be changed after the bill is made?", "intent": "none"}
+{"text": "bill haravla tar dusra milel ka", "intent": "none"}
+{"text": "How much GST is on the bill, five or eighteen?", "intent": "none"}
+{"text": "can i claim income tax with your bill", "intent": "none"}
+{"text": "Will you send the bill to my insurance directly?", "intent": "none"}
+{"text": "electricity bill will come less after repair or not", "intent": "none"}
+{"text": "Can I get a bill in my company's name with GST?", "intent": "bill"}
+{"text": "bill will come by itself on my whatsapp or i should ask", "intent": "bill"}
+{"text": "Can I get a bill after the repair?", "intent": "bill"}
+{"text": "if gst bill is wanted whom to ask", "intent": "bill"}
+{"text": "Bill milega kya kaam ke baad?", "intent": "bill"}
+{"text": "Will I get the bill on WhatsApp or on paper?", "intent": "bill"}
+{"text": "gst bill venum kedaikkuma", "intent": "bill"}
+{"text": "Do you give a bill for every repair?", "intent": "bill"}
+{"text": "bill needed for office will you give", "intent": "bill"}
+{"text": "Is a GST bill possible for my shop?", "intent": "bill"}
+{"text": "bill istara andi pani ayyaka", "intent": "bill"}
+{"text": "gst bill milel ka", "intent": "bill"}
+{"text": "Will you give me a spare washer while mine is at the workshop?", "intent": "none"}
+{"text": "if fridge gets scratch in the van who pays", "intent": "none"}
+{"text": "Can I come and watch the repair at the workshop?", "intent": "none"}
+{"text": "can the machine stay in workshop two months till i return", "intent": "none"}
+{"text": "Workshop se wapas dusre pate pe chhod doge kya?", "intent": "none"}
+{"text": "Do you carry a cupboard also in the same van?", "intent": "none"}
+{"text": "workshop la irukkum bodhu thirudu pona yaaru poruppu", "intent": "none"}
+{"text": "Is the workshop repair costlier than the home repair?", "intent": "none"}
+{"text": "both my machines can go in one trip or not", "intent": "none"}
+{"text": "If it isn't back in five days, what do you give me?", "intent": "none"}
+{"text": "workshop lo pani nerchukovacha", "intent": "none"}
+{"text": "can i use your workshop tools for my own repair", "intent": "none"}
+{"text": "Is there night security at the workshop?", "intent": "none"}
+{"text": "workshop madhun machine cha video pathval ka", "intent": "none"}
+{"text": "Do you unplug and pack the machine or should I?", "intent": "none"}
+{"text": "brand's workshop is where do you know", "intent": "none"}
+{"text": "Can the machine be taken without anyone at home?", "intent": "none"}
+{"text": "after workshop repair ninety days is from which day", "intent": "none"}
+{"text": "Will you bring my washer back from the workshop?", "intent": "workshop"}
+{"text": "if fridge goes in your van to the workshop do i pay", "intent": "workshop"}
+{"text": "Is the repair done at home or at the workshop?", "intent": "workshop"}
+{"text": "how many days will the machine stay in the workshop", "intent": "workshop"}
+{"text": "Workshop le jaane ka paisa lagta hai kya?", "intent": "workshop"}
+{"text": "Do you carry the machine to the workshop and back for free?", "intent": "workshop"}
+{"text": "workshop ku pona ethana naal la varum", "intent": "workshop"}
+{"text": "Is it back in five days if it goes to the workshop?", "intent": "workshop"}
+{"text": "all repairs are done at home or some in workshop", "intent": "workshop"}
+{"text": "If it can't be done at home, do you take it to the workshop?", "intent": "workshop"}
+{"text": "workshop ki teesukelithe charge unda", "intent": "workshop"}
+{"text": "workshop madhun machine kadhi parat yeil", "intent": "workshop"}
+{"text": "Is there a lift in the building where your workshop is?", "intent": "none"}
+{"text": "near your workshop any place to stay for one night", "intent": "none"}
+{"text": "Can I use your address to receive my new AC?", "intent": "none"}
+{"text": "how much auto charge from central station to guindy", "intent": "none"}
+{"text": "Workshop ke paas parking hai kya?", "intent": "none"}
+{"text": "Do you have a photo of your workshop from outside?", "intent": "none"}
+{"text": "unga workshop pakkathula nalla hotel irukka", "intent": "none"}
+{"text": "Is your workshop bigger than the brand's?", "intent": "none"}
+{"text": "if i bring the machine there will you unload it for me", "intent": "none"}
+{"text": "Which floor of the building are you on?", "intent": "none"}
+{"text": "mee workshop ki bus number enti", "intent": "none"}
+{"text": "if i come there will you give tea and show how you repair", "intent": "none"}
+{"text": "Is Lake View Road closed for metro work now?", "intent": "none"}
+{"text": "workshop javal petrol pump ahe ka", "intent": "none"}
+{"text": "Can I sleep in my car near your workshop till morning?", "intent": "none"}
+{"text": "your workshop building is for rent i saw a board", "intent": "none"}
+{"text": "Who is your neighbour on Lake View Road?", "intent": "none"}
+{"text": "is the brand's service centre also in guindy", "intent": "none"}
+{"text": "Where is your workshop, which building and road?", "intent": "address"}
+{"text": "your workshop is near which place", "intent": "address"}
+{"text": "Can I have your workshop address?", "intent": "address"}
+{"text": "workshop is in guindy or somewhere else", "intent": "address"}
+{"text": "Workshop kahan hai aapka?", "intent": "address"}
+{"text": "Do I have to come to your workshop?", "intent": "address"}
+{"text": "unga workshop enga irukku guindy la", "intent": "address"}
+{"text": "What road is your workshop on?", "intent": "address"}
+{"text": "if i bring the machine there where should i come", "intent": "address"}
+{"text": "Is your workshop in Chennai?", "intent": "address"}
+{"text": "mee workshop ekkada undi", "intent": "address"}
+{"text": "tumcha workshop kuthe ahe", "intent": "address"}
+{"text": "Will you take my ten year old fridge away for free?", "intent": "none"}
+{"text": "how to know how old my fridge is", "intent": "none"}
+{"text": "Does an old fridge eat more current than a new one?", "intent": "none"}
+{"text": "old machine repair gets less warranty or same ninety days", "intent": "none"}
+{"text": "Is there a yearly plan for a machine over ten years old?", "intent": "none"}
+{"text": "pazhaya fridge a yaarukku dhaanama kudukkalaam", "intent": "none"}
+{"text": "How many years more will it run if you repair my old AC?", "intent": "none"}
+{"text": "my house is thirty years old is wiring okay for ac", "intent": "none"}
+{"text": "Can you paint my old washer to look new?", "intent": "none"}
+{"text": "paatha machine ki parts dorukutaya market lo", "intent": "none"}
+{"text": "Is the visit free if he says my old machine isn't worth it?", "intent": "none"}
+{"text": "if repaired old machine dies in a year do you share the loss", "intent": "none"}
+{"text": "Which old brand was the strongest?", "intent": "none"}
+{"text": "junya fridge cha gas paryavaranala vaait ahe ka", "intent": "none"}
+{"text": "Can you put a new compressor of another brand in my old fridge?", "intent": "none"}
+{"text": "is there government scheme for changing old ac", "intent": "none"}
+{"text": "How do I throw away a machine that's fifteen years old?", "intent": "none"}
+{"text": "old customer from ten years i am any respect for that", "intent": "none"}
+{"text": "Is it worth repairing my ten year old fridge?", "intent": "old_machine"}
+{"text": "my fridge is twelve years old should i repair", "intent": "old_machine"}
+{"text": "Will he tell me if my old fridge isn't worth repairing?", "intent": "old_machine"}
+{"text": "old machine of eleven years repair is good or waste", "intent": "old_machine"}
+{"text": "Purani machine repair karwana sahi hai kya?", "intent": "old_machine"}
+{"text": "Do you repair a machine over ten years old?", "intent": "old_machine"}
+{"text": "pazhaya fridge repair panna worth ah", "intent": "old_machine"}
+{"text": "My AC is fifteen years old. Repair it or leave it?", "intent": "old_machine"}
+{"text": "my washer is thirteen years old is it okay to repair", "intent": "old_machine"}
+{"text": "Can an old washer still be repaired, it's fourteen years old?", "intent": "old_machine"}
+{"text": "paatha machine repair cheyinchadam manchidena", "intent": "old_machine"}
+{"text": "junya fridge cha repair karaycha ka nako", "intent": "old_machine"}
+{"text": "What's the monthly rate for eight office ACs?", "intent": "none"}
+{"text": "will one technician sit in our office daily", "intent": "none"}
+{"text": "Do office customers pay after thirty days instead of the same day?", "intent": "none"}
+{"text": "does the office contract include parts or only visits", "intent": "none"}
+{"text": "Office mein lift nahi hai, extra lagega kya?", "intent": "none"}
+{"text": "Can the office contract be cancelled in the middle?", "intent": "none"}
+{"text": "hostel la irukkura tv ellam contract la varuma", "intent": "none"}
+{"text": "Which big offices are your customers?", "intent": "none"}
+{"text": "Do you clean the office water tank too?", "intent": "none"}
+{"text": "office contract ki deposit kattala", "intent": "none"}
+{"text": "Do you work at a mall after midnight?", "intent": "none"}
+{"text": "our office wants to become your partner or dealer", "intent": "none"}
+{"text": "How many days to start a contract after signing?", "intent": "none"}
+{"text": "shop bhadyane ghyaychi ahe mahit ahe ka", "intent": "none"}
+{"text": "Can the hostel students get their own laptops repaired?", "intent": "none"}
+{"text": "if office machine stops what penalty you will pay", "intent": "none"}
+{"text": "Will you give free AC service to an old age home?", "intent": "none"}
+{"text": "both home and office in one contract with one price", "intent": "none"}
+{"text": "Do you look after office ACs?", "intent": "offices"}
+{"text": "will your technician come to our office also", "intent": "offices"}
+{"text": "Can you take a contract for our office?", "intent": "offices"}
+{"text": "does your company do hostel work or only homes", "intent": "offices"}
+{"text": "Office ke AC ka contract karte ho?", "intent": "offices"}
+{"text": "Can someone call me about an office contract?", "intent": "offices"}
+{"text": "hostel la irukkura washing machine ellam paappeengala", "intent": "offices"}
+{"text": "Do you do shops as well as homes?", "intent": "offices"}
+{"text": "we are office in chennai can you do contract", "intent": "offices"}
+{"text": "Do you maintain fridges for a hostel?", "intent": "offices"}
+{"text": "maa office ACs meeru chustara", "intent": "offices"}
+{"text": "office sathi contract gheta ka", "intent": "offices"}
+{"text": "Do you run a course for AC repair?", "intent": "none"}
+{"text": "how much salary for a new technician", "intent": "none"}
+{"text": "Can I learn repair with you for free without a job?", "intent": "none"}
+{"text": "my technician wants to leave can you send me one to hire", "intent": "none"}
+{"text": "Job ke liye ladkiyon ko lete ho kya, delivery mein?", "intent": "none"}
+{"text": "Is there a bond if I join you?", "intent": "none"}
+{"text": "unga technician ku madham evvalavu sambalam", "intent": "none"}
+{"text": "Can you give a letter for my son's college internship in computers?", "intent": "none"}
+{"text": "do you know any job in the brand company", "intent": "none"}
+{"text": "Will you give me bike and petrol if I join?", "intent": "none"}
+{"text": "job ki driving licence undala", "intent": "none"}
+{"text": "i want to give my shop to your company as branch", "intent": "none"}
+{"text": "Do you pay technicians daily or monthly?", "intent": "none"}
+{"text": "iti course chi fee kiti aste", "intent": "none"}
+{"text": "Can I do repairs under your name with my own customers?", "intent": "none"}
+{"text": "job without tamil knowledge possible or not", "intent": "none"}
+{"text": "Do workers get food and room there?", "intent": "none"}
+{"text": "your technician's leave how many days in a year", "intent": "none"}
+{"text": "Do you have a job for an AC mechanic?", "intent": "jobs"}
+{"text": "i want a technician job whom to ask", "intent": "jobs"}
+{"text": "Can I get a job with you?", "intent": "jobs"}
+{"text": "my son wants to join you as technician where to come", "intent": "jobs"}
+{"text": "Job ke liye kahan aana hai?", "intent": "jobs"}
+{"text": "Is there any vacancy for a helper?", "intent": "jobs"}
+{"text": "unga company la velai irukka", "intent": "jobs"}
+{"text": "Where do I come to ask for a job?", "intent": "jobs"}
+{"text": "do you have any job in your company", "intent": "jobs"}
+{"text": "How do I join you as a technician?", "intent": "jobs"}
+{"text": "job kosam ekkadiki ravali", "intent": "jobs"}
+{"text": "kaam milel ka tumchyakade", "intent": "jobs"}

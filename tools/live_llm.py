@@ -38,7 +38,7 @@ async def as_in_a_call(suite, x, script):
     store = Store("scenario", Path(tempfile.mkdtemp()))
     store.setup()
     desk = Desk("live", store, Approved((), (), facts), facts, script.lines, script.topics, script.statuses,
-                about=suite["business"].get("about", ""))
+                about=suite["business"].get("about", ""), rules=script.system)
     for who, text in x.get("history", []):
         if who == "caller":
             await desk.turn(redact(text))

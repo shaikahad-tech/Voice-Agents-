@@ -361,7 +361,7 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
         """Start a call that has a place, on any channel. after() runs once it is over. The place is given back however it ends."""
         b, script = businesses[business_id], scripts[business_id]
         desk = script.has_desk and Desk(call_id, stores[b.id], approved[b.id], b.facts, script.lines, script.topics, script.statuses,
-                                        b.hours, b.closed, b.about, b.asks_area)
+                                        b.hours, b.closed, b.about, b.asks_area, rules=script.system)
         call = Call(call_id, channel, b, script, app.state.audio[business_id], app.state.cfg, app.state.pool,
                     app.state.recorder, costs, show=show, desk=desk or None, gate=gate, busy=place.busy, keys=keys)
 

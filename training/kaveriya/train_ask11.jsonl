@@ -1,0 +1,1000 @@
+{"text": "Aapka office subah kab khulta hai?", "intent": "hours"}
+{"text": "sunday ko aap log kaam karte ho ya chhutti", "intent": "hours"}
+{"text": "Shaam ko saat baje ke baad bhi khula milega kya?", "intent": "hours"}
+{"text": "Neenga kaalaila ethanai manikku kada thirappeenga?", "intent": "hours"}
+{"text": "sunday um open ah illa leave ah", "intent": "hours"}
+{"text": "Office mudinju ezhu manikku phone panna iruppeengala?", "intent": "hours"}
+{"text": "Mee office enni gantalaki open avutundi?", "intent": "hours"}
+{"text": "aadivaram kuda untara meeru", "intent": "hours"}
+{"text": "Saayantram enimidi varaku open lo untara?", "intent": "hours"}
+{"text": "Nimma office eshtu gantege open aagutte?", "intent": "hours"}
+{"text": "bhanuvara kooda open irtira", "intent": "hours"}
+{"text": "Raatri eshtu gante varegu irtira neevu?", "intent": "hours"}
+{"text": "Ningalude office ethra manikku thurakkum?", "intent": "hours"}
+{"text": "njayarazhcha open aano", "intent": "hours"}
+{"text": "Vaikunneram ezhu mani kazhinjal undakumo avide?", "intent": "hours"}
+{"text": "Apnader office kota theke khola?", "intent": "hours"}
+{"text": "robibar ki khola thake", "intent": "hours"}
+{"text": "Rat aat ta porjonto keu thake ki?", "intent": "hours"}
+{"text": "Tumcha office sakali kiti vajta ughadta?", "intent": "hours"}
+{"text": "ravivari pan chalu asta ka", "intent": "hours"}
+{"text": "Sandhyakali kiti vajeparyant asta tumhi?", "intent": "hours"}
+{"text": "timing bata do bhaiya kab se kab tak", "intent": "hours"}
+{"text": "Holi ke din aap log khule rehte ho?", "intent": "holidays"}
+{"text": "diwali ko chhutti hai kya aapki", "intent": "holidays"}
+{"text": "Saal mein kaunse din band rehte ho?", "intent": "holidays"}
+{"text": "Deepavali annikku unga office irukkuma?", "intent": "holidays"}
+{"text": "pongal ku ellarum leave ah", "intent": "holidays"}
+{"text": "Pandigai naal la ellam moodirupeengala?", "intent": "holidays"}
+{"text": "Sankranti ki mee office open untunda?", "intent": "holidays"}
+{"text": "diwali roju selava na meeku", "intent": "holidays"}
+{"text": "Pandaga rojullo pani chestara meeru?", "intent": "holidays"}
+{"text": "Deepavali dina nimma office open irutta?", "intent": "holidays"}
+{"text": "habbada dina raja irutta nimage", "intent": "holidays"}
+{"text": "Yugadi ge kelsa maadtira neevu?", "intent": "holidays"}
+{"text": "Onathinu ningalkku avadhi undo?", "intent": "holidays"}
+{"text": "diwali divasam open aayirikkumo", "intent": "holidays"}
+{"text": "Vishu divasam office undakumo?", "intent": "holidays"}
+{"text": "Durga pujor somoy apnara khola thaken?", "intent": "holidays"}
+{"text": "diwali te ki bondho thake", "intent": "holidays"}
+{"text": "Bochhore kon kon din apnader chhuti?", "intent": "holidays"}
+{"text": "Ganpati la tumhi band asta ka?", "intent": "holidays"}
+{"text": "diwali la sutti aste ka tumhala", "intent": "holidays"}
+{"text": "Kontya sanala tumcha office band asto?", "intent": "holidays"}
+{"text": "eid nu open aano atho avadhi aano", "intent": "holidays"}
+{"text": "Madurai mein ghar aake repair karte ho?", "intent": "areas"}
+{"text": "hum chennai se bahar rehte hain vellore mein aaoge kya", "intent": "areas"}
+{"text": "Coimbatore mein bhi aapke log hain kya?", "intent": "areas"}
+{"text": "Tambaram pakkam veetukku varuveengala?", "intent": "areas"}
+{"text": "coimbatore la unga aalu irukkaangala", "intent": "areas"}
+{"text": "Dindigul varaikkum varradhu undaa?", "intent": "areas"}
+{"text": "Chennai lo Ambattur ki vastara?", "intent": "areas"}
+{"text": "nellore lo intiki vachi chestara", "intent": "areas"}
+{"text": "Meeru Madurai lo kuda service istara?", "intent": "areas"}
+{"text": "Mysuru ge service ideya nimdu?", "intent": "areas"}
+{"text": "chennai alli yaava kade ella bartira", "intent": "areas"}
+{"text": "Coimbatore alli mane ge bartira?", "intent": "areas"}
+{"text": "Palakkad il varumo ningal?", "intent": "areas"}
+{"text": "coimbatore il service undo", "intent": "areas"}
+{"text": "Ningal ethokke city il pokum?", "intent": "areas"}
+{"text": "Apnara Chennai te kon kon jaygay jan?", "intent": "areas"}
+{"text": "kolkata te ki apnader service ache", "intent": "areas"}
+{"text": "Amar bari Madurai te, lok pathaben ki?", "intent": "areas"}
+{"text": "Punyala tumchi service ahe ka?", "intent": "areas"}
+{"text": "chennai madhe porur la yeta ka", "intent": "areas"}
+{"text": "Coimbatore la amchya ghari yeu shakta ka?", "intent": "areas"}
+{"text": "enga area velachery adhu unga list la irukka", "intent": "areas"}
+{"text": "Aap fridge aur AC dono banate ho?", "intent": "machines"}
+{"text": "washing machine kisi bhi company ki ho theek karte ho na", "intent": "machines"}
+{"text": "Kya kya cheez repair hoti hai aapke yahan?", "intent": "machines"}
+{"text": "Neenga fridge repair pannuveengala?", "intent": "machines"}
+{"text": "endha company ac naalum paappeengala", "intent": "machines"}
+{"text": "Washing machine front load ellam seiveengala?", "intent": "machines"}
+{"text": "Meeru emi emi repair chestaru?", "intent": "machines"}
+{"text": "fridge repair chese vaallu meerena", "intent": "machines"}
+{"text": "Anni company AC lu bagu chestara?", "intent": "machines"}
+{"text": "Fridge repair maadtira neevu?", "intent": "machines"}
+{"text": "yaava yaava machine repair maadtira", "intent": "machines"}
+{"text": "Washing machine ella company du maadtira?", "intent": "machines"}
+{"text": "Ningal AC repair cheyyumo?", "intent": "machines"}
+{"text": "washing machine nannakki tharumo", "intent": "machines"}
+{"text": "Ella company fridge um cheyyunnundo?", "intent": "machines"}
+{"text": "Apnara ki ki machine sarai koren?", "intent": "machines"}
+{"text": "ac sarano hoy apnader kache", "intent": "machines"}
+{"text": "Je kono company r washing machine thik koren ki?", "intent": "machines"}
+{"text": "Tumhi kontya machine repair karta?", "intent": "machines"}
+{"text": "fridge ani ac donhi baghta ka", "intent": "machines"}
+{"text": "Saglya company chi washing machine durust karta ka?", "intent": "machines"}
+{"text": "double door fridge kuda chestara", "intent": "machines"}
+{"text": "TV repair hota hai aapke yahan?", "intent": "not_repaired"}
+{"text": "microwave garam nahi kar raha aap dekhoge", "intent": "not_repaired"}
+{"text": "Pani wala RO bhi theek karte ho kya?", "intent": "not_repaired"}
+{"text": "TV odanjirukku, neenga sari pannuveengala?", "intent": "not_repaired"}
+{"text": "microwave repair ku aal irukka ungakitta", "intent": "not_repaired"}
+{"text": "Water purifier service neenga pannuveengala?", "intent": "not_repaired"}
+{"text": "TV kuda repair chestara meeru?", "intent": "not_repaired"}
+{"text": "maa microwave panicheyatledu meeru chustara", "intent": "not_repaired"}
+{"text": "Water purifier bagu cheyagalara?", "intent": "not_repaired"}
+{"text": "TV repair maadtira nimma hatra?", "intent": "not_repaired"}
+{"text": "microwave kettogide sari maadtira", "intent": "not_repaired"}
+{"text": "Neerina purifier service maadtira?", "intent": "not_repaired"}
+{"text": "TV nannakkumo ningal?", "intent": "not_repaired"}
+{"text": "microwave kedayi athu repair cheyyumo", "intent": "not_repaired"}
+{"text": "Water purifier nokkan aal varumo?", "intent": "not_repaired"}
+{"text": "TV kharap hoye geche, apnara sarben?", "intent": "not_repaired"}
+{"text": "microwave repair koren ki", "intent": "not_repaired"}
+{"text": "Joler purifier ta dekhte parben apnara?", "intent": "not_repaired"}
+{"text": "Tumhi TV repair karta ka?", "intent": "not_repaired"}
+{"text": "microwave band padla ahe durust hoil ka tumchyakade", "intent": "not_repaired"}
+{"text": "Pani shuddha karnara purifier baghta ka?", "intent": "not_repaired"}
+{"text": "microwave um tv um neevu repair maadalva", "intent": "not_repaired"}
+{"text": "Aapke paas naya fridge milega kharidne ko?", "intent": "sales"}
+{"text": "meri purani washing machine kharidoge aap", "intent": "sales"}
+{"text": "Second hand AC bechte ho kya?", "intent": "sales"}
+{"text": "Pudhu washing machine ungakitta kidaikkuma?", "intent": "sales"}
+{"text": "enga pazhaya fridge a eduthukittu kaasu tharuveengala", "intent": "sales"}
+{"text": "Second hand AC vilaikku irukka?", "intent": "sales"}
+{"text": "Kotha fridge ammutara meeru?", "intent": "sales"}
+{"text": "maa patha ac konukkuntara", "intent": "sales"}
+{"text": "Second hand washing machine dorukutunda mee daggara?", "intent": "sales"}
+{"text": "Hosa AC maarata maadtira?", "intent": "sales"}
+{"text": "namma hale fridge neevu togotira", "intent": "sales"}
+{"text": "Second hand washing machine sigutta?", "intent": "sales"}
+{"text": "Puthiya fridge avide vangan kittumo?", "intent": "sales"}
+{"text": "pazhaya washing machine ningal edukkumo paisa tharumo", "intent": "sales"}
+{"text": "Second hand AC vilkkunnundo?", "intent": "sales"}
+{"text": "Notun washing machine apnader theke kena jabe?", "intent": "sales"}
+{"text": "amar purono ac ta kinben", "intent": "sales"}
+{"text": "Second hand fridge bikri hoy apnader okhane?", "intent": "sales"}
+{"text": "Navin fridge vikta ka tumhi?", "intent": "sales"}
+{"text": "amchi juni washing machine vikat ghenar ka", "intent": "sales"}
+{"text": "Second hand AC milel ka tumchyakade?", "intent": "sales"}
+{"text": "exchange kore notun fridge neoa jay ki", "intent": "sales"}
+{"text": "Ghar aane ka charge kitna hai?", "intent": "visit_price"}
+{"text": "agar repair nahi karaya toh bhi aane ka paisa lagega", "intent": "visit_price"}
+{"text": "Sirf dekh ke batane ka kitna loge?", "intent": "visit_price"}
+{"text": "Veetukku vandhu paakka evvalavu vaanguveenga?", "intent": "visit_price"}
+{"text": "repair pannala na varra charge kudukkanuma", "intent": "visit_price"}
+{"text": "Visit ku munnooththi aimbadhu dhaana?", "intent": "visit_price"}
+{"text": "Intiki vaste visit charge entha?", "intent": "visit_price"}
+{"text": "chusi vellipothe dabbulu ivvala", "intent": "visit_price"}
+{"text": "Repair cheyiste visit free na?", "intent": "visit_price"}
+{"text": "Mane ge bandre visit charge eshtu?", "intent": "visit_price"}
+{"text": "repair maadislilla andre duddu kodbeka", "intent": "visit_price"}
+{"text": "Nodoke maatra bandre eshtu aagutte?", "intent": "visit_price"}
+{"text": "Veettil varan ethra charge aanu?", "intent": "visit_price"}
+{"text": "vannu nokkan mathram ethra edukkum", "intent": "visit_price"}
+{"text": "Repair cheythal visit nu paisa veno?", "intent": "visit_price"}
+{"text": "Barite asar charge koto?", "intent": "visit_price"}
+{"text": "shudhu dekhe gele koto taka dite hobe", "intent": "visit_price"}
+{"text": "Repair korale visit er taka lage na to?", "intent": "visit_price"}
+{"text": "Ghari yenyacha charge kiti?", "intent": "visit_price"}
+{"text": "repair nahi kela tar visit che paise dyave lagtil ka", "intent": "visit_price"}
+{"text": "Fakt baghun sangayche kiti gheta?", "intent": "visit_price"}
+{"text": "visit free aste ka repair kela tar", "intent": "visit_price"}
+{"text": "Fridge theek karne mein kitna kharcha aayega?", "intent": "repair_price"}
+{"text": "kaam shuru karne se pehle rate bata doge na", "intent": "repair_price"}
+{"text": "Compressor badalna pada toh kitna lagega?", "intent": "repair_price"}
+{"text": "Washing machine motor maatha evvalavu aagum?", "intent": "repair_price"}
+{"text": "velai arambikkaradhukku munnadi rate solluveengala", "intent": "repair_price"}
+{"text": "Repair selavu romba adhigam na vendaam nu sollalaama?", "intent": "repair_price"}
+{"text": "Fridge repair ki entha kharchu avutundi?", "intent": "repair_price"}
+{"text": "pani modalu pettaka mundu rate cheptara", "intent": "repair_price"}
+{"text": "Motor marchadaniki entha teesukuntaru?", "intent": "repair_price"}
+{"text": "Washing machine repair ge eshtu kharchu aagutte?", "intent": "repair_price"}
+{"text": "kelsa shuru maadoke munche rate heltira", "intent": "repair_price"}
+{"text": "Compressor change maadidre eshtu?", "intent": "repair_price"}
+{"text": "Fridge nannakkan ethra roopa aakum?", "intent": "repair_price"}
+{"text": "pani thudangunnathinu munpe rate parayumo", "intent": "repair_price"}
+{"text": "Motor maattan ethra chelavu varum?", "intent": "repair_price"}
+{"text": "Fridge sarate koto khoroch hobe?", "intent": "repair_price"}
+{"text": "kaj shuru korar age dam bolben to", "intent": "repair_price"}
+{"text": "Motor bodlate koto lagbe?", "intent": "repair_price"}
+{"text": "Washing machine repair la kiti kharch yeil?", "intent": "repair_price"}
+{"text": "kaam suru karnya adhi kimmat sangta ka", "intent": "repair_price"}
+{"text": "Compressor badlaycha kharcha kiti?", "intent": "repair_price"}
+{"text": "repair rate jaasti andre beda anbahuda", "intent": "repair_price"}
+{"text": "AC mein gas dalwane ka kya charge hai?", "intent": "gas_price"}
+{"text": "gas bharne mein leak check bhi hota hai us paise mein", "intent": "gas_price"}
+{"text": "AC ki gas khatam, dobara bharne ka kitna?", "intent": "gas_price"}
+{"text": "AC ku gas pottaa evvalavu aagum?", "intent": "gas_price"}
+{"text": "gas fill panna leak test um serthu dhaana rate", "intent": "gas_price"}
+{"text": "Gas kammiya irukku nu sonnaanga, rate enna?", "intent": "gas_price"}
+{"text": "AC lo gas nimpadaniki entha?", "intent": "gas_price"}
+{"text": "gas filling lo leak test kuda untunda aa rate lo", "intent": "gas_price"}
+{"text": "Gas ayipoyindi AC lo, entha avutundi nimpithe?", "intent": "gas_price"}
+{"text": "AC ge gas haakisoke eshtu?", "intent": "gas_price"}
+{"text": "gas rate alli leak test serideya", "intent": "gas_price"}
+{"text": "AC gas mugidide, tumbisoke eshtu aagutte?", "intent": "gas_price"}
+{"text": "AC yil gas nirakkan ethra?", "intent": "gas_price"}
+{"text": "gas charge il leak test um pedumo", "intent": "gas_price"}
+{"text": "AC gas theernnu, veendum nirakkan enthu rate?", "intent": "gas_price"}
+{"text": "Dada, AC r gas ta bhore dite koto neben?", "intent": "gas_price"}
+{"text": "gas er dame leak test ta dhora ache", "intent": "gas_price"}
+{"text": "AC r gas shesh, abar bhorar khoroch koto?", "intent": "gas_price"}
+{"text": "AC madhe gas takayla kiti lagel?", "intent": "gas_price"}
+{"text": "gas chya rate madhe leak test yeto ka", "intent": "gas_price"}
+{"text": "AC cha gas sampla ahe, bharaycha dar kay?", "intent": "gas_price"}
+{"text": "do hazaar chaar sau hai na ac gas ka", "intent": "gas_price"}
+{"text": "Ek AC ki service ka kitna paisa?", "intent": "ac_service_price"}
+{"text": "ac dhulwane ka rate batao", "intent": "ac_service_price"}
+{"text": "AC saaf karke service karne ka chhe sau hai kya?", "intent": "ac_service_price"}
+{"text": "Oru thadava AC service panna rate enna?", "intent": "ac_service_price"}
+{"text": "ac cleaning ku evvalavu vaanguveenga", "intent": "ac_service_price"}
+{"text": "Summer ku munnadi AC service, evvalavu varum?", "intent": "ac_service_price"}
+{"text": "Okka AC service ki entha teesukuntaru?", "intent": "ac_service_price"}
+{"text": "ac clean cheyinchadaniki rate entha", "intent": "ac_service_price"}
+{"text": "AC ki okkasari service cheyiste kharchu entha?", "intent": "ac_service_price"}
+{"text": "Ondu AC service ge eshtu?", "intent": "ac_service_price"}
+{"text": "ac clean maadoke eshtu tagotira", "intent": "ac_service_price"}
+{"text": "Ondu sala AC service maadisidre rate enu?", "intent": "ac_service_price"}
+{"text": "Oru AC service nu ethra aakum?", "intent": "ac_service_price"}
+{"text": "ac clean cheyyan rate ethraya", "intent": "ac_service_price"}
+{"text": "Oru thavana AC service cheyyan enthu charge?", "intent": "ac_service_price"}
+{"text": "Ekta AC service er dam koto?", "intent": "ac_service_price"}
+{"text": "ac porishkar korate koto nen", "intent": "ac_service_price"}
+{"text": "Ekbar AC service korale koto porbe?", "intent": "ac_service_price"}
+{"text": "Eka AC chya service cha dar kiti?", "intent": "ac_service_price"}
+{"text": "ac saaf karayla kiti paise gheta", "intent": "ac_service_price"}
+{"text": "Ekda AC service keli tar kiti hotil?", "intent": "ac_service_price"}
+{"text": "ac service aaru vandala", "intent": "ac_service_price"}
+{"text": "Split AC lagane ka kitna lete ho?", "intent": "ac_install_price"}
+{"text": "ac nikalne ka charge kya hai", "intent": "ac_install_price"}
+{"text": "AC fitting mein pipe ka paisa alag hai kya?", "intent": "ac_install_price"}
+{"text": "Split AC maatti kudukka enna rate?", "intent": "ac_install_price"}
+{"text": "ac a kazhattradhukku evvalavu", "intent": "ac_install_price"}
+{"text": "Fitting la pipe serumaa, illa thaniya kaasa?", "intent": "ac_install_price"}
+{"text": "Split AC biginchadaniki entha?", "intent": "ac_install_price"}
+{"text": "ac teeseyadaniki charge entha andi", "intent": "ac_install_price"}
+{"text": "AC fitting lo pipe dabbulu veraga na?", "intent": "ac_install_price"}
+{"text": "Split AC haaksoke eshtu charge?", "intent": "ac_install_price"}
+{"text": "ac bichhoke eshtu tagotira", "intent": "ac_install_price"}
+{"text": "Fitting jothe pipe seruta, illa berena?", "intent": "ac_install_price"}
+{"text": "Split AC pidippikkan ethra roopa?", "intent": "ac_install_price"}
+{"text": "ac azhichu maattan charge ethra", "intent": "ac_install_price"}
+{"text": "Pipe inu vere paisa kodukkano AC fitting il?", "intent": "ac_install_price"}
+{"text": "Split AC lagate koto taka?", "intent": "ac_install_price"}
+{"text": "ac khulte koto nen apnara", "intent": "ac_install_price"}
+{"text": "AC fitting e pipe er dam alada ki?", "intent": "ac_install_price"}
+{"text": "Split AC basvaycha kharch kiti?", "intent": "ac_install_price"}
+{"text": "ac kadhayche kiti paise", "intent": "ac_install_price"}
+{"text": "AC fitting madhe pipe dharun ahe ka?", "intent": "ac_install_price"}
+{"text": "veedu maarrom ac kazhatti thirumba maatta rendukkum enna rate", "intent": "ac_install_price"}
+{"text": "Saal bhar ka service plan hai kya aapke paas?", "intent": "yearly_plan"}
+{"text": "yearly plan mein kitni baar aate ho", "intent": "yearly_plan"}
+{"text": "Ek machine ka saalana plan kitne ka?", "intent": "yearly_plan"}
+{"text": "Varusha plan edutha ethana visit varum?", "intent": "yearly_plan"}
+{"text": "oru varushathukku service plan rate sollunga", "intent": "yearly_plan"}
+{"text": "AMC maadhiri edhavadhu veetu fridge ku irukka?", "intent": "yearly_plan"}
+{"text": "Yearly plan entha andi?", "intent": "yearly_plan"}
+{"text": "samvatsaram plan lo enni sarlu vastaru", "intent": "yearly_plan"}
+{"text": "Oka machine ki yearly plan rate cheppandi.", "intent": "yearly_plan"}
+{"text": "Varshada plan eshtu duddu?", "intent": "yearly_plan"}
+{"text": "yearly plan alli eshtu sala bartira", "intent": "yearly_plan"}
+{"text": "Ondu machine ge ondu varshada plan ideya?", "intent": "yearly_plan"}
+{"text": "Oru varshathe plan undo ningalkku?", "intent": "yearly_plan"}
+{"text": "yearly plan il ethra visit undu", "intent": "yearly_plan"}
+{"text": "Oru machine inu varshika plan ethra roopa?", "intent": "yearly_plan"}
+{"text": "Bochhorer service plan ta koto?", "intent": "yearly_plan"}
+{"text": "yearly plan e kobar asen apnara", "intent": "yearly_plan"}
+{"text": "Ek machine er jonno ek bochhorer plan ache ki?", "intent": "yearly_plan"}
+{"text": "Varshik plan chi kimmat kay?", "intent": "yearly_plan"}
+{"text": "varshacha plan ghetla tar kiti vela yeta", "intent": "yearly_plan"}
+{"text": "Eka machine sathi varshik service plan ahe ka?", "intent": "yearly_plan"}
+{"text": "amc yude rate onnu parayamo", "intent": "yearly_plan"}
+{"text": "Thoda discount doge kya bhaiya?", "intent": "discount"}
+{"text": "rate zyada hai kuch kam karo", "intent": "discount"}
+{"text": "Koi offer chal raha hai kya abhi?", "intent": "discount"}
+{"text": "Konjam discount kudunga sir.", "intent": "discount"}
+{"text": "rate jaasthi ah irukku kammi panna mudiyuma", "intent": "discount"}
+{"text": "Ippo edhavadhu offer irukka?", "intent": "discount"}
+{"text": "Koddiga discount ivvandi.", "intent": "discount"}
+{"text": "rate ekkuva undi taggistara", "intent": "discount"}
+{"text": "Emaina offer unda ippudu?", "intent": "discount"}
+{"text": "Swalpa discount kodi sir.", "intent": "discount"}
+{"text": "rate jaasti aaytu kammi maadtira", "intent": "discount"}
+{"text": "Yaavdadru offer ideya eega?", "intent": "discount"}
+{"text": "Kurachu discount tharumo?", "intent": "discount"}
+{"text": "rate kooduthal aanu kurakkan pattumo", "intent": "discount"}
+{"text": "Ippol enthenkilum offer undo?", "intent": "discount"}
+{"text": "Ektu discount deben dada?", "intent": "discount"}
+{"text": "dam beshi ektu komano jay na", "intent": "discount"}
+{"text": "Kono offer cholche ekhon?", "intent": "discount"}
+{"text": "Thoda discount dya na.", "intent": "discount"}
+{"text": "rate jasta vatto kami kara", "intent": "discount"}
+{"text": "Sadhya kahi offer ahe ka?", "intent": "discount"}
+{"text": "last price heli sir kammi maadi", "intent": "discount"}
+{"text": "Repair ke baad kitne din ki guarantee?", "intent": "warranty"}
+{"text": "naye part pe bhi warranty dete ho", "intent": "warranty"}
+{"text": "Aapke kaam ki warranty hai na?", "intent": "warranty"}
+{"text": "Repair pannina apram ethana naal guarantee?", "intent": "warranty"}
+{"text": "part ku um warranty tharuveengala", "intent": "warranty"}
+{"text": "Unga velaikku guarantee irukkaa sir?", "intent": "warranty"}
+{"text": "Repair ayyaka enni rojula guarantee?", "intent": "warranty"}
+{"text": "kotha part ki warranty istara", "intent": "warranty"}
+{"text": "Mee paniki warranty entha kaalam?", "intent": "warranty"}
+{"text": "Repair aadmele eshtu dina guarantee?", "intent": "warranty"}
+{"text": "haakida part ge warranty ideya", "intent": "warranty"}
+{"text": "Nimma kelsakke guarantee kodtira?", "intent": "warranty"}
+{"text": "Repair kazhinjal ethra divasam guarantee?", "intent": "warranty"}
+{"text": "puthiya part inu warranty undo", "intent": "warranty"}
+{"text": "Ningalude panikku guarantee tharumo?", "intent": "warranty"}
+{"text": "Sarabar por kotodiner guarantee?", "intent": "warranty"}
+{"text": "notun part er warranty den to", "intent": "warranty"}
+{"text": "Apnader kajer guarantee ache ki?", "intent": "warranty"}
+{"text": "Repair zalyavar kiti diwasachi guarantee?", "intent": "warranty"}
+{"text": "navin part la warranty deta ka", "intent": "warranty"}
+{"text": "Tumchya kaamachi guarantee aste ka?", "intent": "warranty"}
+{"text": "warranty ki shudhu part er na kajer o", "intent": "warranty"}
+{"text": "Wahi problem dobara aayi toh phir se paisa lagega?", "intent": "warranty_claim"}
+{"text": "teen mahine ke andar same kharabi aaye toh free hai kya", "intent": "warranty_claim"}
+{"text": "Aapne pichhle mahine banaya tha, wahi dikkat hai, free mein karoge?", "intent": "warranty_claim"}
+{"text": "Neenga sari pannadhu thirumba pochu na free ah pannuveengala?", "intent": "warranty_claim"}
+{"text": "same problem oru maasathula vandhuchu kaasu edukka maatteengala", "intent": "warranty_claim"}
+{"text": "Free repair ku bill kaatanuma, adhe fault vandhaa?", "intent": "warranty_claim"}
+{"text": "Meeru chesina repair malli paadaithe dabbulu ivvala?", "intent": "warranty_claim"}
+{"text": "ade problem nela lo vachindi free ga chestara", "intent": "warranty_claim"}
+{"text": "Ade fault tirigi vaste bill chupinchala free ki?", "intent": "warranty_claim"}
+{"text": "Neevu maadida repair matte haalaadre free ya?", "intent": "warranty_claim"}
+{"text": "ade tondare ondu tingalalli bandide matte duddu kodbeka", "intent": "warranty_claim"}
+{"text": "Ade fault matte bandre bill torisbeka?", "intent": "warranty_claim"}
+{"text": "Ningal nannakkiyathu veendum kedayal paisa veno?", "intent": "warranty_claim"}
+{"text": "athe problem oru masathinullil vannu free aano", "intent": "warranty_claim"}
+{"text": "Athe fault veendum vannal bill kanikkano?", "intent": "warranty_claim"}
+{"text": "Apnara sariyechen, abar oi ek problem, taka lagbe?", "intent": "warranty_claim"}
+{"text": "ek mashe same problem firlo free te korben", "intent": "warranty_claim"}
+{"text": "Oi eki dosh abar hole bill dekhate hobe?", "intent": "warranty_claim"}
+{"text": "Tumhi durust keleli machine punha tashich bighadli tar free ka?", "intent": "warranty_claim"}
+{"text": "mahinyat tich problem ali tar paise nahi na lagnar", "intent": "warranty_claim"}
+{"text": "Toch bighad punha ala tar bill dakhvave lagel ka?", "intent": "warranty_claim"}
+{"text": "sattar din hue wahi fault phir se warranty mein hoga na", "intent": "warranty_claim"}
+{"text": "Fridge company ki warranty mein hai, aapse karwaun?", "intent": "brand_warranty"}
+{"text": "company ki guarantee abhi baaki hai pehle unko phone karun kya", "intent": "brand_warranty"}
+{"text": "Aapke repair se company warranty khatam ho jayegi kya?", "intent": "brand_warranty"}
+{"text": "Company warranty innum irukku, ungalukku kudukkalaama?", "intent": "brand_warranty"}
+{"text": "neenga repair panna brand warranty cancel aagiduma", "intent": "brand_warranty"}
+{"text": "Pudhu AC, company guarantee la irukku, yaara koopidanum?", "intent": "brand_warranty"}
+{"text": "Company warranty inka undi, meeru cheyochha?", "intent": "brand_warranty"}
+{"text": "meeru open cheste company warranty pothunda", "intent": "brand_warranty"}
+{"text": "Fridge brand warranty lo undi, evariki call cheyali?", "intent": "brand_warranty"}
+{"text": "Company warranty innu ide, neevu repair maadbahuda?", "intent": "brand_warranty"}
+{"text": "neevu repair maadidre company warranty hogutta", "intent": "brand_warranty"}
+{"text": "Hosa fridge company guarantee alli ide, yaarige call maadli?", "intent": "brand_warranty"}
+{"text": "Company warranty undu, ningal repair cheyyamo?", "intent": "brand_warranty"}
+{"text": "ningal thurannal brand warranty pokumo", "intent": "brand_warranty"}
+{"text": "Fridge company warranty il aanu, aare vilikkanam?", "intent": "brand_warranty"}
+{"text": "Company r warranty ache ekhono, apnader diye korabo?", "intent": "brand_warranty"}
+{"text": "apnara sarale company warranty nosto hobe ki", "intent": "brand_warranty"}
+{"text": "Notun AC, brand warranty cholche, kake phone korbo?", "intent": "brand_warranty"}
+{"text": "Company chi warranty ajun ahe, tumchyakadun karu ka?", "intent": "brand_warranty"}
+{"text": "tumhi repair keli tar company warranty jail ka", "intent": "brand_warranty"}
+{"text": "Navin fridge brand warranty madhe ahe, konala phone karu?", "intent": "brand_warranty"}
+{"text": "brand warranty rendu varusham irukku neenga pannalama illa avangala", "intent": "brand_warranty"}
+{"text": "Part asli lagate ho ya duplicate?", "intent": "parts_original"}
+{"text": "badla hua purana part mujhe dikhaoge", "intent": "parts_original"}
+{"text": "Company wala original part hi dalte ho na?", "intent": "parts_original"}
+{"text": "Neenga podradhu original part dhaana?", "intent": "parts_original"}
+{"text": "kazhattina pazhaya part a enakku kaatanum kaatuveengala", "intent": "parts_original"}
+{"text": "Duplicate part ellam poda maatteenga la?", "intent": "parts_original"}
+{"text": "Original part ey vestara meeru?", "intent": "parts_original"}
+{"text": "teesina patha part maaku chupistara", "intent": "parts_original"}
+{"text": "Duplicate parts vadataru ledu kada?", "intent": "parts_original"}
+{"text": "Original part haaktira illa duplicate a?", "intent": "parts_original"}
+{"text": "tegeda hale part namge torstira", "intent": "parts_original"}
+{"text": "Neevu haako part company original na?", "intent": "parts_original"}
+{"text": "Ningal idunnathu original part aano?", "intent": "parts_original"}
+{"text": "maattiya pazhaya part kanikkumo", "intent": "parts_original"}
+{"text": "Duplicate part alla ennu urappano?", "intent": "parts_original"}
+{"text": "Original part den to, naki nokol?", "intent": "parts_original"}
+{"text": "khule neoa purono part ta dekhaben", "intent": "parts_original"}
+{"text": "Je part lagan seta asol company r?", "intent": "parts_original"}
+{"text": "Original part taakta ka duplicate?", "intent": "parts_original"}
+{"text": "kadhlela juna part dakhavnar ka mala", "intent": "parts_original"}
+{"text": "Company cha khara part vaparta na tumhi?", "intent": "parts_original"}
+{"text": "spare part genuine asto ka tumcha", "intent": "parts_original"}
+{"text": "Part mangwana pada toh kitne din lagenge?", "intent": "parts_time"}
+{"text": "part aapke paas hua toh usi din ho jayega kya", "intent": "parts_time"}
+{"text": "Spare part jaldi mil jata hai kya?", "intent": "parts_time"}
+{"text": "Spare part varradhukku ethana naal kaathirukkanum?", "intent": "parts_time"}
+{"text": "part kaila irundha adhe visit la mudichiduveengala", "intent": "parts_time"}
+{"text": "Part order pannina eppo kidaikkum?", "intent": "parts_time"}
+{"text": "Part teppinchadaniki enni rojulu padutundi?", "intent": "parts_time"}
+{"text": "part mee daggara unte ade roju ayipotunda", "intent": "parts_time"}
+{"text": "Spare part tondaraga dorukutunda?", "intent": "parts_time"}
+{"text": "Part tarisoke eshtu dina beku?", "intent": "parts_time"}
+{"text": "part nimma hatra idre ade visit alli mugiyutta", "intent": "parts_time"}
+{"text": "Spare part bega baratta?", "intent": "parts_time"}
+{"text": "Part varan ethra divasam edukkum?", "intent": "parts_time"}
+{"text": "part kayyil undenkil appol thanne theerumo", "intent": "parts_time"}
+{"text": "Spare part vegam kittumo?", "intent": "parts_time"}
+{"text": "Part aste kotodin lagbe?", "intent": "parts_time"}
+{"text": "part apnader kache thakle sei bar e hoye jabe", "intent": "parts_time"}
+{"text": "Spare part taratari pawa jay ki?", "intent": "parts_time"}
+{"text": "Part magvayla kiti divas lagtil?", "intent": "parts_time"}
+{"text": "part tumchyakade asel tar tyach velela hoil ka", "intent": "parts_time"}
+{"text": "Spare part lavkar yeto ka?", "intent": "parts_time"}
+{"text": "part raakapothe wait enta kaalam cheyali", "intent": "parts_time"}
+{"text": "Abhi book karun toh aaj koi aa jayega?", "intent": "same_day"}
+{"text": "booking ke kitni der baad aate ho", "intent": "same_day"}
+{"text": "Dopahar se pehle bola toh usi din aaoge na?", "intent": "same_day"}
+{"text": "Ippo sonna innaikke aal varuma?", "intent": "same_day"}
+{"text": "book panni evvalavu seekiram varuveenga", "intent": "same_day"}
+{"text": "Madhyanam munnadi book panna adhe naal visit ah?", "intent": "same_day"}
+{"text": "Ippude cheppithe ee rojey vastara?", "intent": "same_day"}
+{"text": "booking ayyaka entha tondaraga vastaru", "intent": "same_day"}
+{"text": "Madhyahnam lopu book cheste ade roju vastara?", "intent": "same_day"}
+{"text": "Eega helidre ivatte bartira?", "intent": "same_day"}
+{"text": "book maadi eshtu bega bartira", "intent": "same_day"}
+{"text": "Madhyahna munche book maadidre ade dina barutta?", "intent": "same_day"}
+{"text": "Ippol paranjal innu thanne varumo?", "intent": "same_day"}
+{"text": "book cheythal ethra vegam varum", "intent": "same_day"}
+{"text": "Uchakku munpu book cheythal annu thanne varumo?", "intent": "same_day"}
+{"text": "Ekhon bolle ajkei keu asbe?", "intent": "same_day"}
+{"text": "book korar por koto taratari asen", "intent": "same_day"}
+{"text": "Dupurer age book korle sei din e asben?", "intent": "same_day"}
+{"text": "Atta sangitla tar aajach koni yeil ka?", "intent": "same_day"}
+{"text": "booking nantar kiti lavkar yeta", "intent": "same_day"}
+{"text": "Dupari barachya aat book kela tar tyach divshi yeta ka?", "intent": "same_day"}
+{"text": "innu varan pattumo atho nale aano sadharana", "intent": "same_day"}
+{"text": "Visit ke liye kaun kaun se time milte hain?", "intent": "visit_slots"}
+{"text": "teen se chhe wala slot milta hai kya", "intent": "visit_slots"}
+{"text": "Subah nau baje technician aa sakta hai kya?", "intent": "visit_slots"}
+{"text": "Visit ku enna enna time iruku?", "intent": "visit_slots"}
+{"text": "saayangaalam moonu manikku mela slot irukka", "intent": "visit_slots"}
+{"text": "Technician endha neram ellam varuvaaru?", "intent": "visit_slots"}
+{"text": "Visit ki ye timings unnayi?", "intent": "visit_slots"}
+{"text": "madhyahnam slot unda technician ki", "intent": "visit_slots"}
+{"text": "Udayam tommidi ki vache slot unda?", "intent": "visit_slots"}
+{"text": "Visit ge yaava yaava time ide?", "intent": "visit_slots"}
+{"text": "sanje mooru gante slot sigutta", "intent": "visit_slots"}
+{"text": "Belagge technician baro slot ideya?", "intent": "visit_slots"}
+{"text": "Visit inu ethokke samayam undu?", "intent": "visit_slots"}
+{"text": "uchakku sesham slot undo", "intent": "visit_slots"}
+{"text": "Ravile onpathinu technician varunna slot undo?", "intent": "visit_slots"}
+{"text": "Visit er jonno ki ki time ache?", "intent": "visit_slots"}
+{"text": "bikel tinter slot ache ki", "intent": "visit_slots"}
+{"text": "Sokale technician asar slot ta kota theke kota?", "intent": "visit_slots"}
+{"text": "Visit sathi kontya vela ahet?", "intent": "visit_slots"}
+{"text": "dupari tin nantar cha slot ahe ka", "intent": "visit_slots"}
+{"text": "Sakali technician yenyachi vel konti?", "intent": "visit_slots"}
+{"text": "technician baro time slot galu enu", "intent": "visit_slots"}
+{"text": "Repair karne mein kitna time lagta hai?", "intent": "visit_length"}
+{"text": "ek ghante mein kaam ho jata hai kya", "intent": "visit_length"}
+{"text": "Mistri ghar pe kitni der rahega?", "intent": "visit_length"}
+{"text": "Repair mudikka evvalavu neram eduppaanga?", "intent": "visit_length"}
+{"text": "rendu mani nerathula velai mudiyuma", "intent": "visit_length"}
+{"text": "Technician veetla evvalavu neram iruppaar?", "intent": "visit_length"}
+{"text": "Repair ki entha samayam padutundi?", "intent": "visit_length"}
+{"text": "oka gantalo pani ayipotunda", "intent": "visit_length"}
+{"text": "Technician intlo entha sepu untadu?", "intent": "visit_length"}
+{"text": "Repair maadoke eshtu hottu beku?", "intent": "visit_length"}
+{"text": "ondu gante alli kelsa mugiyutta", "intent": "visit_length"}
+{"text": "Technician maneli eshtu hottu irtare?", "intent": "visit_length"}
+{"text": "Repair cheyyan ethra neram edukkum?", "intent": "visit_length"}
+{"text": "oru manikkoor kondu pani theerumo", "intent": "visit_length"}
+{"text": "Technician veettil ethra neram undakum?", "intent": "visit_length"}
+{"text": "Sarate koto somoy lage?", "intent": "visit_length"}
+{"text": "ek ghontay kaj shesh hoy ki", "intent": "visit_length"}
+{"text": "Mistri barite kotokkhon thakbe?", "intent": "visit_length"}
+{"text": "Durust karayla kiti vel lagto?", "intent": "visit_length"}
+{"text": "ek taasat kaam hota ka", "intent": "visit_length"}
+{"text": "Technician ghari kiti vel thambto?", "intent": "visit_length"}
+{"text": "repair er kaj e ki puro din lage", "intent": "visit_length"}
+{"text": "Technician aane se pehle fridge khali karna hai?", "intent": "before_visit"}
+{"text": "ghar pe kisi bade ka hona zaroori hai kya visit ke time", "intent": "before_visit"}
+{"text": "Mistri ke aane se pehle humein kya karna chahiye?", "intent": "before_visit"}
+{"text": "Aal varradhukku munnaadi naanga enna ready pannanum?", "intent": "before_visit"}
+{"text": "veetla periyavanga yaaravadhu irukkanuma", "intent": "before_visit"}
+{"text": "Machine kulla irukkura thuniya eduthudanuma avar varumbodhu?", "intent": "before_visit"}
+{"text": "Technician raaka mundu memu em cheyali?", "intent": "before_visit"}
+{"text": "intlo peddavallu undala visit appudu", "intent": "before_visit"}
+{"text": "Fridge lo unna food teeseyala ayana vachemundu?", "intent": "before_visit"}
+{"text": "Technician baro munche naavu enu maadbeku?", "intent": "before_visit"}
+{"text": "maneli doddavaru irbeka visit time alli", "intent": "before_visit"}
+{"text": "Machine olagina batte tegedu idbeka avaru barovaaga?", "intent": "before_visit"}
+{"text": "Technician varunnathinu munpu njangal enthu cheyyanam?", "intent": "before_visit"}
+{"text": "veettil muthirnna aal veno visit samayathu", "intent": "before_visit"}
+{"text": "Fridge ile sadhanam maattano aal varumbol?", "intent": "before_visit"}
+{"text": "Technician asar age ki korte hobe amader?", "intent": "before_visit"}
+{"text": "barite boro keu thaka dorkar ki visit er somoy", "intent": "before_visit"}
+{"text": "Fridge er khabar ber kore rakhbo asar age?", "intent": "before_visit"}
+{"text": "Technician yenyapurvi amhi kay karayche?", "intent": "before_visit"}
+{"text": "ghari motha manus asla pahije ka visit chya veli", "intent": "before_visit"}
+{"text": "Machine madhle kapde kadhun thevu ka to yenya adhi?", "intent": "before_visit"}
+{"text": "beta pandrah saal ka hai wo akela ghar pe ho toh repair ho jayega", "intent": "before_visit"}
+{"text": "Kaise samjhun ki banda aapki company ka hi hai?", "intent": "technician_id"}
+{"text": "technician apna id card dikhayega kya", "intent": "technician_id"}
+{"text": "Darwaza kholne se pehle uska card maang sakte hain?", "intent": "technician_id"}
+{"text": "Varravar unga company aalu nu eppadi nambaradhu?", "intent": "technician_id"}
+{"text": "technician adayaala attai kaattuvaara", "intent": "technician_id"}
+{"text": "Kadhavu thirakkaradhukku munnadi ID kekkalaama?", "intent": "technician_id"}
+{"text": "Vachina manishi mee vaadey ani ela telustundi?", "intent": "technician_id"}
+{"text": "technician id card chupistada", "intent": "technician_id"}
+{"text": "Talupu teese mundu card adagocha?", "intent": "technician_id"}
+{"text": "Bandiro vyakti nimma company avra anta hege gottagodu?", "intent": "technician_id"}
+{"text": "technician id card torstara", "intent": "technician_id"}
+{"text": "Baagilu tegeyo munche card kelbahuda?", "intent": "technician_id"}
+{"text": "Varunna aal ningalude company anennu engane ariyum?", "intent": "technician_id"}
+{"text": "technician id card kanikkumo", "intent": "technician_id"}
+{"text": "Vathil thurakkum munpu card chodikkamo?", "intent": "technician_id"}
+{"text": "Je lok asbe se apnader company r kina bujhbo kibhabe?", "intent": "technician_id"}
+{"text": "technician er id card thake to", "intent": "technician_id"}
+{"text": "Dorja kholar age card dekhte chaite pari?", "intent": "technician_id"}
+{"text": "Yenara manus tumchya company chach ahe he kasa olkhaycha?", "intent": "technician_id"}
+{"text": "technician id card dakhavto ka", "intent": "technician_id"}
+{"text": "Dar ughadnya adhi card magu shakto ka?", "intent": "technician_id"}
+{"text": "avar kitta company card irukkum la", "intent": "technician_id"}
+{"text": "Aane se pehle call aayega kya?", "intent": "technician_call"}
+{"text": "kitni der pehle phone karta hai technician", "intent": "technician_call"}
+{"text": "Mistri seedha aayega ya phone karke?", "intent": "technician_call"}
+{"text": "Varradhukku munnaadi call panni solluvaangala?", "intent": "technician_call"}
+{"text": "evvalavu neram munnadi phone varum", "intent": "technician_call"}
+{"text": "Direct ah varuvaara illa phone pannitu varuvaara?", "intent": "technician_call"}
+{"text": "Vachemundu phone chesi cheptara?", "intent": "technician_call"}
+{"text": "entha mundu call chestadu technician", "intent": "technician_call"}
+{"text": "Direct ga vastada leka call chesi vastada?", "intent": "technician_call"}
+{"text": "Baro munche phone maadtara?", "intent": "technician_call"}
+{"text": "eshtu nimisha munche call barutte", "intent": "technician_call"}
+{"text": "Direct aagi bartara illa call maadi bartara?", "intent": "technician_call"}
+{"text": "Varunnathinu munpu vilikkumo?", "intent": "technician_call"}
+{"text": "ethra minute munpe call varum", "intent": "technician_call"}
+{"text": "Nere varumo atho vilichittu varumo?", "intent": "technician_call"}
+{"text": "Asar age phone korbe ki?", "intent": "technician_call"}
+{"text": "kotokkhon age call ase technician er", "intent": "technician_call"}
+{"text": "Shoja chole asbe na phone kore asbe?", "intent": "technician_call"}
+{"text": "Yenyapurvi phone yeto ka?", "intent": "technician_call"}
+{"text": "kiti vel adhi call karto technician", "intent": "technician_call"}
+{"text": "Thet yeto ki phone karun yeto?", "intent": "technician_call"}
+{"text": "nighnyaadhi to mala call karel na", "intent": "technician_call"}
+{"text": "Agar us din main busy hua toh visit doosre din ho sakta hai kya, niyam kya hai?", "intent": "move_visit_rule"}
+{"text": "date change karne ka charge lagta hai kya", "intent": "move_visit_rule"}
+{"text": "Kitne ghante pehle tak visit aage badha sakte hain?", "intent": "move_visit_rule"}
+{"text": "Book pannina visit ku vera naal kekkalaama?", "intent": "move_visit_rule"}
+{"text": "date maathina extra kaasu varuma", "intent": "move_visit_rule"}
+{"text": "Ethana mani neram munnadi varaikkum naal maathalaam?", "intent": "move_visit_rule"}
+{"text": "Book chesaka roju marchukovacha?", "intent": "move_visit_rule"}
+{"text": "date marchadaniki charge unda", "intent": "move_visit_rule"}
+{"text": "Enni gantala mundu varaku visit marchukovachu?", "intent": "move_visit_rule"}
+{"text": "Book maadida mele dina badalaysbahuda?", "intent": "move_visit_rule"}
+{"text": "date change ge charge ideya", "intent": "move_visit_rule"}
+{"text": "Eshtu gante munche tanka visit badlaysbahudu?", "intent": "move_visit_rule"}
+{"text": "Book cheytha sesham divasam maattamo?", "intent": "move_visit_rule"}
+{"text": "date maattan charge undo", "intent": "move_visit_rule"}
+{"text": "Ethra manikkoor munpu vare visit maattam?", "intent": "move_visit_rule"}
+{"text": "Book korar por din bodlano jay ki?", "intent": "move_visit_rule"}
+{"text": "date bodlale ki taka lage", "intent": "move_visit_rule"}
+{"text": "Koto ghonta age porjonto visit pichono jay?", "intent": "move_visit_rule"}
+{"text": "Book kelyavar divas badalta yeto ka?", "intent": "move_visit_rule"}
+{"text": "date badalnyacha charge ahe ka", "intent": "move_visit_rule"}
+{"text": "Kiti taas adhi paryant visit pudhe dhakalta yete?", "intent": "move_visit_rule"}
+{"text": "visit postpone cheyadam free na", "intent": "move_visit_rule"}
+{"text": "Visit cancel karne pe kitna katega?", "intent": "cancel_visit_rule"}
+{"text": "booking cancel karna free hai kya", "intent": "cancel_visit_rule"}
+{"text": "Kitne ghante pehle cancel karna padta hai bina charge ke?", "intent": "cancel_visit_rule"}
+{"text": "Visit vendaam nu sonna charge irukka?", "intent": "cancel_visit_rule"}
+{"text": "cancel panradhu free dhaana", "intent": "cancel_visit_rule"}
+{"text": "Kadaisi nimishathula cancel panna evvalavu?", "intent": "cancel_visit_rule"}
+{"text": "Visit cancel cheste dabbulu kattala?", "intent": "cancel_visit_rule"}
+{"text": "cancel cheyadam free ey na", "intent": "cancel_visit_rule"}
+{"text": "Last minute lo cancel cheste entha?", "intent": "cancel_visit_rule"}
+{"text": "Visit cancel maadidre duddu kodbeka?", "intent": "cancel_visit_rule"}
+{"text": "cancel maadodu free na", "intent": "cancel_visit_rule"}
+{"text": "Kone nimishadalli cancel maadidre eshtu charge?", "intent": "cancel_visit_rule"}
+{"text": "Visit cancel cheythal paisa kodukkano?", "intent": "cancel_visit_rule"}
+{"text": "cancel cheyyunnathu free aano", "intent": "cancel_visit_rule"}
+{"text": "Avasana nimisham cancel cheythal ethra?", "intent": "cancel_visit_rule"}
+{"text": "Visit cancel korle taka dite hoy?", "intent": "cancel_visit_rule"}
+{"text": "cancel kora ki free", "intent": "cancel_visit_rule"}
+{"text": "Sesh muhurte cancel korle koto charge?", "intent": "cancel_visit_rule"}
+{"text": "Visit cancel keli tar paise lagtat ka?", "intent": "cancel_visit_rule"}
+{"text": "cancel karne free ahe ka", "intent": "cancel_visit_rule"}
+{"text": "Ain veli cancel kela tar kiti charge?", "intent": "cancel_visit_rule"}
+{"text": "ethra manikkoor munpu cancel cheythal charge illa", "intent": "cancel_visit_rule"}
+{"text": "Paisa kab dena hota hai, pehle ya baad mein?", "intent": "payment"}
+{"text": "upi se de doon chalega na", "intent": "payment"}
+{"text": "Mere paas sirf cash hai, chalega?", "intent": "payment"}
+{"text": "Kaasu eppo kudukkanum, munnadiya pinnadiya?", "intent": "payment"}
+{"text": "gpay maadhiri upi la anuppalaama", "intent": "payment"}
+{"text": "Enkitta cash dhaan irukku, paravaillaya?", "intent": "payment"}
+{"text": "Dabbulu eppudu ivvali, mundu na tarvata na?", "intent": "payment"}
+{"text": "upi lo pampiste saripotunda", "intent": "payment"}
+{"text": "Naa daggara cash matrame undi, parledha?", "intent": "payment"}
+{"text": "Duddu yaavaga kodbeku, munche na aamele na?", "intent": "payment"}
+{"text": "upi alli kalsidre aagutta", "intent": "payment"}
+{"text": "Nan hatra cash maatra ide, paravagilva?", "intent": "payment"}
+{"text": "Paisa eppol kodukkanam, munpo pinneedo?", "intent": "payment"}
+{"text": "upi vazhi ayakkamo", "intent": "payment"}
+{"text": "Ente kayyil cash mathrame ullu, mathiyo?", "intent": "payment"}
+{"text": "Taka kokhon dite hobe, age na pore?", "intent": "payment"}
+{"text": "upi te dile hobe to", "intent": "payment"}
+{"text": "Amar kache shudhu cash ache, cholbe?", "intent": "payment"}
+{"text": "Kaam zalyavarach paise dyayche na?", "intent": "payment"}
+{"text": "upi ne dile tar chalel ka", "intent": "payment"}
+{"text": "Mazyakade fakt cash ahe, chalel na?", "intent": "payment"}
+{"text": "card swipe maadbahuda repair aadmele", "intent": "payment"}
+{"text": "Kaam ke baad bill doge na?", "intent": "bill"}
+{"text": "gst wala bill chahiye mil jayega", "intent": "bill"}
+{"text": "Bill WhatsApp pe aata hai ya kagaz pe?", "intent": "bill"}
+{"text": "Velai mudinjadhum bill tharuveengala?", "intent": "bill"}
+{"text": "gst oda bill venum kudupeengala", "intent": "bill"}
+{"text": "Bill WhatsApp la anuppuveengala?", "intent": "bill"}
+{"text": "Pani ayyaka bill istara?", "intent": "bill"}
+{"text": "gst bill kavali dorukutunda", "intent": "bill"}
+{"text": "Bill WhatsApp ki pampistara?", "intent": "bill"}
+{"text": "Kelsa aadmele bill kodtira?", "intent": "bill"}
+{"text": "gst bill beku sigutta", "intent": "bill"}
+{"text": "Bill WhatsApp ge kalstira?", "intent": "bill"}
+{"text": "Pani kazhinjal bill tharumo?", "intent": "bill"}
+{"text": "gst bill venam kittumo", "intent": "bill"}
+{"text": "Bill WhatsApp il ayakkumo?", "intent": "bill"}
+{"text": "Kaj sesh hole bill deben?", "intent": "bill"}
+{"text": "gst bill lagbe pabo ki", "intent": "bill"}
+{"text": "Bill ta WhatsApp e pathaben?", "intent": "bill"}
+{"text": "Kaam zalyavar bill deta ka?", "intent": "bill"}
+{"text": "gst cha bill pahije milel ka", "intent": "bill"}
+{"text": "Bill WhatsApp var pathavta ka?", "intent": "bill"}
+{"text": "office ku kaatanum pakka bill kidaikkuma", "intent": "bill"}
+{"text": "Machine ghar pe banegi ya le jaoge?", "intent": "workshop"}
+{"text": "workshop le gaye toh kitne din mein wapas doge", "intent": "workshop"}
+{"text": "Machine le jaane aur lane ka alag paisa hai kya?", "intent": "workshop"}
+{"text": "Repair veetlaye nadakkuma illa eduthuttu poveengala?", "intent": "workshop"}
+{"text": "workshop ku pona machine ethana naal la thirumbum", "intent": "workshop"}
+{"text": "Machine a eduthuttu poi kondu vara kaasu undaa?", "intent": "workshop"}
+{"text": "Repair intlone chestara leka teesukellipotara?", "intent": "workshop"}
+{"text": "workshop ki teesukelthe enni rojullo istaru", "intent": "workshop"}
+{"text": "Machine teesukelli teesukuravadaniki dabbulu unda?", "intent": "workshop"}
+{"text": "Repair maneli maadtira illa tagondu hogtira?", "intent": "workshop"}
+{"text": "workshop ge hodre eshtu dinakke vapas bartte", "intent": "workshop"}
+{"text": "Machine tagondu hogi tarokke charge ideya?", "intent": "workshop"}
+{"text": "Repair veettil thanne aano atho kondupokumo?", "intent": "workshop"}
+{"text": "workshop il kondupoyal ethra divasathil thirike tharum", "intent": "workshop"}
+{"text": "Machine kondupokan paisa undo?", "intent": "workshop"}
+{"text": "Repair barite hobe na niye jaben?", "intent": "workshop"}
+{"text": "workshop e nile kotodine ferot deben", "intent": "workshop"}
+{"text": "Machine niye jaoa ana r taka lage ki?", "intent": "workshop"}
+{"text": "Repair gharich hoil ka gheun janar?", "intent": "workshop"}
+{"text": "workshop la nelyavar kiti divsat parat deta", "intent": "workshop"}
+{"text": "Machine nenya ananyache paise lagtat ka?", "intent": "workshop"}
+{"text": "zyada tar kaam ghar pe hi ho jata hai kya", "intent": "workshop"}
+{"text": "Aapki workshop kaunsi jagah pe hai?", "intent": "address"}
+{"text": "pata bata do main khud aa jaunga", "intent": "address"}
+{"text": "Machine leke aapke paas aana padega kya?", "intent": "address"}
+{"text": "Unga workshop endha edathula irukku?", "intent": "address"}
+{"text": "address sollunga naan neraa varen", "intent": "address"}
+{"text": "Machine a eduthuttu naanga varanuma unga idathukku?", "intent": "address"}
+{"text": "Mee workshop ekkada undi andi, adhi cheppandi?", "intent": "address"}
+{"text": "address cheppandi nene vastanu", "intent": "address"}
+{"text": "Machine teesukoni memu akkadiki raavala?", "intent": "address"}
+{"text": "Nimma workshop yelli ide?", "intent": "address"}
+{"text": "address heli naane bartini", "intent": "address"}
+{"text": "Machine tagondu naavu nimma hatra barbeka?", "intent": "address"}
+{"text": "Ningalude workshop evideyanu?", "intent": "address"}
+{"text": "address parayamo njan neril varam", "intent": "address"}
+{"text": "Machine kondu njangal angottu varano?", "intent": "address"}
+{"text": "Apnader workshop ta kothay?", "intent": "address"}
+{"text": "thikana ta bolun ami nije jabo", "intent": "address"}
+{"text": "Machine niye amake apnader okhane jete hobe?", "intent": "address"}
+{"text": "Tumcha workshop kontya bhagat ahe?", "intent": "address"}
+{"text": "patta sanga mi swataha yeto", "intent": "address"}
+{"text": "Machine gheun amhala tumchyakade yave lagel ka?", "intent": "address"}
+{"text": "guindy il evideya ningalude shop", "intent": "address"}
+{"text": "Barah saal purana fridge hai, theek karwana sahi rahega?", "intent": "old_machine"}
+{"text": "machine bahut purani hai repair ka fayda hai kya", "intent": "old_machine"}
+{"text": "Das saal se zyada purani AC bana doge?", "intent": "old_machine"}
+{"text": "Pannendu varusha fridge, repair panna prayojanam irukka?", "intent": "old_machine"}
+{"text": "romba pazhasu machine selavu panradhu waste ah", "intent": "old_machine"}
+{"text": "Pathu varusham thaandina AC a sari pannalaama?", "intent": "old_machine"}
+{"text": "Pannendu ella fridge, repair cheyinchadam worth ah?", "intent": "old_machine"}
+{"text": "chala patha machine dabbulu pettocha", "intent": "old_machine"}
+{"text": "Padi ellu daatina AC bagu avutunda?", "intent": "old_machine"}
+{"text": "Hanneradu varshada fridge, repair maadsodu olleda?", "intent": "old_machine"}
+{"text": "tumba hale machine duddu haakodu waste a", "intent": "old_machine"}
+{"text": "Hattu varsha daatida AC repair maadbahuda?", "intent": "old_machine"}
+{"text": "Panthrandu varsham pazhaya fridge, nannakkunnathu nallathano?", "intent": "old_machine"}
+{"text": "valare pazhaya machine paisa mudakkano", "intent": "old_machine"}
+{"text": "Pathu varsham kazhinja AC repair cheyyan pattumo?", "intent": "old_machine"}
+{"text": "Baro bochhorer purono fridge, sarano ki thik hobe?", "intent": "old_machine"}
+{"text": "khub purono machine khoroch korar mane ache", "intent": "old_machine"}
+{"text": "Dosh bochhorer beshi purono AC sarano jay?", "intent": "old_machine"}
+{"text": "Bara varsha juna fridge, durust karna yogya ahe ka?", "intent": "old_machine"}
+{"text": "khup juni machine ahe kharch karaycha ka", "intent": "old_machine"}
+{"text": "Daha varshan peksha juna AC repair hoto ka?", "intent": "old_machine"}
+{"text": "pondero bochhorer washing machine sarabo na felbo", "intent": "old_machine"}
+{"text": "Hamare office ke AC ka contract loge?", "intent": "offices"}
+{"text": "hostel ki washing machine bhi dekhte ho kya", "intent": "offices"}
+{"text": "Dukaan ke fridge ka kaam karte ho?", "intent": "offices"}
+{"text": "Enga office AC ellam contract la paappeengala?", "intent": "offices"}
+{"text": "hostel ku service pannuveengala neenga", "intent": "offices"}
+{"text": "Kadai la irukkura fridge um paappeengala?", "intent": "offices"}
+{"text": "Maa office AC lu contract ki teesukuntara?", "intent": "offices"}
+{"text": "hostel lo machines kuda chustara", "intent": "offices"}
+{"text": "Shop lo fridge kuda service chestara?", "intent": "offices"}
+{"text": "Namma office AC galige contract tagotira?", "intent": "offices"}
+{"text": "hostel machine galu nodkotira", "intent": "offices"}
+{"text": "Angadi fridge kooda service maadtira?", "intent": "offices"}
+{"text": "Njangalude office AC contract edukkumo?", "intent": "offices"}
+{"text": "hostel ile machine nokkumo", "intent": "offices"}
+{"text": "Kadayile fridge um service cheyyumo?", "intent": "offices"}
+{"text": "Amader office er AC r contract neben?", "intent": "offices"}
+{"text": "hostel er machine o dekhen ki", "intent": "offices"}
+{"text": "Dokaner fridge er kaj koren?", "intent": "offices"}
+{"text": "Amchya office chya AC cha contract ghenar ka?", "intent": "offices"}
+{"text": "hostel chya machine pan baghta ka", "intent": "offices"}
+{"text": "Dukanatla fridge pan service karta ka?", "intent": "offices"}
+{"text": "namma company ku ac maintenance contract venum yaar kitta pesanum", "intent": "offices"}
+{"text": "Aapke yahan naukri milegi kya?", "intent": "jobs"}
+{"text": "main ac mechanic hoon kaam chahiye", "intent": "jobs"}
+{"text": "Technician ki naukri ke liye kahan aaun?", "intent": "jobs"}
+{"text": "Unga kitta velai kidaikkuma sir?", "intent": "jobs"}
+{"text": "naan ac technician velaiku enga varanum", "intent": "jobs"}
+{"text": "En thambi ku ungakitta oru job irukka?", "intent": "jobs"}
+{"text": "Mee company lo job unda?", "intent": "jobs"}
+{"text": "nenu ac mechanic ni pani kavali", "intent": "jobs"}
+{"text": "Technician job kosam ekkadiki raavali?", "intent": "jobs"}
+{"text": "Nimma company alli kelsa ideya?", "intent": "jobs"}
+{"text": "naanu ac mechanic kelsa beku", "intent": "jobs"}
+{"text": "Technician kelsakke yelli barbeku?", "intent": "jobs"}
+{"text": "Ningalude company il joli undo?", "intent": "jobs"}
+{"text": "njan ac mechanic aanu joli veno", "intent": "jobs"}
+{"text": "Technician joli kku evide varanam?", "intent": "jobs"}
+{"text": "Apnader company te chakri ache?", "intent": "jobs"}
+{"text": "ami ac mistri kaj chai", "intent": "jobs"}
+{"text": "Technician er chakrir jonno kothay jabo?", "intent": "jobs"}
+{"text": "Tumchya company madhe nokri ahe ka?", "intent": "jobs"}
+{"text": "mi ac mechanic ahe kaam pahije", "intent": "jobs"}
+{"text": "Technician chya nokri sathi kuthe yayche?", "intent": "jobs"}
+{"text": "maa abbayi ki mee daggara helper job dorukutunda", "intent": "jobs"}
+{"text": "Aur bhaiya, sab kuch badhiya?", "intent": "none"}
+{"text": "khana kha liya aapne", "intent": "none"}
+{"text": "Aaj toh bahut thand hai yahan.", "intent": "none"}
+{"text": "main zara bahar hoon ruko", "intent": "none"}
+{"text": "Beta, TV ki awaaz kam karo.", "intent": "none"}
+{"text": "wo jo maine kaha tha na ki", "intent": "none"}
+{"text": "Nahi matlab, wo cheez jo", "intent": "none"}
+{"text": "kya yeh gas agency hai cylinder nahi aaya", "intent": "none"}
+{"text": "Bijli ka bill bharna hai, kaise bharun?", "intent": "none"}
+{"text": "train ka ticket cancel karna hai", "intent": "none"}
+{"text": "Meri beti ki shaadi agle mahine hai.", "intent": "none"}
+{"text": "boss ne aaj phir daant diya", "intent": "none"}
+{"text": "Chicken biryani do plate bhej do.", "intent": "none"}
+{"text": "mera khata number bhool gaya bank ka", "intent": "none"}
+{"text": "Aaj match kaun jeeta?", "intent": "none"}
+{"text": "sone ka bhaav kya chal raha hai", "intent": "none"}
+{"text": "Doctor sahab clinic mein hain kya?", "intent": "none"}
+{"text": "yearly plan mein gas bharna shamil hai ya nahi", "intent": "none"}
+{"text": "Warranty mein bijli ka jhatka cover hota hai kya, voltage wala?", "intent": "none"}
+{"text": "technician ka naam kya hai aur kahan ka hai", "intent": "none"}
+{"text": "Workshop mein machine ko kuch hua toh kaun zimmedar?", "intent": "none"}
+{"text": "ac ki service kitne mahine mein karani chahiye", "intent": "none"}
+{"text": "Fridge ki service ka rate alag hota hai kya?", "intent": "none"}
+{"text": "aapki company ka malik kaun hai", "intent": "none"}
+{"text": "Part kis desh se aata hai aapka?", "intent": "none"}
+{"text": "chaliye theek hai baad mein dekhte hain", "intent": "none"}
+{"text": "Mummy pooch rahi hain ki sabzi lani hai kya.", "intent": "none"}
+{"text": "bachche school se aa gaye ek minute", "intent": "none"}
+{"text": "Washing machine mein kambal dho sakte hain kya?", "intent": "none"}
+{"text": "kaunsi company ka fridge sabse accha hota hai", "intent": "none"}
+{"text": "Mixer grinder ka kaam karte ho?", "intent": "none"}
+{"text": "dilli mein aajkal bahut pollution hai", "intent": "none"}
+{"text": "Paise do kishton mein de sakta hoon kya?", "intent": "none"}
+{"text": "inverter ki battery kharab hai kya karun", "intent": "none"}
+{"text": "Achha woh, haan, kya bol raha tha main", "intent": "none"}
+{"text": "aapki awaaz bilkul meri behen jaisi hai", "intent": "none"}
+{"text": "Mandir kitne baje khulta hai?", "intent": "none"}
+{"text": "mera beta engineering kar raha hai", "intent": "none"}
+{"text": "Pipe ka ek foot kitne ka padta hai?", "intent": "none"}
+{"text": "naya saal mubarak ho aap sabko", "intent": "none"}
+{"text": "saapteengala madam", "intent": "none"}
+{"text": "konjam irunga amma koopidraanga", "intent": "none"}
+{"text": "adhu vandhu enna na", "intent": "none"}
+{"text": "Illa, naan solla vandhadhu ennana", "intent": "none"}
+{"text": "Current bill eppadi online la katradhu?", "intent": "none"}
+{"text": "En ponnukku adutha maasam kalyanam.", "intent": "none"}
+{"text": "Rendu dosai parcel venum.", "intent": "none"}
+{"text": "bank balance eppadi paakkaradhu", "intent": "none"}
+{"text": "thangam vilai enna innaikku", "intent": "none"}
+{"text": "yearly plan la compressor cover aaguma", "intent": "none"}
+{"text": "technician ku ethana varusham anubavam irukku", "intent": "none"}
+{"text": "Van la machine ku adi patta yaaru poruppu?", "intent": "none"}
+{"text": "Washing machine service panna rate enna?", "intent": "none"}
+{"text": "Fridge la edhu nalla brand nu sollunga.", "intent": "none"}
+{"text": "Paati ku kannu theriyala, naan dhaan pesaren.", "intent": "none"}
+{"text": "pasanga school la irundhu vandhutaanga", "intent": "none"}
+{"text": "geyser repair pannuveengala", "intent": "none"}
+{"text": "oru cinema paathen romba nalla irundhudhu", "intent": "none"}
+{"text": "en phone la charge kammiya irukku", "intent": "none"}
+{"text": "Haan adhu, enna sonnen naan", "intent": "none"}
+{"text": "Kovil ethana manikku nadai thirappaanga?", "intent": "none"}
+{"text": "Copper pipe oru adi evvalavu?", "intent": "none"}
+{"text": "puthaandu vaazhthukkal ungalukku", "intent": "none"}
+{"text": "Enga appa railway la irundhu retire aayittaar.", "intent": "none"}
+{"text": "rasam vekka enna podanum", "intent": "none"}
+{"text": "Idhu Murugan stores ah, arisi moottai venum.", "intent": "none"}
+{"text": "naalaikku amaavaasai ah", "intent": "none"}
+{"text": "Unga van enna colour la irukkum?", "intent": "none"}
+{"text": "ration card la peru maathanum", "intent": "none"}
+{"text": "Technician veetla lunch kudukkanuma naanga?", "intent": "none"}
+{"text": "pakkathu veetu naai romba kuraikkudhu", "intent": "none"}
+{"text": "Neenga endha college la padicheenga?", "intent": "none"}
+{"text": "auto kaaran romba kaasu ketkuraan", "intent": "none"}
+{"text": "Lake View Road la bus nikkuma?", "intent": "none"}
+{"text": "adhu ennamo sollanum nu nenachen marandhutten", "intent": "none"}
+{"text": "Fridge la idli maavu ethana naal vekkalaam?", "intent": "none"}
+{"text": "inverter ac nalladha normal ac nalladha", "intent": "none"}
+{"text": "Thirupathi dharisanam eppadi book pannaradhu?", "intent": "none"}
+{"text": "enakku muzhangaal vali jaasthi", "intent": "none"}
+{"text": "Namaskaram andi, bagunnara?", "intent": "none"}
+{"text": "Ikkada baaga vaana padutondi.", "intent": "none"}
+{"text": "Babu, TV sound tagginchu.", "intent": "none"}
+{"text": "adi emitante", "intent": "none"}
+{"text": "idi school aa principal garu unnara", "intent": "none"}
+{"text": "Maa ammayi pelli vache nela.", "intent": "none"}
+{"text": "office lo chala pani undi ee roju", "intent": "none"}
+{"text": "bank account number marchipoyanu", "intent": "none"}
+{"text": "bangaram dhara entha ivala", "intent": "none"}
+{"text": "Tailor garu, naa jacket kuttara?", "intent": "none"}
+{"text": "Elukalu wire korikithe warranty lo vastunda?", "intent": "none"}
+{"text": "Van lo machine ki debba tagilithe evaru badhyulu?", "intent": "none"}
+{"text": "ac ni enni nelalaki okasari clean cheyali", "intent": "none"}
+{"text": "mee company owner evaru", "intent": "none"}
+{"text": "sare lendi tarvata matladatanu", "intent": "none"}
+{"text": "Maa tatagariki vinapadadu, nenu matladutunna.", "intent": "none"}
+{"text": "Washing machine lo duppatlu veyocha?", "intent": "none"}
+{"text": "Mixer panicheyatledu, daaniki evaru unnaru?", "intent": "none"}
+{"text": "ninna oka cinema chusam chala bagundi", "intent": "none"}
+{"text": "naa phone lo charging ayipotondi", "intent": "none"}
+{"text": "mee gonthu chala bagundi", "intent": "none"}
+{"text": "Gudi enni gantalaki terustaru?", "intent": "none"}
+{"text": "Copper pipe oka adugu entha?", "intent": "none"}
+{"text": "Maa nannagaru raithu andi.", "intent": "none"}
+{"text": "pulihora ela cheyali", "intent": "none"}
+{"text": "Idi kirana kottu na, biyyam basta kavali.", "intent": "none"}
+{"text": "repu amavasya na", "intent": "none"}
+{"text": "Mee van lo entha mandi vastaru?", "intent": "none"}
+{"text": "ration card lo peru marchali", "intent": "none"}
+{"text": "Technician ki tea ivvala memu?", "intent": "none"}
+{"text": "pakkinti kukka roju morugutundi", "intent": "none"}
+{"text": "Meeru ekkada chaduvukunnaru?", "intent": "none"}
+{"text": "auto vaadu ekkuva adugutunnadu", "intent": "none"}
+{"text": "Guindy daggara manchi hotel unda?", "intent": "none"}
+{"text": "edo cheppalanukunna marchipoya", "intent": "none"}
+{"text": "Fridge lo pindi enni rojulu untundi?", "intent": "none"}
+{"text": "five star ac tho current bill entha taggutundi", "intent": "none"}
+{"text": "Tirumala darshanam tickets eppudu istaru?", "intent": "none"}
+{"text": "ma oorlo jatara modalaindi", "intent": "none"}
+{"text": "Namaskara, hegiddira?", "intent": "none"}
+{"text": "oota aayta nimdu", "intent": "none"}
+{"text": "Magu, baagilu haaku.", "intent": "none"}
+{"text": "adu enandre", "intent": "none"}
+{"text": "Illa, naan helo vishaya enandre", "intent": "none"}
+{"text": "hubli ge bus ticket beku", "intent": "none"}
+{"text": "Nan magala maduve mundina tingalu.", "intent": "none"}
+{"text": "office alli tumba kelsa ivattu", "intent": "none"}
+{"text": "Match yaaru geddaru?", "intent": "none"}
+{"text": "chinnada bele eshtu ivattu", "intent": "none"}
+{"text": "Tailor, nan blouse ready aayta?", "intent": "none"}
+{"text": "technician hesaru enu", "intent": "none"}
+{"text": "Van alli machine ge petu bidre yaaru jawabdari?", "intent": "none"}
+{"text": "ac na eshtu tingalige ondu sala clean maadbeku", "intent": "none"}
+{"text": "Yaava brand fridge chennagide heli.", "intent": "none"}
+{"text": "sari bidi aamele maatadona", "intent": "none"}
+{"text": "Ajji ge kivi kelsalla, naane maataadtini.", "intent": "none"}
+{"text": "geyser repair maadtira", "intent": "none"}
+{"text": "Mixer odta illa, adakke yaaru idare?", "intent": "none"}
+{"text": "ninne ondu cinema nodidvi chennagittu", "intent": "none"}
+{"text": "Haa adu, enu heltidde naanu", "intent": "none"}
+{"text": "nimma dhwani tumba chennagide", "intent": "none"}
+{"text": "Devasthana eshtu gantege open aagutte?", "intent": "none"}
+{"text": "Namma tande school master agidru.", "intent": "none"}
+{"text": "bisibele bath hege maadodu", "intent": "none"}
+{"text": "Idu kirani angadi na, akki beku.", "intent": "none"}
+{"text": "naale habba alva", "intent": "none"}
+{"text": "Nimma van number enu?", "intent": "none"}
+{"text": "voter list alli hesaru serisbeku", "intent": "none"}
+{"text": "Technician ge oota kodbeka naavu?", "intent": "none"}
+{"text": "pakkada mane avaru jagala maadtidare", "intent": "none"}
+{"text": "Neevu yaava ooru avaru?", "intent": "none"}
+{"text": "auto meter haakolla antane", "intent": "none"}
+{"text": "Workshop hatra parking ideya?", "intent": "none"}
+{"text": "eno helbeku antha idde marethe", "intent": "none"}
+{"text": "Fridge alli haalu eshtu dina iruthe?", "intent": "none"}
+{"text": "ac jothe fan haakidre current ulithaya aagutta", "intent": "none"}
+{"text": "Mysuru dasara nodoke yaavaga hogbeku?", "intent": "none"}
+{"text": "nan magalu bharatanatya kalitidale", "intent": "none"}
+{"text": "oonu kazhicho", "intent": "none"}
+{"text": "Ivide nalla mazhayanu.", "intent": "none"}
+{"text": "Mone, TV yude sound kurakku.", "intent": "none"}
+{"text": "Alla, njan paranju vannathu", "intent": "none"}
+{"text": "ithu hospital aano doctor undo", "intent": "none"}
+{"text": "Ente molude kalyanam adutha masam aanu.", "intent": "none"}
+{"text": "Randu porotta parcel venam.", "intent": "none"}
+{"text": "bank balance engane ariyum", "intent": "none"}
+{"text": "swarna vila innu ethraya", "intent": "none"}
+{"text": "yearly plan il gas nirakkal pedumo", "intent": "none"}
+{"text": "Eli wire kadichal warranty kittumo?", "intent": "none"}
+{"text": "Van il vechu machine kedayal aaru utharavadi?", "intent": "none"}
+{"text": "Fridge service nu vere rate aano?", "intent": "none"}
+{"text": "ningalude muthalali aaranu", "intent": "none"}
+{"text": "sheri ennal pinne vilikkam", "intent": "none"}
+{"text": "kuttikal school il ninnu vannu", "intent": "none"}
+{"text": "Washing machine il puthappu idamo?", "intent": "none"}
+{"text": "Mixi work aakunnilla, athinu aarundu?", "intent": "none"}
+{"text": "Paisa moonnu masam kondu adachal mathiyo?", "intent": "none"}
+{"text": "ente phone il charge theerarayi", "intent": "none"}
+{"text": "ningalude shabdam nalla rasamundu", "intent": "none"}
+{"text": "ente makan gulf il aanu", "intent": "none"}
+{"text": "Copper pipe oru adikku ethra?", "intent": "none"}
+{"text": "Ente achan pattalathil aayirunnu.", "intent": "none"}
+{"text": "sambar undakkan enthokke venam", "intent": "none"}
+{"text": "Ithu palacharakku kada aano, ari venam.", "intent": "none"}
+{"text": "naale hartal aano", "intent": "none"}
+{"text": "Ningalude van ethra valuthanu?", "intent": "none"}
+{"text": "aadhaar card il phone number maattanam", "intent": "none"}
+{"text": "Technicianu chaya kodukkano njangal?", "intent": "none"}
+{"text": "ayalathe veettil kalyana bahalam aanu", "intent": "none"}
+{"text": "Ningal ethu nattukaran aanu?", "intent": "none"}
+{"text": "bus kittiyilla nadannu vannu", "intent": "none"}
+{"text": "Workshop inte aduthu nalla chayakkada undo?", "intent": "none"}
+{"text": "entho parayan vannathayirunnu marannu", "intent": "none"}
+{"text": "Fridge il meen ethra divasam vekkam?", "intent": "none"}
+{"text": "ac yude koode stabilizer nirbandham aano", "intent": "none"}
+{"text": "Sabarimala ku eppol pokanam?", "intent": "none"}
+{"text": "ente mol pattu padikkunnu", "intent": "none"}
+{"text": "Ekhane khub brishti hocche.", "intent": "none"}
+{"text": "ek minute ma dakche", "intent": "none"}
+{"text": "Na, ami ja bolte chaichilam", "intent": "none"}
+{"text": "eta ki hospital daktar babu achen", "intent": "none"}
+{"text": "Current er bill online e kibhabe debo?", "intent": "none"}
+{"text": "office e aaj khub kajer chap", "intent": "none"}
+{"text": "Duto egg roll pathiye din.", "intent": "none"}
+{"text": "bank er account number bhule gechi", "intent": "none"}
+{"text": "Dorji dada, amar blouse hoyeche?", "intent": "none"}
+{"text": "yearly plan er modhye compressor pore ki", "intent": "none"}
+{"text": "Indure tar katle warranty te hobe?", "intent": "none"}
+{"text": "ac koto mash por por porishkar kora uchit", "intent": "none"}
+{"text": "Washing machine service er dam alada ki?", "intent": "none"}
+{"text": "apnader malik ke", "intent": "none"}
+{"text": "Dadu kane shonen na, ami bolchi.", "intent": "none"}
+{"text": "bachchara school theke eshe geche", "intent": "none"}
+{"text": "Washing machine e kombol kacha jay?", "intent": "none"}
+{"text": "kal ekta cinema dekhlam darun chilo", "intent": "none"}
+{"text": "Taka ta tin mashe bhag kore dewa jay?", "intent": "none"}
+{"text": "amar phone er charge shesh hoye asche", "intent": "none"}
+{"text": "Mondir kota y khole?", "intent": "none"}
+{"text": "amar chhele bangalore e chakri kore", "intent": "none"}
+{"text": "Copper pipe ek foot koto?", "intent": "none"}
+{"text": "Amar baba school e poraten.", "intent": "none"}
+{"text": "shukto kibhabe ranna kore", "intent": "none"}
+{"text": "Eta ki mudir dokan, chal lagbe.", "intent": "none"}
+{"text": "kal ki ekadoshi", "intent": "none"}
+{"text": "Apnader gari ta ki rong er?", "intent": "none"}
+{"text": "voter card e naam bhul ache", "intent": "none"}
+{"text": "Technician ke cha dite hobe amader?", "intent": "none"}
+{"text": "pasher barir kukur ta sararat dake", "intent": "none"}
+{"text": "Apni kothakar lok?", "intent": "none"}
+{"text": "rickshaw wala beshi bhara chaiche", "intent": "none"}
+{"text": "Workshop er kache kono hotel ache thakar?", "intent": "none"}
+{"text": "ki jeno bolbo bhabchilam bhule gelam", "intent": "none"}
+{"text": "Fridge e mach kotodin rakha jay?", "intent": "none"}
+{"text": "inverter ac kinbo na normal ac kinbo", "intent": "none"}
+{"text": "Dakshineswar mondir e kobe jabo bolun to?", "intent": "none"}
+{"text": "amar chhoto meye nach shikhche", "intent": "none"}
+{"text": "Namaskar, kase ahat?", "intent": "none"}
+{"text": "jevan zala ka", "intent": "none"}
+{"text": "ek minute aai bolavtey", "intent": "none"}
+{"text": "Bala, TV cha awaj kami kar.", "intent": "none"}
+{"text": "Nahi, mala mhanaycha hota ki", "intent": "none"}
+{"text": "nashik la bus che ticket pahije", "intent": "none"}
+{"text": "Mazya mulicha lagna pudhchya mahinyat ahe.", "intent": "none"}
+{"text": "Don vada pav parcel dya.", "intent": "none"}
+{"text": "Match kon jinkla?", "intent": "none"}
+{"text": "sonyacha bhav aaj kay ahe", "intent": "none"}
+{"text": "yearly plan madhe gas bharne yete ka", "intent": "none"}
+{"text": "technician che nav kay", "intent": "none"}
+{"text": "Gadit machine la lagla tar kon jababdar?", "intent": "none"}
+{"text": "Fridge chya service cha dar vegla ahe ka?", "intent": "none"}
+{"text": "Konta brand cha AC changla sanga.", "intent": "none"}
+{"text": "bara thik ahe nantar bolu", "intent": "none"}
+{"text": "mula shaletun ali", "intent": "none"}
+{"text": "pankha durust karta ka", "intent": "none"}
+{"text": "Mixer chalat nahi, tyala koni ahe ka?", "intent": "none"}
+{"text": "Paise tin mahinyat vatun deu ka?", "intent": "none"}
+{"text": "Ho te, kay mhanat hoto mi", "intent": "none"}
+{"text": "tumcha awaj khup god ahe", "intent": "none"}
+{"text": "maza mulga jarmani la asto", "intent": "none"}
+{"text": "Maze vadil shetkari hote.", "intent": "none"}
+{"text": "puran poli kashi kartat", "intent": "none"}
+{"text": "He kirana dukan ahe ka, tandul pahije.", "intent": "none"}
+{"text": "udya ekadashi ahe ka", "intent": "none"}
+{"text": "Tumchi gadi kiti mothi ahe?", "intent": "none"}
+{"text": "ration card var nav badlaycha ahe", "intent": "none"}
+{"text": "Technician la chaha dyava lagto ka?", "intent": "none"}
+{"text": "shejarchya ghari khup gondhal chalu ahe", "intent": "none"}
+{"text": "Tumhi kuthle ahat mulche?", "intent": "none"}
+{"text": "rickshaw wala khup paise magto", "intent": "none"}
+{"text": "Workshop chya javal parking milel ka?", "intent": "none"}
+{"text": "kahitari sangaycha hota visarlo", "intent": "none"}
+{"text": "Fridge madhe dudh kiti divas rahta?", "intent": "none"}
+{"text": "three star ac ani five star madhe farak kay", "intent": "none"}
+{"text": "Pandharpur la kadhi jayche?", "intent": "none"}
+{"text": "mazi mulgi gana shikte", "intent": "none"}

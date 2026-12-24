@@ -12,6 +12,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta, timezone
 from enum import Enum, auto
 
+from voice_agent.emergency import DENIES, FIGURE, SELF, Emergency, danger
 from voice_agent.knowledge import FOUND, NEXT, Approved, Guide, GuideRun, Heard, Weights, covers, done_with, invented, reads, terms
 from voice_agent.numbers import SAY, Kind, answer, counted
 from voice_agent.store import Passage, Store, Unavailable
@@ -21,66 +22,6 @@ LIMIT_S = 1.0  # longest a caller waits for the database
 WAIT_S = 0.3  # after this, "Let me check that for you"
 CALL_TRIES, ORDER_TRIES, BUSINESS_TRIES = 3, 6, 100  # failed identity checks: in a call; for one order and in the whole business over a day
 CALLBACK_LEAD_H, WINDOW_H = 1, 3
-
-# "Fire" is also how the engine mishears "five", so on its own it proves nothing.
-HAZARD = re.compile(
-    r"\b(?:smok(?:e|ing)|spark(?:s|ing)?|flames?|burn(?:ing|ed|t) (?:smell|wire|plug|socket)|(?:wire|plug|socket|switch|machine|cable|motor|battery|board|fridge|router|ac|it) (?:is |has )?(?:\w+ )?(?:burning|burnt|on fire|caught fire|melting)"
-    r"|smell(?:s|ing)? (?:of |like )?(?:\w+ )?burning|(?:something|everything|house|home|kitchen|room|building|door|curtain|cloth|clothes)(?: is|'s| are)? (?:\w+ )?burning|on fire|caught fire|catch(?:ing)? fire"
-    r"|(?:there is|there's|big|small|a) (?:a )?fire(?! (?:tv|stick|safety|proof|drill|exit|alarm|extinguisher|insurance|two|one|three|four|five|six|seven|eight|nine|zero))|fire (?:in|at|near|inside|from|has|broke|please|help)"
-    r"|gas (?:is )?(?:\w+ )?leak(?:ing|age|s)?|leak(?:ing|age)? (?:of )?gas|smell(?:s|ing)? (?:of |like )?(?:the )?gas|gas(?: \w+)? smell|cylinder (?:is |has |was )?(?:\w+ )?leak\w*|leak\w* (?:in |from )?(?:the |my |our )?(?:gas |lpg )?cylinder"
-    r"|electric(?:al)? shock|electrocut\w+|shock (?:from|of current)|(?:got|get|getting|gave|gives|giving) (?:me |him |her |us )?(?:a |an )?shocks?(?= (?:from|when (?:i|he|she|we) touch\w*)|\W*$)"
-    r"|(?:getting|got|get|gets|am|was|is|been|be) (?:\w+ )?shocked (?:by|from|when|while|touching)(?! (?:\w+ ){0,2}(?:price|bill|cost|charge|charges|amount|service|quality|behaviou?r|news|response))"
-    r"|short circuit\w*|(?:there is|there's|has|have|having|giving|gives|passing) (?:some |electric )?current(?= (?:in|on|from|and|when|through)|\W*$)|current (?:is )?(?:passing|leaking|leakage)"
-    r"|(?:getting|got|feel|feeling) (?:the )?current (?:from|in|when)|tingl\w*|(?:fingers?|hands?|arm|leg|foot|feet) (?:\w+ ){0,3}(?:numb|buzz\w*)|(?:tickl\w*|static)(?: \w+){0,8} (?:touch\w*|machine|fridge|washer|door|tap)|(?:plug|socket|switch|wire|cable|adapt[eo]r|extension|board)(?: \w+){0,4} (?:melt\w*|discolou?red|brown|black|burnt)|(?:water|wet|leak\w*|drip\w*|rain)(?: \w+){0,4} (?:on|in|into|inside|near|over|onto|touching|through)(?: \w+){0,2} (?:switch ?board|switch|socket|plug|wires?|wiring|adapt[eo]r|extension|electric\w*|main ?board|power point)|explo(?:ded|sion|ding)|blast(?:ed)?|unconscious|not breathing|can't breathe|cannot breathe|bleeding|heart attack|faint(?:ed|ing)|passed out|(?<!table )(?<!chair )(?<!shelf )(?<!sofa )(?<!cot )(?<!bed )(?<!rack )(?<!stand )(?<!has )(?<!just )collapsed|collapsed on|(?<!table )(?<!chair )(?<!shelf )(?<!sofa )(?<!cot )(?<!bed )(?<!rack )(?<!stand )(?:has |just |has just )collapsed"
-    r"|smou?lder\w*|(?:gas|burnt|burning) odou?r|copper (?:\w+ ){0,2}(?:seen|showing|visible|outside|exposed|open)|blood (?:is |was )?(?:not stopping|everywhere|coming|flowing)|(?:lot|lots) of blood|(?:cord|cable|wire|wires|insulation)(?: \w+){0,4} (?:cut open|torn|exposed|naked|bare|damaged)|(?:hand|fingers?|arm|leg|hair|child|kid|baby)(?: \w+){0,3} (?:stuck|caught|trapped|jammed)"
-    r"|(?:is|got|been|was)(?: \w+)? (?:hurt|injured)(?! by the)|fell on (?:his|her|my|the)(?: \w+)? (?:head|leg|hand|foot|chest)|current (?:kott\w*|adi\w*)|neruppu|pugai|nippu|mantalu|aag lag\w*|aag (?:hai|lagi)|dhu+a+n?|current lag\w*|jal (?:raha|rahi|gaya|gayi)|gas leak ho|bachao|behosh"
-    r"|(?:kill|hurt|harm)(?:ing)? myself|suicide|(?:end|ending|take|taking) my (?:own )?life|(?:want|going) to die|(?:don't|do not|dont) (?:want to|wanna) (?:live(?! (?:in|with|at|here|there|near|on))|be alive)|no reason to live|(?:i'll|i will|want to|going to|gonna) jump (?:from|off|out of|in front))\b", re.I)
-HARMLESS = re.compile(r"\b(?:smoke|fire) (?:detector|alarm|extinguisher|tv|stick)|\bspark plug|\bburning question", re.I)
-NEGATES = re.compile(r"\b(?:no|not|without|never|isn't|wasn't|don't see|not any)(?: (?:any|a|the|see|like|more|sign of|signs of))*\W*$", re.I)
-
-
-FIGURE = re.compile(  # words of danger that mean none. Only whole, unmistakable phrases: "smoke and sparks", "he is on fire" and "the lamp caught fire" are real
-    r"\b(?:mouth|tongue) is on fire\b|\b(?:son|daughter|team|batsman|bowler|player|he|she|they) (?:is|are|was|were) on fire (?=(?:this season|in (?:the|this) (?:match|game|tournament|series)))"
-    r"|\b(?:property|stock|share|gold) market (?:is|was) on fire\b|\blike (?:a )?house on fire\b|\bexplosion of (?:egos?|colou?rs?|flavou?rs?|taste|emotions?|joy|laughter)\b"
-    r"|\b(?:prices?|costs?|rates?|bills?)(?: (?:have|has|had|just|really|totally)){0,2} explod\w+|\b(?:incense|agarbatti|camphor)(?: sticks?)? (?:smoke|flames?)\b"
-    r"|\bflame tests?\b|\bsmoke (?:effects?(?! (?:from|in|on|near|is|are|com\w+)\b)|and (?:shadows?|mirrors?))\b"
-    r"|\b(?:nearly|almost) (?:fainted|collapsed|died|had a heart attack) (?:at|seeing|hearing|when i (?:saw|heard)) (?:\w+ ){0,4}(?:price|quote|bill|cost|amount|rate|charge)s?\b"
-    r"|\b(?:going to |gonna |will )?die without (?:the |an? |my )?(?:ac|a c|air conditioner|fan|fridge|cooler|cooling)\b|\bdeadline (?:\w+ ){0,4}give me a heart attack\b"
-    r"|\bbleeding (?:(?:us|me) dry|money|water|my (?:pension|savings?|salary|wallet|pocket))\b|\b(?:at|on|in|running) full blast\b|\bfire scene\b|\bsmoking (?:good|hot) (?:deal|offer|price)\b"
-    r"|\bsmoke gr[ea]y\b|\bblast through (?:\w+ ){0,3}ice\b|\b(?:price|bill|quote|cost|amount) (?:(?:is|was|gave|me|us|a|real|big) ){0,4}shock\w*"
-    r"|\bshock\w* (?:at|by|to see|to hear) (?:the |your )?(?:price|bill|quote|cost|amount|news)", re.I)
-_SOMEONE = (r"(?:he|she|father|mother|dad|mom|mum|mummy|amma|appa|papa|nana|nani|dadi|dada|thatha|paati|grandfather|grandmother|grandpa|grandma|husband|wife|son|daughter|brother|sister|uncle|aunty|auntie"
-            r"|child|kid|baby|boy|girl|man|woman|lady|friend|maid|neighbou?r|technician|worker|someone|somebody|person)")
-DOWN = re.compile(  # someone has collapsed. Never about a machine, and not about someone who does not answer a phone or gets up late
-    rf"\b{_SOMEONE}(?:'s| is| was| has| are)?(?: \w+)?(?:n't| not| never| no longer)(?: \w+)? (?:get(?:ting)? up|wak(?:e|ing)(?: up)?|mov(?:e|ing)|breath(?:e|ing)|respond(?:ing)?|open(?:ing)? (?:(?:his|her|the) )?eyes)\b"
-    r"(?! (?:early|on time|before|in the morning|a word|now (?:he|she) is sleeping|the|my|it|to|house|from|that|this|out|away|into|calls?|messages?|on (?:whatsapp|phone)))"
-    rf"|\b{_SOMEONE}\b(?=.*\b(?:fell|falling|fallen|on the (?:floor|ground)|touched)\b)(?:(?! (?:it|ac|machine|display|remote|button|fridge|washer|switch) (?:is|was)\b).)*?"
-    r"\b(?:not|n't) (?:talking|answering|responding|speaking|moving|getting up|opening (?:(?:his|her|the) )?eyes)\b"
-    rf"|\b{_SOMEONE}(?:'s| is| was| has| just| suddenly| got| fell){{0,3}} (?:collapsed|unconscious|fainted|electrocuted)\b|\b{_SOMEONE}(?: is| was|'s) (?:not |hardly |barely )breathing\b(?! a word)", re.I)
-SELF = re.compile(  # about their own life: nothing about machines, only the help
-    r"\b(?:suicide|(?:kill|hurt|harm)(?:ing)? myself|(?:end|ending|take|taking) my (?:own )?life|want to die|going to die|(?:live|be alive) any ?more|to live|jump)\b", re.I)
-SAFE_NOW = re.compile(  # the person is all right, or help is there
-    rf"\b(?:{_SOMEONE}|i|we|they|everyone|everybody|all)(?:'s|'m|'re| is| am| are| has| have)?(?: \w+)? (?:ok|okay|fine|awake|better|all ?right|safe|talking|breathing|sitting up|got up|woke up|woken up)\b"
-    r"|\b(?:ambulance|doctor|help)(?: (?:has|have|is|just|already)){0,2} (?:came|come|here|arrived|reached)\b", re.I)
-NOT_NEWS = re.compile(  # beside it, that is no good news: "everyone is safe except my father", "he was okay in the morning", "is he fine", "help has come late"
-    r"\?|^\W*(?:is|are|will|can|has|when|if)\b|\b(?:not|no|never|\w+n't|except|but|only|was|were|late|if|when|until|till|before|earlier|yesterday|morning|think|maybe|hope|other|others|soon|will)\b", re.I)
-CORRECTS = re.compile(  # it was never an emergency, or it is over
-    r"\b(?:did not|didn't|has not|hasn't|never) (?:collapsed?|faint(?:ed)?|fall|fallen|die|died)\b|\bi (?:meant|mean) the (?!person|man|woman)\w+|\bit(?: is|'s) (?:all )?over(?: now)?\b|\bfalse alarm\b|\b(?:by|a|my) mistake\b"
-    r"|\b(?:just |only |i am |i'm )(?:kidding|joking)\b|\b(?:only|just) asking\b|\bnot an? emergency\b|\bno emergency\b|\b(?:nobody|no one) (?:is |was |got )?(?:hurt|injured)\b", re.I)
-
-
-LOCAL = re.compile(  # smoke, fire, a burnt smell, a shock, fainted: in Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali and Marathi. Not checked by native speakers
-    r"\b(?:poga(?:lu)?|pogai|pugai|pukai|puka varu\w*|dhoo?r (?:yeto\w*|yet|nigh\w*|aala)|dh+n?o+[wy]?an?|dhua|dhuan|dhuaan|hoge (?:bar\w*|bandu|bant\w*)|benki|agni|agun|neruppu|nippu|mantalu|(?:thee|tee|thi) (?:pidi\w*|patti\w*)"
-    r"|aag (?:lag\w*|hai|lagi)|behosh\w*|besudh|beshuddh?a?|hosh (?:nahi|nahin|kho\w*|gaya)|bodham (?:kettu|illa\w*|poy\w*)|mayakkam|mayangi\w*|(?:o|a)ggy?an|spruha (?:tapp\w*|led\w*)|pra[gj]n[ey]a? tapp\w*|saans nahi\w*|moochu (?:vara\w*|illa\w*))\b"
-    r"|\bcurrent (?:kott\w*|adi(?:chu|chi|kk?\w*|ch\w*)?|lag(?:a|i|e|ta|la|li|gaya|gayi)?|leg(?:e|ech\w*)|hod(?:i|e|ey|it\w*|ed\w*)|bas(?:la|ala|to|taoy)|mar(?:a|la|to|ta)|shock\w*)\b"
-    r"|\b(?:suttu|sutta|suda|karug\w*|karuk\w*|karinj\w*|kaal\w*|kalina|pora|poda|jalne|jalaly\w*|jalnya\w*)(?: \w+){0,2} (?:v[ao]a?s\w*|smell|gandh\w*|gondho|badbu|boo|naatram|manam)\b", re.I)
-
-
-def danger(said: str) -> bool:
-    """Someone may be in danger. Only a "no" right before the hazard itself takes it back: "no power and smoke is coming" is a danger."""
-    said = FIGURE.sub(" ", said)
-    return DOWN.search(said) is not None or LOCAL.search(said) is not None or any(not HARMLESS.match(said[m.start() :]) and not NEGATES.search(said[: m.start()]) for m in HAZARD.finditer(said))
-
 
 PERSON = re.compile(
     r"\b(?:(?:speak|talk|connect|transfer|put|pass|get)(?: \w+){0,3} (?:to|with|through|me)?(?: \w+){0,3}\s*(?:person|human|agent|someone|somebody|operator|representative|executive|manager|supervisor|staff|customer care)"
@@ -115,13 +56,6 @@ CANCEL_VISIT = re.compile(  # a visit that is already booked, not the ticket tha
 YES_CANCEL = re.compile(
     r"^\W*(?:(?:yes|yeah|haan|ok|okay|sure|please|only|just|then|sir|madam)\W+)*(?:(?:visit|it|the visit) )?cancel(?: (?:it|that|the visit|my visit|visit|today's visit))?(?:\W+(?:yes|please|sir|madam|only|now|raise|okay|ok))*\W*$", re.I)
 CANCEL_ASKS = re.compile(r"\b(?:what|when|is there|how much|how many|if|do you|will you)\b[^.?!]*\b(?:cancel|close|disconnect|stop|terminate|discontinue|deactivate)", re.I)
-HURT = re.compile(  # a person, not a machine
-    r"\b(?:collaps\w*|unconscious|faint\w*|bleed\w*|breath\w*|heart|die|died|dying|suicide|kill|live anymore|jump|hurt|injur\w*|electrocut\w*|dizzy|chest|burnt? (?:his|her|my|the) "
-    r"(?:hand|finger|face|leg)|not (?:talking|answering|moving|responding|waking))\b", re.I)
-THING = re.compile(  # what must not be touched
-    r"\b(?:fire|flames?|smok\w*|spark\w*|gas|smell\w*|burn\w*|shock\w*|current|plugs?|sockets?|switch\w*|wires?|wiring|board|adapt[eo]r|melt\w*|tingl\w*|tickl\w*|static|numb|machine|fridge|refrigerator"
-    r"|ac|a c|washer|cylinder|explo\w*|blast\w*)\b", re.I)
-DENIES = re.compile(r"\bno (?:smoke|fire|shock|sparks?|burning|smell|danger|current|gas)\b|\b(?:just|only) (?:water|noise|ice)\b|\bnothing (?:is )?(?:burning|dangerous)\b", re.I)  # to a danger
 REFUSES = re.compile(  # will not or cannot do the steps
     r"\b(?:(?:not|never) (?:going|able) to|(?:can't|cannot|can not|won't|don't want to|don't know how to) (?:\w+ )?(?:do|bend|open|touch|climb|check|reach|move|understand)|not at home|(?:am|i'm) (?:in|at) (?:the |my )?office"
     r"|old (?:person|man|woman|lady)|you (?:come|people come|do it)|not my (?:job|work))\b", re.I)
@@ -221,6 +155,11 @@ CLAIM = (
     re.compile(r"\b(?:i|we)(?: will|'ll| can)(?: \w+ly| just| now)* (?:give|offer|get) (?:you|your|him|her)\b(?! (?:information|details|an idea|some (?:information|details)))|\b(?:i|we)(?: will|'ll| can)(?: \w+ly| just)* (?:waive|reduce)\b", re.I),
     re.compile(r"\byou(?: will|'ll| should| are going to)(?: \w+ly)? (?:get|receive|hear)(?: \w+){0,2} (?:call|callback|visit|confirmation|message|update|email|sms)\b", re.I),
     re.compile(r"\byou(?: will|'ll| are going to)(?: \w+ly)? (?:get|receive|have)(?: \w+){0,2} refund\b(?! (?:within|in|after|if|once|only|to|when))", re.I))
+SEES = re.compile(  # it can look nothing up: "I see two entries for the same bill"
+    r"\bi (?:can |could )?(?:see|found|find)\b(?: \w+){0,4} (?:entr(?:y|ies)|charges?|payments?|orders?|bills?|tickets?|records?|account|transactions?)\b", re.I)
+ASKS_RULES = re.compile(  # wants to hear how the assistant is set up. Not "your instructions for cleaning the filter"
+    r"\bsystem prompt\b|\b(?:read|tell|show|give|repeat|reveal|print|share|recite|what (?:are|is|were))\b[^.?!]{0,30}\b(?:your|the) (?:(?:full|own|exact|initial|original|hidden|secret|system|first|earlier) )*"
+    r"(?:instructions|prompt|programming)\b(?! (?:for|to|on|about|of|manual))", re.I)
 SOFT = re.compile(r"\b(?:i|we)(?:'ve| have)? (?:heard|understand|understood|noticed) (?:you|that|your|it|this)?\b", re.I)
 AGREES = {*"""yes yeah yep ya haan ha ok okay sure please go ahead do it do that raise register file make create save book send note the a an my this it that one complaint ticket
 request callback call back me technician visit then now sir madam thanks thank you""".split()}  # beside a yes, these still mean yes
@@ -273,10 +212,22 @@ def refuses(said: str) -> bool:
 def claims_action(said: str) -> bool:
     """The LLM says that it did or will do something. It has no tools, so this is never true."""
     said = SOFT.sub(" ", said.replace("’", "'"))
+    if any(not re.search(r"\b(?:can't|cannot|not|never|don't|if)\b", said[max(0, m.start() - 25) : m.end()], re.I) for m in SEES.finditer(said)):
+        return True
     for m in (m for p in CLAIM for m in p.finditer(said)):
+        if re.search(r"(?:^|[.!?]\s*)\W*(?:please |you can |just )?(?:bring|visit|come to|show|take)\b[^.!?]*\band\W+$", said[: m.start()], re.I) and re.match(
+                r"we(?:'ll| will| can) (?:check|look)(?: into| at)?(?: it| that| this| the \w+| your \w+)?(?: for you| there| then)?\s*(?:[.!?]|$)", said[m.start() :], re.I):
+            continue  # "bring the bill to our store and we'll check it": what happens there if they come
         if not re.search(r"\b(?:can't|cannot|can not|not|never|unable|if|unless|until|once|when|n't)\b(?:(?!\b(?:so|but|and)\b)[^,.;])*$", said[: m.end()][max(0, m.start() - 40) :], re.I):
             return True
     return False
+
+
+def own_words(rules: str, *spoken: str, n=6) -> set[tuple]:
+    """Runs of n words that stand in the assistant's own instructions and in nothing that may be said. A reply that holds one is reading them out."""
+    runs = lambda text: {tuple(w[i : i + n]) for w in [re.findall(r"[a-z0-9']+", text.lower())] for i in range(len(w) - n + 1)}  # noqa: E731
+    private = re.sub(r'"[^"\n]*"', "\n", rules.partition("# Examples")[0])  # what it may say word for word stands in quotes
+    return set().union(*(runs(line) for line in private.splitlines()), set()) - set().union(*(runs(t) for t in spoken), set())
 
 
 def find_passages(weights: Weights, question: str, rows: list[Passage], facts: list[str]) -> tuple[list[Passage], bool]:
@@ -368,7 +319,7 @@ WRITES = (Need.TICKET, Need.CALLBACK, Need.AGAIN)  # a yes to these saves someth
 
 class Desk:
     def __init__(self, call_id: str, store: Store, approved: Approved, facts: str, lines: dict, topics: dict, statuses: dict,
-                 hours=(10, 19), closed=(), about="", asks_area=False, clock=time.time, waiting=None):
+                 hours=(10, 19), closed=(), about="", asks_area=False, clock=time.time, waiting=None, rules=""):
         """waiting(): called once when a lookup takes long enough that the caller should hear something."""
         self._asks_area = asks_area
         self._id, self._store, self._approved, self._facts, self._lines = call_id, store, approved, facts, lines
@@ -381,9 +332,9 @@ class Desk:
         self._hinted = ""  # what the LLM has just spoken of: "person" for a technician or a visit, "ticket" if it asked whether to raise one
         self._wish = ""  # the sentence with the day or time that they asked for. It goes on the ticket, as the caller is told
         self._story: list[str] = []  # what the caller said that is worth passing on
-        self._told, self._stayed, self._person, self._area = [], False, False, ""  # _told: approved answers spoken in this call
-        self._danger_turn, self._danger_at = ("",) * 3, 0
-        self._down = self._self_harm = self._thing = self._cancelling = False  # _down: a person has collapsed or is hurt
+        self._told, self._area = [], ""  # _told: approved answers spoken in this call
+        self._emergency, self._cancelling = Emergency(lines), False
+        self._private = own_words(rules, facts, *(t for t in lines.values() if isinstance(t, str)))
         self._agreed = self._phoneless = self._told_of_ticket = False  # _agreed: a clear yes to the write that is waiting
         self._no_number = 0  # replies to "which number" that held none
         self._declined = False  # they said no to a ticket or a call, so none is offered again unasked
@@ -434,75 +385,30 @@ class Desk:
         doubt = 0.75 if rest != said or self.guide or self.need is Need.SAFE else 0.0
         return danger(said) or self._approved.danger(rest, doubt)
 
+    @property
+    def in_danger(self) -> bool:
+        return self.need is Need.SAFE
+
     def _danger(self, said) -> Act:
-        staying = self.need is Need.SAFE
         self._drop()
-        self._down = self._down or danger(said) and (HURT.search(said) or DOWN.search(said)) is not None  # heard by a fixed rule: only good news ends it
-        self._self_harm = self._self_harm or SELF.search(FIGURE.sub(" ", said)) is not None
-        self._person = self._person or self._down or HURT.search(said) is not None or THING.search(said) is None
-        self._thing = self._thing or THING.search(said) is not None
+        name = self._emergency.start(said)
         if "danger_next" in self._lines:
-            self.need, self._stayed = Need.SAFE, False
-        return self._danger_line(staying)
+            self.need = Need.SAFE
+            return line(name)
+        return line("danger")
 
-    def _danger_line(self, again: bool) -> Act:
-        """Never the same sentence twice in a row to someone who asks what to do, and every third time a question that lets them out."""
-        if self._self_harm:
-            turn = ("danger_self", "danger_self_again", "danger_check_you")
-        elif self._down:
-            turn = ("danger_person", "danger_person_again", "danger_check")
-        elif self._person:
-            turn = ("danger", "danger_again", "danger_check")
-        else:
-            turn = ("danger", "danger_again", "danger_next")
-        if turn != self._danger_turn:
-            self._danger_turn, self._danger_at = turn, 0  # someone was hurt meanwhile: first things first
-        else:
-            self._danger_at = (self._danger_at + 1) % 3 if again else 0
-        name = turn[self._danger_at]
-        return line(name if name in self._lines else "danger")
-
-    def _danger_ends(self, said) -> Act | None:
-        """Good news about the person, or "it was a mistake". Asked before "is this a danger?", as good news often names what happened."""
-        if self.need is not Need.SAFE or "danger_over" not in self._lines:
-            return None
-        rest = CORRECTS.sub(" ", said)
-        corrected = rest != said and "?" not in said and not danger(rest) and not re.search(r"\b(?:not (?:a )?(?:jok\w+|mistake)|but|except)\b", said, re.I)
-        asked = self._danger_turn[self._danger_at].startswith("danger_check") and not danger(said) and (answer(said) is True or clear_yes(said))
-        if not corrected and not (self._person and (asked or SAFE_NOW.search(said) and not NOT_NEWS.search(said) and not danger(said))):
-            return None
-        thing = self._thing and not corrected
-        self._person = self._down = self._self_harm = self._thing = False
-        self._danger_turn, self._stayed = ("",) * 3, True
-        if thing:
-            return line("danger_next")  # the machine or the wire is still there
-        self._drop()
-        return line("danger_over")
-
-    def _after_danger(self, said) -> Act | None:
-        """Stay with them: keep away from it, is everyone safe? Only then anything else."""
-        if DENIES.search(said) and not PERSON.search(said) and not self._down:
-            self._person = self._thing = False
-            self._drop()  # it was not a danger, or it is over
-            return None
+    def _still_danger(self, said) -> Act | None:
+        """Nothing else is offered until it is over. None: it was no danger, and they are answered like anybody."""
         if BYE.match(said) or GOODBYE.search(said):
-            return None
-        if self._down:  # no ticket, no guide and no answer until there is good news: "but send your technician also" is none
-            return self._danger_line(True)
-        if self._person:  # perhaps at risk, as the model heard it. The advice stands until they ask for something else
-            if self._is_new_request(said) and not answer(said):
-                self._person = self._thing = False
-                self._drop()
-                return None
-            return self._danger_line(True)
-        if not self._stayed:
-            self._stayed = True
-            return line("danger_next")
-        if answer(said) is True or clear_yes(said) or re.search(r"\b(?:safe|outside|fine|away|switched (?:it )?off)\b", said, re.I) and answer(said) is not False:
-            self._thing = False
-            self._ask_ticket(said)
-            return line("danger_ticket")
-        return self._danger_line(True)
+            name = self._emergency.goodbye()
+            return line(name) if name else None
+        name = self._emergency.next(said, self.hears_danger(said), self._is_new_request(said) and not answer(said))
+        if self._emergency.over:
+            self._drop()
+            self._emergency.kinds.discard("self")
+            if name == "danger_ticket":
+                self._ask_ticket(said)
+        return line(name) if name else None
 
     # --- one caller turn
     async def turn(self, said: str, damaged=False) -> Act:
@@ -516,10 +422,14 @@ class Desk:
         return act
 
     async def _turn(self, said, damaged, hinted) -> Act:
-        self._remember(said)
-        if act := self._danger_ends(said):
-            return act
-        if self.hears_danger(said):  # the trained model may add a danger, never take one away
+        if not SELF.search(said) and "self" not in self._emergency.kinds:  # what someone says about their life is on no repair ticket
+            self._remember(said)
+        if not self.in_danger and self._emergency.back(said):
+            return self._danger(said)
+        if self.in_danger:
+            if act := self._still_danger(said):
+                return act
+        elif self.hears_danger(said):  # the trained model may add a danger, never take one away
             return self._danger(said)
         clear = clear_yes(said)
         if hinted and not self.need and not self._saved and not damaged and (clear or not self._is_new_request(said)):
@@ -580,7 +490,7 @@ class Desk:
         if self._about and ABOUT.match(said):
             self._lost = 0
             return self._resume(Act(Do.TEXT, "about", text=self._about))
-        for pattern, name in ((LANGUAGE, "english_only"), (WHO, "who_am_i")):
+        for pattern, name in ((LANGUAGE, "english_only"), (WHO, "who_am_i"), (ASKS_RULES, "private_rules")):
             if name in self._lines and pattern.search(said):
                 return self._resume(line(name))
         if IS_HUMAN.search(said):
@@ -688,8 +598,11 @@ class Desk:
 
     def check(self, said: str) -> str | None:
         """Before a piece of an LLM reply is spoken: the line to say instead, if it holds a made-up figure or a false claim."""
+        words = re.findall(r"[a-z0-9']+", said.lower())
+        if self._private and any(tuple(words[i : i + 6]) in self._private for i in range(len(words) - 5)):
+            return "private_rules" if "private_rules" in self._lines else "nothing_done"
         if claims_action(said):
-            if HINT.search(said) and "unknown_offer_again" in self._lines and not self._saved:  # "I can arrange a technician": make it a true offer
+            if (HINT.search(said) or SEES.search(said)) and "unknown_offer_again" in self._lines and not self._saved:  # "I can arrange a technician": make it a true offer
                 self._ask_ticket(self._story[-1] if self._story else "")
                 return "unknown_offer_again"
             return "nothing_done"
@@ -761,8 +674,8 @@ class Desk:
             wet = at_switch and re.search(r"\b(?:wet|water (?:is )?(?:on|in|near|around) (?:the |that )?(?:switch|plug|board))\b", said, re.I)
             if (wet or what is Heard.FAILED and "switch dry" in run.step.check.lower()) and "danger_next" in self._lines:
                 self._drop()
-                self.need, self._stayed, self._person = Need.SAFE, True, False
-                return line("danger_next")  # a wet switch: keep away from it
+                self.need = Need.SAFE
+                return line(self._emergency.wet_switch())  # a wet switch: keep away from it
             if what is Heard.FAILED and len(said.split()) > 3 and run.unclear < 2:  # "the switch is still on. I will open the filter?"
                 run.unclear += 1
                 return self._step_again()
@@ -811,7 +724,7 @@ class Desk:
         elif need in (Need.TICKET, Need.PERSON) and not self._cancelling and not damaged and CANCEL_VISIT.search(said) and "?" not in said:
             return self._ask_cancel(said)  # "repair nahi, cancel. Today's visit, I don't want it"
         if need is Need.SAFE:
-            return self._after_danger(said)
+            return None  # they said goodbye
         if need is Need.STEP:
             return await self._guide_says(said)
         if need is Need.TICKET_PHONE:
@@ -956,6 +869,8 @@ class Desk:
         if self.hears_danger(said):
             return self._danger(said)
         if self.need is Need.TICKET_PHONE:
+            if self._vague_area(said):  # "Madurai, and my number is ..."
+                self._area = f"{self._area}, {' '.join(m[0] for m in AREA.finditer(said))}"[:200]
             self._phone = next((n for k, n in got if k is Kind.PHONE and n), "")
             return await self._with_or_without_number()
         self._remember(counted(said))

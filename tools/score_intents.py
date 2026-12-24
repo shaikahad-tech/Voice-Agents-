@@ -9,7 +9,7 @@ import json
 import sys
 
 from voice_agent.config import ROOT, load_businesses
-from voice_agent.desk import DENIES, FIGURE, danger
+from voice_agent.emergency import DENIES, FIGURE, danger
 
 
 def main(business, name):

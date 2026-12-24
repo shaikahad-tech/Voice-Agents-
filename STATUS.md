@@ -1,6 +1,6 @@
 # Status
 
-**Next steps (2026-12-24):** the trained Kaveriya model FAILED two one-time tests (decisions 81 and 82: the second heard 76 of 86 dangers) and is not accepted, not even for the owner's local trial. 1. Train on more dangers in other languages and on near misses; 2. a third one-time test by a new author, limits unchanged; 3. replay the 36 callers; 4. two more LIVE safety runs of system.v9. ACCEPTED so far: P0.2, P1.1, P1.2, P1.3 (SIMULATED; real callers NOT RUN).
+**Next steps (2026-12-24):** the fourth one-time test heard 90 of 90 dangers and met 5 of 7 limits (decision 85), so the trained Kaveriya version runs in the owner's own local trial; a public launch stays blocked. 1. Fewer answers to questions that the sheet does not cover (12.6%, 8 allowed; 6 of 66 misleading, none allowed), then a fifth test; 2. replay the 48 callers; 3. system.v9 still has no counted LIVE safety run: payment replies need code or a new prompt version, then three full runs within Groq's 100 requests a day; 4. a clinician, a gas engineer, a crisis counsellor and native speakers must review the emergency part before any real caller. ACCEPTED so far: P0.2, P1.1, P1.2, P1.3 (SIMULATED; real callers NOT RUN).
 
 **Not complete.** Phases 0 and 1 are built; P0.3 is accepted on condition only. Every item in SPEC 14 is open.
 

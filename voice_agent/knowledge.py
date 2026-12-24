@@ -104,6 +104,14 @@ MACHINES = {
     "other": re.compile(r"\b(?:tv|television|microwave|oven|mixer|grinder|geyser|heater|water purifier|dish ?washer|fan|car|generator|laptop|printer|chimney|stove)\b", re.I)}
 
 
+HEALTH = re.compile(  # whether something may still be eaten, drunk or taken: no repair guide answers that, and nobody here may guess it
+    r"\b(?:insulin|vaccines?|medicines?|breast ?milk|baby milk)\b|\b(?:safe|okay|ok|fine|clean|good) (?:to|for) (?:eat|drink|drinking|eating)\b|\b(?:drinks?|drinking|eats?|eating|ate|drank) (?:the |this |that |it|some )", re.I)
+
+
+OTHER_BUSINESS = re.compile(  # an appointment or a ticket somewhere else
+    r"\b(?:doctor|dentist|hospital|clinic|visa|passport|embassy|flight|train|bus|movie|cinema|concert|salon|parlour|school|college|exam)(?:'s)?(?: \w+){0,2} (?:appointments?|tickets?|visit|booking|slot|timings?)\b", re.I)
+
+
 def another_machine(said: str, machine: str) -> bool:
     """They name a machine, and it is not this one: "a rotten smell from the fridge" never starts the air conditioner's steps."""
     named = {m for m, pattern in MACHINES.items() if pattern.search(said)}
@@ -139,13 +147,16 @@ class Approved:
 
     def near_miss(self, said: str) -> bool:
         """It asks about something close to an approved answer that is known not to fit: the price of window AC fitting. Nobody may guess it."""
+        if self._intents and HEALTH.search(said) and any(m.search(said) for m in MACHINES.values()):
+            return True
         names = self._intents.likely(said) if self._intents else []
         by_words = self._best(said, self.answers) if self._intents else None
-        return any(a.id == n and not a.fits(said) for n in names[:1] for a in self.answers) or by_words is not None and not by_words.fits(said)
+        return any(a.id == n and not a.fits(said) for n in names[:1] for a in self.answers) or self._intents is not None and any(
+            a.id == n and p >= 0.02 and a.unless and not a.fits(said) for p, n in self._intents.scores(said)[:2] for a in self.answers) or by_words is not None and not by_words.fits(said)
 
     def request(self, said: str) -> str | None:
         """Something they want done, such as "move_visit", if the trained model is sure of it."""
-        name = self._intents(said) if self._intents else None
+        name = self._intents(said) if self._intents and not OTHER_BUSINESS.search(said) else None
         return None if name is None or any(name == x.id for x in (*self.answers, *self.guides)) else name
 
     def _trained(self, said, entries):
@@ -155,6 +166,8 @@ class Approved:
 
     def answer(self, question: str) -> Answer | None:
         """Only a clear match. Anything about this caller's own business, or with a twist the approved question lacks, is left alone."""
+        if self._intents and OTHER_BUSINESS.search(question):
+            return None
         found, decided = self._trained(question, self.answers)
         if decided:  # an answer is spoken as it is only when the model is very sure, else the LLM reads it (likely)
             return found if found and found.fits(question) and self._intents.surely(question) else None
@@ -171,6 +184,8 @@ class Approved:
         return found
 
     def guide(self, problem: str) -> Guide | None:
+        if HEALTH.search(problem):
+            return None
         found, decided = self._trained(problem, self.guides)
         if decided:
             return found

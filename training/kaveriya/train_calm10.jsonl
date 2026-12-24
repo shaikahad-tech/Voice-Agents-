@@ -1,0 +1,1000 @@
+{"text": "kapde dhul gaye par tub mein ganda paani bhara hua hai", "intent": "not_draining"}
+{"text": "Balti lekar paani nikalna padta hai har wash ke baad.", "intent": "not_draining"}
+{"text": "drain pe aake machine atak jaati hai, paani wahin ka wahin", "intent": "not_draining"}
+{"text": "Rajai dhoyi thi, ab machine paani chhod hi nahi rahi.", "intent": "not_draining"}
+{"text": "sabun wala paani andar hi reh jata hai, spin shuru nahi hota", "intent": "not_draining"}
+{"text": "neeche wali pipe se ek boond bhi bahar nahi aati, drum full hai", "intent": "not_draining"}
+{"text": "button dabaya, machine mein koi harkat nahi", "intent": "washer_no_start"}
+{"text": "Naye ghar mein shift hue tab se washing machine on nahi hoti", "intent": "washer_no_start"}
+{"text": "washing machine ki display bilkul khaali hai subah se", "intent": "washer_no_start"}
+{"text": "Start dabate hi beep hota hai par dhulai shuru nahi hoti.", "intent": "washer_no_start"}
+{"text": "light aane ke baad se washer chalu nahi hua", "intent": "washer_no_start"}
+{"text": "timer ghumaya, dhakkan band kiya, phir bhi machine khadi hai chup chaap", "intent": "washer_no_start"}
+{"text": "Mummy ne kapde daal diye, ab machine start hi nahi le rahi.", "intent": "washer_no_start"}
+{"text": "machine ghoom rahi hai lekin kapde sookhe ke sookhe hain", "intent": "washer_no_water"}
+{"text": "Nal khula hai phir bhi machine paani nahi le rahi.", "intent": "washer_no_water"}
+{"text": "paani bahut dheere bharta hai ek ghanta lag jaata hai machine mein", "intent": "washer_no_water"}
+{"text": "Surf waisa ka waisa pada hai, paani aaya hi nahi andar.", "intent": "washer_no_water"}
+{"text": "washing machine paani maang rahi hai error dikha rahi hai", "intent": "washer_no_water"}
+{"text": "tanki saaf karwayi thi, uske baad se machine mein paani nahi aata", "intent": "washer_no_water"}
+{"text": "spin ke time machine apni jagah se khisak jaati hai", "intent": "washer_shaking"}
+{"text": "Itna hilti hai ki upar rakha surf ka dabba gir jaata hai.", "intent": "washer_shaking"}
+{"text": "machine ghoomti hai to dhad dhad karti hai neeche wale shikayat karte hain", "intent": "washer_shaking"}
+{"text": "Jeans daalo to washer naachne lagta hai", "intent": "washer_shaking"}
+{"text": "sukhate waqt machine bahut zor se kaampti hai", "intent": "washer_shaking"}
+{"text": "washing machine ka ek pair hawa mein hai shayad bahut hilti hai", "intent": "washer_shaking"}
+{"text": "machine chalate hi bathroom ke farsh par paani phail jaata hai", "intent": "washer_leaking"}
+{"text": "Darwaze ke rubber se paani tapakta hai washer ka.", "intent": "washer_leaking"}
+{"text": "har dhulai ke baad pocha lagana padta hai, machine ke neeche se paani aata hai", "intent": "washer_leaking"}
+{"text": "Nal aur machine ke jod se boond boond paani girta hai", "intent": "washer_leaking"}
+{"text": "washing machine se jhaag bahar aa jaata hai farsh pe", "intent": "washer_leaking"}
+{"text": "balcony geeli ho jaati hai jab machine chalti hai, leak hai kahin", "intent": "washer_leaking"}
+{"text": "machine se nikle kapdon mein seelan ki boo hai", "intent": "washer_smell"}
+{"text": "Drum kholte hi naali jaisi badbu aati hai washing machine se", "intent": "washer_smell"}
+{"text": "collar ka mail nahi jaata machine mein dhone se", "intent": "washer_smell"}
+{"text": "Barsaat mein machine ke andar phaphoond ki mehek ho gayi hai.", "intent": "washer_smell"}
+{"text": "safed shirt peeli si lagti hai dhulne ke baad bhi", "intent": "washer_smell"}
+{"text": "tauliye dhone ke baad bhi baasi mehakte hain", "intent": "washer_smell"}
+{"text": "raat ka dahi subah tak khatta ho gaya fridge mein thandak nahi", "intent": "fridge_not_cooling"}
+{"text": "Fridge ki light jalti hai par bottle thandi nahi hoti", "intent": "fridge_not_cooling"}
+{"text": "upar ka freezer theek hai, neeche ki sabziyan garam padi hain", "intent": "fridge_not_cooling"}
+{"text": "Kulfi jami hi nahi freezer mein poori raat", "intent": "fridge_not_cooling"}
+{"text": "fridge thandak kam de raha hai do din se", "intent": "fridge_not_cooling"}
+{"text": "aata fridge mein rakha tha phir bhi kharab ho gaya", "intent": "fridge_not_cooling"}
+{"text": "Mehmaan aane wale hain aur fridge bilkul cooling nahi kar raha.", "intent": "fridge_not_cooling"}
+{"text": "freezer mein baraf ka pahaad ban gaya hai", "intent": "fridge_ice"}
+{"text": "Ice tray baraf mein chipak gayi, nikalti nahi.", "intent": "fridge_ice"}
+{"text": "har hafte baraf hatata hoon phir jam jaati hai freezer mein", "intent": "fridge_ice"}
+{"text": "freezer ka chhota darwaza baraf ki wajah se band nahi hota", "intent": "fridge_ice"}
+{"text": "matar ka packet baraf ke andar dab gaya hai", "intent": "fridge_ice"}
+{"text": "Fridge ki peeche wali deewar par moti baraf ki parat hai.", "intent": "fridge_ice"}
+{"text": "fridge raat bhar ghoon ghoon karta hai", "intent": "fridge_noise"}
+{"text": "Jab fridge band hota hai to khat ki awaaz aati hai.", "intent": "fridge_noise"}
+{"text": "fridge ke upar ke bartan khankhanate hain, itna vibration hai", "intent": "fridge_noise"}
+{"text": "tractor jaisi awaaz aa rahi hai fridge se", "intent": "fridge_noise"}
+{"text": "Fridge ki bhinbhinahat se neend nahi aati thandak theek hai", "intent": "fridge_noise"}
+{"text": "fridge se seeti jaisi awaaz aati rehti hai", "intent": "fridge_noise"}
+{"text": "fridge ke saamne roz subah paani ka talab milta hai", "intent": "fridge_water"}
+{"text": "Sabzi wale dabbe mein paani bhar jaata hai.", "intent": "fridge_water"}
+{"text": "fridge ke andar ki deewar se boondein tapakti hain", "intent": "fridge_water"}
+{"text": "paani fridge ke neeche se behkar darwaze tak aata hai", "intent": "fridge_water"}
+{"text": "Anda tray geeli rehti hai, fridge mein paani jamta hai.", "intent": "fridge_water"}
+{"text": "fridge ke neeche ka kapda roz nichodna padta hai", "intent": "fridge_water"}
+{"text": "AC chalta hai par pankhe jaisi hawa deta hai", "intent": "not_cooling"}
+{"text": "Solah pe rakha hai phir bhi paseena aa raha hai, AC thanda nahi karta.", "intent": "not_cooling"}
+{"text": "kamra bhatti bana hua hai, AC se cooling nahi", "intent": "not_cooling"}
+{"text": "AC garam hawa phenk raha hai dopahar se", "intent": "not_cooling"}
+{"text": "Pehle das minute thanda uske baad AC ki hawa normal ho jaati hai", "intent": "not_cooling"}
+{"text": "hall ka AC do ghante mein bhi kamra thanda nahi karta", "intent": "not_cooling"}
+{"text": "remote dabane par AC se beep bhi nahi aati", "intent": "ac_no_start"}
+{"text": "AC poori sardi band tha, ab chalu nahi ho raha.", "intent": "ac_no_start"}
+{"text": "naye cell daale remote mein AC phir bhi on nahi hota", "intent": "ac_no_start"}
+{"text": "AC ki patti nahi khulti light bhi nahi bilkul band", "intent": "ac_no_start"}
+{"text": "Kal raat apne aap band hua AC ab on hi nahi hota", "intent": "ac_no_start"}
+{"text": "Dukaan ka AC start nahi le raha switch on hai", "intent": "ac_no_start"}
+{"text": "AC se palang pe paani tapakta hai", "intent": "ac_water"}
+{"text": "Deewar pe AC ke paani ke nishaan pad gaye.", "intent": "ac_water"}
+{"text": "AC ke neeche balti rakhi hai do ghante mein bhar jaati hai", "intent": "ac_water"}
+{"text": "AC ka paani sofe par girta rehta hai tip tip", "intent": "ac_water"}
+{"text": "baarish shuru hui tab se indoor unit andar paani gira raha hai", "intent": "ac_water"}
+{"text": "Kitabein bheeg gayi, AC upar se choo raha hai.", "intent": "ac_water"}
+{"text": "AC chalate hi geele moze jaisi boo aati hai", "intent": "ac_smell"}
+{"text": "AC ki hawa mein seelan ki mehek hai", "intent": "ac_smell"}
+{"text": "AC on karo to purani almari jaisi smell kamre mein", "intent": "ac_smell"}
+{"text": "Mahine baad AC khola naali jaisi badbu hai usme", "intent": "ac_smell"}
+{"text": "mehmaan bolte hain AC se kuchh sada hua mehakta hai", "intent": "ac_smell"}
+{"text": "agarbatti jalayi phir bhi AC ki baasi boo nahi gayi", "intent": "ac_smell"}
+{"text": "kal subah kisi mistri ko bhej dijiye fridge dekhne ke liye", "intent": "book_visit"}
+{"text": "Garmi se pehle AC ki service karwani hai, booking kar lo.", "intent": "book_visit"}
+{"text": "washing machine theek karane ke liye ek visit likh lijiye", "intent": "book_visit"}
+{"text": "sasural mein fridge kharab hai, wahan technician bhej sakte ho", "intent": "book_visit"}
+{"text": "Teen AC hain ghar mein sabki service ka appointment chahiye", "intent": "book_visit"}
+{"text": "itwaar ko main ghar pe hoon, us din aadmi bhejna machine ke liye", "intent": "book_visit"}
+{"text": "ghar aake koi AC check kar le, bas yahi chahiye", "intent": "book_visit"}
+{"text": "kal wala appointment parson kar dijiye", "intent": "move_visit"}
+{"text": "Bete ka exam hai us din technician ko shanivaar ko bulao", "intent": "move_visit"}
+{"text": "subah nahi, shaam ka time de do meri visit ka", "intent": "move_visit"}
+{"text": "visit thodi jaldi ho sakti hai kya budh ki jagah mangal", "intent": "move_visit"}
+{"text": "Main shehar se bahar hoon, booking agle hafte pe daal do.", "intent": "move_visit"}
+{"text": "jo time fix hua tha woh badal dijiye, teen baje ke baad rakhiye", "intent": "move_visit"}
+{"text": "booking hata do padosi ne machine theek kar di", "intent": "cancel_visit"}
+{"text": "Ab technician ki zaroorat nahi, visit radd kar dijiye.", "intent": "cancel_visit"}
+{"text": "naya fridge le liya, purani wali visit cancel", "intent": "cancel_visit"}
+{"text": "galti se appointment le liya tha, cancel karna hai", "intent": "cancel_visit"}
+{"text": "Kal koi mat bhejna hum gaon ja rahe hain cancel kar do", "intent": "cancel_visit"}
+{"text": "AC service wali booking nahi chahiye ab", "intent": "cancel_visit"}
+{"text": "subah se baitha hoon aapka aadmi kahan pahuncha", "intent": "visit_status"}
+{"text": "Barah baje aana tha do baj gaye koi nahi aaya", "intent": "visit_status"}
+{"text": "meri booking confirm hui ya nahi zara dekhiye", "intent": "visit_status"}
+{"text": "kal bhi koi nahi aaya, kya baat hai", "intent": "visit_status"}
+{"text": "Mistri nikla kya wahan se", "intent": "visit_status"}
+{"text": "aaj kitne baje aayega fridge wala", "intent": "visit_status"}
+{"text": "jo ladka aaya tha usne kaam bahut laparwahi se kiya", "intent": "complaint"}
+{"text": "Repair ke do din baad machine aur bigad gayi, main bilkul khush nahi hoon.", "intent": "complaint"}
+{"text": "aapke mistri ne meri deewar pe kharonch laga di, shikayat likhiye", "intent": "complaint"}
+{"text": "Technician ne meri maa se oonchi awaaz mein baat ki.", "intent": "complaint"}
+{"text": "service bekaar thi AC ka dhakkan tedha laga ke chala gaya", "intent": "complaint"}
+{"text": "bill mein aisa kaam likha hai jo kiya hi nahi mujhe shikayat karni hai", "intent": "complaint"}
+{"text": "Poora kitchen ganda chhod ke gaya aapka aadmi, bahut naraaz hoon.", "intent": "complaint"}
+{"text": "UPI se do dafa paise chale gaye mere", "intent": "charged_wrong"}
+{"text": "Chhe sau bola tha, nau sau le liye.", "intent": "charged_wrong"}
+{"text": "paise de diye par repair hua hi nahi wapas chahiye", "intent": "charged_wrong"}
+{"text": "gas bhari nahi aur gas ka paisa le liya", "intent": "charged_wrong"}
+{"text": "Card se zyada amount kata hai, check karo.", "intent": "charged_wrong"}
+{"text": "part laga nahi, uska paisa bill mein jod diya aur le bhi liya", "intent": "charged_wrong"}
+{"text": "manager sahab se baat karwa do", "intent": "wants_person"}
+{"text": "Recording se nahi, kisi insaan se baat karni hai.", "intent": "wants_person"}
+{"text": "office mein koi hai to phone unko dijiye", "intent": "wants_person"}
+{"text": "aap computer ho na kisi asli aadmi ko line pe lao", "intent": "wants_person"}
+{"text": "Bade sahab ko phone do please.", "intent": "wants_person"}
+{"text": "customer care wale se jod dijiye mujhe", "intent": "wants_person"}
+{"text": "abhi gaadi chala raha hoon ek ghante baad phone karna", "intent": "callback"}
+{"text": "Shaam ko chhe baje call kar lena mujhe", "intent": "callback"}
+{"text": "kisi se bolo mujhe wapas phone kare", "intent": "callback"}
+{"text": "Phone ki battery khatam ho rahi hai, baad mein call karo.", "intent": "callback"}
+{"text": "meri patni ko dopahar mein phone kar lijiye, woh batayegi", "intent": "callback"}
+{"text": "Meeting mein hoon lunch ke baad ring karna", "intent": "callback"}
+{"text": "moodiya thirandhaa oora vecha thuni maadhiri thanni la midhakkudhu", "intent": "not_draining"}
+{"text": "Oru nimisham micham nu kaattudhu, aana thanni veliya pogala.", "intent": "not_draining"}
+{"text": "rendu veshti dhaan pottaen, adhukke thanni vadiyala machine la", "intent": "not_draining"}
+{"text": "Pump satham kekkudhu thanni level mattum kuraiyala", "intent": "not_draining"}
+{"text": "veli kuzhaai la thanni varave illa machine rombi irukku", "intent": "not_draining"}
+{"text": "machine ah saachu saachu thanni veliya edukkuren thaanaa vadiyala", "intent": "not_draining"}
+{"text": "Naapkin pottu thovachen adhukkappuram tub kaali aagala", "intent": "not_draining"}
+{"text": "paappa ennamo button amukkitta appuram washing machine on aagala", "intent": "washer_no_start"}
+{"text": "Vera plug point la potta mixie odudhu, washing machine odala.", "intent": "washer_no_start"}
+{"text": "semi automatic timer tik tik nu poradhu illa, machine odave illa", "intent": "washer_no_start"}
+{"text": "Eco wash select pannaen start amukkinen machine summa irukku", "intent": "washer_no_start"}
+{"text": "veettukaaramma kudutha pazhaya washing machine innaikku kaalaila irundhu on aagala", "intent": "washer_no_start"}
+{"text": "machine kadhavu nalla moodi irukku, aanaalum wash thodangala", "intent": "washer_no_start"}
+{"text": "motor la thanni eduthu tank full, aana machine ku mattum varala", "intent": "washer_no_water"}
+{"text": "Rinse nerathula thanni varala, soap appadiye thuni la.", "intent": "washer_no_water"}
+{"text": "naan mug la thanni oothinaa dhaan machine thovaikkudhu", "intent": "washer_no_water"}
+{"text": "Machine la tap padam minuguthu thanni eraangala", "intent": "washer_no_water"}
+{"text": "oosi maadhiri thaarai la dhaan machine ku thanni varudhu", "intent": "washer_no_water"}
+{"text": "Sudu thanni varudhu, saadha thanni machine ku varala.", "intent": "washer_no_water"}
+{"text": "arai mani neram kazhichu paathaen, drum la oru sottu kooda illa", "intent": "washer_no_water"}
+{"text": "machine spin pannaa mela irukkura kannaadi jaadi aadudhu", "intent": "washer_shaking"}
+{"text": "Kal pottu arakkura maadhiri satham, washing machine suthumbodhu.", "intent": "washer_shaking"}
+{"text": "porvai rendu serthu potta appuram machine dance aadudhu", "intent": "washer_shaking"}
+{"text": "Spin mudiyira varaikkum naan machine ah pidichuttu nikkanum.", "intent": "washer_shaking"}
+{"text": "washing machine suthura appo kuzhaai suvathula muttudhu avlo aattam", "intent": "washer_shaking"}
+{"text": "marathala mela machine vechen, ippo innum adhiga adhirvu", "intent": "washer_shaking"}
+{"text": "powder podura petti vazhiya thanni vazhiyudhu washing machine la", "intent": "washer_leaking"}
+{"text": "Machine off la irundhaalum adiyila eeram irukku", "intent": "washer_leaking"}
+{"text": "nethu mop pannaen, innaikkum washing machine thanni tharaiya nanaichiduchu", "intent": "washer_leaking"}
+{"text": "Pinnaadi hose la oru chinna otta, machine thanni peechudhu.", "intent": "washer_leaking"}
+{"text": "washing machine thanni balcony vazhiya keezh veettuku sottudhu", "intent": "washer_leaking"}
+{"text": "Full load potta mattum washer munnaadi thanni varudhu", "intent": "washer_leaking"}
+{"text": "kuzhandhai thuni la innum paal vaadai, machine la potta kooda", "intent": "washer_smell"}
+{"text": "Conditioner neraya oothinen, thuni innum naathamadikkudhu.", "intent": "washer_smell"}
+{"text": "karuppu karuppaa edho thuni la ottikkudhu machine la irundhu", "intent": "washer_smell"}
+{"text": "Saambaar karai pogave illa machine wash la.", "intent": "washer_smell"}
+{"text": "washing machine rubber idukkula pisu pisu nu azhukku, kettaa vaadai", "intent": "washer_smell"}
+{"text": "oru vaaram oorukku poyittu vandhen machine drum la mookka moodanum", "intent": "washer_smell"}
+{"text": "idli maavu oru naal kooda thaangala, fridge jil illa", "intent": "fridge_not_cooling"}
+{"text": "Poo vaadi pochu fridge la vechum kulirchi kammi", "intent": "fridge_not_cooling"}
+{"text": "number maathi maathi vechen, fridge innum saadhaarana soodu dhaan", "intent": "fridge_not_cooling"}
+{"text": "Rose milk pannaen fridge la naalu mani neram innum koolaagala", "intent": "fridge_not_cooling"}
+{"text": "double door fridge la keezh door side kuliraadhu", "intent": "fridge_not_cooling"}
+{"text": "oor thiruvizha ku kari vaangi vechen, freezer la uraiyave illa", "intent": "fridge_not_cooling"}
+{"text": "Fridge motor odudhu, thakkaali ellaam alugi pochu, cooling illa.", "intent": "fridge_not_cooling"}
+{"text": "kulfi achu ice kulla maatti udanjuduchu", "intent": "fridge_ice"}
+{"text": "Freezer la kai vida idame illa, ice dhaan.", "intent": "fridge_ice"}
+{"text": "fan mela ellaam ice, frost free fridge nu sonnaanga", "intent": "fridge_ice"}
+{"text": "Fridge la paal packet kal maadhiri ice aayiduchu.", "intent": "fridge_ice"}
+{"text": "defrost button amukkinen, ice karaiyala", "intent": "fridge_ice"}
+{"text": "ice bucket bucket ah edukkuren freezer la irundhu", "intent": "fridge_ice"}
+{"text": "fridge ah thottaa satham nikkudhu, vitta marupadiyum varudhu", "intent": "fridge_noise"}
+{"text": "Veruppaa irukku, padikkumbodhu fridge rrr nu irukku.", "intent": "fridge_noise"}
+{"text": "vandu parakkura maadhiri satham fridge la", "intent": "fridge_noise"}
+{"text": "Pudhu veettuku vandha appuram fridge romba saththam", "intent": "fridge_noise"}
+{"text": "fridge pottaa kudhirai odura satham", "intent": "fridge_noise"}
+{"text": "phone pesumbodhu ellaarum enna satham nu kekkuraanga, adhu en fridge", "intent": "fridge_noise"}
+{"text": "pooja saamaan fridge pakkathula vechen thanni pattuduchu", "intent": "fridge_water"}
+{"text": "Fridge kadhavu orathula viyarthu thanni irangudhu.", "intent": "fridge_water"}
+{"text": "kannaadi thattu mela thanni, keezha vecha cake nanaiju pochu", "intent": "fridge_water"}
+{"text": "Erumbu varudhu nu paatha, fridge adiyila thanni.", "intent": "fridge_water"}
+{"text": "fridge pinnaadi thattu rombi vazhiyudhu", "intent": "fridge_water"}
+{"text": "Theruvu varaikkum illa, aana samayal arai full ah fridge thanni.", "intent": "fridge_water"}
+{"text": "en ponnu AC ku munnaadi fan vechu thoonguraa, avlo dhaan cooling", "intent": "not_cooling"}
+{"text": "Veliya motor suthala ulla verum kaathu varudhu AC la", "intent": "not_cooling"}
+{"text": "service pannitu ponaanga vera company ippo AC jil kudukkala", "intent": "not_cooling"}
+{"text": "Swing turbo ellaam potten room innum anal maadhiri", "intent": "not_cooling"}
+{"text": "sevvai la irundhu AC cooling illa, veettula ellaarum maadi la thoonguraanga", "intent": "not_cooling"}
+{"text": "AC yoda thermometer muppadhu kaattudhu, naan irubadhu vechirukken", "intent": "not_cooling"}
+{"text": "Kadai la customer ellaam sooda irukku nu poraanga, AC kulirala.", "intent": "not_cooling"}
+{"text": "AC button ah unit laye amukkinen, onnum nadakkala", "intent": "ac_no_start"}
+{"text": "Remote la number theriyudhu, AC kitta edhuvum illa.", "intent": "ac_no_start"}
+{"text": "veedu maathi AC maattinom, adhula irundhu on aagala", "intent": "ac_no_start"}
+{"text": "Guest vandhuttaanga, AC on aagala, enna panna?", "intent": "ac_no_start"}
+{"text": "rendu naal munnaadi varaikkum odina AC, innaikku saavi ketta maadhiri irukku", "intent": "ac_no_start"}
+{"text": "AC la timer light mattum minuguthu, start aagala", "intent": "ac_no_start"}
+{"text": "TV mela AC thanni vizhudhu, TV ah nagarthitten", "intent": "ac_water"}
+{"text": "Suvar paint urinju varudhu AC thanni dhaan kaaranam", "intent": "ac_water"}
+{"text": "AC kaathoda chinna chinna thanni thuli mugathula adikkudhu", "intent": "ac_water"}
+{"text": "En thalaiyanai eeram, AC kasiyudhu.", "intent": "ac_water"}
+{"text": "filter kazhuvinen, aanaalum AC thanni nikkala", "intent": "ac_water"}
+{"text": "kooda oru paathiram, AC orathula irundhu sottura thanni ku", "intent": "ac_water"}
+{"text": "Veliya poga vendiya AC thanni room kulla varudhu", "intent": "ac_water"}
+{"text": "AC kitta ukkaandhaa eera naai vaadai", "intent": "ac_smell"}
+{"text": "Biriyani saapta arai, AC ippo pazhaya masala vaadai adikkudhu.", "intent": "ac_smell"}
+{"text": "kovil la irundhu vandhu AC potten, kettu pona poo maadhiri naatham", "intent": "ac_smell"}
+{"text": "AC kaathu la pudhu paint illa, pazhaiya thuni moottai vaadai", "intent": "ac_smell"}
+{"text": "Friends ellaam enna da naatham nu kekkuraanga adhu AC", "intent": "ac_smell"}
+{"text": "mazhai peiyumbodhu AC la irundhu man kuttai vaadai", "intent": "ac_smell"}
+{"text": "kalyanam varudhu, adhukku munnaadi ellaa AC um service pannanum, pathivu pannunga", "intent": "book_visit"}
+{"text": "Naan inga pudhusu washing machine paakka oruthar venum", "intent": "book_visit"}
+{"text": "paatti thaniyaa irukkaanga, avanga fridge paakka aal anuppunga", "intent": "book_visit"}
+{"text": "Sollura step ellaam vendaam, neraa technician anuppunga.", "intent": "book_visit"}
+{"text": "lunch time la vandhu fridge repair panna mudiyumaa, appointment podunga", "intent": "book_visit"}
+{"text": "machine ah check panna oru visit register pannunga", "intent": "book_visit"}
+{"text": "grahapravesam irukku, visit ah adutha velli ku thallunga", "intent": "move_visit"}
+{"text": "Apartment la power cut naalaikku, appointment ah vera naal maathunga.", "intent": "move_visit"}
+{"text": "night shift enakku kaalai slot badhila mathiyam maathunga", "intent": "move_visit"}
+{"text": "Naan sonna date thappu, aaraam thedhi illa ezhaam thedhi varattum.", "intent": "move_visit"}
+{"text": "mechanic oru naal late ah vandhaa podhum, naalaikku illa", "intent": "move_visit"}
+{"text": "ippo irukkura slot ku badhila kadaisi slot kudunga", "intent": "move_visit"}
+{"text": "machine ah vithutten, ini visit edhukku, cancel", "intent": "cancel_visit"}
+{"text": "En thambi mechanic avan paathuppaan booking cancel pannunga", "intent": "cancel_visit"}
+{"text": "rendu visit pottuten, adhula onnu cancel", "intent": "cancel_visit"}
+{"text": "Veettukaarar permission tharala, adhanaala varavendaam, cancel.", "intent": "cancel_visit"}
+{"text": "AC ippo nalla kulirudhu, visit ah vittudunga", "intent": "cancel_visit"}
+{"text": "selavu panna mudiyaadhu ippo, repair visit ah cancel pannunga", "intent": "cancel_visit"}
+{"text": "leave pottu veetla irukken, technician varuvaara maataara", "intent": "visit_status"}
+{"text": "Security kitta kettaen, yaarum varala nu sollittaar, unga aal enga?", "intent": "visit_status"}
+{"text": "message vandhuchu varraar nu, oru mani neram aachu", "intent": "visit_status"}
+{"text": "enakku endha slot kuduthinga marandhuten", "intent": "visit_status"}
+{"text": "Part kondu varen nu ponaar, eppo thirumba varuvaar?", "intent": "visit_status"}
+{"text": "kuzhandhaiya school la irundhu koopadanum, adhukkulla technician varuvaara", "intent": "visit_status"}
+{"text": "moonu vaati repair, moonu vaatiyum sodhappal, pugaar ezhudhikkonga", "intent": "complaint"}
+{"text": "Technician carpet mela cheruppoda nadandhaar, sonnaa sirikkiraar.", "intent": "complaint"}
+{"text": "unga service ku oru mark kooda kudukka maatten, avlo mosam", "intent": "complaint"}
+{"text": "Screw ellaam keezha pottu poyittaar, poruppe illa, naan complaint kudukkanum.", "intent": "complaint"}
+{"text": "kelvi ketta badhil illa unga technician romba alatchiyam", "intent": "complaint"}
+{"text": "workshop la irundhu vandha machine la nasungal, enakku thirupthi illa", "intent": "complaint"}
+{"text": "Bill puriyave illa, vilakkam ketta kovapaduraar unga aal.", "intent": "complaint"}
+{"text": "kadaisi la munnooru rooba sethu vaangittaar, yen nu solla illa", "intent": "charged_wrong"}
+{"text": "Appa kitta cash, en kitta GPay, rendu perkittayum vaangittaanga.", "intent": "charged_wrong"}
+{"text": "cancel panna visit ku full kaasu eduthuttaanga, thirumba venum", "intent": "charged_wrong"}
+{"text": "Thalaila kai vechu ukkaandhirukken, rendaayiram solli naalaayiram vaangittaar.", "intent": "charged_wrong"}
+{"text": "bank message rendu vandhuchu orae repair ku", "intent": "charged_wrong"}
+{"text": "warranty irukkumbodhe kaasu vaangitaaru, adha thiruppi kudunga", "intent": "charged_wrong"}
+{"text": "neenga sollradhu puriyala, oru aal kitta kudunga", "intent": "wants_person"}
+{"text": "Supervisor irukkaara avar kitta pesanum", "intent": "wants_person"}
+{"text": "tamil la pesura oru oozhiyar kitta connect pannunga", "intent": "wants_person"}
+{"text": "indha automatic voice vendaam nera office aal", "intent": "wants_person"}
+{"text": "Mudhalaali kitta oru vaarthai pesanum.", "intent": "wants_person"}
+{"text": "en appa ku kaadhu kekkaadhu, oru manushan porumaiya pesattum", "intent": "wants_person"}
+{"text": "kovil la irukken veliya vandhadhum koopidunga", "intent": "callback"}
+{"text": "Bus la satham, raathiri ettu manikku phone pannunga.", "intent": "callback"}
+{"text": "naalaikku office neram la enakku oru call kudunga", "intent": "callback"}
+{"text": "signal poidum, neengale thirumba adinga", "intent": "callback"}
+{"text": "Kuzhandhai azhudhu pathu nimisham kazhichu call pannunga", "intent": "callback"}
+{"text": "en maganukku phone pannunga, avanukku dhaan machine pathi theriyum", "intent": "callback"}
+{"text": "hostel washing machine lo neellu alage nilabaddayi battalu teeyalekapotunnam", "intent": "not_draining"}
+{"text": "Doormat vesi utikanu appati nunchi neellu diguvaku povatledu", "intent": "not_draining"}
+{"text": "machine drain daggara aagi moodu sarlu beep kodutondi neellu lopale", "intent": "not_draining"}
+{"text": "Pump gurr antondi kani tub khali avvatledu", "intent": "not_draining"}
+{"text": "neellu sagam poyayi migata sagam drum lone undi", "intent": "not_draining"}
+{"text": "Utiki aaresariki neellu anni bayataki povali kada ikkada povatledu", "intent": "not_draining"}
+{"text": "machine start nokkithe em avvatledu panimanishi chetulato utukutondi", "intent": "washer_no_start"}
+{"text": "Kottha illu, kottha socket, kani washing machine velagatledu.", "intent": "washer_no_start"}
+{"text": "child lock teesesa, ayina washing machine modalavvadu", "intent": "washer_no_start"}
+{"text": "Door click antundi, taruvata washing machine nissabdam.", "intent": "washer_no_start"}
+{"text": "nela rojulu vaadaledu, ippudu washing machine on avvatledu", "intent": "washer_no_start"}
+{"text": "washing machine panel lo anni lights oke sari veligi aaripoyayi start ledu", "intent": "washer_no_start"}
+{"text": "machine tiruguthondi, kani lopala chukka neeru ledu", "intent": "washer_no_water"}
+{"text": "Municipal neellu vachayi bucket nindindi machine matram nindatledu", "intent": "washer_no_water"}
+{"text": "battalu podi ga unnayi, wash ayipoyindi ani chuputondi", "intent": "washer_no_water"}
+{"text": "Machine neellu teesukune sabdam vastundi kani neellu raavu", "intent": "washer_no_water"}
+{"text": "powder gadda kattindi, neellu tagalaledu machine lo", "intent": "washer_no_water"}
+{"text": "pipe marchamu ayina washing machine ki neellu ekkatledu", "intent": "washer_no_water"}
+{"text": "Neellu chala sannaga vastunnayi machine loki.", "intent": "washer_no_water"}
+{"text": "spin appudu machine goda ni gudduthondi", "intent": "washer_shaking"}
+{"text": "Rail velthunnatlu sabdam, washing machine spin lo.", "intent": "washer_shaking"}
+{"text": "okka pakka baruvu ekkuva aithe machine egurutondi", "intent": "washer_shaking"}
+{"text": "Machine meeda pettina basket kinda padipoyindi anta oogudu", "intent": "washer_shaking"}
+{"text": "pakka flat vaallu vachi adigaru, washing machine sabdam enti ani", "intent": "washer_shaking"}
+{"text": "kaalla kinda chekka pettina washing machine oogutune undi spin lo", "intent": "washer_shaking"}
+{"text": "washing machine munduki neellu cherutunnayi prati utukuki", "intent": "washer_leaking"}
+{"text": "Machine kinda gudda pettanu adi tadisi mudda ayipoyindi", "intent": "washer_leaking"}
+{"text": "tap ki machine pipe kalise chota neellu karutunnayi", "intent": "washer_leaking"}
+{"text": "Surf ekkuva vesthe nuraga washing machine nunchi bayataki vastundi.", "intent": "washer_leaking"}
+{"text": "washing machine valla veranda anta tadi tadi", "intent": "washer_leaking"}
+{"text": "rinse ayyetappudu washing machine adugu nunchi neellu", "intent": "washer_leaking"}
+{"text": "Lid daggara nunchi neellu chindutunnayi washing machine lo", "intent": "washer_leaking"}
+{"text": "utikina chokka vesukunte chemata vasana inka undi", "intent": "washer_smell"}
+{"text": "Drum lo pachi buruju, muriki vasana.", "intent": "washer_smell"}
+{"text": "pillala uniform meeda matti maraka povatledu machine lo", "intent": "washer_smell"}
+{"text": "Dupatlu machine nunchi teeste kullina vasana.", "intent": "washer_smell"}
+{"text": "washing machine door rubber daggara nalla machalu, kampu", "intent": "washer_smell"}
+{"text": "sabbu marchina battalu machine lo shubhram avvatledu", "intent": "washer_smell"}
+{"text": "pelli sweets fridge lo pettam, anni paadayyayi, challadanam ledu", "intent": "fridge_not_cooling"}
+{"text": "Fridge door teeste challa gaali raadu.", "intent": "fridge_not_cooling"}
+{"text": "mandulu fridge lo pettali, kani fridge vecchaga undi", "intent": "fridge_not_cooling"}
+{"text": "Freezer lo chepalu mettaga ayipoyayi, gaddakattatledu.", "intent": "fridge_not_cooling"}
+{"text": "majjiga gantaku pulusthondi fridge cooling takkuva", "intent": "fridge_not_cooling"}
+{"text": "Medium nunchi maximum ki pettina fridge lo tedaa ledu.", "intent": "fridge_not_cooling"}
+{"text": "hotel fridge lo koolaga undatledu, customers adugutunnaru", "intent": "fridge_not_cooling"}
+{"text": "freezer teerste manchu kondalaga undi", "intent": "fridge_ice"}
+{"text": "Ice cream dabba manchulo irukkupoyindi.", "intent": "fridge_ice"}
+{"text": "nela kindata ice teesam, malli freezer nindipoyindi", "intent": "fridge_ice"}
+{"text": "freezer drawer ice valla raavatledu bayataki", "intent": "fridge_ice"}
+{"text": "Koora gayalu kuda fridge lo gaddakattipothunnayi, ice.", "intent": "fridge_ice"}
+{"text": "fridge venaka goda ki mandamaina ice pora", "intent": "fridge_ice"}
+{"text": "arda ratri fridge gorrugorru mani moguthondi", "intent": "fridge_noise"}
+{"text": "Fridge aagetappudu oka kudupu dham antundi", "intent": "fridge_noise"}
+{"text": "bommala gadi pakkane fridge undi, humming ki pillalu levatunnaru", "intent": "fridge_noise"}
+{"text": "fridge lo gaju seesalu okadaniki okati kottukuntunnayi sabdam", "intent": "fridge_noise"}
+{"text": "Mundu nissabdam ga undedi ippudu fridge jhumm antondi", "intent": "fridge_noise"}
+{"text": "fridge sabdam valla TV vinapadatledu", "intent": "fridge_noise"}
+{"text": "fridge kinda pettina news paper tadisipoyindi", "intent": "fridge_water"}
+{"text": "Kothimeera dabba lo neellu nilustunnayi fridge lo.", "intent": "fridge_water"}
+{"text": "fridge teesinappudalla kaalla meeda neellu padutunnayi", "intent": "fridge_water"}
+{"text": "Fridge lopala pai nunchi chukkalu, pappu ginnelo padutunnayi.", "intent": "fridge_water"}
+{"text": "vanta gadi tiles jaarutunnayi fridge nunchi neellu", "intent": "fridge_water"}
+{"text": "rendu rojulaki okasari fridge kinda tudavali", "intent": "fridge_water"}
+{"text": "AC vesi gantayyindi, inka chemata pattindi", "intent": "not_cooling"}
+{"text": "Meeting room AC challaga ledu, andaru file tho visurukuntunnaru.", "intent": "not_cooling"}
+{"text": "AC gaali vastundi kani challadanam ledu", "intent": "not_cooling"}
+{"text": "Kottha AC, moodu nelalake cooling poyindi.", "intent": "not_cooling"}
+{"text": "chinna gadi, pedda AC, ayina vedi taggatledu", "intent": "not_cooling"}
+{"text": "AC nunchi vechani gaali madhyahnam nunchi", "intent": "not_cooling"}
+{"text": "Pagalu asalu cooling undadu AC lo ratri koncham", "intent": "not_cooling"}
+{"text": "AC remote pani chestundi TV ki kaadu, AC ki kuda kaadu, unit on avvadu", "intent": "ac_no_start"}
+{"text": "Stabilizer light undi, AC matram veluthuru ledu, start ledu.", "intent": "ac_no_start"}
+{"text": "vaana taruvata nunchi AC on avvatledu", "intent": "ac_no_start"}
+{"text": "AC ki beep vastundi, fan tiragadu, start avvadu", "intent": "ac_no_start"}
+{"text": "Attagaru vacharu, sariga ippude AC on avvatledu.", "intent": "ac_no_start"}
+{"text": "Office lo naalugu AC lu, okati matram start kaavatledu.", "intent": "ac_no_start"}
+{"text": "AC nunchi neellu carpet meeda padutunnayi", "intent": "ac_water"}
+{"text": "Computer table jaripanu AC neellu chukkalu chukkalu ga padutunnayi", "intent": "ac_water"}
+{"text": "AC kinda goda meeda pachi maraka, neellu karutunnayi", "intent": "ac_water"}
+{"text": "ratri antha tap tap, AC neellu", "intent": "ac_water"}
+{"text": "AC teesina pakka gadi loki kuda neellu vastunnayi", "intent": "ac_water"}
+{"text": "Swing pedithe AC neellu mukham meeda chilukutunnayi.", "intent": "ac_water"}
+{"text": "AC vesthe tadi battala vasana", "intent": "ac_smell"}
+{"text": "Gym lo AC chemata kampu kodutondi", "intent": "ac_smell"}
+{"text": "AC gaali lo buruju vasana, mukku musukuntunnam", "intent": "ac_smell"}
+{"text": "paatha pustakala gadi laga vasana vastundi AC nunchi", "intent": "ac_smell"}
+{"text": "Vana kaalam lo AC vasana bharinchalemu.", "intent": "ac_smell"}
+{"text": "AC start chesina aidu nimishalu muriki kaluva vasana", "intent": "ac_smell"}
+{"text": "maa inti washing machine chudataniki repu evarina pampandi", "intent": "book_visit"}
+{"text": "Rendu AC lu service cheyinchali booking teesukondi", "intent": "book_visit"}
+{"text": "fridge baagu cheyataniki technician appointment kavali", "intent": "book_visit"}
+{"text": "Maa akka valla intiki Madurai lo oka visit book cheyandi.", "intent": "book_visit"}
+{"text": "nenu chepinavi anni chesanu ippudu manishini pampinchandi", "intent": "book_visit"}
+{"text": "Shop lo fridge repair ki evaraina ravali, budhavaram ok.", "intent": "book_visit"}
+{"text": "nela modati vaaram lo AC servicing pettandi", "intent": "book_visit"}
+{"text": "repati visit ellundi ki marchandi", "intent": "move_visit"}
+{"text": "Maa babu ki jwaram, technician ni inko roju rammanandi.", "intent": "move_visit"}
+{"text": "udayam badulu sayantram rammanandi booking undi", "intent": "move_visit"}
+{"text": "Train ticket dorikindi, kabatti appointment vachhe vaaram.", "intent": "move_visit"}
+{"text": "visit mundariki jarapagalara, ee roje kavali", "intent": "move_visit"}
+{"text": "naa slot moodu gantalaki kakunda pannendu ki marchandi", "intent": "move_visit"}
+{"text": "visit vaddu fridge ni ammesam", "intent": "cancel_visit"}
+{"text": "Maa bava baagu chesadu, appointment teeseyandi.", "intent": "cancel_visit"}
+{"text": "technician raavakkarledu cancel cheseyandi", "intent": "cancel_visit"}
+{"text": "Repu bandh, memu untamo ledo, booking cancel.", "intent": "cancel_visit"}
+{"text": "AC service manasu marchukunnanu, vaddu", "intent": "cancel_visit"}
+{"text": "owner kottha machine kontunnaru visit cancel cheyandi", "intent": "cancel_visit"}
+{"text": "Porapatuna book chesanu teesiveyandi", "intent": "cancel_visit"}
+{"text": "technician bayaluderara ekkada unnaru", "intent": "visit_status"}
+{"text": "Padi gantala slot, ippudu okati, evaru raledu.", "intent": "visit_status"}
+{"text": "naa appointment ee roja repa", "intent": "visit_status"}
+{"text": "ninna antha eduru chusam evaru raledu enduku", "intent": "visit_status"}
+{"text": "Technician inko enta sepatlo vastaru?", "intent": "visit_status"}
+{"text": "gate daggara evaru leru, mee manishi ekkada", "intent": "visit_status"}
+{"text": "mee manishi AC sagam cleaning chesi vellipoyadu, nenu feeryadu chestanu", "intent": "complaint"}
+{"text": "Repair taruvata fridge inka dariddranga undi, chala asantrupti.", "intent": "complaint"}
+{"text": "technician maa amma ni vekkirinchadu, idi baagoledu", "intent": "complaint"}
+{"text": "Bill lo unna panulu cheyaledu daniki complaint raasukondi", "intent": "complaint"}
+{"text": "goda paina marakalu chesi sorry kuda cheppaledu mee technician", "intent": "complaint"}
+{"text": "mee service chala chetha, malli pilavanu", "intent": "complaint"}
+{"text": "Pani teliyani kurradini pamparu machine cover viricheshadu", "intent": "complaint"}
+{"text": "naa account nunchi rendu sarlu dabbu poyindi", "intent": "charged_wrong"}
+{"text": "Visit free annaru, repair chesina 350 teesukunnaru.", "intent": "charged_wrong"}
+{"text": "gas nimpakunda gas dabbulu teesukunnaru", "intent": "charged_wrong"}
+{"text": "Aaru vandalu cheppi veyyi teesukunnadu migatadi ivvandi", "intent": "charged_wrong"}
+{"text": "dabbulu katti vaaram repair cheyaledu naa dabbu naaku kavali", "intent": "charged_wrong"}
+{"text": "card lo ekkuva amount teesaru chudandi", "intent": "charged_wrong"}
+{"text": "manager garini pilavandi, matladali", "intent": "wants_person"}
+{"text": "Ee yantram tho kaadu, manishi tho matladatanu.", "intent": "wants_person"}
+{"text": "office lo evarikaina phone ivvandi", "intent": "wants_person"}
+{"text": "naku ardham kaavatledu, oka staff ni line loki teesukurandi", "intent": "wants_person"}
+{"text": "Pedda officer tho matladinchandi.", "intent": "wants_person"}
+{"text": "customer care ki kalapandi, manishi undali", "intent": "wants_person"}
+{"text": "nenu class lo unnanu nalugu gantalaki phone cheyandi", "intent": "callback"}
+{"text": "Bandi meeda unna taruvata call cheyandi", "intent": "callback"}
+{"text": "maa ayana ki sayantram phone cheyandi", "intent": "callback"}
+{"text": "charge ayipotondi, malli meere cheyandi", "intent": "callback"}
+{"text": "Repu udayam okasari naku call ivvandi.", "intent": "callback"}
+{"text": "evarinaina naku tirigi call cheyamanandi", "intent": "callback"}
+{"text": "wash mugidaru tub nalli neeru tumbide, batte tegeyoke aagtilla", "intent": "not_draining"}
+{"text": "Mop hidkondu alla, mug hidkondu neeru tegitidini machine inda.", "intent": "not_draining"}
+{"text": "drain hose nettagide aadru neeru iltilla machine inda", "intent": "not_draining"}
+{"text": "Machine kone hantadalli nillutte, neeru haage ide.", "intent": "not_draining"}
+{"text": "saree haakidde, neerinalli tele aadtide, horage hogtilla", "intent": "not_draining"}
+{"text": "Kole neeru drum alli eradu dina inda.", "intent": "not_draining"}
+{"text": "spin only haakidru neeru khaali aagtilla", "intent": "not_draining"}
+{"text": "apartment laundry room machine start aagtilla, token haakiddini", "intent": "washer_no_start"}
+{"text": "Batte haaki bagilu mucchidini, washing machine shuru aagolla.", "intent": "washer_no_start"}
+{"text": "washing machine button dabaakidare mouna", "intent": "washer_no_start"}
+{"text": "Display alli time torisutte aadre washing machine wash start aagolla.", "intent": "washer_no_start"}
+{"text": "nenne raatri varegu chennagittu, ivattu washing machine on aagta illa", "intent": "washer_no_start"}
+{"text": "Plug check maadide, switch check maadide, washing machine jeeva illa.", "intent": "washer_no_start"}
+{"text": "machine alli batte ona ona, neeru baralla", "intent": "washer_no_water"}
+{"text": "Borewell neeru ide, taps alli barutte, machine ge matra illa.", "intent": "washer_no_water"}
+{"text": "washing machine neeru tagolalla bucket inda haakta iddini", "intent": "washer_no_water"}
+{"text": "Machine tap gurutu thorsi nintu bidutte neeru illa", "intent": "washer_no_water"}
+{"text": "modala wash ge neeru barutte, rinse ge baralla", "intent": "washer_no_water"}
+{"text": "hose bichchi nodide neeru ide aadre machine olage hogalla", "intent": "washer_no_water"}
+{"text": "spin aagovaaga washing machine kunidaadutte", "intent": "washer_shaking"}
+{"text": "Kambali haakidmele machine gadagada antha nadugutte.", "intent": "washer_shaking"}
+{"text": "washing machine balcony inda hall varegu bandubidutte annisutte, ashtu alugaata", "intent": "washer_shaking"}
+{"text": "Loud aagi kattakattaa antha spin alli shabda.", "intent": "washer_shaking"}
+{"text": "machine ge naalku kaalu nela muttalla ansutte spin alli tumba shake", "intent": "washer_shaking"}
+{"text": "Naayi kooda washing machine shabdakke oduhogutte.", "intent": "washer_shaking"}
+{"text": "Kelagina floor avru spin shabda bagge helidru.", "intent": "washer_shaking"}
+{"text": "washing machine kelagina mat yaavaagalu odde", "intent": "washer_leaking"}
+{"text": "Machine inda neeru rangoli thara haridide nela mele", "intent": "washer_leaking"}
+{"text": "detergent tray inda neeru jaarutte washing machine alli", "intent": "washer_leaking"}
+{"text": "Neeru utility inda adige manege barutte, washing machine odisidaaga.", "intent": "washer_leaking"}
+{"text": "washing machine pipe joint alli tape suttiddini, aadru leak", "intent": "washer_leaking"}
+{"text": "wash aagbekaadre washing machine baagilu sandinda neeru", "intent": "washer_leaking"}
+{"text": "ogeda batte ge gabbu vaasane, machine sari ogeyalla", "intent": "washer_smell"}
+{"text": "Machine olage paachi thara kettu vaasane", "intent": "washer_smell"}
+{"text": "tumba powder haakidru shirt collar kole hogalla machine alli", "intent": "washer_smell"}
+{"text": "Sports shoes thara vaasane washing machine drum inda", "intent": "washer_smell"}
+{"text": "bili batte mele kandu kale bartaide machine wash aadmele", "intent": "washer_smell"}
+{"text": "batte tegedaaga soap ankhu ankhu, machine clean maadtilla", "intent": "washer_smell"}
+{"text": "dose hittu huli aagoythu, fridge thampu illa", "intent": "fridge_not_cooling"}
+{"text": "Fridge light barutte mosaru matra bisi", "intent": "fridge_not_cooling"}
+{"text": "ice cream neeraagide freezer alli", "intent": "fridge_not_cooling"}
+{"text": "Oorinda tanda mavinakai kolitide fridge cooling kadime", "intent": "fridge_not_cooling"}
+{"text": "fridge olage kai ittare horage idda haage ide, thampilla", "intent": "fridge_not_cooling"}
+{"text": "Bakery fridge alli cake cream karagta ide, thampu saaldu.", "intent": "fridge_not_cooling"}
+{"text": "fridge motor nillade odutte aadre neeru bottle thampaagalla", "intent": "fridge_not_cooling"}
+{"text": "freezer baagilu ice inda mucchalla", "intent": "fridge_ice"}
+{"text": "Kai haakoke jaaga illa, freezer tumba manju.", "intent": "fridge_ice"}
+{"text": "idly hittina dabbi ice ge antikondide freezer alli", "intent": "fridge_ice"}
+{"text": "Fridge na off maadi ice tegede mooru dinadalli matte ice", "intent": "fridge_ice"}
+{"text": "ice gedde ashtu dodda, freezer shelf bendaagide", "intent": "fridge_ice"}
+{"text": "fridge olagina fan mele ice kuthide", "intent": "fridge_ice"}
+{"text": "fridge inda jeerjimbe thara guyy shabda", "intent": "fridge_noise"}
+{"text": "Raatri hotthu fridge gorake hodeyutte.", "intent": "fridge_noise"}
+{"text": "fridge shuru aadaaga ondu jerk, aamele guduguda", "intent": "fridge_noise"}
+{"text": "Mane mandi ella fridge shabdakke tale novu antaare.", "intent": "fridge_noise"}
+{"text": "fridge pakka vessel stand ide adu jhanajhana antha alladutte", "intent": "fridge_noise"}
+{"text": "hosa fridge ne aadru humming jaasthi", "intent": "fridge_noise"}
+{"text": "fridge kelage neeru, dina belagge ondu mop beku", "intent": "fridge_water"}
+{"text": "Soppina tray alli neeru nillutte fridge olage", "intent": "fridge_water"}
+{"text": "fridge hinde inda sanna neerina gere barutte", "intent": "fridge_water"}
+{"text": "Fridge baagilu rubber hattira neeru hani hani.", "intent": "fridge_water"}
+{"text": "fridge alli itta oota da dabba mele neeru biddide", "intent": "fridge_water"}
+{"text": "naalku dina inda fridge munde bath towel haakidini, odde aagutte", "intent": "fridge_water"}
+{"text": "AC haakidru fan bekaagutte, thampe illa", "intent": "not_cooling"}
+{"text": "Server room AC thampu maadta illa room bisi aagide", "intent": "not_cooling"}
+{"text": "AC gaali barutte aadre bisi gaali", "intent": "not_cooling"}
+{"text": "Hadinaaru degree itru AC ge yochane illa, seke seke.", "intent": "not_cooling"}
+{"text": "maadi room AC thampu agolla madhyaahna", "intent": "not_cooling"}
+{"text": "outdoor fan tirugutilla ansutte AC cooling zero", "intent": "not_cooling"}
+{"text": "Filter tolede, aadru AC thampu bartilla.", "intent": "not_cooling"}
+{"text": "AC remote dabbidare yaavude response illa", "intent": "ac_no_start"}
+{"text": "Kaledha varsha aadmele AC on maadide, aagtilla.", "intent": "ac_no_start"}
+{"text": "AC alli yaava light illa shabda illa", "intent": "ac_no_start"}
+{"text": "AC switch haaki ardha gante aaythu, start aagilla", "intent": "ac_no_start"}
+{"text": "Remote kaledu hoythu unit button inda kooda AC on aagtilla", "intent": "ac_no_start"}
+{"text": "clinic AC beligge inda on aagta illa", "intent": "ac_no_start"}
+{"text": "AC inda neeru TV stand mele bilta ide", "intent": "ac_water"}
+{"text": "Gode bannada mele neerina gere AC kaarana", "intent": "ac_water"}
+{"text": "AC na hachidare ardha gante ge bottu bottu neeru olage", "intent": "ac_water"}
+{"text": "Haasige na jaruside, AC neeru biltide antha.", "intent": "ac_water"}
+{"text": "AC pipe horage neeru bidalla olage bidutte", "intent": "ac_water"}
+{"text": "AC kelagina pustaka rack oddeyaaythu", "intent": "ac_water"}
+{"text": "AC inda mugglu vaasane", "intent": "ac_smell"}
+{"text": "Naayi snaana maadida haage vaasane AC gaali alli", "intent": "ac_smell"}
+{"text": "AC haakidre bachchalu mane vaasane room thumba", "intent": "ac_smell"}
+{"text": "Haleya kambali vaasane AC inda barutte.", "intent": "ac_smell"}
+{"text": "clinic ge baro patients AC vaasane antaare, mugglu mugglu", "intent": "ac_smell"}
+{"text": "AC filter tolede, aadru aa halasu vaasane hogilla", "intent": "ac_smell"}
+{"text": "nanna fridge nodoke naale obbaru banni", "intent": "book_visit"}
+{"text": "AC service maadsbeku ondu date kodi", "intent": "book_visit"}
+{"text": "washing machine repair ge hesaru bareskolli", "intent": "book_visit"}
+{"text": "Amma mane alli AC ide, allige technician kalisbeku.", "intent": "book_visit"}
+{"text": "office ge bandu mooru fridge check maadoke booking beku", "intent": "book_visit"}
+{"text": "shaniwara free iddini aavaga mechanic barli", "intent": "book_visit"}
+{"text": "Yaaradru mane ge bandu machine sari maadli, book maadi.", "intent": "book_visit"}
+{"text": "naale barodu beda, naadiddu barli", "intent": "move_visit"}
+{"text": "Function ide mane alli, visit munde haaki.", "intent": "move_visit"}
+{"text": "nanna slot belagge ide, sanje ge maadi", "intent": "move_visit"}
+{"text": "Udupi ge hogta iddini appointment mundina somavara ge haaki", "intent": "move_visit"}
+{"text": "bere time kodi, hattu gante ge office call ide, visit beku aadre", "intent": "move_visit"}
+{"text": "budhavaara badalu guruvaara technician barli", "intent": "move_visit"}
+{"text": "visit beda machine naane sari maadkonde", "intent": "cancel_visit"}
+{"text": "AC na maaribitvi, booking tegedu haaki.", "intent": "cancel_visit"}
+{"text": "naale technician barodu beda, cancel", "intent": "cancel_visit"}
+{"text": "Yajamaanru beda andru, appointment cancel maadi.", "intent": "cancel_visit"}
+{"text": "eradu sala book aagide, ondu cancel maadi", "intent": "cancel_visit"}
+{"text": "ivattina repair beda, mundhe nodona, cancel", "intent": "cancel_visit"}
+{"text": "technician elli iddare bartaara", "intent": "visit_status"}
+{"text": "Mooru gante slot mugeeta banthu, yaaru baralilla.", "intent": "visit_status"}
+{"text": "nan booking yaava dina ide heli", "intent": "visit_status"}
+{"text": "Nenne barthini andru baralilla yaake", "intent": "visit_status"}
+{"text": "mechanic horatra illa innu alle iddaara", "intent": "visit_status"}
+{"text": "lunch break alli mane ge bandiddini, avaru yaavaga baraodu", "intent": "visit_status"}
+{"text": "nimma technician kelsa ardha maadi phone alli maathaadta horatu hoda", "intent": "complaint"}
+{"text": "Repair aada mele machine innu haalaagide, nange tumba besara.", "intent": "complaint"}
+{"text": "nimma huduga nanna sofa mele tool ittu haridu haakida dooru tagolli", "intent": "complaint"}
+{"text": "Avaru maathaado reethi sari illa complaint beku", "intent": "complaint"}
+{"text": "service bagge nange samadhaana illa, dooru needbeku", "intent": "complaint"}
+{"text": "bill alli eno eno baredidaare, kelidre baiythaare", "intent": "complaint"}
+{"text": "duddu eradu sala hogide nanna account inda", "intent": "charged_wrong"}
+{"text": "Aidu nooru helidru eradu saavira tagondru", "intent": "charged_wrong"}
+{"text": "repair maadlilla, duddu tagondru, vaapas kodi", "intent": "charged_wrong"}
+{"text": "part haakade part duddu haakidaare, tagondu bittidaare", "intent": "charged_wrong"}
+{"text": "PhonePe fail antha cash kotte eradu hogide", "intent": "charged_wrong"}
+{"text": "Visit cancel maadidru duddu kattaagide, tirugi kodi.", "intent": "charged_wrong"}
+{"text": "manager hattira maathaadbeku connect maadi", "intent": "wants_person"}
+{"text": "Computer beda obba manushya kodi", "intent": "wants_person"}
+{"text": "office alli yaaradru iddre phone kodi avrige", "intent": "wants_person"}
+{"text": "nimma mele iro adhikaari jothe maathaadbeku", "intent": "wants_person"}
+{"text": "Kannada maathaado staff obbarige line kodi.", "intent": "wants_person"}
+{"text": "nange ee recording ishta illa vyakthi beku", "intent": "wants_person"}
+{"text": "drive maadta iddini, aamele phone maadi", "intent": "callback"}
+{"text": "Sanje elu gante ge nange call maadi.", "intent": "callback"}
+{"text": "nanna hendathi ge phone maadi avalu heltaale", "intent": "callback"}
+{"text": "Yaaradru nange tirugi call maadli.", "intent": "callback"}
+{"text": "market alli iddini enu kelsalla mane ge hodmele call maadi", "intent": "callback"}
+{"text": "naale beligge ondu phone kodi nange", "intent": "callback"}
+{"text": "alakki kazhinju, pakshe vellam machine il thanne kidakkunnu", "intent": "not_draining"}
+{"text": "Mundu machine il vellathil kidannu purathekku pokunnilla vellam", "intent": "not_draining"}
+{"text": "machine drain cheyyumbol moolal undu vellam irangunnilla", "intent": "not_draining"}
+{"text": "Bucket kondu vellam kori kalayendi varunnu machine il ninnu.", "intent": "not_draining"}
+{"text": "spin varunnilla kaaranam tub niraye vellam", "intent": "not_draining"}
+{"text": "Soap vellam rande divasamayi drum il.", "intent": "not_draining"}
+{"text": "washing machine button amarthi oru anakkavum illa", "intent": "washer_no_start"}
+{"text": "Gulf il ninnu vannappol washing machine on aakunnilla", "intent": "washer_no_start"}
+{"text": "washing machine light minnunnu, pakshe alakku thudangunnilla", "intent": "washer_no_start"}
+{"text": "Vaathil nannaayi adachu, ennittum washing machine start illa.", "intent": "washer_no_start"}
+{"text": "washing machine timer thirichaalum onnum sambhavikkunnilla", "intent": "washer_no_start"}
+{"text": "Current undu, mixer odunnu, washing machine maathram illa.", "intent": "washer_no_start"}
+{"text": "pazhaya semi automatic washer innale muthal chalikkunnilla", "intent": "washer_no_start"}
+{"text": "thuni nanayunnilla machine il vellam kayarunnilla", "intent": "washer_no_water"}
+{"text": "Kinattil vellam undu, tap il undu, machine il illa.", "intent": "washer_no_water"}
+{"text": "machine vellathinu kaathirikkunnu pathinanchu minute aayi", "intent": "washer_no_water"}
+{"text": "Soap podi petti il thanne vellam vannilla machine il", "intent": "washer_no_water"}
+{"text": "machine karangunnu verum drum aayi vellamillaathe", "intent": "washer_no_water"}
+{"text": "nool pole vellam, machine nirayaan orupaadu neram", "intent": "washer_no_water"}
+{"text": "washing machine spin il thullunnu", "intent": "washer_shaking"}
+{"text": "Machine nte mukalil vecha bucket veenu athra kulukkam", "intent": "washer_shaking"}
+{"text": "karangumbol washing machine chenda pole shabdam", "intent": "washer_shaking"}
+{"text": "Tharavaattil thadi floor aanu, washing machine spin il ellaam kulungunnu.", "intent": "washer_shaking"}
+{"text": "spin samayathu washing machine neengi vaathil adanju", "intent": "washer_shaking"}
+{"text": "Thuni kurachittaalum washing machine viraykkunnu", "intent": "washer_shaking"}
+{"text": "washing machine adiyil vellam kettikkidakkunnu", "intent": "washer_leaking"}
+{"text": "Mazha alla, washing machine aanu thara nanaykkunnathu.", "intent": "washer_leaking"}
+{"text": "machine nte vaathil vazhi vellam olikkunnu", "intent": "washer_leaking"}
+{"text": "Washing machine odiyaal veranda muzhuvan vellam.", "intent": "washer_leaking"}
+{"text": "tap um machine pipe um cherunnidathu vellam ittu veezhunnu", "intent": "washer_leaking"}
+{"text": "Patha purathekku ozhukunnu washing machine il ninnu.", "intent": "washer_leaking"}
+{"text": "kazhinja aazhcha muthal washing machine il ninnu cheriya leak", "intent": "washer_leaking"}
+{"text": "alakkiya thuniyil poopal manam", "intent": "washer_smell"}
+{"text": "Washing machine thurannaal oda pole naattam.", "intent": "washer_smell"}
+{"text": "collar azhukku pokunnilla machine il alakkiyaalum", "intent": "washer_smell"}
+{"text": "mundil karutha pottukal, machine il ninnaanu", "intent": "washer_smell"}
+{"text": "Mazhakkaalathu washing machine drum muzhuvan pooppal.", "intent": "washer_smell"}
+{"text": "kuttiyude uniform il chaliyude paadu maarunnilla machine il", "intent": "washer_smell"}
+{"text": "meen cheethayaayi, freezer thanukkunnilla", "intent": "fridge_not_cooling"}
+{"text": "Fridge il vecha vellam choodu vellam pole.", "intent": "fridge_not_cooling"}
+{"text": "fridge light und, thanuppilla", "intent": "fridge_not_cooling"}
+{"text": "Payasam baakki fridge il vechu, raavile kedaayi, cooling illa.", "intent": "fridge_not_cooling"}
+{"text": "mukalile bhaagam thanukkum thaazhe illa fridge", "intent": "fridge_not_cooling"}
+{"text": "Kada fridge il soda thanukkunnilla", "intent": "fridge_not_cooling"}
+{"text": "fridge il ice cube polum aavunnilla", "intent": "fridge_not_cooling"}
+{"text": "freezer thurakkaan pattunnilla ice kondu moodi", "intent": "fridge_ice"}
+{"text": "Erachi packet ice il urachu poyi", "intent": "fridge_ice"}
+{"text": "aazhcha thorum ice kalayunnu, pinneyum freezer nirayunnu", "intent": "fridge_ice"}
+{"text": "Freezer il manju mala, oru packet vekkaan sthalamilla.", "intent": "fridge_ice"}
+{"text": "fridge nte pinbhithiyil katti ice", "intent": "fridge_ice"}
+{"text": "ice kaaranam freezer thattu ilakunnilla", "intent": "fridge_ice"}
+{"text": "raathri fridge vandu moolunna pole", "intent": "fridge_noise"}
+{"text": "Fridge nilkkumbol oru thattal shabdam.", "intent": "fridge_noise"}
+{"text": "fridge nte mukalile paathrangal kilungunnu", "intent": "fridge_noise"}
+{"text": "Autorickshaw pole shabdam fridge il ninnu", "intent": "fridge_noise"}
+{"text": "fridge moolal kaaranam achanu urakkamilla", "intent": "fridge_noise"}
+{"text": "sthalam maattiyathinu shesham fridge kara kara ennu", "intent": "fridge_noise"}
+{"text": "Fridge il ninnu ideykkide oru tick tick kelkkaam.", "intent": "fridge_noise"}
+{"text": "raavile fridge nte munnil vellam", "intent": "fridge_water"}
+{"text": "Fridge nte pachakkari petti niraye vellam.", "intent": "fridge_water"}
+{"text": "fridge nte thaazhe ulla chavitti nananju", "intent": "fridge_water"}
+{"text": "Vellam fridge nte akathe thattil ninnu ittu veezhunnu.", "intent": "fridge_water"}
+{"text": "adukkala thara fridge kaaranam eppozhum nananju kidakkunnu", "intent": "fridge_water"}
+{"text": "fridge thurannaal vellam ozhukunnu", "intent": "fridge_water"}
+{"text": "AC ittittum viyarkkunnu, thanuppilla", "intent": "not_cooling"}
+{"text": "AC il ninnu choodu kaattaanu varunnathu.", "intent": "not_cooling"}
+{"text": "muri thanukkaan AC kku pattunnilla moonu manikkoor aayi", "intent": "not_cooling"}
+{"text": "Pathinettu vechu AC kku oru maattavumilla choodu thanne", "intent": "not_cooling"}
+{"text": "AC fan pole kaattu tharunnu athreyullu", "intent": "not_cooling"}
+{"text": "Achante muriyile AC thanukkaathe aayi, raathri urangaan vayya.", "intent": "not_cooling"}
+{"text": "AC remote amarthiyaal anakkamilla", "intent": "ac_no_start"}
+{"text": "AC mazhakkaalam muzhuvan off aayirunnu, ippol on aakunnilla.", "intent": "ac_no_start"}
+{"text": "AC yude vaathil thurakkunnilla, light illa, on illa", "intent": "ac_no_start"}
+{"text": "Puthiya battery ittu AC ennittum chathathu pole", "intent": "ac_no_start"}
+{"text": "homestay il guest undu AC start aakunnilla", "intent": "ac_no_start"}
+{"text": "innale raathri thaniye off aaya AC pinne on aayilla", "intent": "ac_no_start"}
+{"text": "Oru beep pinne onnumilla AC odunnilla", "intent": "ac_no_start"}
+{"text": "AC il ninnu kattililekku vellam veezhunnu", "intent": "ac_water"}
+{"text": "AC yude thaazhe paathram vechittundu nirayunnu", "intent": "ac_water"}
+{"text": "bhithiyil AC vellathinte paadu", "intent": "ac_water"}
+{"text": "AC vellam meshayil veenu kadalaas ellaam nananju", "intent": "ac_water"}
+{"text": "Cooling und pakshe AC akathekku vellam ozhukkunnu", "intent": "ac_water"}
+{"text": "AC ittaal sofa nanayum", "intent": "ac_water"}
+{"text": "AC ittaal nananja socks inte manam", "intent": "ac_smell"}
+{"text": "AC kaattil poopal manam, thummal varunnu.", "intent": "ac_smell"}
+{"text": "adachitta muri pole AC il ninnu manam", "intent": "ac_smell"}
+{"text": "Homestay guests parayunnu AC naarunnu ennu", "intent": "ac_smell"}
+{"text": "AC yil ninnu cheenja ila pole manam", "intent": "ac_smell"}
+{"text": "sugandhathiri kathichittum AC yude cheetha manam poyilla", "intent": "ac_smell"}
+{"text": "naale fridge nokkaan oraale venam", "intent": "book_visit"}
+{"text": "AC service cheyyanam, oru divasam tharumo?", "intent": "book_visit"}
+{"text": "washing machine nannaakkaan veettil varaan aal venam, book cheyyoo", "intent": "book_visit"}
+{"text": "Ammayude veettile AC kku oru technician visit venam.", "intent": "book_visit"}
+{"text": "njaayaraazhcha njaan veettil undu, annu mechanic varatte", "intent": "book_visit"}
+{"text": "oru repair visit ente peril ezhuthikko", "intent": "book_visit"}
+{"text": "naalathe visit mattannaal aakkaamo", "intent": "move_visit"}
+{"text": "Pallikku pokanam, visit vaikittu aakkanam.", "intent": "move_visit"}
+{"text": "ente booking adutha aazhcha maattikko", "intent": "move_visit"}
+{"text": "Raavile pattilla, uchakku shesham technician varatte.", "intent": "move_visit"}
+{"text": "visit nerathe aakkaan pattumo, vyaazham venda chovva mathi", "intent": "move_visit"}
+{"text": "aashupathriyil pokunnu appointment vere divasam tharoo", "intent": "move_visit"}
+{"text": "visit venda, aliyan nannaakki", "intent": "cancel_visit"}
+{"text": "Puthiya AC vaangi booking cancel cheyyoo", "intent": "cancel_visit"}
+{"text": "naale aarum varanda, cancel aakkikko", "intent": "cancel_visit"}
+{"text": "Thettaayi book cheythathaanu, ozhivaakkanam.", "intent": "cancel_visit"}
+{"text": "fridge thaniye shariyaayi technician venda", "intent": "cancel_visit"}
+{"text": "njangal veedu maarunnu aa visit cancel", "intent": "cancel_visit"}
+{"text": "Ippol paisa illa repair visit venda", "intent": "cancel_visit"}
+{"text": "technician evide ethi", "intent": "visit_status"}
+{"text": "Raavile muthal kaathirikkunnu aarum vannilla", "intent": "visit_status"}
+{"text": "ente visit innaano naaleyaano", "intent": "visit_status"}
+{"text": "Moonu mani ennu paranju anchu aayi evide aal", "intent": "visit_status"}
+{"text": "nokkaan varunna aal purappetto", "intent": "visit_status"}
+{"text": "innale enthaa aarum varaanjathu", "intent": "visit_status"}
+{"text": "vannayaal pani ariyaatha aalaanu, enikku paraathi undu", "intent": "complaint"}
+{"text": "Repair kazhinju AC pazhayathilum mosham, valare vishamam.", "intent": "complaint"}
+{"text": "technician ammayodu mosham samsaarichu", "intent": "complaint"}
+{"text": "Bhithi vrithikedaakki, clean cheythilla, paraathi ezhuthoo.", "intent": "complaint"}
+{"text": "ningalude service il oru thripthiyumilla", "intent": "complaint"}
+{"text": "Bill vaayikkaan polum pattilla chodichappol deshyam paraathi undu", "intent": "complaint"}
+{"text": "randu praavashyam paisa edutthu account il ninnu", "intent": "charged_wrong"}
+{"text": "Pani onnum cheythilla, paisa vaangi poyi.", "intent": "charged_wrong"}
+{"text": "arunnooru paranju aayirathi irunnooru vaangi", "intent": "charged_wrong"}
+{"text": "gas niraykkaathe gas paisa eduthu", "intent": "charged_wrong"}
+{"text": "Kooduthal edutha paisa thirichu tharanam", "intent": "charged_wrong"}
+{"text": "orae bill nu randu message bank il ninnu", "intent": "charged_wrong"}
+{"text": "manager e onnu vilikkoo, samsaarikkanam", "intent": "wants_person"}
+{"text": "Machine venda, aalodu samsaarikkanam.", "intent": "wants_person"}
+{"text": "office il aarenkilum undenkil phone kodukkoo", "intent": "wants_person"}
+{"text": "ningal robot alle oru aale tharoo", "intent": "wants_person"}
+{"text": "Valiya sir undo line il varatte", "intent": "wants_person"}
+{"text": "customer care il oraalumaayi connect cheyyoo", "intent": "wants_person"}
+{"text": "njaan bus il aanu, pinne vilikkoo", "intent": "callback"}
+{"text": "Vaikittu aaru manikku enne onnu vilikkanam.", "intent": "callback"}
+{"text": "chettane vilichaal mathi, naale raavile", "intent": "callback"}
+{"text": "Aarenkilum enne thirichu vilikkaan parayoo.", "intent": "callback"}
+{"text": "charge theerunnu, kurachu kazhinju ningal vilikkoo", "intent": "callback"}
+{"text": "kadayil thirakkaanu uchakku phone cheyyoo", "intent": "callback"}
+{"text": "kapor kacha hoye gechhe jol nambar naam nei machine theke", "intent": "not_draining"}
+{"text": "Lep dhuyechhilam, ekhon tub e jol thoi thoi.", "intent": "not_draining"}
+{"text": "machine er pechoner pipe diye jol jachhe na, bhetore jome achhe", "intent": "not_draining"}
+{"text": "Sheshe eshe machine theme jay jol bhorti obosthay", "intent": "not_draining"}
+{"text": "mog diye jol tule tule felchhi, machine nije felchhe na", "intent": "not_draining"}
+{"text": "shaban jol bhetorei roye gelo, kapor chipte holo", "intent": "not_draining"}
+{"text": "washing machine er button tipchhi, kono shara nei", "intent": "washer_no_start"}
+{"text": "Pujor kapor kachbo washing machine on i hochhe na", "intent": "washer_no_start"}
+{"text": "washing machine er dorja bondho tobu wash shuru hoy na", "intent": "washer_no_start"}
+{"text": "Load shedding er por theke washing machine bondho", "intent": "washer_no_start"}
+{"text": "washing machine e ekta alo jole, ar kichhu na", "intent": "washer_no_start"}
+{"text": "knob ghorai, washing machine chup kore boshe achhe", "intent": "washer_no_start"}
+{"text": "machine ghurchhe, kapor khotkhote shukno", "intent": "washer_no_water"}
+{"text": "Kol khola tobu machine e jol dhokhe na", "intent": "washer_no_water"}
+{"text": "gura shaban jemon dilam temon achhe jol ashe ni machine e", "intent": "washer_no_water"}
+{"text": "Machine e jol bhorte dupur gorie jay", "intent": "washer_no_water"}
+{"text": "machine jol chaichhe screen e, kol to khola", "intent": "washer_no_water"}
+{"text": "jol er pipe notun tobu machine jol nichhe na", "intent": "washer_no_water"}
+{"text": "spin er shomoy washing machine lafay", "intent": "washer_shaking"}
+{"text": "Washing machine ghurle paasher ghorer daktar babu o shunte pan", "intent": "washer_shaking"}
+{"text": "kombol dile washing machine kaanpte kaanpte shore jay", "intent": "washer_shaking"}
+{"text": "washing machine theke thok thok awaj, spin holei", "intent": "washer_shaking"}
+{"text": "Ekdike heley giye washing machine dolchhe", "intent": "washer_shaking"}
+{"text": "cement er mejhe tobu washing machine thorthor kore spin e", "intent": "washer_shaking"}
+{"text": "washing machine cholle bathroom bheshe jay", "intent": "washer_leaking"}
+{"text": "Machine er tolay nyakra diyechhi roj bhije jay", "intent": "washer_leaking"}
+{"text": "washing machine er dorja diye chuiye jol porchhe", "intent": "washer_leaking"}
+{"text": "Kol ar machine er pipe er jora theke tup tup jol.", "intent": "washer_leaking"}
+{"text": "washing machine theke fena shoho jol baranday", "intent": "washer_leaking"}
+{"text": "kapor kachar por machine er samne jol er dag", "intent": "washer_leaking"}
+{"text": "kacha kapor e bhepsha gondho", "intent": "washer_smell"}
+{"text": "Machine er dhakna khulle nordomar moto gondho", "intent": "washer_smell"}
+{"text": "panjabir holud dag machine e uthchhe na", "intent": "washer_smell"}
+{"text": "borsha kale washing machine er bhetor chhata pore gechhe", "intent": "washer_smell"}
+{"text": "Gamchha dhuye o baasi gondho, machine er dosh.", "intent": "washer_smell"}
+{"text": "shada chador machine e dhuye chhai rong hoye gelo", "intent": "washer_smell"}
+{"text": "mishti doi tok hoye gelo, fridge thanda noy", "intent": "fridge_not_cooling"}
+{"text": "Ilish rekhechhilam freezer e, norom hoye gechhe.", "intent": "fridge_not_cooling"}
+{"text": "fridge er alo jole jol er bottle gorom", "intent": "fridge_not_cooling"}
+{"text": "Fridge er niche r taak e ekdom thanda nei", "intent": "fridge_not_cooling"}
+{"text": "notun fridge tobu dudh thake na cooling kom", "intent": "fridge_not_cooling"}
+{"text": "Dokaner fridge e cold drinks thanda hochhe na, khoddher phirchhe.", "intent": "fridge_not_cooling"}
+{"text": "rosogolla noshto, fridge e thandai nei", "intent": "fridge_not_cooling"}
+{"text": "freezer e borof er dewal", "intent": "fridge_ice"}
+{"text": "Borof er jonno freezer er drawer khole na.", "intent": "fridge_ice"}
+{"text": "prottek robibar borof chhariye phelchhi, abar jome", "intent": "fridge_ice"}
+{"text": "Maachher packet borof e gethe gechhe", "intent": "fridge_ice"}
+{"text": "fridge er bhetorer pakhay borof", "intent": "fridge_ice"}
+{"text": "freezer er dorja phank hoye thake borof jome", "intent": "fridge_ice"}
+{"text": "raat e fridge gon gon kore", "intent": "fridge_noise"}
+{"text": "Fridge bondho howar shomoy khotash kore awaj", "intent": "fridge_noise"}
+{"text": "fridge er opor rakha kacher glass thunthun kore", "intent": "fridge_noise"}
+{"text": "Tram er moto awaj ashe fridge theke.", "intent": "fridge_noise"}
+{"text": "fridge er awaj e porikkhar pora hochhe na meye r", "intent": "fridge_noise"}
+{"text": "bhalo thanda hoy, kintu fridge ghorghor kore", "intent": "fridge_noise"}
+{"text": "shokale uthe dekhi fridge er samne jol", "intent": "fridge_water"}
+{"text": "Shobjir box e jol jome shaak pochchhe fridge e.", "intent": "fridge_water"}
+{"text": "fridge er bhetor theke jol goriye porchhe", "intent": "fridge_water"}
+{"text": "fridge er tolay gamchha rakha, bhije chupchup", "intent": "fridge_water"}
+{"text": "Dim er tray te jol, fridge er chhaad theke pore.", "intent": "fridge_water"}
+{"text": "rannaghorer mejhe pichhol, fridge er jol e", "intent": "fridge_water"}
+{"text": "AC cholchhe tobu ghamchhi", "intent": "not_cooling"}
+{"text": "Sholo te diyeo ghor thanda hoy na AC te.", "intent": "not_cooling"}
+{"text": "AC theke gorom hawa ashchhe bikel theke", "intent": "not_cooling"}
+{"text": "Baba r ghor er AC shudhu hawa dey thanda na", "intent": "not_cooling"}
+{"text": "do ghonta AC chaliye o ghor gumot", "intent": "not_cooling"}
+{"text": "AC age borof er moto chhilo, ekhon thanda nei bollei chole", "intent": "not_cooling"}
+{"text": "remote tipchhi, AC te kono awaj nei", "intent": "ac_no_start"}
+{"text": "Shit e AC bondho chhilo ekhon ar chalu hoy na", "intent": "ac_no_start"}
+{"text": "AC r dhakna khole na alo o nei cholchhe na", "intent": "ac_no_start"}
+{"text": "Battery bodle dilam tobu AC on holo na", "intent": "ac_no_start"}
+{"text": "jhor er rat er por AC ar on hochhe na", "intent": "ac_no_start"}
+{"text": "Coaching centre er AC chalu hochhe na chhatra ra boshe", "intent": "ac_no_start"}
+{"text": "AC theke bichhanay jol porchhe", "intent": "ac_water"}
+{"text": "Dewal e AC r jol er dag.", "intent": "ac_water"}
+{"text": "AC r niche balti, shondhe r modhye bhore jay", "intent": "ac_water"}
+{"text": "Harmonium er opor AC r jol porlo shoriye rakhlam", "intent": "ac_water"}
+{"text": "AC r jol baire na giye ghore ashchhe", "intent": "ac_water"}
+{"text": "AC chalale ek ghonta por tupur tupur jol", "intent": "ac_water"}
+{"text": "AC chalalei bheja moja r gondho", "intent": "ac_smell"}
+{"text": "Purono almari r moto gondho AC r hawa te", "intent": "ac_smell"}
+{"text": "AC theke pocha pata r gondho", "intent": "ac_smell"}
+{"text": "Dhoop jaliye o AC r bhepsha gondho gelo na", "intent": "ac_smell"}
+{"text": "borsha r por AC te chhata chhata gondho", "intent": "ac_smell"}
+{"text": "AC r hawa nakey elei haanchi dhulo gondho", "intent": "ac_smell"}
+{"text": "bhaiphota te bari bhorti lok thakbe tar age fridge ta keu eshe dekhe jak", "intent": "book_visit"}
+{"text": "Hostel er common room er AC r jonno ekjon technician chai.", "intent": "book_visit"}
+{"text": "baba ma ekla thaken, oder washing machine dekhar booking kore din", "intent": "book_visit"}
+{"text": "Ofish theke firi chhota y tar por technician pathate parben", "intent": "book_visit"}
+{"text": "phone e aar step korbo na lok pathiye din", "intent": "book_visit"}
+{"text": "Bhara bari te uthechhi, AC ta ekbar servicing korate chai.", "intent": "book_visit"}
+{"text": "ekta technician er appointment dorkar je kono din cholbe", "intent": "book_visit"}
+{"text": "technician er ashar din amar daktar dekhano onno din din", "intent": "move_visit"}
+{"text": "Para r pujo te rasta bondho visit ta pujor por korun", "intent": "move_visit"}
+{"text": "sokale jol thake na, dupur er slot e niye jan amar visit", "intent": "move_visit"}
+{"text": "Je din likhechhen oi din to chhuti noy shonibar kore din na", "intent": "move_visit"}
+{"text": "apnara boro deri te din diyechhen, amar booking ta ektu age korun", "intent": "move_visit"}
+{"text": "Shashuri ke ante station jabo technician ke porer din ashte bolun", "intent": "move_visit"}
+{"text": "visit thakuk, shudhu tarikh ta panch theke shaat korun", "intent": "move_visit"}
+{"text": "barioyala nijer mistri enechhe, apnader visit ta kete din", "intent": "cancel_visit"}
+{"text": "Repair korar iche nei ar, technician pathaben na.", "intent": "cancel_visit"}
+{"text": "pashapashi duto booking hoye gechhe, porer ta batil korun", "intent": "cancel_visit"}
+{"text": "Mashi bollen eta purono jinish, phele debo, visit cancel.", "intent": "cancel_visit"}
+{"text": "kichhu din er jonno bideshe jachhi, appointment ta muchhe din", "intent": "cancel_visit"}
+{"text": "Chele YouTube dekhe thik kore phelechhe, lok lagbe na, batil korun.", "intent": "cancel_visit"}
+{"text": "darja khule boshe achhi, technician er dekha nei", "intent": "visit_status"}
+{"text": "Lift er kachhe keu dariye chhilo, oi ki apnader lok? Amader ghore to ashe ni.", "intent": "visit_status"}
+{"text": "message e lekha aj, kintu shomoy lekha nei, kokhon ashben", "intent": "visit_status"}
+{"text": "Part niye firbe bolechhilo mistri, shei je gelo, kobe ashbe?", "intent": "visit_status"}
+{"text": "rannaghor khali kore rekhechhi, ekhono technician aslo na", "intent": "visit_status"}
+{"text": "Amar visit er slot shokal na bikel mone nei", "intent": "visit_status"}
+{"text": "technician jutor kada niye amar puja ghor e dhuke gelo, khub kharap legechhe, obhijog likhun", "intent": "complaint"}
+{"text": "Tin din dhore ek i kaaj, tao thik holo na, ami birokto.", "intent": "complaint"}
+{"text": "apnader lok amar kotha na shune phone e game khelchhilo obhijog korbo", "intent": "complaint"}
+{"text": "Machine er dhakna ulto lagiye diye bole eta i thik eto baje kaaj", "intent": "complaint"}
+{"text": "workshop theke ferot asha fridge e achor er dag ami moteo khushi na", "intent": "complaint"}
+{"text": "Bill er lekha pora jay na bujhiye o dilo na ami obhijog janachhi", "intent": "complaint"}
+{"text": "thakuma r kachh theke panchsho taka beshi niye gechhe technician", "intent": "charged_wrong"}
+{"text": "Khuchro nei bole dusho taka rekhe dilo, ferot dey ni.", "intent": "charged_wrong"}
+{"text": "visit er taka alada nilo repair korale to lagar kotha noy", "intent": "charged_wrong"}
+{"text": "Bill e barosho kintu bank theke barohajar kete gechhe", "intent": "charged_wrong"}
+{"text": "visit age i batil korechhilam, tobu eksho taka kete nilo", "intent": "charged_wrong"}
+{"text": "Kichhu na korei hajar taka nilo, ota ferot chai.", "intent": "charged_wrong"}
+{"text": "apnar uttor ghure ghure ek i ekjon lok ke phone din", "intent": "wants_person"}
+{"text": "Amar shoshur kane kom shonen dhire kotha bolar moto manush din", "intent": "wants_person"}
+{"text": "Bangla jana kono kormi achhen ki tar shonge kotha bolbo", "intent": "wants_person"}
+{"text": "Je ei branch chalay tar shonge kotha bolte chai", "intent": "wants_person"}
+{"text": "robot er shonge gyan er kotha noy, manusher shonge kotha hobe", "intent": "wants_person"}
+{"text": "Supervisor ke line e anun, ami dhore achhi.", "intent": "wants_person"}
+{"text": "train er tunnel e dhukbo, network jabe, pore phone deben", "intent": "callback"}
+{"text": "Ranna boshiyechhi aadh ghonta por amay call korun", "intent": "callback"}
+{"text": "kal chhutir din, shokal egarota nagad phone korle bhalo hoy", "intent": "callback"}
+{"text": "Amar bon er number e phone korben, o shob jane.", "intent": "callback"}
+{"text": "khobor pele amake ekta phone kore janaben", "intent": "callback"}
+{"text": "Class nichhi ekhon school chhuti holey phone korben", "intent": "callback"}
+{"text": "aamti cha dag asleli saree machine madhe paanyat padun aahe paani utarat nahi", "intent": "not_draining"}
+{"text": "Machine cha pump aavaj karto pan paani khali hot nahi.", "intent": "not_draining"}
+{"text": "quick wash lavla, tari shevti paani tubmadhech rahila", "intent": "not_draining"}
+{"text": "Shejarin mhanali nali tumbli asel, machine che paani baher padat nahi.", "intent": "not_draining"}
+{"text": "aaj gudi padwa navin kapde machine chya paanyat adakle paani nighat nahi", "intent": "not_draining"}
+{"text": "machine ardha paani sodte aani thambte", "intent": "not_draining"}
+{"text": "aai ne chukun sagli button dabli, ata washing machine suru hot nahi", "intent": "washer_no_start"}
+{"text": "Washing machine var start cha hirva diva yeto pudhe kahi nahi", "intent": "washer_no_start"}
+{"text": "mahinabhar gavi hoto, parat aalyavar washing machine ughadlich nahi, on hoina", "intent": "washer_no_start"}
+{"text": "Navin plug lavla electrician ne, tari washing machine shaant.", "intent": "washer_no_start"}
+{"text": "washing machine cha daar band hotana click hot nahi, mhanun suru hoina vatte", "intent": "washer_no_start"}
+{"text": "Hostel madhe ekach washing machine, ti pan chalu hot nahi.", "intent": "washer_no_start"}
+{"text": "paani katpat sampli nal chalu pan washing machine madhe paani shirat nahi", "intent": "washer_no_water"}
+{"text": "Kapdyana paani lagla nahi machine ne wash zhala dakhavla", "intent": "washer_no_water"}
+{"text": "machine madhe thenb thenb paani yeta, tevdhyat kay dhunar", "intent": "washer_no_water"}
+{"text": "Drum phirtoy, aat don kapde khadkhad kortayt, paani nahi ajibaat.", "intent": "washer_no_water"}
+{"text": "aadhi dhuvun zhala, rinse sathi machine parat paani ghet nahi", "intent": "washer_no_water"}
+{"text": "Terrace chi taki bharli aahe, machine la matra paani milat nahi.", "intent": "washer_no_water"}
+{"text": "washing machine chya spin mule bhintivarcha ghadyal halta", "intent": "washer_shaking"}
+{"text": "Chadar golaa hote aani washing machine ek bajula zukte, mag dhadaadhad.", "intent": "washer_shaking"}
+{"text": "washing machine spin la aali ki manjar palun jaate", "intent": "washer_shaking"}
+{"text": "Gallery madhye thevli washing machine, spin la railing la aaptate.", "intent": "washer_shaking"}
+{"text": "washing machine madhe dagad bharlyasarkha khadkhad hota spin la", "intent": "washer_shaking"}
+{"text": "Mi machine var haat thevun ubha rahto spin sampeparyant, itki halte.", "intent": "washer_shaking"}
+{"text": "washing machine chya powder chya kappyatun paani ootu jaata", "intent": "washer_leaking"}
+{"text": "Machine khali thevlela lakdi stand paanyane phugla aahe, leak aahe.", "intent": "washer_leaking"}
+{"text": "washing machine vapraychya divashi passage madhe paani yeta", "intent": "washer_leaking"}
+{"text": "Machine cha magcha pipe sail aahe, paani galta tithun.", "intent": "washer_leaking"}
+{"text": "don mulanchi uniform dhutli ani washing machine khali tale jhala", "intent": "washer_leaking"}
+{"text": "Washing machine band asli tari khali ol yete.", "intent": "washer_leaking"}
+{"text": "machine madhun kadhlela school dress ghamat vaas marto", "intent": "washer_smell"}
+{"text": "Haldi che daag tasech, machine ne dhuvun kahi farak nahi.", "intent": "washer_smell"}
+{"text": "washing machine cha rubber kalapat ani chikat vaas pan yeto", "intent": "washer_smell"}
+{"text": "Baalache dupte machine madhe dhutle, tari dudhacha amblela vaas.", "intent": "washer_smell"}
+{"text": "kapdyanvar pandhri powder rahte neet dhutle jaat nahit", "intent": "washer_smell"}
+{"text": "Machine cha drum mhanje junya vihiri cha vaas.", "intent": "washer_smell"}
+{"text": "lagnatle pedhe fridge madhe thevle, sagle chikat jhale, garva nahi", "intent": "fridge_not_cooling"}
+{"text": "Fridge la haat lavla tar aat baherchya itkach garam.", "intent": "fridge_not_cooling"}
+{"text": "kulfi vikto mi, freezer thanda hot nahi, maal vitaltoy", "intent": "fridge_not_cooling"}
+{"text": "Fridge hallvun dusrya kholit nela tevhapasun thandpana nahi", "intent": "fridge_not_cooling"}
+{"text": "limbu sarbat char taas fridge madhe tari komat", "intent": "fridge_not_cooling"}
+{"text": "Fridge cha darwaja nit lagto tari thanda rahat nahi", "intent": "fridge_not_cooling"}
+{"text": "bhajiwala mhanto roj ghya, karan fridge madhe tikat nahi kahi, cooling kami", "intent": "fridge_not_cooling"}
+{"text": "ice cream kadhayla gelo chamcha barfat rutla freezer madhe", "intent": "fridge_ice"}
+{"text": "Freezer madhe barf itka ki diva pan disat nahi.", "intent": "fridge_ice"}
+{"text": "lahan fridge aahe varcha kappa purna barfane bharla", "intent": "fridge_ice"}
+{"text": "Suri ne barf kadhat hoto thakalo freezer parat barfala", "intent": "fridge_ice"}
+{"text": "bhendi ani kothimbir gothun kadak jhali fridge madhe barf jamto", "intent": "fridge_ice"}
+{"text": "Freezer cha plastic drawer barfamule tutla.", "intent": "fridge_ice"}
+{"text": "abhyas kartana fridge chi gharghar aikun mulgi vaitagte", "intent": "fridge_noise"}
+{"text": "Fridge chalu hotana ek dhakka ani bhandyancha kinkinaat.", "intent": "fridge_noise"}
+{"text": "navya flat madhe fridge jast gunguntoy, bhint javal aahe", "intent": "fridge_noise"}
+{"text": "Fridge madhun paani ukaltyasarkha budbud aavaj, thanda matra nit.", "intent": "fridge_noise"}
+{"text": "bhajan chalu astana pan fridge cha aavaj aikoo yeto", "intent": "fridge_noise"}
+{"text": "Fridge varun haat kadhla ki khadkhad parat suru.", "intent": "fridge_noise"}
+{"text": "fridge khali thevlela gahu cha pota ola jhala paanyane", "intent": "fridge_water"}
+{"text": "Loni chya dabyavar fridge madhle paani padte", "intent": "fridge_water"}
+{"text": "fridge chya khalun nighalela paani thet devghara paryant", "intent": "fridge_water"}
+{"text": "Fridge pudhe chi tile kayam oli, roj sakali paani aste tithe.", "intent": "fridge_water"}
+{"text": "fridge chya kachechya kappyavar paanyacha thar", "intent": "fridge_water"}
+{"text": "Tray kadhla tar fridge khali purna paani bharlela.", "intent": "fridge_water"}
+{"text": "lagnachi pahune mandali aali ani AC nusta vaara detoy garva nahi", "intent": "not_cooling"}
+{"text": "Gym madhe AC aahe pan sagle ghamaghum thanda hoina", "intent": "not_cooling"}
+{"text": "AC che number kami kele tari kholi tashich garam", "intent": "not_cooling"}
+{"text": "Sakali AC bara asto duparchya unhat ajibaat thanda karat nahi", "intent": "not_cooling"}
+{"text": "juna AC chhan hota, ha navin AC kholi gaar karat nahi", "intent": "not_cooling"}
+{"text": "Baba khidki ughdi thevtaat, karan AC madhun ukdach yete.", "intent": "not_cooling"}
+{"text": "AC la remote dakhavto to dhimm", "intent": "ac_no_start"}
+{"text": "Vij geli hoti ratri, sakal pasun AC on hoat nahi.", "intent": "ac_no_start"}
+{"text": "AC cha main switch chalu pan AC var kahi disat nahi suru nahi", "intent": "ac_no_start"}
+{"text": "Mulane remote paanyat takla, aata AC lavta yet nahi.", "intent": "ac_no_start"}
+{"text": "beauty parlour cha AC aaj ughadla tar chalu hoina", "intent": "ac_no_start"}
+{"text": "AC ek kshan chalu hoto ani lagech band, mag suru hoat nahi", "intent": "ac_no_start"}
+{"text": "mi abhyas kartana AC cha paani vahivar padla", "intent": "ac_water"}
+{"text": "AC chya khalchya lakdi kapatavar paani saachta.", "intent": "ac_water"}
+{"text": "AC lavla ki khidki javal thab thab paani girte aat madhe", "intent": "ac_water"}
+{"text": "Rangkaam navin kela, AC chya paanyane bhint kharab jhali.", "intent": "ac_water"}
+{"text": "filter dhutla, tarihi AC che themb thambat nahit", "intent": "ac_water"}
+{"text": "Pahila maza AC cha pipe baher vahaycha aata paani kholit yeta", "intent": "ac_water"}
+{"text": "AC suru kela ki machhi bajaar sarkha vaas", "intent": "ac_smell"}
+{"text": "Navin padde lavle, tari kholit AC cha dabat vaas.", "intent": "ac_smell"}
+{"text": "AC madhun yenari hava shilya bhaji sarkhi vasate", "intent": "ac_smell"}
+{"text": "Gadi nahi, gharcha AC, tyatun olya kutryacha vaas yeto.", "intent": "ac_smell"}
+{"text": "don mahine bandh hota AC madhe dhul ani kubat vaas", "intent": "ac_smell"}
+{"text": "Mitra mhanala tuzya kholit AC cha vaas yeto, socks sarkha.", "intent": "ac_smell"}
+{"text": "ganpati yaychya aadhi fridge baghun ghyaycha aahe technician pathva", "intent": "book_visit"}
+{"text": "Aamchya mess chya fridge sathi durusti chi visit lava", "intent": "book_visit"}
+{"text": "aaji la phone var steps jamat nahit koni gharich yeu de machine baghayla", "intent": "book_visit"}
+{"text": "Doghahi nokri kartho, ravivar chi AC service nondva.", "intent": "book_visit"}
+{"text": "bhadekaru badaltayt, tyaadhi AC service chi booking havi", "intent": "book_visit"}
+{"text": "Majhya navane ek technician visit ghya, washing machine sathi.", "intent": "book_visit"}
+{"text": "fridge chya durusti sathi appointment milel ka", "intent": "book_visit"}
+{"text": "tya divshi satyanarayan aahe, visit pudhe dhakla", "intent": "move_visit"}
+{"text": "Technician nau la yenar, mi das la uthto, dupar chi vel dya.", "intent": "move_visit"}
+{"text": "shanivar ravivar mi Lonavla la, visit mangalvari theva", "intent": "move_visit"}
+{"text": "Majhi delivery chi tarikh javal aahe, technician la aadhich bolva, booking badla.", "intent": "move_visit"}
+{"text": "visit pakki aahe, fakt baara te teen aivaji teen te saha kara", "intent": "move_visit"}
+{"text": "Parikshecha nikal aahe tya divshi, visit dusri tarikh la gheu.", "intent": "move_visit"}
+{"text": "sasubai mhanalya kharch nako, technician chi visit radd", "intent": "cancel_visit"}
+{"text": "Machine bhangarat dili, visit kashala, cancel kara.", "intent": "cancel_visit"}
+{"text": "company cha mechanic yetoy warranty madhun, tumchi visit nako", "intent": "cancel_visit"}
+{"text": "Mi ghar sodtoy ya mahinyat, booking radd karun taka.", "intent": "cancel_visit"}
+{"text": "visit chi garaj urli nahi, fuktacha tyana tras nako, radd", "intent": "cancel_visit"}
+{"text": "Aaj che technician thambva, dusri date pan nako.", "intent": "cancel_visit"}
+{"text": "rikshawala vicharto mi kiti vel thambu technician kadhi yetoy", "intent": "visit_status"}
+{"text": "Watchman mhanto koni aala nahi tumcha manus nakki nighala ka", "intent": "visit_status"}
+{"text": "gharat chaha tayar aahe tumche mistri kiti door", "intent": "visit_status"}
+{"text": "Visit guruvari ki shukravari majhya lakshat nahi sanga", "intent": "visit_status"}
+{"text": "teen divas zhale, part gheun yeto mhanala, technician kuthe", "intent": "visit_status"}
+{"text": "Office madhun ardhi sutti ghetli, ajun technician cha patta nahi.", "intent": "visit_status"}
+{"text": "tumchya mechanic ne deva samor chappal ghatli, sangitla tar hasla, takrar aahe", "intent": "complaint"}
+{"text": "Durusti nantar fridge cha daar vakda jhala kaam agdi nikrusht", "intent": "complaint"}
+{"text": "technician ne aaji chi chesta keli, mi khup naraj aahe", "intent": "complaint"}
+{"text": "Don vela aala donhi vela hatyar visarla asli kasli service takrar ghya", "intent": "complaint"}
+{"text": "washing machine cha knob todun gelaa ani sangitla pan nahi, takrar karaychi aahe", "intent": "complaint"}
+{"text": "Bill madhe kay lihilay te vicharla tar oradla mi takrar kartoy", "intent": "complaint"}
+{"text": "cash dili ani tyane QR pan scan karayla lavla, doghe gele", "intent": "charged_wrong"}
+{"text": "Aathshe cha kaam, sadeteen hajar ghetle, he chukicha aahe, parat dya.", "intent": "charged_wrong"}
+{"text": "fakt baghun gela ani sahashe ghetle, kaam kahich nahi", "intent": "charged_wrong"}
+{"text": "Bank ne sangitla tumchya navane ekach divshi don vela rakkam geli.", "intent": "charged_wrong"}
+{"text": "sutte nahit mhanun shambhar rupaye thevun ghetle, parat dilech nahit", "intent": "charged_wrong"}
+{"text": "Donach pipe che paise tharle, tyane chaar che ghetle.", "intent": "charged_wrong"}
+{"text": "malak kon aahet, tyanchyashi thet bolu dya", "intent": "wants_person"}
+{"text": "Marathi bolnara karmachari dya, he yantra nako.", "intent": "wants_person"}
+{"text": "tumhala mudda kalat nahi varishth la phone var bolva", "intent": "wants_person"}
+{"text": "Ek jivant manus dya ho phone var.", "intent": "wants_person"}
+{"text": "aai la machine shi bolta yet nahi, koni bai asel tar dya", "intent": "wants_person"}
+{"text": "Supervisor ashil tar tyana jodun dya mi thambto", "intent": "wants_person"}
+{"text": "shet madhe aahe, range nahi, ratri phone kara", "intent": "callback"}
+{"text": "Dawakhanyat number yeil majha, tasabharane call kara.", "intent": "callback"}
+{"text": "bhau la phone kara, tyachyakade sagli mahiti aahe", "intent": "callback"}
+{"text": "Kahi kalla ki mala ek phone takaa", "intent": "callback"}
+{"text": "udya sakali aath chya aat phone kara, nantar shift aahe", "intent": "callback"}
+{"text": "Aata bolu shakat nahi library madhe aahe parat call kara", "intent": "callback"}
+{"text": "kulfi ke saanche freezer mein baraf ke neeche gum ho gaye", "intent": "fridge_ice"}
+{"text": "Fridge ke paas khade ho to paon tale halki ghanghanahat aati hai, aawaaz bhi.", "intent": "fridge_noise"}
+{"text": "Kambal nikala to bhaari, kyunki machine ne paani nikala hi nahi.", "intent": "not_draining"}
+{"text": "papa ki dhoti se machine wash ke baad gande talaab si mehek", "intent": "washer_smell"}
+{"text": "Shaadi wale ghar mein do fridge hain, dono ki jaanch ke liye aadmi chahiye.", "intent": "book_visit"}
+{"text": "us din colony mein paani nahi aayega, technician ka din aage badha do", "intent": "move_visit"}
+{"text": "Society ke gate par entry karani hai, technician kitne baje pahunchega?", "intent": "visit_status"}
+{"text": "AC gaali alli haleya chappali vaasane room freshener haakidru hogalla", "intent": "ac_smell"}
+{"text": "Nimma supervisor yaaru, avarige line kodi.", "intent": "wants_person"}
+{"text": "tangi maduve ide aa dina, visit na mundina tingalu ge haaki", "intent": "move_visit"}
+{"text": "AC yude cover il ninnu vellam curtain nanaykkunnu", "intent": "ac_water"}
+{"text": "Vannayaal chaaya kudichu, vaarthamaanam paranju, pani paathi vittu poyi, paraathi undu.", "intent": "complaint"}
+{"text": "pandaga shopping ki vellali, technician eppatiki vastado cheppandi", "intent": "visit_status"}
+{"text": "Navin bai mhante machine la paani hava, nal ughdun pan drum rikamach", "intent": "washer_no_water"}
+{"text": "dukanat AC lavun pan customer rumalane vaara ghetaat garva nahi", "intent": "not_cooling"}
+{"text": "Aambyacha ras freezer madhe thevla ata barfachya thara khali disat nahi", "intent": "fridge_ice"}
+{"text": "AC lavlyavar aaji mhante bhijlelya godhadi cha vaas yetoy", "intent": "ac_smell"}
+{"text": "mulga engineer aahe toch baghto machine technician la nahi sanga", "intent": "cancel_visit"}
+{"text": "Fridge madhun raatkidya sarkha kirkir aavaj, zop lagat nahi.", "intent": "fridge_noise"}
+{"text": "washing machine lavun bazar la gele, parat aale tar varandyat paani", "intent": "washer_leaking"}
+{"text": "Swayampak chalu aahe haat pithat aahet thodya velane call kara", "intent": "callback"}
+{"text": "AC theke jol pore bacchar khatar pata bhije gelo", "intent": "ac_water"}
+{"text": "Chup chap dupure o fridge er gorgor shunle mone hoy nouko cholchhe.", "intent": "fridge_noise"}
+{"text": "washing machine er niche eent diyechhi, tobu spin e eent shoddho kaanpe", "intent": "washer_shaking"}
+{"text": "Dol er rong makha jama kachte dilam washing machine cholloi na", "intent": "washer_no_start"}
+{"text": "borof er chote freezer er bhetorer baksho ta aar tana jay na", "intent": "fridge_ice"}
+{"text": "Mosharir moto patla jinish dilam tao machine er jol berolo na", "intent": "not_draining"}
+{"text": "gaan er class nii ghore, AC chole kintu chhatri ra ghemey jay", "intent": "not_cooling"}
+{"text": "part pore lagabe bole aagam taka nilo, part o nei taka o nei, ferot din", "intent": "charged_wrong"}
+{"text": "washing machine kitta vecha arisi moottai keezha eeram, machine thanni kasiyudhu", "intent": "washer_leaking"}
+{"text": "Kozhukattai dabba freezer ice la pudhaindhu kidakku, edukka mudiyala.", "intent": "fridge_ice"}
+{"text": "veettu velai mudiyattum, onbadhu manikku mela oru call pannunga", "intent": "callback"}
+{"text": "Pakkathula irukkura bucket ellaam uruludhu, washing machine spin la avlo aattam.", "intent": "washer_shaking"}
+{"text": "robot kitta pesi alutthu pochu, office aal yaaraavadhu varattum line la", "intent": "wants_person"}
+{"text": "Pachadi seesa freezer manchulo atukkupoyindi, laagina raadu.", "intent": "fridge_ice"}
+{"text": "pelli album meeda AC neellu paddayi album teesi pakkana petta", "intent": "ac_water"}
+{"text": "robot samadhanalu chalu mee staff lo evarini aina pilavandi", "intent": "wants_person"}
+{"text": "Raincoat haakide machine ge, neeru olage ne ulidide, horage baralla.", "intent": "not_draining"}
+{"text": "gym batte ogedru bevaru vaasane hogalla machine inda", "intent": "washer_smell"}
+{"text": "Nanna thande hattira cash, nanna hattira card, ibbara hattira duddu tagondiddaare.", "intent": "charged_wrong"}
+{"text": "Fridge nte thaazhe vecha savaala chaakku nananju poyi", "intent": "fridge_water"}
+{"text": "kalyana saari machine il alakki ippol oru pazhaya kulathinte manam", "intent": "washer_smell"}
+{"text": "Njaan paranjathu ningalkku manassilaayilla oru manushyane tharoo", "intent": "wants_person"}

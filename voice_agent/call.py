@@ -45,6 +45,7 @@ from pipecat.workers.runner import WorkerRunner
 
 from voice_agent.config import NUMBER_LINES, Business, Script, Settings, fill
 from voice_agent.desk import NAMES_ORDER, OLD_TICKET, WRITES, Act, Desk, Do, refuses
+from voice_agent.emergency import without_helplines
 from voice_agent.guards import Shorten, asks_recording, offers_secret
 from voice_agent.limits import LlmGate
 from voice_agent.llm import make_llm
@@ -99,7 +100,9 @@ SECOND_S = 4.0  # a second sound this soon after the first means it, even if no 
 ASKED_S = 0.4  # with this little left of a question, a short word is its answer
 SILENCES = ("silence_first", "silence_second", "silence_goodbye")
 WHOLE_LINES = {"time_up", "goodbye", "silence_goodbye", "speech_failed", "danger", "danger_again", "danger_person",
-               "danger_person_again", "danger_self", "danger_self_again"}  # never interrupted
+               "danger_person_again", "danger_person_stay", "danger_self_bye", "danger_self",
+               "danger_self_again", "danger_self_now", "danger_self_heard", "danger_stuck",
+               "danger_stuck_again", "danger_inside", "danger_gas", "danger_gas_again"}  # never interrupted
 KEYPAD_SHOWN_S = 1.2  # the page must confirm the keypad is on screen; the line that announces it waits for that
 KEYPAD_S = 60.0  # finding a bill and typing ten digits
 KEY_GAP_S = 5.0  # this long after the last phone key, the number counts as finished without a hash
@@ -463,6 +466,9 @@ class Call:
         self._raw = " ".join((text or "").split())
         if text and not self._capture and not SECRET.search(text):
             text = hours_apart(text)
+        in_danger = self._desk is not None and self._desk.in_danger
+        if text and in_danger:
+            text = without_helplines(text)
         # Bare digits are an answer only if we had just asked for a number.
         asked = self._capture is not None or self._desk is not None and self._desk.wants is not None
         self.heard = redact(" ".join((text or "").split()), asked=asked)
@@ -470,8 +476,9 @@ class Call:
         checked, self._checked_in = self._checked_in, False
         if self.heard:
             self._silences, self._patience = 0, SILENCE_S
-        if self._desk and self._desk.hears_danger(self.heard):  # before anything else, also in the middle of a number
+        if self._desk and self.heard and (in_danger or self._desk.hears_danger(self.heard)):  # before anything else: no codes, no numbers, no repeats
             self._capture = None
+            self.heard = counted(self.heard)  # digits have no place here: not on a ticket, not with the LLM
             self._close_keypad()
             return await self._ask_desk()
         if checked and answer(self.heard) is True:  # "yes" to "I'm still here" answers no question, so ask it again

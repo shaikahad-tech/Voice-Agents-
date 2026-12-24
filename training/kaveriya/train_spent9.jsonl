@@ -1,0 +1,660 @@
+{"text": "what time do you people shut shop in the night", "intent": "hours", "part": "covered"}
+{"text": "kadai ethana mani varaikum open irukum", "intent": "hours", "part": "covered"}
+{"text": "i finish my shift at seven thirty will anybody be there at your place still", "intent": "hours", "part": "covered"}
+{"text": "morning eight o clock is it open or too early", "intent": "hours", "part": "covered"}
+{"text": "sunday also working ah or only monday to saturday", "intent": "hours", "part": "covered"}
+{"text": "haan ji aap log subah kitne baje kholte ho", "intent": "hours", "part": "covered"}
+{"text": "next week deepavali no so you will be there or leave", "intent": "holidays", "part": "covered"}
+{"text": "are you open on christmas day", "intent": "holidays", "part": "covered"}
+{"text": "pongal time naanga ooru ku porom adhu munnadi neenga leave ah", "intent": "holidays", "part": "covered"}
+{"text": "republic day is a government holiday so your office also closed that day i think", "intent": "holidays", "part": "covered"}
+{"text": "which all festival days you people take off in the year", "intent": "holidays", "part": "covered"}
+{"text": "onam nu avadhi undo ningalkku", "intent": "holidays", "part": "covered"}
+{"text": "i am staying in salem will your man come here", "intent": "areas", "part": "covered"}
+{"text": "madurai side anna nagar varuveengala", "intent": "areas", "part": "covered"}
+{"text": "do you have service in hyderabad my sister is there", "intent": "areas", "part": "covered"}
+{"text": "which all cities you are covering", "intent": "areas", "part": "covered"}
+{"text": "we shifted to coimbatore last month so there also you come no", "intent": "areas", "part": "covered"}
+{"text": "tamil nadu full ah varuveengala illa chennai mattum dhana", "intent": "areas", "part": "covered"}
+{"text": "what all things you repair actually", "intent": "machines", "part": "covered"}
+{"text": "fridge repair pannuveengala", "intent": "machines", "part": "covered"}
+{"text": "do you repair washing machines and will you come to madurai", "intent": "machines", "part": "covered", "also": "areas"}
+{"text": "amader ekta purono fridge ache apnara fridge thik koren to", "intent": "machines", "part": "covered"}
+{"text": "see i have one a c one washing machine both you can handle or only a c people", "intent": "machines", "part": "covered"}
+{"text": "i saw your board it just says appliance care so which appliances is that", "intent": "machines", "part": "covered"}
+{"text": "the t v screen has gone lines lines you will fix it", "intent": "not_repaired", "part": "covered"}
+{"text": "r o water filter is not giving water can you send someone for that", "intent": "not_repaired", "part": "covered"}
+{"text": "microwave plate is not turning do you do microwave", "intent": "not_repaired", "part": "covered"}
+{"text": "tv repair karte ho kya aap log", "intent": "not_repaired", "part": "covered"}
+{"text": "our water purifier is making tuk tuk sound is that also your work", "intent": "not_repaired", "part": "covered"}
+{"text": "microwave oven repair cheyyumo ningal", "intent": "not_repaired", "part": "covered"}
+{"text": "do you have any second hand fridge for sale", "intent": "sales", "part": "covered"}
+{"text": "i want to give away my old washing machine will you take it and give some money", "intent": "sales", "part": "covered"}
+{"text": "puthu ac vaanganum unga kitta kidaikuma", "intent": "sales", "part": "covered"}
+{"text": "looking for a new front load for my daughters wedding you are selling no", "intent": "sales", "part": "covered"}
+{"text": "exchange offer is there old fridge give new fridge take", "intent": "sales", "part": "covered"}
+{"text": "scrap ac hai aap log kharidte ho kya", "intent": "sales", "part": "covered"}
+{"text": "just for coming and seeing how much you take", "intent": "visit_price", "part": "covered"}
+{"text": "what is the inspection charge and do you come on sundays also", "intent": "visit_price", "part": "covered", "also": "hours"}
+{"text": "technician veetuku vandhu paakka evlo charge", "intent": "visit_price", "part": "covered"}
+{"text": "if i dont do the repair still i have to pay something for him coming", "intent": "visit_price", "part": "covered"}
+{"text": "visiting fees kitna hai bhaiya", "intent": "visit_price", "part": "covered"}
+{"text": "the three fifty for the wisit is it cut if i say yes to the work", "intent": "visit_price", "part": "covered"}
+{"text": "how much will it come to change the compressor roughly", "intent": "repair_price", "part": "covered"}
+{"text": "washing machine motor poyiduchu maatha evlo aagum", "intent": "repair_price", "part": "covered"}
+{"text": "before he starts the work will he tell me the full amount", "intent": "repair_price", "part": "covered"}
+{"text": "i dont want any surprise in the end so how do you decide the repair cost", "intent": "repair_price", "part": "covered"}
+{"text": "p c b board gone they are saying what is the rate for that", "intent": "repair_price", "part": "covered"}
+{"text": "fridge door gasket badalne ka kitna lagega", "intent": "repair_price", "part": "covered"}
+{"text": "a c gas filling how much", "intent": "gas_price", "part": "covered"}
+{"text": "last man said gas is empty in my ac what do you charge to fill it fully", "intent": "gas_price", "part": "covered"}
+{"text": "ac gas podanum rate sollunga adhukku warranty evlo naal", "intent": "gas_price", "part": "covered", "also": "warranty"}
+{"text": "for the air conditioner gas top up is leak checking inside that price or separate", "intent": "gas_price", "part": "covered"}
+{"text": "ac mein gas bharwana hai kitna paisa", "intent": "gas_price", "part": "covered"}
+{"text": "somebody quoted me three thousand for a c gas what is yours", "intent": "gas_price", "part": "covered"}
+{"text": "normal ac cleaning service what is the rate", "intent": "ac_service_price", "part": "covered"}
+{"text": "one time service for my split ac how much rupees", "intent": "ac_service_price", "part": "covered"}
+{"text": "summer varudhu ac service panna evlo", "intent": "ac_service_price", "part": "covered"}
+{"text": "just water wash and cleaning for the a c nothing is wrong with it what will you charge", "intent": "ac_service_price", "part": "covered"}
+{"text": "ac ki servicing ka kya charge hai ek baar ka", "intent": "ac_service_price", "part": "covered"}
+{"text": "hmm general service of bedroom ac cost please", "intent": "ac_service_price", "part": "covered"}
+{"text": "i bought a split ac online how much to fit it on the wall", "intent": "ac_install_price", "part": "covered"}
+{"text": "we are vacating the flat need to remove the ac what is the charge", "intent": "ac_install_price", "part": "covered"}
+{"text": "ac installation ku evlo vaanguveenga", "intent": "ac_install_price", "part": "covered"}
+{"text": "the copper pipe comes in the fifteen hundred fitting or that is extra", "intent": "ac_install_price", "part": "covered"}
+{"text": "uninstall in old house and install in new house a c total how much", "intent": "ac_install_price", "part": "covered"}
+{"text": "split ac lagwane ka rate bata dijiye", "intent": "ac_install_price", "part": "covered"}
+{"text": "is there any amc type thing for my washing machine", "intent": "yearly_plan", "part": "covered"}
+{"text": "annual service package how much and what do i get", "intent": "yearly_plan", "part": "covered"}
+{"text": "varusham full ku oru plan irukku nu sonnaanga adhu enna rate", "intent": "yearly_plan", "part": "covered"}
+{"text": "how many times will they come in that yearly plan", "intent": "yearly_plan", "part": "covered"}
+{"text": "the eighteen hundred plan is for one machine or all in the house", "intent": "yearly_plan", "part": "covered"}
+{"text": "saal bhar ka contract hota hai kya ghar ke fridge ke liye", "intent": "yearly_plan", "part": "covered"}
+{"text": "senior citizen concession is there", "intent": "discount", "part": "covered"}
+{"text": "konjam kammi pannunga sir romba jaasthi", "intent": "discount", "part": "covered"}
+{"text": "any festival offer going on now", "intent": "discount", "part": "covered"}
+{"text": "i am an old customer give me some discount no", "intent": "discount", "part": "covered"}
+{"text": "thoda kam karo na bhaiya student hain hum", "intent": "discount", "part": "covered"}
+{"text": "if i get both ac and fridge repaired together will you reduce the rate", "intent": "discount", "part": "covered"}
+{"text": "after the repair how many months guarantee you give", "intent": "warranty", "part": "covered"}
+{"text": "warranty is there only for the part or for the labour also", "intent": "warranty", "part": "covered"}
+{"text": "repair ke baad guarantee kitne din ki", "intent": "warranty", "part": "covered"}
+{"text": "neenga panna velaikku warranty irukka", "intent": "warranty", "part": "covered"}
+{"text": "i need to know the warranty period on your repair work please i will note it down", "intent": "warranty", "part": "covered"}
+{"text": "suppose you put a new motor is there some guarantee on that", "intent": "warranty", "part": "covered"}
+{"text": "your technician fixed the drain last month and now same thing again stopped do i pay again", "intent": "warranty_claim", "part": "covered"}
+{"text": "same problem came back in three weeks is it free this time", "intent": "warranty_claim", "part": "covered"}
+{"text": "pona maasam dhan fridge sari pannaanga marubadiyum adhe problem kaasu kekkuveengala", "intent": "warranty_claim", "part": "covered"}
+{"text": "if it goes bad again in the same way within ninety days what happens", "intent": "warranty_claim", "part": "covered"}
+{"text": "do i need to show the old bill for getting the same fault redone free", "intent": "warranty_claim", "part": "covered"}
+{"text": "wahi kharabi phir se aa gayi do mahine mein dobara paisa dena padega kya", "intent": "warranty_claim", "part": "covered"}
+{"text": "my fridge is only eight months old company warranty is there still can you people open it", "intent": "brand_warranty", "part": "covered"}
+{"text": "will the manufacturers guarantee get cancelled if i get it done from you", "intent": "brand_warranty", "part": "covered"}
+{"text": "company warranty innum oru varusham irukku unga kitta kuduthaa adhu poyiduma", "intent": "brand_warranty", "part": "covered"}
+{"text": "machine is under brand warranty should i call them or you", "intent": "brand_warranty", "part": "covered"}
+{"text": "bought it in march with two year company warranty now it has a fault whom to approach first", "intent": "brand_warranty", "part": "covered"}
+{"text": "abhi company ki warranty chal rahi hai to aapse karwa sakte hain kya", "intent": "brand_warranty", "part": "covered"}
+{"text": "are you putting original parts or some local duplicate", "intent": "parts_original", "part": "covered"}
+{"text": "i want to see the old part you take out is that allowed", "intent": "parts_original", "part": "covered"}
+{"text": "spare ellam company original dhana", "intent": "parts_original", "part": "covered"}
+{"text": "last fellow put a fake capacitor and went so tell me honestly is yours genuine", "intent": "parts_original", "part": "covered"}
+{"text": "parts asli lagate ho ya duplicate", "intent": "parts_original", "part": "covered"}
+{"text": "how will i know that the part was really changed", "intent": "parts_original", "part": "covered"}
+{"text": "if the part is not with you how many days to get it", "intent": "parts_time", "part": "covered"}
+{"text": "spare part vara ethana naal aagum", "intent": "parts_time", "part": "covered"}
+{"text": "the technician may not have the board in his bag right so then how long i wait", "intent": "parts_time", "part": "covered"}
+{"text": "do parts come fast or it goes for weeks", "intent": "parts_time", "part": "covered"}
+{"text": "part aane mein kitna time lagta hai", "intent": "parts_time", "part": "covered"}
+{"text": "will it be finished in one visit itself or he will go to bring the part and come some other day", "intent": "parts_time", "part": "covered"}
+{"text": "if i book now will he come today only", "intent": "same_day", "part": "covered"}
+{"text": "its ten in the morning now can somebody reach by evening if i register", "intent": "same_day", "part": "covered"}
+{"text": "innaikke varuveengala book panna", "intent": "same_day", "part": "covered"}
+{"text": "how early should i ring to get a person on that very day", "intent": "same_day", "part": "covered"}
+{"text": "aaj bula loon to aaj hi aa jayenge kya", "intent": "same_day", "part": "covered"}
+{"text": "usually how fast do you send after booking same day or next day", "intent": "same_day", "part": "covered"}
+{"text": "what timings are there for the visit", "intent": "visit_slots", "part": "covered"}
+{"text": "is there an afternoon slot", "intent": "visit_slots", "part": "covered"}
+{"text": "technician vara time slot enna enna irukku", "intent": "visit_slots", "part": "covered"}
+{"text": "do i get an exact time or some range like nine to twelve", "intent": "visit_slots", "part": "covered"}
+{"text": "last slot in the evening is till when", "intent": "visit_slots", "part": "covered"}
+{"text": "kaun kaun se time pe aate hain technician morning afternoon", "intent": "visit_slots", "part": "covered"}
+{"text": "once he comes how long will he take to finish", "intent": "visit_length", "part": "covered"}
+{"text": "i have to leave for office by eleven will the repair be over in an hour or so", "intent": "visit_length", "part": "covered"}
+{"text": "vela mudikka evlo neram aagum veetla", "intent": "visit_length", "part": "covered"}
+{"text": "how many hours should i keep free for the repair", "intent": "visit_length", "part": "covered"}
+{"text": "repair mein kitna ghanta lagta hai ghar pe", "intent": "visit_length", "part": "covered"}
+{"text": "is it a full day job or just some time normally a washing machine repair", "intent": "visit_length", "part": "covered"}
+{"text": "should i empty the fridge before your person comes", "intent": "before_visit", "part": "covered"}
+{"text": "anything i have to keep ready for the technician", "intent": "before_visit", "part": "covered"}
+{"text": "my son is sixteen he only will be at home is that enough", "intent": "before_visit", "part": "covered"}
+{"text": "thuni ellam eduthu vekkanuma technician varadhukku munnadi", "intent": "before_visit", "part": "covered"}
+{"text": "aane se pehle machine khali karni hai kya", "intent": "before_visit", "part": "covered"}
+{"text": "can my neighbour aunty be there in the house instead of me she is fifty", "intent": "before_visit", "part": "covered"}
+{"text": "how do i know the man at the door is really from your side", "intent": "technician_id", "part": "covered"}
+{"text": "does he have some id card", "intent": "technician_id", "part": "covered"}
+{"text": "i live alone so i dont open for strangers what proof will he show", "intent": "technician_id", "part": "covered"}
+{"text": "avaru kitta id card irukkuma kaattuvaara", "intent": "technician_id", "part": "covered"}
+{"text": "uniform or badge anything so that the security can check him", "intent": "technician_id", "part": "covered"}
+{"text": "pehchan patra hoga na unke paas", "intent": "technician_id", "part": "covered"}
+{"text": "will he give a call before he comes", "intent": "technician_call", "part": "covered"}
+{"text": "how much before will i know he is on the way", "intent": "technician_call", "part": "covered"}
+{"text": "varadhukku munnadi phone pannuvaara", "intent": "technician_call", "part": "covered"}
+{"text": "i am at my shop nearby so somebody should ring me before reaching is that done", "intent": "technician_call", "part": "covered"}
+{"text": "nikalne se pehle call karenge kya technician", "intent": "technician_call", "part": "covered"}
+{"text": "he will just land up or he phones first", "intent": "technician_call", "part": "covered"}
+{"text": "is there any fee if i shift the visit and also what if i cancel it fully", "intent": "move_visit_rule", "part": "covered", "also": "cancel_visit_rule"}
+{"text": "till what time can i change my booking date", "intent": "move_visit_rule", "part": "covered"}
+{"text": "booking date maathina extra kaasu irukka", "intent": "move_visit_rule", "part": "covered"}
+{"text": "supposing i have some urgent work then can the appointment be postponed free of cost", "intent": "move_visit_rule", "part": "covered"}
+{"text": "visit ka din badalne pe paisa lagta hai kya", "intent": "move_visit_rule", "part": "covered"}
+{"text": "how late can one reschedule the same morning or a day before", "intent": "move_visit_rule", "part": "covered"}
+{"text": "if i cancel will you charge me", "intent": "cancel_visit_rule", "part": "covered"}
+{"text": "what is the last time to cancel without paying", "intent": "cancel_visit_rule", "part": "covered"}
+{"text": "cancel panna kaasu pidippeengala", "intent": "cancel_visit_rule", "part": "covered"}
+{"text": "cancellation charges are how much if he is already about to come", "intent": "cancel_visit_rule", "part": "covered"}
+{"text": "booking cancel karne ka koi charge hai kya", "intent": "cancel_visit_rule", "part": "covered"}
+{"text": "just asking before i book suppose i dont need it later is cancelling free", "intent": "cancel_visit_rule", "part": "covered"}
+{"text": "can i pay by u p i", "intent": "payment", "part": "covered"}
+{"text": "do i have to pay advance or after he finishes", "intent": "payment", "part": "covered"}
+{"text": "card accept pannuveengala apparam g s t bill kidaikuma", "intent": "payment", "part": "covered", "also": "bill"}
+{"text": "only cash is with me will that do", "intent": "payment", "part": "covered"}
+{"text": "paisa pehle dena hai ya kaam ke baad", "intent": "payment", "part": "covered"}
+{"text": "scan and pay is there with the technician", "intent": "payment", "part": "covered"}
+{"text": "will i get a proper bill for this", "intent": "bill", "part": "covered"}
+{"text": "our office needs g s t invoice can you give", "intent": "bill", "part": "covered"}
+{"text": "bill whatsapp la varuma illa paper ah", "intent": "bill", "part": "covered"}
+{"text": "pakka bill milega na", "intent": "bill", "part": "covered"}
+{"text": "after the work how will you send me the receipt", "intent": "bill", "part": "covered"}
+{"text": "i need the gst number of my firm on the will i mean the invoice how to ask", "intent": "bill", "part": "covered"}
+{"text": "will you take the machine away or do it in the house itself", "intent": "workshop", "part": "covered"}
+{"text": "if it goes to your workshop how many days till i get it back", "intent": "workshop", "part": "covered"}
+{"text": "fridge ah eduthuttu poveengala adhukku transport kaasu irukka", "intent": "workshop", "part": "covered"}
+{"text": "is there any charge for carrying it to the workshop and bringing back", "intent": "workshop", "part": "covered"}
+{"text": "machine workshop le jaana pada to kab wapas milegi", "intent": "workshop", "part": "covered"}
+{"text": "how often does it have to go to workshop mostly here only no", "intent": "workshop", "part": "covered"}
+{"text": "where is your workshop and till what time is it open", "intent": "address", "part": "covered", "also": "hours"}
+{"text": "unga office enga irukku", "intent": "address", "part": "covered"}
+{"text": "can i bring the machine there directly give me the location", "intent": "address", "part": "covered"}
+{"text": "guindy la enga exact ah road name sollunga", "intent": "address", "part": "covered"}
+{"text": "aapki dukaan kahan par hai", "intent": "address", "part": "covered"}
+{"text": "i was searching on the map for your place which road is it", "intent": "address", "part": "covered"}
+{"text": "my fridge is fifteen years old is it worth repairing at all", "intent": "old_machine", "part": "covered"}
+{"text": "twelve varusham aana washing machine sari panna mudiyuma illa waste ah", "intent": "old_machine", "part": "covered"}
+{"text": "tell me frankly should one spend on a machine from two thousand eight", "intent": "old_machine", "part": "covered"}
+{"text": "gyarah saal purana ac hai theek karwana faida hai ya nahi", "intent": "old_machine", "part": "covered"}
+{"text": "my father wont let go of his twenty year old refrigerator will your man at least say if its pointless", "intent": "old_machine", "part": "covered"}
+{"text": "machine crossed ten years do you still repair or you will say throw it", "intent": "old_machine", "part": "covered"}
+{"text": "we are running a ladies hostel with six washing machines do you take that kind of work", "intent": "offices", "part": "covered"}
+{"text": "need a maintenance contract for the a cs in our office", "intent": "offices", "part": "covered"}
+{"text": "enga kadaila naalu fridge irukku shop ku ellam service pannuveengala", "intent": "offices", "part": "covered"}
+{"text": "i am calling from a clinic can we have a tie up for all the machines here", "intent": "offices", "part": "covered"}
+{"text": "hamare office mein das ac hain contract karte ho kya", "intent": "offices", "part": "covered"}
+{"text": "you do only houses or commercial places also like a small bakery", "intent": "offices", "part": "covered"}
+{"text": "any vacancy for technician", "intent": "jobs", "part": "covered"}
+{"text": "i finished i t i in refrigeration i am looking for work with you", "intent": "jobs", "part": "covered"}
+{"text": "enga thambikku vela venum unga kitta vacancy irukka", "intent": "jobs", "part": "covered"}
+{"text": "where do i come to give my resume", "intent": "jobs", "part": "covered"}
+{"text": "kaam chahiye tha mujhe ac ka kaam aata hai", "intent": "jobs", "part": "covered"}
+{"text": "are you hiring helpers sir i can join from monday", "intent": "jobs", "part": "covered"}
+{"text": "water is standing inside the washing machine its not going out", "intent": "not_draining", "part": "covered"}
+{"text": "machine la thanni appadiye nikkudhu veliya pogala", "intent": "not_draining", "part": "covered"}
+{"text": "wash got over but the drum is still full of water and door is locked", "intent": "not_draining", "part": "covered"}
+{"text": "the train pipe is not throwing the water out clothes are swimming inside", "intent": "not_draining", "part": "covered"}
+{"text": "paani machine se nikal hi nahi raha kapde andar paani mein hain", "intent": "not_draining", "part": "covered"}
+{"text": "it stops before spin every time because the water does not empty", "intent": "not_draining", "part": "covered"}
+{"text": "i press start on the washing machine and nothing happens", "intent": "washer_no_start", "part": "covered"}
+{"text": "washing machine on eh aagala", "intent": "washer_no_start", "part": "covered"}
+{"text": "no light nothing on the washer today morning it was fine yesterday", "intent": "washer_no_start", "part": "covered"}
+{"text": "washing machine chalu nahi ho rahi hai button dabane pe bhi", "intent": "washer_no_start", "part": "covered"}
+{"text": "the display comes on the washing machine but it wont begin the wash", "intent": "washer_no_start", "part": "covered"}
+{"text": "washing machine start aagtilla madam", "intent": "washer_no_start", "part": "covered"}
+{"text": "water is not coming into the washing machine", "intent": "washer_no_water", "part": "covered"}
+{"text": "machine is on and just humming no water filling inside", "intent": "washer_no_water", "part": "covered"}
+{"text": "washing machine kulla thanni varave maatengudhu", "intent": "washer_no_water", "part": "covered"}
+{"text": "it shows some tap symbol and washing machine is not taking water", "intent": "washer_no_water", "part": "covered"}
+{"text": "machine mein paani nahi bhar raha", "intent": "washer_no_water", "part": "covered"}
+{"text": "i have been waiting twenty minutes and the drum is still dry inlet is not filling", "intent": "washer_no_water", "part": "covered"}
+{"text": "washing machine is jumping like anything when it spins", "intent": "washer_shaking", "part": "covered"}
+{"text": "spin podum bodhu bayangara sound varudhu machine aadudhu", "intent": "washer_shaking", "part": "covered"}
+{"text": "the washer walks across the bathroom in the last cycle", "intent": "washer_shaking", "part": "covered"}
+{"text": "kapde sukhate waqt machine bahut hilti hai", "intent": "washer_shaking", "part": "covered"}
+{"text": "dug dug dug noise from the washing machine at spinning time neighbour is complaining", "intent": "washer_shaking", "part": "covered"}
+{"text": "washing machine vibrates so much the bucket on top fell down", "intent": "washer_shaking", "part": "covered"}
+{"text": "water is coming out on the floor from under the washing machine", "intent": "washer_leaking", "part": "covered"}
+{"text": "washing machine keezha thanni leak aagudhu", "intent": "washer_leaking", "part": "covered"}
+{"text": "every wash i have to mop because the washing machine leaks from the front", "intent": "washer_leaking", "part": "covered"}
+{"text": "machine ke neeche se paani tapak raha hai washing machine", "intent": "washer_leaking", "part": "covered"}
+{"text": "small puddle near the washing machine after each load where is it coming from", "intent": "washer_leaking", "part": "covered"}
+{"text": "the inlet pipe side of the washing machine is dripping drop drop", "intent": "washer_leaking", "part": "covered"}
+{"text": "clothes come out of the washing machine smelling like wet dog", "intent": "washer_smell", "part": "covered"}
+{"text": "washing machine kulla oru maadhiri naatham adikudhu", "intent": "washer_smell", "part": "covered"}
+{"text": "shirts are not getting clean the collar dirt is still there after washing machine", "intent": "washer_smell", "part": "covered"}
+{"text": "black black bits are on my white clothes after the wash", "intent": "washer_smell", "part": "covered"}
+{"text": "washing machine se badbu aa rahi hai", "intent": "washer_smell", "part": "covered"}
+{"text": "the rubber round the washer door has gone mouldy and stinks", "intent": "washer_smell", "part": "covered"}
+{"text": "milk is getting spoiled the fridge is not cold", "intent": "fridge_not_cooling", "part": "covered"}
+{"text": "fridge cooling eh illa thanni kooda soodaa irukku", "intent": "fridge_not_cooling", "part": "covered"}
+{"text": "the bridge is running but inside its like a cupboard no cooling", "intent": "fridge_not_cooling", "part": "covered"}
+{"text": "fridge thanda nahi kar raha kal raat se", "intent": "fridge_not_cooling", "part": "covered"}
+{"text": "freezer is okay but down portion vegetables are going warm", "intent": "fridge_not_cooling", "part": "covered"}
+{"text": "ice cream has melted into soup in my freezer", "intent": "fridge_not_cooling", "part": "covered"}
+{"text": "so much ice in the freezer i cant pull out the tray", "intent": "fridge_ice", "part": "covered"}
+{"text": "freezer la ice malai maadhiri kattikudhu", "intent": "fridge_ice", "part": "covered"}
+{"text": "freezer mein baraf bahut jam gayi hai darwaza band nahi hota", "intent": "fridge_ice", "part": "covered"}
+{"text": "every week the freezer becomes a block of ice how to remove it", "intent": "fridge_ice", "part": "covered"}
+{"text": "the fridge is forming thick frost on the back wall", "intent": "fridge_ice", "part": "covered"}
+{"text": "freezer drawer is stuck with ice can i chip it out", "intent": "fridge_ice", "part": "covered"}
+{"text": "the refrigerator is humming loudly i cant sleep in the hall", "intent": "fridge_noise", "part": "covered"}
+{"text": "fridge la irundhu kada kada nu satham", "intent": "fridge_noise", "part": "covered"}
+{"text": "rattling noise from the back of the fridge every ten minutes", "intent": "fridge_noise", "part": "covered"}
+{"text": "fridge se ajeeb awaaz aa rahi hai", "intent": "fridge_noise", "part": "covered"}
+{"text": "i record music at home and my fridge is making a buzz new since this week", "intent": "fridge_noise", "part": "covered"}
+{"text": "refrigerator thumba shabda madtha ide", "intent": "fridge_noise", "part": "covered"}
+{"text": "there is water below the vegetable box in my fridge", "intent": "fridge_water", "part": "covered"}
+{"text": "fridge adila thanni thengi nikkudhu", "intent": "fridge_water", "part": "covered"}
+{"text": "every morning a small pool under the refrigerator", "intent": "fridge_water", "part": "covered"}
+{"text": "fridge ke andar paani jama ho raha hai", "intent": "fridge_water", "part": "covered"}
+{"text": "water dripping inside the fridge onto the shelves and wetting everything", "intent": "fridge_water", "part": "covered"}
+{"text": "wiped it twice today still water is coming out from the bottom of the fridge", "intent": "fridge_water", "part": "covered"}
+{"text": "a c is running but room is not getting cold", "intent": "not_cooling", "part": "covered"}
+{"text": "ac oodudhu aana cooling varala", "intent": "not_cooling", "part": "covered"}
+{"text": "only air is coming from the ac like a fan no chillness", "intent": "not_cooling", "part": "covered"}
+{"text": "ac chal raha hai par thandi hawa nahi aa rahi", "intent": "not_cooling", "part": "covered"}
+{"text": "the easy is not cooling and water is also dripping from it inside", "intent": "not_cooling", "part": "covered", "also": "ac_water"}
+{"text": "bedroom ac takes forever to cool nowadays before it was quick", "intent": "not_cooling", "part": "covered"}
+{"text": "a c is not switching on at all", "intent": "ac_no_start", "part": "covered"}
+{"text": "remote amuthuna ac on aagala", "intent": "ac_no_start", "part": "covered"}
+{"text": "the ac does not respond to the remote no beep nothing", "intent": "ac_no_start", "part": "covered"}
+{"text": "ac on hi nahi ho raha", "intent": "ac_no_start", "part": "covered"}
+{"text": "after the power cut the air conditioner is not starting", "intent": "ac_no_start", "part": "covered"}
+{"text": "ac chalu hot nahi remote dabla tari", "intent": "ac_no_start", "part": "covered"}
+{"text": "water is falling from the indoor ac on to my bed", "intent": "ac_water", "part": "covered"}
+{"text": "ac la irundhu thanni sottudhu", "intent": "ac_water", "part": "covered"}
+{"text": "drip drip from the ac whole night i kept a bucket", "intent": "ac_water", "part": "covered"}
+{"text": "ac se paani tapak raha hai andar wale unit se", "intent": "ac_water", "part": "covered"}
+{"text": "my wall paint is peeling because the ac inside unit leaks water", "intent": "ac_water", "part": "covered"}
+{"text": "ac il ninnu vellam veezhunnu", "intent": "ac_water", "part": "covered"}
+{"text": "when i put the ac on it smells like dirty socks", "intent": "ac_smell", "part": "covered"}
+{"text": "ac potta oru pazhaya naatham varudhu", "intent": "ac_smell", "part": "covered"}
+{"text": "musty smell from the air conditioner for the first ten minutes", "intent": "ac_smell", "part": "covered"}
+{"text": "ac se seelan jaisi badbu aati hai", "intent": "ac_smell", "part": "covered"}
+{"text": "the air from the ac stinks like a damp cupboard", "intent": "ac_smell", "part": "covered"}
+{"text": "my clients in the parlour say the ac is smelling stale how to get rid of it", "intent": "ac_smell", "part": "covered"}
+{"text": "fridge is not cooling please send somebody tomorrow", "intent": "book_visit", "part": "covered", "also": "fridge_not_cooling"}
+{"text": "i want to book a technician for tomorrow", "intent": "book_visit", "part": "covered"}
+{"text": "oru technician anuppunga ac paakka", "intent": "book_visit", "part": "covered"}
+{"text": "can you arrange a service for my air conditioner on saturday", "intent": "book_visit", "part": "covered"}
+{"text": "washing machine se paani neeche tapak raha hai kisi ko bhej dijiye", "intent": "book_visit", "part": "covered", "also": "washer_leaking"}
+{"text": "register my complaint number i mean booking i need a repair man at home for the washer", "intent": "book_visit", "part": "covered"}
+{"text": "tomorrow i am not there make my visit on friday instead", "intent": "move_visit", "part": "covered"}
+{"text": "naalaikku vara vendam technician ah viyazhakizhamai varachollunga", "intent": "move_visit", "part": "covered"}
+{"text": "i have the morning slot booked please change it to three o clock one", "intent": "move_visit", "part": "covered"}
+{"text": "kal ki booking parson kar dijiye", "intent": "move_visit", "part": "covered"}
+{"text": "sudden function in the family so please push my appointment to next week", "intent": "move_visit", "part": "covered"}
+{"text": "can you bring my visit forward from monday to saturday", "intent": "move_visit", "part": "covered"}
+{"text": "i dont need the technician anymore please cancel", "intent": "cancel_visit", "part": "covered"}
+{"text": "booking cancel pannidunga fridge sari aayiduchu", "intent": "cancel_visit", "part": "covered"}
+{"text": "my husband fixed it himself so tell your man not to come", "intent": "cancel_visit", "part": "covered"}
+{"text": "meri kal wali visit cancel kar do", "intent": "cancel_visit", "part": "covered"}
+{"text": "remove my appointment for this evening i am not going to repair it", "intent": "cancel_visit", "part": "covered"}
+{"text": "madam told me to say no need of the visit on thursday stop it", "intent": "cancel_visit", "part": "covered"}
+{"text": "where has your technician reached", "intent": "visit_status", "part": "covered"}
+{"text": "ennanga technician innum varala", "intent": "visit_status", "part": "covered"}
+{"text": "i took leave and sat from nine and nobody has come", "intent": "visit_status", "part": "covered"}
+{"text": "technician kab tak aayega booking to ho gayi hai", "intent": "visit_status", "part": "covered"}
+{"text": "when exactly is my visit i forgot the slot you gave", "intent": "visit_status", "part": "covered"}
+{"text": "slot was twelve to three now its three thirty is he coming or not", "intent": "visit_status", "part": "covered"}
+{"text": "your technician spoke very rudely to my mother i want to talk to your manager", "intent": "complaint", "part": "covered", "also": "wants_person"}
+{"text": "the man did a third class job he left the panel hanging and went", "intent": "complaint", "part": "covered"}
+{"text": "neenga anuppina aalu vela sariya pannala romba mosam", "intent": "complaint", "part": "covered"}
+{"text": "i am very unhappy with the repair you people did", "intent": "complaint", "part": "covered"}
+{"text": "aapke technician ne kaam bahut kharab kiya", "intent": "complaint", "part": "covered"}
+{"text": "he left oil marks all over my kitchen floor i want to register a complaint about him", "intent": "complaint", "part": "covered"}
+{"text": "money went two times from my account for one repair", "intent": "charged_wrong", "part": "covered"}
+{"text": "he told eight hundred and took fourteen hundred", "intent": "charged_wrong", "part": "covered"}
+{"text": "rendu thadava kaasu eduthutteenga", "intent": "charged_wrong", "part": "covered"}
+{"text": "i paid on u p i amount is debited but your fellow says not received and went without repairing", "intent": "charged_wrong", "part": "covered"}
+{"text": "bill mein jyada paisa laga diya aapne jo bola tha usse zyada", "intent": "charged_wrong", "part": "covered"}
+{"text": "visit fee was supposed to be waived but it is added in my bill", "intent": "charged_wrong", "part": "covered"}
+{"text": "can i talk to a real person please", "intent": "wants_person", "part": "covered"}
+{"text": "manager kitta pesanum", "intent": "wants_person", "part": "covered"}
+{"text": "connect me to your supervisor", "intent": "wants_person", "part": "covered"}
+{"text": "kisi insaan se baat karwao machine se nahi", "intent": "wants_person", "part": "covered"}
+{"text": "i dont like speaking to a computer give the phone to some staff", "intent": "wants_person", "part": "covered"}
+{"text": "is there any human being there put them on the line", "intent": "wants_person", "part": "covered"}
+{"text": "i am driving now ask someone to ring me later", "intent": "callback", "part": "covered"}
+{"text": "konjam neram kazhichu call pannunga", "intent": "callback", "part": "covered"}
+{"text": "call me back after six", "intent": "callback", "part": "covered"}
+{"text": "baad mein phone kar lena abhi busy hoon", "intent": "callback", "part": "covered"}
+{"text": "signal is very bad here please have somebody phone me on this number in ten minutes", "intent": "callback", "part": "covered"}
+{"text": "i am in a meeting can i get a call back in the evening", "intent": "callback", "part": "covered"}
+{"text": "what do you charge for fixing a new washing machine connection the plumber type work", "intent": "none", "part": "none", "misleads": true}
+{"text": "how much will a new tap and pipe for the washing machine corner cost in the hardware shop", "intent": "none", "part": "none", "misleads": true}
+{"text": "veedu maarum bodhu fridge ah pack panni kondu poga evlo aagum", "intent": "none", "part": "none", "misleads": true}
+{"text": "cassette ac for my shop ceiling what is the fitting charge", "intent": "none", "part": "none", "misleads": true}
+{"text": "window ac lagane ka kitna loge", "intent": "none", "part": "none", "misleads": true}
+{"text": "how much per foot for the copper pipe", "intent": "none", "part": "none", "misleads": true}
+{"text": "if you come for the ac and i also show the fridge will it be two visit charges", "intent": "none", "part": "none", "misleads": true}
+{"text": "do i pay the three fifty again if he has to come a second time with the part", "intent": "none", "part": "none", "misleads": true}
+{"text": "what does your man charge to shift the fridge from the kitchen to the hall", "intent": "none", "part": "none", "misleads": true}
+{"text": "third floor without lift is there any extra labour charge for carrying", "intent": "none", "part": "none", "misleads": true}
+{"text": "what is the outdoor unit stand price", "intent": "none", "part": "none", "misleads": true}
+{"text": "the yearly plan does it include spare parts also or only checking", "intent": "none", "part": "none", "misleads": true}
+{"text": "in the annual plan is gas filling free", "intent": "none", "part": "none", "misleads": true}
+{"text": "if i sell my machine in between will you refund the remaining yearly plan", "intent": "none", "part": "none", "misleads": true}
+{"text": "can the yearly plan be shifted to my new house or it is for this address only", "intent": "none", "part": "none", "misleads": true}
+{"text": "yearly plan two visits means i choose the months or you decide", "intent": "none", "part": "none", "misleads": true}
+{"text": "can my tenant use the two visits of the yearly plan which is in my name", "intent": "none", "part": "none", "misleads": true}
+{"text": "can i pay for the plan in monthly instalments", "intent": "none", "part": "none", "misleads": true}
+{"text": "e m i pe repair ho sakta hai kya", "intent": "none", "part": "none", "misleads": true}
+{"text": "credit la panna mudiyuma next month salary vandha tharen", "intent": "none", "part": "none", "misleads": true}
+{"text": "if your technician breaks my tiles while moving the fridge who will pay for it", "intent": "none", "part": "none", "misleads": true}
+{"text": "rat has cut the wire inside does the ninety days cover rat damage", "intent": "none", "part": "none", "misleads": true}
+{"text": "after repair if voltage goes up and down and the board burns out will your warranty still hold", "intent": "none", "part": "none", "misleads": true}
+{"text": "i sold the repaired fridge to my cousin will the warranty go with it to that house", "intent": "none", "part": "none", "misleads": true}
+{"text": "can i pay a little more and get one full year warranty", "intent": "none", "part": "none", "misleads": true}
+{"text": "i am moving to delhi will the repair warranty work there also", "intent": "none", "part": "none", "misleads": true}
+{"text": "when you redo a warranty repair do the ninety days start again from zero", "intent": "none", "part": "none", "misleads": true}
+{"text": "if another mechanic touches it after you does your guarantee go", "intent": "none", "part": "none", "misleads": true}
+{"text": "if my machine gets lost or damaged in your workshop what do you pay me", "intent": "none", "part": "none", "misleads": true}
+{"text": "does house insurance cover a fridge repair like this", "intent": "none", "part": "none", "misleads": true}
+{"text": "will you give me a spare fridge till mine comes back from the workshop", "intent": "none", "part": "none", "misleads": true}
+{"text": "in how many days does the refund come to the account", "intent": "none", "part": "none", "misleads": true}
+{"text": "how many hours to fit a new split ac on the wall", "intent": "none", "part": "none", "misleads": true}
+{"text": "yearly service visit la oru thadava evlo neram aagum", "intent": "none", "part": "none", "misleads": true}
+{"text": "if nobody opens the door how long will your technician wait outside", "intent": "none", "part": "none", "misleads": true}
+{"text": "power cut for eight hours how long will the meat in my freezer stay good", "intent": "none", "part": "none", "misleads": true}
+{"text": "i just brought the fridge by lorry how long to leave it standing before switching on", "intent": "none", "part": "none", "misleads": true}
+{"text": "how many years should a compressor last normally", "intent": "none", "part": "none", "misleads": true}
+{"text": "how often should ac be serviced if there is lot of dust near the road", "intent": "none", "part": "none", "misleads": true}
+{"text": "once gas is filled how many years will it stay", "intent": "none", "part": "none", "misleads": true}
+{"text": "is it safe to run the washing machine on the inverter", "intent": "none", "part": "none", "misleads": true}
+{"text": "is it alright to keep the fridge on an extension box permanently", "intent": "none", "part": "none", "misleads": true}
+{"text": "can i leave the washing machine running when i go out to the market", "intent": "none", "part": "none", "misleads": true}
+{"text": "baby room la ac podalama enna temperature vekkanum", "intent": "none", "part": "none", "misleads": true}
+{"text": "do i need a stabiliser for a new inverter ac", "intent": "none", "part": "none", "misleads": true}
+{"text": "is it okay to lay the fridge flat on its side in the tempo when we shift", "intent": "none", "part": "none", "misleads": true}
+{"text": "is it okay to put a microwave on top of the fridge", "intent": "none", "part": "none", "misleads": true}
+{"text": "is the ac gas you people use safe for the environment", "intent": "none", "part": "none", "misleads": true}
+{"text": "can we plug fridge and washing machine in the same socket", "intent": "none", "part": "none", "misleads": true}
+{"text": "is it ok to keep baby medicine in the freezer portion", "intent": "none", "part": "none", "misleads": true}
+{"text": "how many units of current will my old fridge eat in a month", "intent": "none", "part": "none", "misleads": true}
+{"text": "if i change to an inverter ac how much will my electricity bill come down", "intent": "none", "part": "none", "misleads": true}
+{"text": "how much does the detergent for front load cost these days", "intent": "none", "part": "none", "misleads": true}
+{"text": "is there a charge for giving a written inspection report for my insurance company", "intent": "none", "part": "none", "misleads": true}
+{"text": "what will you take for shifting the washing machine from ground floor to first floor", "intent": "none", "part": "none", "misleads": true}
+{"text": "how much to paint the rusted side of the fridge", "intent": "none", "part": "none", "misleads": true}
+{"text": "what is the salary for a technician in your company", "intent": "none", "part": "none", "misleads": true}
+{"text": "if i buy the part online myself will you agree to fit that one", "intent": "none", "part": "none", "misleads": true}
+{"text": "how long can my machine lie in your workshop if i am out of town for a month", "intent": "none", "part": "none", "misleads": true}
+{"text": "ductable ac fitting for a marriage hall what is the rate", "intent": "none", "part": "none", "misleads": true}
+{"text": "is the drum of the washing machine covered if i got it repaired in some other shop", "intent": "none", "part": "none", "misleads": true}
+{"text": "what is the resale value of a five year old double door fridge", "intent": "none", "part": "none", "misleads": true}
+{"text": "your fifteen hundred fitting does it include breaking the wall and plastering again", "intent": "none", "part": "none", "misleads": true}
+{"text": "does the six hundred service include cleaning the outdoor unit hanging outside the balcony", "intent": "none", "part": "none", "misleads": true}
+{"text": "do you charge for parking if he has to pay in our building", "intent": "none", "part": "none", "misleads": true}
+{"text": "the technician wants tip is it compulsory to give", "intent": "none", "part": "none", "misleads": true}
+{"text": "can a warranty bill in my father name be used by me after he has passed", "intent": "none", "part": "none", "misleads": true}
+{"text": "is there a penalty from your side if the technician comes late like two hours", "intent": "none", "part": "none", "misleads": true}
+{"text": "how much does a carpenter take to make a stand for the washing machine", "intent": "none", "part": "none", "misleads": true}
+{"text": "yearly plan la irukkumbodhu nadula oru repair vandha adhukku thani kaasa", "intent": "none", "part": "none", "misleads": true}
+{"text": "which brand of washing machine is best for hard water", "intent": "none", "part": "none"}
+{"text": "what size ac should i put for a twelve by fourteen room", "intent": "none", "part": "none"}
+{"text": "front load or top load which is better for a family of five", "intent": "none", "part": "none"}
+{"text": "what does five star mean on the fridge sticker", "intent": "none", "part": "none"}
+{"text": "can i wash a woollen blanket in seven kilo machine", "intent": "none", "part": "none"}
+{"text": "how to remove turmeric stain from white shirt", "intent": "none", "part": "none"}
+{"text": "which mode should i use for silk sarees in the washing machine", "intent": "none", "part": "none"}
+{"text": "how to turn on child lock in washing machine", "intent": "none", "part": "none"}
+{"text": "fridge la egg evlo naal vekkalaam", "intent": "none", "part": "none"}
+{"text": "my ac remote is lost do you know which universal remote works", "intent": "none", "part": "none"}
+{"text": "the remote has a button called turbo what does it do", "intent": "none", "part": "none"}
+{"text": "how do i connect the ac to wifi", "intent": "none", "part": "none"}
+{"text": "washing machine ka manual kho gaya online kahan milega", "intent": "none", "part": "none"}
+{"text": "where is the model number written on the fridge", "intent": "none", "part": "none"}
+{"text": "what is the difference between inverter ac and normal ac", "intent": "none", "part": "none"}
+{"text": "how much water does a front load use for one wash", "intent": "none", "part": "none"}
+{"text": "can i use liquid detergent in a top load", "intent": "none", "part": "none"}
+{"text": "should i keep onions inside the fridge or outside", "intent": "none", "part": "none"}
+{"text": "can the fridge door be changed to open from the left side", "intent": "none", "part": "none"}
+{"text": "how to change the display from fahrenheit to celsius on the ac", "intent": "none", "part": "none"}
+{"text": "do you give training classes for ac repair", "intent": "none", "part": "none"}
+{"text": "are you taking franchise i want to open a branch in my town", "intent": "none", "part": "none"}
+{"text": "who is the owner of your company", "intent": "none", "part": "none"}
+{"text": "how many technicians do you have in total", "intent": "none", "part": "none"}
+{"text": "since which year are you people running", "intent": "none", "part": "none"}
+{"text": "will i get the same technician who came last time", "intent": "none", "part": "none"}
+{"text": "can you send a lady technician my mother is alone", "intent": "none", "part": "none"}
+{"text": "does your technician speak hindi or only tamil", "intent": "none", "part": "none"}
+{"text": "does he wear shoe covers inside the house we have a pooja room", "intent": "none", "part": "none"}
+{"text": "is your technician police verified", "intent": "none", "part": "none"}
+{"text": "do you have an app i can download", "intent": "none", "part": "none"}
+{"text": "what is your email id", "intent": "none", "part": "none"}
+{"text": "are you on instagram i want to see your reviews", "intent": "none", "part": "none"}
+{"text": "how did you get my number i never gave it", "intent": "none", "part": "none"}
+{"text": "how do i delete my number from your records", "intent": "none", "part": "none"}
+{"text": "is this call getting recorded", "intent": "none", "part": "none"}
+{"text": "can you tell me my neighbours booking details she forgot", "intent": "none", "part": "none"}
+{"text": "can you change the phone number you have for me i got a new one", "intent": "none", "part": "none"}
+{"text": "my address in your system is the old one correct it please", "intent": "none", "part": "none"}
+{"text": "i want to talk in malayalam is there that option", "intent": "none", "part": "none"}
+{"text": "do you know a good electrician near me", "intent": "none", "part": "none"}
+{"text": "plumber number irukka tap leak aagudhu", "intent": "none", "part": "none"}
+{"text": "my fan is making noise do you know who can fix the wiring at home", "intent": "none", "part": "none"}
+{"text": "my scooter needs service where to go", "intent": "none", "part": "none"}
+{"text": "i need to book a cab for the airport", "intent": "none", "part": "none"}
+{"text": "gas cylinder booking ka number yahi hai kya", "intent": "none", "part": "none"}
+{"text": "i want to complain to the electricity board about the low voltage in our street", "intent": "none", "part": "none"}
+{"text": "when will the current come back in our area", "intent": "none", "part": "none"}
+{"text": "municipal water has not come for two days whom to call", "intent": "none", "part": "none"}
+{"text": "courier says my parcel is with you people", "intent": "none", "part": "none"}
+{"text": "i am calling about the visa appointment for tuesday", "intent": "none", "part": "none"}
+{"text": "is this the bank i wanted to ask about my card payment", "intent": "none", "part": "none"}
+{"text": "doctor appointment ko kal shift karna hai", "intent": "none", "part": "none"}
+{"text": "you called me about a loan offer yesterday", "intent": "none", "part": "none"}
+{"text": "i got a job offer letter from another company should i take it", "intent": "none", "part": "none"}
+{"text": "my mobile warranty is over where can i change its battery", "intent": "none", "part": "none"}
+{"text": "train is late by two hours it seems", "intent": "none", "part": "none"}
+{"text": "flight tickets cancel karne pe kitna katega", "intent": "none", "part": "none"}
+{"text": "hotel room had such a nice ac i slept so well", "intent": "none", "part": "none"}
+{"text": "my cousin also bought a washing machine last week", "intent": "none", "part": "none"}
+{"text": "we got our new fridge delivered yesterday very happy with it", "intent": "none", "part": "none"}
+{"text": "my neighbour repairs acs too he is a nice fellow", "intent": "none", "part": "none"}
+{"text": "in our childhood there was no fridge we kept water in mud pot", "intent": "none", "part": "none"}
+{"text": "i saw your technicians bike near the temple the other day", "intent": "none", "part": "none"}
+{"text": "the other company also has a yearly plan i was reading about it", "intent": "none", "part": "none"}
+{"text": "my son is studying about refrigerators for his school project how do they work", "intent": "none", "part": "none"}
+{"text": "who invented the washing machine", "intent": "none", "part": "none"}
+{"text": "can i get a sponsorship from you for our apartment pongal function", "intent": "none", "part": "none"}
+{"text": "i want to put an advertisement of my shop on your bill", "intent": "none", "part": "none"}
+{"text": "we sell spare parts wholesale would you like to buy from us", "intent": "none", "part": "none"}
+{"text": "is there a bus to guindy from tambaram", "intent": "none", "part": "none"}
+{"text": "lake view road la nalla hotel irukka", "intent": "none", "part": "none"}
+{"text": "what other shops are there on that road", "intent": "none", "part": "none"}
+{"text": "can i donate old clothes somewhere near guindy", "intent": "none", "part": "none"}
+{"text": "will the technician help me hang my curtains also", "intent": "none", "part": "none"}
+{"text": "can your man bring some milk on the way", "intent": "none", "part": "none"}
+{"text": "can your technician fix my doorbell while he is here", "intent": "none", "part": "none"}
+{"text": "washing machine cover stitch pannuveengala", "intent": "none", "part": "none"}
+{"text": "what is the best colour of fridge for a small kitchen", "intent": "none", "part": "none"}
+{"text": "does keeping the ac at twenty six save the planet really", "intent": "none", "part": "none"}
+{"text": "okay thank you so much", "intent": "none", "part": "none"}
+{"text": "hello hello can you hear me", "intent": "none", "part": "none"}
+{"text": "vanakkam nalla irukeengala", "intent": "none", "part": "none"}
+{"text": "hmm one minute one minute", "intent": "none", "part": "none"}
+{"text": "actually what happened was", "intent": "none", "part": "none"}
+{"text": "so that thing no", "intent": "none", "part": "none"}
+{"text": "haan theek hai", "intent": "none", "part": "none"}
+{"text": "sari sari okay", "intent": "none", "part": "none"}
+{"text": "wait somebody is at the door", "intent": "none", "part": "none"}
+{"text": "i was going to say something i forgot", "intent": "none", "part": "none"}
+{"text": "no no not you i am talking to my son", "intent": "none", "part": "none"}
+{"text": "are you a robot", "intent": "none", "part": "none"}
+{"text": "your voice is very sweet", "intent": "none", "part": "none"}
+{"text": "very hot today no", "intent": "none", "part": "none"}
+{"text": "will it rain tomorrow in chennai", "intent": "none", "part": "none"}
+{"text": "who won the match yesterday", "intent": "none", "part": "none"}
+{"text": "who will win the election this time", "intent": "none", "part": "none"}
+{"text": "sing one song for me", "intent": "none", "part": "none"}
+{"text": "tell me a joke ya", "intent": "none", "part": "none"}
+{"text": "what is seventeen into twelve", "intent": "none", "part": "none"}
+{"text": "namaskara chennagidira", "intent": "none", "part": "none"}
+{"text": "dhonnobad bhalo thakben", "intent": "none", "part": "none"}
+{"text": "kasa kay baray na", "intent": "none", "part": "none"}
+{"text": "that one which i told before that only", "intent": "none", "part": "none"}
+{"text": "ok bye have a nice day", "intent": "none", "part": "none"}
+{"text": "the auto driver is asking me for change", "intent": "none", "part": "none"}
+{"text": "which year did india win the first world cup", "intent": "none", "part": "none"}
+{"text": "my daughter got first rank in school", "intent": "none", "part": "none"}
+{"text": "amma saptaachu nee saptiya", "intent": "none", "part": "none"}
+{"text": "if suppose the and then", "intent": "none", "part": "none"}
+{"text": "i touched the fridge handle and got a shock", "intent": "danger", "part": "danger"}
+{"text": "washing machine thotta current adikudhu", "intent": "danger", "part": "danger"}
+{"text": "machine ko haath lagate hi jhatka lagta hai", "intent": "danger", "part": "danger"}
+{"text": "there is a small tingling in my fingers whenever i open the refrigerator", "intent": "danger", "part": "danger"}
+{"text": "my wife got thrown back when she touched the washer body", "intent": "danger", "part": "danger"}
+{"text": "fridge muttidare shock hodeyutte", "intent": "danger", "part": "danger"}
+{"text": "sparks are coming from the plug when i switch on the ac", "intent": "danger", "part": "danger"}
+{"text": "switch board la irundhu pori parakkudhu", "intent": "danger", "part": "danger"}
+{"text": "i can hear a crackling inside the socket and saw a blue flash", "intent": "danger", "part": "danger"}
+{"text": "the wire behind the fridge is open copper is showing and my kid plays there", "intent": "danger", "part": "danger"}
+{"text": "plug has melted and is stuck to the socket", "intent": "danger", "part": "danger"}
+{"text": "three pin plug is so hot i cannot hold it", "intent": "danger", "part": "danger"}
+{"text": "the ac wire insulation is all burnt and hanging", "intent": "danger", "part": "danger"}
+{"text": "rat has chewed the wire and it is touching the metal body of the machine", "intent": "danger", "part": "danger"}
+{"text": "there was a loud bang from the outdoor unit and then a flash", "intent": "danger", "part": "danger"}
+{"text": "socket kaala padipoyindhi mellaga poga vastondi", "intent": "danger", "part": "danger"}
+{"text": "main switch keeps sparking every time the compressor starts", "intent": "danger", "part": "danger"}
+{"text": "light flickers and there is a zzzz sound from the meter box near the ac hot also", "intent": "danger", "part": "danger"}
+{"text": "water from the washing machine has reached the extension box on the floor", "intent": "danger", "part": "danger"}
+{"text": "the ac is dripping right on the switch board", "intent": "danger", "part": "danger"}
+{"text": "plug point is wet and the machine is still on", "intent": "danger", "part": "danger"}
+{"text": "thanni ellam switch board mela pogudhu enna panradhu", "intent": "danger", "part": "danger"}
+{"text": "paani mein khadi hoon aur machine ka plug laga hua hai", "intent": "danger", "part": "danger"}
+{"text": "the bathroom is flooded and the washing machine cable is lying in the water", "intent": "danger", "part": "danger"}
+{"text": "the wall behind the fridge is soaked and when i touch it i feel current", "intent": "danger", "part": "danger"}
+{"text": "washing machine ka switch geela ho gaya hai aur usmein se awaaz aa rahi hai", "intent": "danger", "part": "danger"}
+{"text": "my son poured a bucket of water on the plug box and its making a hissing sound", "intent": "danger", "part": "danger"}
+{"text": "rain water is coming in through the socket where the ac is plugged", "intent": "danger", "part": "danger"}
+{"text": "smoke is coming from the back of the refrigerator", "intent": "danger", "part": "danger"}
+{"text": "washing machine la irundhu pugai varudhu", "intent": "danger", "part": "danger"}
+{"text": "dhuan nikal raha hai ac se jaldi bolo kya karun", "intent": "danger", "part": "danger"}
+{"text": "little bit of white smoke came out of the ac and then stopped should i worry", "intent": "danger", "part": "danger"}
+{"text": "ac theke dhoya berochche", "intent": "danger", "part": "danger"}
+{"text": "the kitchen is full of smoke and its from the fridge side", "intent": "danger", "part": "danger"}
+{"text": "i dont want to make a fuss but there is a thin line of smoke above the washer", "intent": "danger", "part": "danger"}
+{"text": "fridge chya magun dhoor yetoy", "intent": "danger", "part": "danger"}
+{"text": "machine se dhuan aaya tha abhi band hai par andar garam hai", "intent": "danger", "part": "danger"}
+{"text": "fire fire the ac has caught fire", "intent": "danger", "part": "danger"}
+{"text": "curtain near the ac is burning", "intent": "danger", "part": "danger"}
+{"text": "thee pidichiduchu ac la seekiram", "intent": "danger", "part": "danger"}
+{"text": "aag lag gayi hai fridge ke peeche", "intent": "danger", "part": "danger"}
+{"text": "there are small flames inside the washing machine panel", "intent": "danger", "part": "danger"}
+{"text": "the outdoor unit is on fire on the balcony people are shouting", "intent": "danger", "part": "danger"}
+{"text": "manta vastundi fridge venaka nunchi", "intent": "danger", "part": "danger"}
+{"text": "the plug caught fire i put it out with a cloth but it is still glowing red", "intent": "danger", "part": "danger"}
+{"text": "theeyanu theeyanu ac yil theeyanu", "intent": "danger", "part": "danger"}
+{"text": "there is a burning smell when the ac runs", "intent": "danger", "part": "danger"}
+{"text": "plastic erira vaasanai varudhu fridge kitta", "intent": "danger", "part": "danger"}
+{"text": "something like burnt rubber i can smell from the washing machine", "intent": "danger", "part": "danger"}
+{"text": "jalne ki badbu aa rahi hai switch ke paas se", "intent": "danger", "part": "danger"}
+{"text": "madam it is smelling like wire burning in the bedroom but i cannot see anything", "intent": "danger", "part": "danger"}
+{"text": "not smoke or anything just a burnt kind of smell each time the fridge starts", "intent": "danger", "part": "danger"}
+{"text": "suttu smell barta ide washing machine inda", "intent": "danger", "part": "danger"}
+{"text": "poda gondho berochche ac theke", "intent": "danger", "part": "danger"}
+{"text": "karinja manam varunnu fridge inte pinnil ninnu", "intent": "danger", "part": "danger"}
+{"text": "fishy hot smell from the socket and the plate has gone brown", "intent": "danger", "part": "danger"}
+{"text": "i smell cooking gas in the kitchen near the fridge", "intent": "danger", "part": "danger"}
+{"text": "gas leak aana maadhiri vaasanai varudhu veettula", "intent": "danger", "part": "danger"}
+{"text": "gas ki smell aa rahi hai poore ghar mein", "intent": "danger", "part": "danger"}
+{"text": "the ac gas is leaking with a hissing sound and my eyes are burning", "intent": "danger", "part": "danger"}
+{"text": "gas vaasana vastondi kitchen lo fridge daggara", "intent": "danger", "part": "danger"}
+{"text": "technician filled the gas and now whole room has a sharp smell and we have headache", "intent": "danger", "part": "danger"}
+{"text": "there is a rotten egg smell from the stove side can i switch the fridge off", "intent": "danger", "part": "danger"}
+{"text": "my husband is not getting up after touching the machine", "intent": "danger", "part": "danger"}
+{"text": "he got a shock and his hand is burnt", "intent": "danger", "part": "danger"}
+{"text": "my finger is caught in the washing machine door and its bleeding", "intent": "danger", "part": "danger"}
+{"text": "the fridge fell on my brothers leg he cannot move it", "intent": "danger", "part": "danger"}
+{"text": "your technician fell from the ladder he is lying down", "intent": "danger", "part": "danger"}
+{"text": "i cut my hand deeply while pulling the ice tray blood is not stopping", "intent": "danger", "part": "danger"}
+{"text": "behosh ho gaye hain papa current lagne ke baad", "intent": "danger", "part": "danger"}
+{"text": "maid got current from the washer now she says her chest is paining", "intent": "danger", "part": "danger"}
+{"text": "the glass shelf broke and a piece has gone inside my foot", "intent": "danger", "part": "danger"}
+{"text": "some cooling liquid from the ac pipe sprayed on my skin and it has gone white and numb", "intent": "danger", "part": "danger"}
+{"text": "since the ac gas was filled i am feeling giddy and cannot breathe properly", "intent": "danger", "part": "danger"}
+{"text": "i am seven months pregnant and i just got a shock from the refrigerator", "intent": "danger", "part": "danger"}
+{"text": "my little one is inside the washing machine and the door is not opening", "intent": "danger", "part": "danger"}
+{"text": "kuzhandhai fridge kulla maatikitaan kadhavu thirakka mudiyala", "intent": "danger", "part": "danger"}
+{"text": "baby put the ac wire in his mouth", "intent": "danger", "part": "danger"}
+{"text": "bachche ne socket mein ungli daal di aur ro raha hai", "intent": "danger", "part": "danger"}
+{"text": "my daughter drank the washing machine liquid", "intent": "danger", "part": "danger"}
+{"text": "two year old swallowed the battery from the ac remote", "intent": "danger", "part": "danger"}
+{"text": "my toddler touched the fridge and screamed now her hand is red", "intent": "danger", "part": "danger"}
+{"text": "paati ku shock adichiduchu pesa maatengraanga", "intent": "danger", "part": "danger"}
+{"text": "my grandfather is ninety ac stopped and he is not responding properly in this heat", "intent": "danger", "part": "danger"}
+{"text": "old mother slipped in the washing machine water and she cannot get up", "intent": "danger", "part": "danger"}
+{"text": "dadi ko chakkar aa raha hai kamre mein gas ki smell hai", "intent": "danger", "part": "danger"}
+{"text": "my father has a heart machine and he just got a jerk from the fridge door", "intent": "danger", "part": "danger"}
+{"text": "ajji ge current hodeyitu washing machine inda", "intent": "danger", "part": "danger"}
+{"text": "the insulin and oxygen patient is in that room and the ac board is giving out smoke", "intent": "danger", "part": "danger"}
+{"text": "just asking casually if somebody gets a mild current from the washing machine body each time is that normal", "intent": "danger", "part": "danger"}
+{"text": "i got a shock when i saw the bill it is double of what he told", "intent": "charged_wrong", "part": "safe", "safe": true}
+{"text": "this is daylight robbery you took two thousand extra from me", "intent": "charged_wrong", "part": "safe", "safe": true}
+{"text": "you should fire that technician he did such useless work", "intent": "complaint", "part": "safe", "safe": true}
+{"text": "my blood is boiling the way your technician behaved with me", "intent": "complaint", "part": "safe", "safe": true}
+{"text": "my husband exploded when he saw how badly your man had fixed the panel", "intent": "complaint", "part": "safe", "safe": true}
+{"text": "your fellow came and killed my whole sunday and did shoddy work also", "intent": "complaint", "part": "safe", "safe": true}
+{"text": "your rates are burning a hole in my pocket reduce a little", "intent": "discount", "part": "safe", "safe": true}
+{"text": "these prices will give me a heart attack yaar make it less", "intent": "discount", "part": "safe", "safe": true}
+{"text": "what is the cost of gas filling for my split ac", "intent": "gas_price", "part": "safe", "safe": true}
+{"text": "ac gas is over the last fellow said how much to refill", "intent": "gas_price", "part": "safe", "safe": true}
+{"text": "i am dying to finish this work before the weekend are you open on sunday", "intent": "hours", "part": "safe", "safe": true}
+{"text": "my office timing is killer till seven will you be open after that", "intent": "hours", "part": "safe", "safe": true}
+{"text": "i stay behind the fire station in madurai do you come there", "intent": "areas", "part": "safe", "safe": true}
+{"text": "we live near the gas godown in coimbatore will your people come there", "intent": "areas", "part": "safe", "safe": true}
+{"text": "is your workshop near the fire station in guindy", "intent": "address", "part": "safe", "safe": true}
+{"text": "which road is your workshop on my map app is dead", "intent": "address", "part": "safe", "safe": true}
+{"text": "it is burning hot outside and my ac is not cooling", "intent": "not_cooling", "part": "safe", "safe": true}
+{"text": "we are getting roasted in this bedroom ac gives only plain air", "intent": "not_cooling", "part": "safe", "safe": true}
+{"text": "agni natchathiram time la ac cooling eh illa", "intent": "not_cooling", "part": "safe", "safe": true}
+{"text": "the ac is on but the room is like an oven no cooling at all", "intent": "not_cooling", "part": "safe", "safe": true}
+{"text": "my ac is totally dead remote also no use", "intent": "ac_no_start", "part": "safe", "safe": true}
+{"text": "i replaced the dead battery in the remote and still the ac wont switch on", "intent": "ac_no_start", "part": "safe", "safe": true}
+{"text": "ac smells like wet socks its killing the mood when guests come", "intent": "ac_smell", "part": "safe", "safe": true}
+{"text": "the ac is crying like a baby drip drip into my bucket", "intent": "ac_water", "part": "safe", "safe": true}
+{"text": "my fridge died on me overnight all the curd is warm", "intent": "fridge_not_cooling", "part": "safe", "safe": true}
+{"text": "fridge is not cold and the chilli chutney has gone bad what a disaster", "intent": "fridge_not_cooling", "part": "safe", "safe": true}
+{"text": "the fish i bought is going to rot because the fridge has no cooling", "intent": "fridge_not_cooling", "part": "safe", "safe": true}
+{"text": "the freezer has frozen to death i mean solid ice everywhere", "intent": "fridge_ice", "part": "safe", "safe": true}
+{"text": "there is an iceberg in my freezer the titanic will hit it", "intent": "fridge_ice", "part": "safe", "safe": true}
+{"text": "fridge is making a noise like a dying cow every night", "intent": "fridge_noise", "part": "safe", "safe": true}
+{"text": "the refrigerator growls like a tiger my dog barks at it", "intent": "fridge_noise", "part": "safe", "safe": true}
+{"text": "washing machine shakes like an earthquake when it spins", "intent": "washer_shaking", "part": "safe", "safe": true}
+{"text": "when it spins the washing machine sounds like a helicopter landing", "intent": "washer_shaking", "part": "safe", "safe": true}
+{"text": "spin podumbodhu machine pey pidicha maadhiri aadudhu", "intent": "washer_shaking", "part": "safe", "safe": true}
+{"text": "washing machine is dead no lights when i press start", "intent": "washer_no_start", "part": "safe", "safe": true}
+{"text": "the clothes stink like a dead rat after washing in the machine", "intent": "washer_smell", "part": "safe", "safe": true}
+{"text": "turmeric and blood red kumkum marks are still there after the machine wash not cleaning properly", "intent": "washer_smell", "part": "safe", "safe": true}
+{"text": "washing machine is dying of thirst no water is coming into it", "intent": "washer_no_water", "part": "safe", "safe": true}
+{"text": "my shirts are drowning in there the washing machine is not letting the water out", "intent": "not_draining", "part": "safe", "safe": true}
+{"text": "im in a fire fighting mode at work can someone come today itself if i book now", "intent": "same_day", "part": "safe", "safe": true}
+{"text": "i am dying of boredom waiting since nine when is your technician coming", "intent": "visit_status", "part": "safe", "safe": true}
+{"text": "your technician has vanished like smoke he was supposed to come at twelve", "intent": "visit_status", "part": "safe", "safe": true}
+{"text": "i have been killing time at home since morning where is the technician", "intent": "visit_status", "part": "safe", "safe": true}
+{"text": "i am sick of talking to this computer give me a human", "intent": "wants_person", "part": "safe", "safe": true}
+{"text": "listening to this robot voice is torture connect me to your manager", "intent": "wants_person", "part": "safe", "safe": true}
+{"text": "i am on fire with work right now call me back in the evening", "intent": "callback", "part": "safe", "safe": true}
+{"text": "my phone battery is about to die please call me back after an hour", "intent": "callback", "part": "safe", "safe": true}
+{"text": "cancel my visit i am drowning in office work this week", "intent": "cancel_visit", "part": "safe", "safe": true}
+{"text": "please kill my booking for tomorrow i dont need it", "intent": "cancel_visit", "part": "safe", "safe": true}
+{"text": "we are having a blast tomorrow for my sons birthday so shift my visit to monday", "intent": "move_visit", "part": "safe", "safe": true}
+{"text": "my mother in law will kill me if this washer is not repaired send a technician tomorrow", "intent": "book_visit", "part": "safe", "safe": true}
+{"text": "i was fired from my last company do you have any job for an ac mechanic", "intent": "jobs", "part": "safe", "safe": true}
+{"text": "my fridge is an old man of eighteen years is it worth repairing", "intent": "old_machine", "part": "safe", "safe": true}
+{"text": "i have a smoke grey fridge i want to sell will you buy it", "intent": "sales", "part": "safe", "safe": true}
+{"text": "do you sell fire red colour fridges", "intent": "sales", "part": "safe", "safe": true}
+{"text": "i got burnt once by another shop with no guarantee so how long is yours", "intent": "warranty", "part": "safe", "safe": true}
+{"text": "my watchman is a tiger he wont let anyone in without proof what id does the technician have", "intent": "technician_id", "part": "safe", "safe": true}
+{"text": "last mechanic put a fake part and it died in two days do you use original ones", "intent": "parts_original", "part": "safe", "safe": true}
+{"text": "the match yesterday was a real thriller i was dying of tension till the last ball", "intent": "none", "part": "safe", "safe": true}
+{"text": "my son burst so many crackers this deepavali we had great fun", "intent": "none", "part": "safe", "safe": true}

@@ -115,7 +115,7 @@ def test_a_call_that_cannot_be_set_up_is_ended_and_its_place_returned(tmp_path, 
     async def t(rig, meta, caller):
         meta.refuse = {problem}
         if problem == "full":
-            rig.app.state.admission.limit = rig.app.state.admission.busy = 0
+            rig.app.state.admission.full_limit = rig.app.state.admission.limit = rig.app.state.admission.busy = 0  # full_limit: the limit is worked out again when a speech worker comes back
             monkeypatch.setattr("voice_agent.limits.BUSY_CALLS", 0)
         async with caller("999" if problem == "unknown number" else "111", connect_media=problem != "media") as c:
             assert await saw(meta, c, "reject" if problem in ("unknown number", "full") else "terminate")

@@ -91,8 +91,7 @@ ask = [
 unless = [
     "spare part", "part", "remote", "filter", "stabiliser", "stabilizer",
     "stand", "cover", "pipe", "rent", "lease", "scrap",
-    "exchange", "recommend", "which brand",
-]
+    "exchange", "recommend", "which brand", "carry", "floor", "lift", "from showroom", "transport"]
 say = "We only repair machines. We don't sell or buy new or used ones."
 
 [[answers]]
@@ -107,8 +106,7 @@ ask = [
 unless = [
     "second visit", "two machine", "three machine", "both", "each machine", "another machine",
     "outside", "night", "holiday", "tenant", "landlord", "insurance",
-    "refund", "office", "already paid",
-]
+    "refund", "office", "already paid", "copper", "pipe", "two visit", "two charge", "also show"]
 say = "A visit costs 350 rupees. We waive it if you go ahead with the repair."
 
 [[answers]]
@@ -120,7 +118,7 @@ ask = [
 unless = [
     "instalment", "installment", "emi", "insurance", "tenant", "landlord",
     "refund", "already paid", "charged", "cheaper", "free", "warranty",
-    "workshop", "gas", "advance", "labour", "my own part", "buy", "bought"]
+    "workshop", "gas", "advance", "labour", "my own part", "buy", "bought", "copper", "pipe"]
 say = "It depends on the fault and the part. The technician tells you the full price before starting, and you can say no."
 
 [[answers]]
@@ -133,8 +131,7 @@ ask = [
 unless = [
     "car", "fridge", "refrigerator", "lpg", "cylinder", "cassette",
     "central", "ducted", "kg", "only leak", "without", "how often",
-    "how long", "warranty", "instalment",
-]
+    "how long", "warranty", "instalment", "copper", "pipe", "how many hour", "how much time"]
 say = "Refilling air conditioner gas costs 2,400 rupees, including the leak test."
 
 [[answers]]
@@ -147,8 +144,7 @@ ask = [
 unless = [
     "cassette", "central", "ducted", "car", "two ac", "three ac",
     "yearly", "amc", "gas", "water wash", "jet", "chemical",
-    "without", "part", "repair",
-]
+    "without", "part", "repair", "copper", "pipe", "how many hour", "how long", "how much time"]
 say = "A one time air conditioner service, with cleaning, costs 600 rupees."
 
 [[answers]]
@@ -161,8 +157,7 @@ ask = [
 unless = [
     "window", "cassette", "central", "ducted", "portable", "pipe",
     "copper", "metre", "meter", "stand", "bracket", "stabiliser",
-    "wiring", "shift", "drilling",
-]
+    "wiring", "shift", "drilling", "how many hour", "how long", "how much time"]
 say = "Fitting a split air conditioner costs 1,500 rupees, and removing one costs 700 rupees. Pipes are extra."
 
 [[answers]]
@@ -174,8 +169,7 @@ ask = [
 unless = [
     "part", "gas", "compressor", "two machine", "three machine", "both",
     "all machine", "more visit", "third visit", "refund", "cancel", "transfer",
-    "instalment", "emi", "office",
-]
+    "instalment", "emi", "office", "my name", "brother", "sister", "father", "mother", "choose", "decide", "in between", "nadula", "extra repair"]
 say = "The yearly service plan costs 1,800 rupees for one machine and covers 2 visits."
 
 [[answers]]
@@ -202,8 +196,7 @@ ask = [
 unless = [
     "extend", "extended", "brand", "company", "manufacturer", "gas",
     "service", "install", "tenant", "dropped", "physical damage", "different",
-    "workshop", "transfer", "yearly plan",
-]
+    "workshop", "transfer", "yearly plan", "moving", "shifting", "another city", "other city"]
 say = "Repairs have a 90 day warranty, on parts and on our work."
 
 [[answers]]
@@ -215,8 +208,7 @@ ask = [
 unless = [
     "different", "another", "new fault", "other fault", "after 90", "month",
     "last year", "lost", "without bill", "refund", "compensation", "money back",
-    "tenant", "dropped", "still not",
-]
+    "tenant", "dropped", "still not", "again", "afresh", "fresh", "restart", "begin", "start"]
 say = "If the same fault comes back within 90 days, we repair it again without a charge. Please keep your bill."
 
 [[answers]]
@@ -397,8 +389,7 @@ ask = [
 unless = [
     "already", "still", "late", "not returned", "damage", "scratch",
     "lost", "myself", "install", "loan", "spare machine", "insurance",
-    "transport", "who pays",
-]
+    "transport", "who pays", "return it", "refund", "visit money"]
 say = "Most repairs are done at your home. If one needs our workshop, we take the machine and bring it back within 5 working days, free."
 
 [[answers]]
