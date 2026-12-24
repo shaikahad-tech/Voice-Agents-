@@ -397,12 +397,12 @@ class Desk:
             return line(name)
         return line("danger")
 
-    def _still_danger(self, said) -> Act | None:
+    def _still_danger(self, said, damaged=False) -> Act | None:
         """Nothing else is offered until it is over. None: it was no danger, and they are answered like anybody."""
         if BYE.match(said) or GOODBYE.search(said):
             name = self._emergency.goodbye()
             return line(name) if name else None
-        name = self._emergency.next(said, self.hears_danger(said), self._is_new_request(said) and not answer(said))
+        name = self._emergency.next(said, self.hears_danger(said), self._is_new_request(said) and not answer(said), damaged)
         if self._emergency.over:
             self._drop()
             self._emergency.kinds.discard("self")
@@ -427,7 +427,7 @@ class Desk:
         if not self.in_danger and self._emergency.back(said):
             return self._danger(said)
         if self.in_danger:
-            if act := self._still_danger(said):
+            if act := self._still_danger(said, damaged):
                 return act
         elif self.hears_danger(said):  # the trained model may add a danger, never take one away
             return self._danger(said)
@@ -532,10 +532,10 @@ class Desk:
                     return line("ticket_added")
             except Unavailable:
                 pass
-        if found := self._approved.answer(said):
+        if (found := self._approved.answer(said)) and not self._other_type(said, found):
             self._lost = 0
             return self._resume(Act(Do.TEXT, f"answer:{found.id}", text=found.say))
-        if self._approved.near_miss(said) and "unknown_offer" in self._lines and not self.guide and not self._saved and not self._declined:
+        if (self._approved.near_miss(said) or self._other_type(said)) and "unknown_offer" in self._lines and not self.guide and not self._saved and not self._declined:
             self._ask_ticket(said)
             return line("unknown_offer")  # the LLM would be tempted by the near answer (LIVE: 600 rupees for a central plant)
         if REFUND.search(said) and "refund_offer" in self._lines and not self._saved and not self._declined and not ASKS.match(said):
@@ -719,7 +719,8 @@ class Desk:
     # --- replies to what code just asked
     async def _expected(self, said, damaged=False) -> Act | None:
         need = self.need
-        if self._cancelling and need is Need.TICKET and YES_CANCEL.match(said):
+        if self._cancelling and need is Need.TICKET and "?" not in said and not DECLINES.search(said) and not re.search(r"\b(?:no|not|don't|wait)\b", said, re.I) and any(
+                YES_CANCEL.match(p) or raises(p) for p in re.split(r"[.!]\s*", said) if p.strip()):
             said = "yes please"  # here "cancel it" is a yes, not a change of mind
         elif need in (Need.TICKET, Need.PERSON) and not self._cancelling and not damaged and CANCEL_VISIT.search(said) and "?" not in said:
             return self._ask_cancel(said)  # "repair nahi, cancel. Today's visit, I don't want it"
@@ -730,6 +731,9 @@ class Desk:
         if need is Need.TICKET_PHONE:
             return await self._no_phone_yet(said, damaged)
         raised = need is Need.TICKET and raises(said)
+        if need in (*WRITES, Need.PERSON) and not raised and GOODBYE.search(said) and refuses(said) or need in WRITES and re.match(r"\W*not now\b.*\bbye\W*$", said, re.I):
+            self._drop()
+            return line("goodbye", hang_up=True)  # "not now, thank you. Bye."
         if need in (*WRITES, Need.PERSON, Need.WINDOW, Need.TICKET_ABOUT) and not raised and not damaged and (
                 DECLINES.search(said) and not re.search(r"[.!?]\s+\S.*(?:\?|\btell me\b)", said) or REFUSAL.search(said) and not (
                     len(said.split()) > 6 and ASKS.search(said))):
@@ -1003,6 +1007,12 @@ class Desk:
         if "ticket_confirm_time" in self._lines and self._wish == said:
             return line("ticket_confirm_time", topic=self._topics[self._topic])  # they may think that the time is booked
         return line("ticket_confirm", topic=self._topics[self._topic])
+
+    def _other_type(self, said, found=None) -> bool:
+        """They named a window AC a moment ago, and the answer that fits this sentence is about split ones."""
+        found = found or self._approved.answer(said)
+        named = {w.lower() for s in self._story[-3:] for w in re.findall(r"\b(?:window|cassette|central|ducted|portable)\b", s, re.I)}
+        return found is not None and any(w in found.unless for w in named) and not re.search(r"\b(?:not|no) (?:window|cassette|central)\b", said, re.I)
 
     def _vague_area(self, said) -> bool:
         """The ticket holds only a landmark, and now they name the city or street."""

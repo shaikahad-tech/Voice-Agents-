@@ -106,7 +106,7 @@ ask = [
 unless = [
     "second visit", "two machine", "three machine", "both", "each machine", "another machine",
     "outside", "night", "holiday", "tenant", "landlord", "insurance",
-    "refund", "office", "already paid", "copper", "pipe", "two visit", "two charge", "also show"]
+    "refund", "office", "already paid", "copper", "pipe", "two visit", "two charge", "also show", "nobody", "no one", "not at home", "at home when"]
 say = "A visit costs 350 rupees. We waive it if you go ahead with the repair."
 
 [[answers]]
@@ -196,7 +196,7 @@ ask = [
 unless = [
     "extend", "extended", "brand", "company", "manufacturer", "gas",
     "service", "install", "tenant", "dropped", "physical damage", "different",
-    "workshop", "transfer", "yearly plan", "moving", "shifting", "another city", "other city"]
+    "workshop", "transfer", "yearly plan", "moving", "shifting", "another city", "other city", "mechanic", "opened"]
 say = "Repairs have a 90 day warranty, on parts and on our work."
 
 [[answers]]
@@ -220,8 +220,7 @@ ask = [
 unless = [
     "expired", "over", "ended", "extended", "your warranty", "claim for me",
     "how long", "phone number", "refund", "insurance", "without", "lost",
-    "dealer",
-]
+    "dealer", "mechanic", "opened", "local"]
 say = "If your machine is still under the company's warranty, please call the brand first. Our repair may end that warranty."
 
 [[answers]]

@@ -466,3 +466,42 @@ def test_ordinary_questions_about_instructions(repairs, said):
 def test_an_appointment_somewhere_else_is_not_ours(repairs, said):
     act = talk(repairs[1](), said)[0]
     assert not act.name.startswith(("answer:", "ticket_"))
+
+
+def test_the_price_of_a_stand_is_no_standing_water(repairs):
+    assert not names(talk(repairs[1](), "How much for the stand?"))[0].startswith("step:")
+
+
+@pytest.mark.parametrize("said", [
+    "one local mechanic opened it. Still warranty is there?",
+    "nobody was at home when he came, for that also do I pay"])
+def test_what_the_sheet_leaves_open_is_admitted(repairs, said):
+    (act,) = talk(repairs[1](), said)
+    assert not act.name.startswith("answer:") and "350" not in act.text
+
+
+def test_a_window_ac_is_remembered(repairs):
+    acts = talk(repairs[1](), "I have a window AC at home, it is new", "how much for fitting the ac")
+    assert "1,500" not in acts[-1].text
+
+
+@pytest.mark.parametrize("yes", ["Hundred rupees, okay okay. Yes, cancel.", "Raise it, cancel.", "yes cancel it please"])
+def test_a_yes_to_cancelling(repairs, yes):
+    assert names(talk(repairs[1](), "I have a visit today at three, cancel the visit please", yes))[-1] == "ticket_phone"
+
+
+def test_no_to_cancelling_saves_nothing(repairs):
+    store, new = repairs
+    assert not names(talk(new(), "I have a visit today at three, cancel the visit please", "no, don't cancel it"))[-1].startswith("ticket_")
+    assert not any(store.open_requests().values())
+
+
+def test_it_is_draining(repairs):
+    got = names(talk(repairs[1](), "my washing machine is not draining", "yes it is off", "It's going now, bro! Water is going down."))
+    assert got[-1] == "guide_fixed"
+
+
+def test_slots_said_after_a_yes():
+    from voice_agent.numbers import hours_apart
+    assert "till" in hours_apart("Yes, fast please. Twelve to three if possible.") and "till" in hours_apart("Yes, that three to six only.")
+    assert hours_apart("four nine. three to six only") == "four nine. three to six only"

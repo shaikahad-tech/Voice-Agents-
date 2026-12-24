@@ -102,7 +102,8 @@ SILENCES = ("silence_first", "silence_second", "silence_goodbye")
 WHOLE_LINES = {"time_up", "goodbye", "silence_goodbye", "speech_failed", "danger", "danger_again", "danger_person",
                "danger_person_again", "danger_person_stay", "danger_self_bye", "danger_self",
                "danger_self_again", "danger_self_now", "danger_self_heard", "danger_stuck",
-               "danger_stuck_again", "danger_inside", "danger_gas", "danger_gas_again"}  # never interrupted
+               "danger_stuck_again", "danger_inside", "danger_gas", "danger_gas_again",
+               "danger_not_picking", "danger_self_someone"}  # never interrupted
 KEYPAD_SHOWN_S = 1.2  # the page must confirm the keypad is on screen; the line that announces it waits for that
 KEYPAD_S = 60.0  # finding a bill and typing ten digits
 KEY_GAP_S = 5.0  # this long after the last phone key, the number counts as finished without a hash
@@ -480,7 +481,7 @@ class Call:
             self._capture = None
             self.heard = counted(self.heard)  # digits have no place here: not on a ticket, not with the LLM
             self._close_keypad()
-            return await self._ask_desk()
+            return await self._ask_desk(damaged=gap or half_asked)
         if checked and answer(self.heard) is True:  # "yes" to "I'm still here" answers no question, so ask it again
             if self._capture and self._capture.step is Step.CONFIRM:
                 self._capture_says(Say.CHECK)

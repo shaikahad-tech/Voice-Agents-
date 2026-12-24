@@ -189,7 +189,7 @@ def hours_apart(text: str) -> str:
 
     if NAMES_NUMBER.search(text) or PHONE.search(text) or _NOT_HOURS.search(text) or re.search(rf"\bis {_HOUR} to {_HOUR}\b", text, re.I):
         return text  # "the audifi today is four to nine": a misheard name, and perhaps a code
-    if not (_ABOUT_TIME.search(text) or _ONLY_HOURS.match(text) or _AWAY.search(text)):
+    if not (_ABOUT_TIME.search(text) or any(_ONLY_HOURS.match(p) for p in re.split(r"[.!?]\s*", text)) or _AWAY.search(text)):
         return text
     fixed = _HOURS.sub(fix, text)
     left = re.sub(rf"\b{_HOUR} till {_HOUR}\b", " ", fixed, flags=re.I)

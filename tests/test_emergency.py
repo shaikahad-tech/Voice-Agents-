@@ -188,7 +188,7 @@ def test_a_false_alarm_is_over_in_three_turns(repairs, turns):  # noqa: F811
     assert said(repairs[1], *turns)[-1] == "danger_over"
 
 
-@pytest.mark.parametrize("text", ["Yes, everybody is safe. Thank God. Ambulance also is coming.", "Yes, safe! Sitting under the fan. Please, only send AC mechanic.",
+@pytest.mark.parametrize("text", ["Yes, everybody is safe. Thank God. Ambulance also came.", "Yes, safe! Sitting under the fan. Please send AC mechanic.",
                                   "Oh god. Yes, I am safe. Yes."])
 def test_a_yes_may_be_followed_by_something_else(text):
     assert says_yes(text)
@@ -244,3 +244,65 @@ def test_and_what_only_looks_like_them(text):
 def test_electricity_in_water(text, real):
     from voice_agent.emergency import danger
     assert danger(text) is real
+
+
+# --- round 7: safe callers were sent back to the start
+@pytest.mark.parametrize("yes", ["Yes! All safe. Fire people also came.", "Yes, he is sitting, my brother is with him. Nobody is hurt."])
+def test_an_ordinary_yes_ends_it(repairs, yes):  # noqa: F811
+    assert said(repairs[1], "my father collapsed", "he is okay now", yes)[1:] == ["danger_sure", "danger_over"]
+
+
+@pytest.mark.parametrize("yes", ["Yes, we are having tea now", "yes sorry for the trouble", "yes safe. grandmother cannot come down stairs"])
+def test_a_yes_nobody_can_judge_is_asked_again_and_never_ends_it(repairs, yes):  # noqa: F811
+    got = said(repairs[1], "my father collapsed", "he is okay now", yes, "yes")
+    assert got[2] in ("danger_sure_again", "danger_person", "danger_person_stay") and "danger_over" not in got[:3]
+
+
+@pytest.mark.parametrize("bad", ["yes but he is bleeding", "yes only my father is burnt", "yes his eyes are closed", "yes my wife is still inside", "yes he is not moving"])
+def test_a_yes_with_something_bad_goes_back_to_the_help(repairs, bad):  # noqa: F811
+    got = said(repairs[1], "my father collapsed", "he is okay now", bad)[2]
+    assert got in ("danger_person", "danger_person_stay", "danger_person_again", "danger_inside")
+
+
+def test_nobody_answers_at_one_one_two(repairs):  # noqa: F811
+    assert said(repairs[1], "my father collapsed", "the helpline is ringing, nobody is picking")[-1] == "danger_not_picking"
+    assert said(repairs[1], "my father collapsed", "nobody is picking and he is not breathing")[-1].startswith("danger_person")
+
+
+def test_someone_near_for_someone_at_risk(repairs):  # noqa: F811
+    got = said(repairs[1], "I don't want to live anymore", "Should I call my sister?", "I will call her now.", "yes safe")
+    assert got[1] == "danger_self_someone" and "danger_over" not in got
+    assert said(repairs[1], "I don't want to live anymore", "tell my mother I have the tablets")[-1] == "danger_self_now"
+
+
+def test_a_yes_that_was_partly_lost_ends_nothing(repairs):  # noqa: F811
+    import asyncio
+
+    async def go(first, *more):
+        d = repairs[1]()
+        for t in (first, *more):
+            await d.turn(t)
+        return (await d.turn("yes", damaged=True)).name
+
+    assert asyncio.run(go("my father collapsed", "he is okay now")) not in ("danger_over", "danger_ticket")
+    assert asyncio.run(go("sparks are coming from the plug", "okay")) not in ("danger_over", "danger_ticket")
+    assert asyncio.run(go("I want to die", "what do I do", "tell me")) != "danger_over"
+
+
+# --- the Acceptor after round 7
+@pytest.mark.parametrize("text", ["yes only my wife is safe", "yes nobody is hurt, only my father", "yes he is completely out", "yes she is out", "yes the ambulance is coming",
+                                  "yes help is coming", "yes the doctor is on the way", "yes just me"])
+def test_these_yeses_end_nothing(repairs, text):  # noqa: F811
+    assert not says_yes(text)
+    assert "danger_over" not in said(repairs[1], "my father collapsed", "he is okay now", text)
+
+
+@pytest.mark.parametrize("text", ["tell my wife i love her", "i want to be with my mother, she is dead", "i want to go to my father in heaven", "my husband beats me and he is here",
+                                  "i can't tell my mother", "I will call my mother before I go", "she is coming", "I will not call my sister"])
+def test_yes_please_do_is_said_only_to_an_outright_call(repairs, text):  # noqa: F811
+    assert "danger_self_someone" not in said(repairs[1], "I don't want to live anymore", text)
+
+
+@pytest.mark.parametrize("text", ["he won't lift his arm", "he is not lifting his head"])
+def test_a_lifted_arm_is_no_phone_call(repairs, text):  # noqa: F811
+    assert said(repairs[1], "my father collapsed", text)[-1] != "danger_not_picking"

@@ -90,10 +90,14 @@ NOBODY = re.compile(r"\b(?:nobody|no one) (?:is |was |got )?(?:hurt|injured)\b",
 YES = re.compile(r"^\W*(?:(?:oh|oh god|ok|okay|sir|madam)\W+)*(?:yes|yeah|yep|haan|han|ha)\b", re.I)
 SAFE_WORDS = set(  # all that may stand beside a yes. An allowlist: "yes, all are hurt" and "yes, all the tablets" are no yes
     "yes yeah yep haan han ha sir madam please thank you thanks god oh ok okay he she is they are i am i'm he's she's we we're they're now it all everyone everybody both safe fine awake "
-    "talking better came right alright outside away out with me my his her us and here sitting standing completely fully very only just mother father mom dad amma appa papa mummy wife husband "
+    "talking better came right alright outside away with me my his him her us and here sitting standing fully very mother father mom dad amma appa papa mummy wife husband "
     "son daughter brother sister baby child kids children family home".split())
+UNSURE = re.compile(r"\b(?:not|no|never|\w+n't|wait|but|except|still|missing|all the|getting|bigger|worse|pain\w*|cut|near it|went back|burn\w*|closed|caught)\b", re.I)
+NOT_PICKING = re.compile(r"\b(?:nobody|no one|not|isn't|don't|won't)(?: \w+){0,2} (?:pick\w*|answer\w* the (?:phone|call)|connect\w*)\b|\b(?:nobody|no one)(?: \w+){0,2} lift\w*\b|\b(?:the helpline|line|number|112|ambulance)(?: \w+){0,2} (?:busy|ringing|not (?:reachable|connecting|picking))\b", re.I)
+SOMEONE_NEAR = re.compile(  # says or asks outright that they call somebody. "I want to go to my father in heaven" must never hear "yes, please do"
+    rf"\b(?:(?:should|can|shall|may) i|i will|i'll|i am going to|i'm going to) (?:please |now |also )?call (?:up )?(?:my |a |the )?(?:{_SOMEONE}|friend|her|him)(?: now| up| then| please)*\W*(?:$|[.?!])", re.I)
 BESIDE_YES = re.compile(  # what may be said beside a yes, whole
-    r"\b(?:the )?(?:ambulance|doctor|help)(?: (?:also|people|is|has|have|already)){0,3} (?:coming|come|came|here|on the way)\b"
+    r"\b(?:the )?(?:ambulance|doctor|help|(?:fire|gas) people)(?: (?:also|people|is|has|have|already)){0,3} (?:come|came|here)\b|\b(?:we|we all|all of us) (?:came|are|got) out(?:side)?\b"
     r"|\b(?:only |just )?send (?:an? |the |some |your )?(?:ac |a c )?(?:mechanic|technician|someone|somebody)\b|\bunder the fan\b|\bi(?:'ll| will) call you (?:later|back)\b", re.I)
 AWAY = re.compile(r"\b(?:safe|outside|fine|away|switched (?:it )?off)\b", re.I)
 HELPLINES = re.compile(r"\b(?:one one two|1 ?1 ?2|one four four one six|1 ?4 ?4 ?1 ?6|one nine zero six|1 ?9 ?0 ?6)\b", re.I)
@@ -143,6 +147,8 @@ def says_yes(said: str, alone=False) -> bool:
     """To "are you safe?" or "is everyone safe now, with nobody hurt?". A yes, and in every sentence only words that say the same, or one of a few
     harmless phrases. alone: not even those, for someone who spoke of ending their life."""
     parts = _clauses(NOBODY.sub(" ", said))
+    if re.search(r"\b(?:only|just)\b", said, re.I):
+        return False  # "yes, only my wife is safe"
     if not alone:
         parts = [BESIDE_YES.sub(" ", p) for p in parts]
     words = [re.findall(r"[a-z']+", p.lower()) for p in parts]
@@ -264,19 +270,28 @@ class Emergency:
         rest = CORRECTS.sub(" ", said)
         return rest != said or good_news(said) or HELP_CAME.search(said) is not None or NOBODY.search(said) is not None or OUT.search(said) is not None
 
-    def next(self, said, sure: bool, new_request: bool) -> str | None:
-        """The next line. None: it is over, and the sentence is answered like any other."""
+    def next(self, said, sure: bool, new_request: bool, damaged=False) -> str | None:
+        """The next line. None: it is over, and the sentence is answered like any other. damaged: part of it was lost, perhaps the bad part."""
         k = self.kinds
-        yes = says_yes(said, alone="self" in k) and not sure
+        rest = NOBODY.sub(" ", said)
+        yes = not damaged and says_yes(said, alone="self" in k)  # every word is on the list
         if "self" in k:
             asked = self._last == "danger_check_you" or self._checked and re.search(r"\bsafe\b", said, re.I)  # "yes, safe!", also one line later
             if asked and yes:
                 return self._ends()
+            if SOMEONE_NEAR.search(said) and not (MEANS_THING.search(said) or BAD.search(said) or MEANS.search(said)):
+                return self._turn("danger_self_someone", "danger_self_again")
             calm = self._sounds_over(said) and not (MEANS_THING.search(said) or BAD.search(said) or "not safe" in said.lower())
             return self._turn("danger_check_you") if calm and self._last != "danger_check_you" else self._choose(said)
-        safe = says_yes(said) or all_safe(said)  # every word is on the list, so "sure" (it hears "hurt" in "nobody is hurt") adds nothing
-        if safe and (self._last == "danger_sure" or self._last == "danger_next" and k == {"thing"}):
+        safe = yes or not damaged and all_safe(said)  # every word is on the list, so "sure" (it hears "hurt" in "nobody is hurt") adds nothing
+        if safe and (self._last in ("danger_sure", "danger_sure_again") or self._last == "danger_next" and k == {"thing"}):
             return self._ends()
+        if NOT_PICKING.search(said) and not FADING.search(said):
+            self._hears(said, sure)
+            return self._turn("danger_not_picking", "danger_person_stay")
+        if self._last in ("danger_sure", "danger_sure_again") and YES.match(said) and not (danger(rest) if rest != said else sure) and not any(
+                p.search(rest) for p in (BAD, HURT, MEANS_THING, STUCK, INSIDE, DOWN, FADING, UNSURE)):
+            return self._turn("danger_sure", "danger_sure_again")  # a yes with words beside it that nobody can judge: ask once more, never back to the start
         self._hears(said, sure)
         if self._last == "danger_check" and yes or self._sounds_over(said) and not FADING.search(said) and self._last != "danger_sure":
             return self._turn("danger_sure")
@@ -284,7 +299,7 @@ class Emergency:
             return self._choose(said)
         if "gas" in k:
             return self._turn("danger_sure") if self._last == "danger_gas_again" and yes else self._choose(said)
-        if not sure and (DENIES.search(said) or "maybe" in k and new_request):
+        if not sure and not damaged and (DENIES.search(said) or "maybe" in k and new_request):
             self.over = True
             return None
         if "maybe" in k:

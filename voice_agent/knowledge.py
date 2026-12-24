@@ -161,6 +161,8 @@ class Approved:
 
     def _trained(self, said, entries):
         """(entry, whether the model has decided). Sure of something else, it also stops a match by wording alone."""
+        if self._intents and self._intents.scores(said)[0] >= (0.6, "") and self._intents.scores(said)[0][1] == "none":
+            return None, True  # sure that nothing here fits: no match by wording either ("how much for the stand" is no standing water)
         name = self._intents(said) if self._intents else None
         return next((e for e in entries if e.id == name and not another_machine(said, e.machine)), None), name is not None
 
@@ -223,7 +225,7 @@ _FIXED = re.compile(
     r"|(?:it's|it is|now|is|much|little|bit)(?: \w+){0,2} (?:quiet|quieter|better|steady|dry|cold|colder|starting|spinning|filling)\b(?! (?:the|my|and off))"
     r"|(?:smell|leak|leaking|dripping|noise|shaking|sound|ice)(?: \w+){0,3} (?:gone|stopped|melted|over)|no water(?: is)? (?:dripping|leaking)|(?:no|not any) (?:more )?(?:leak\w*|smell|noise|sound|drip\w*|shaking)(?: \w+){0,3}"
     r"|(?:not|isn't) (?:leaking|dripping|shaking|smelling)(?: any ?more| now)?"
-    r"|(?:it|that) (?:worked|works|helped|started|fixed it)|problem (?:is )?(?:solved|gone|fixed)|working (?:now|again|fine))\b", re.I)
+    r"|(?:it|that) (?:worked|works|helped|started|fixed it)|problem (?:is )?(?:solved|gone|fixed)|working (?:now|again|fine)|working\W+working|(?:it's|it is|water is) (?:going|draining)(?: down| now| out)?|(?:it |has |is )?drained)\b", re.I)
 _DOUBT = re.compile(r"\b(?:maybe|perhaps|not sure|i think|don't know|can't tell|no idea)\b", re.I)
 _YES, _NO = re.compile(r"^\W*(?:yes|yeah|yep|ya|haan|ha|yup)\b", re.I), re.compile(r"^\W*(?:no|nope|nah|nahi|nahin)\b", re.I)
 
