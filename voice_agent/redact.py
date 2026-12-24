@@ -1,7 +1,8 @@
 """Removes OTPs, PINs, passwords, card and Aadhaar numbers before text reaches the LLM, storage or a log.
 
 It works on a whole turn, in this order:
-1. Set aside numbers that are plainly harmless: a named order number, a phone number, a postal code, money, a date.
+1. Set aside numbers that are plainly harmless: a named order number, a phone number, a postal code, money, a date, a clock time.
+   A restaurant and a hospital say a price and a closing time in every call, so a guard that takes those takes the business's own figures.
 2. If the turn mentions an OTP, PIN or CVV, remove every other number in it. If it mentions a card or Aadhaar, do so from 8 digits in all.
 3. Remove numbers said digit by digit unless the caller plainly said what they are, or the agent had just asked for one. The speech engine
    turns "OTP" and "PIN" into almost any word, so a list of what to remove can never be complete (decision 59).
@@ -13,7 +14,23 @@ but nobody can take back a leaked OTP.
 
 import re
 
-from voice_agent.numbers import DATE, IS_MY_PHONE, MONEY, WITH_NUMBER, Format, Heard, Kind, find, spelled, words_in
+from voice_agent.numbers import (
+    DATE,
+    IS_MY_PHONE,
+    MONEY,
+    REPEAT,
+    SOUNDS_LIKE,
+    TEENS,
+    TENS,
+    UNITS,
+    WITH_NUMBER,
+    Format,
+    Heard,
+    Kind,
+    find,
+    spelled,
+    words_in,
+)
 
 REMOVED = "[removed]"
 SECRET = re.compile(
@@ -59,6 +76,61 @@ BESIDE = WITH_NUMBER | set("no not actually sorry correct right wrong its it's f
 _TENS = r"(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[ -](?:one|two|three|four|five|six|seven|eight|nine))?"
 PAIRS = re.compile(rf"\b{_TENS}(?:\W+(?:{_TENS}|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen))+\b", re.I)  # 48 29
 NEAR = 5  # words between two pieces that may still be one number
+# A time of day, and a range of them. Every closing time and every visiting hour is spoken like this: "eleven at night", "eleven to twelve",
+# "open seven to eleven", "five to seven". An hour is one to twelve, so a run of them holds too few digits to be a card or an Aadhaar number,
+# and a turn that mentions a secret is never let through here (see _harmless).
+_HOUR = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|0?[1-9]|1[0-2])"
+_JOIN = r"(?:to|till|until|and|or|past|through)"
+_DAY_PART = r"(?:o'? ?clock|a\.? ?m\.?|p\.? ?m\.?|in the (?:morning|afternoon|evening|night)|at (?:night|noon|midday)|tonight|noon|midnight|hours)"
+CLOCK = re.compile(rf"^\W*{_HOUR}\b(?:\W*(?:{_JOIN}\b)?\W*(?:{_HOUR}|thirty|fifteen|forty five)\b)?\W*$", re.I)  # the digits themselves are hours
+CLOCK_AFTER = re.compile(rf"^\W*(?:{_DAY_PART}\b|{_JOIN}\b\W*{_HOUR}\b(?!\W*(?:{_HOUR}|zero|oh|double|triple)\b))", re.I)
+CLOCK_BEFORE = re.compile(
+    r"\b(?:open|opens|opening|close[sd]?|closing|timings?|hours|shift|slot|visiting|lunch|dinner|breakfast|kitchen|canteen|pharmacy|lab"
+    r"|opd|billing|counter|reception|desk|window|between|from|after|before|serve|serves|serving|till|until)\b(?:\W+[a-z']+){0,4}\W*$", re.I)
+# "the audifi is eleven to twelve": a word nobody knows, right before the digits, names them, and the engine turns OTP and PIN into any word
+# (decision 59). A range alone does not make that a time.
+NAMED_BY_UNKNOWN = re.compile(
+    r"\b(?!(?:the|my|our|your|a|an|is|was|it|this|that|and|or|at|on|in|from|to|till|until|between|number|no|id|sir|madam|actually|so|then)\b)"
+    r"[a-z]{2,}(?:\W+(?:id|number|no))?\W+(?:is|was|are)\W*$", re.I)
+_JOINS = set(_JOIN.strip("(?:)").split("|"))
+
+
+def _digit_word(w: str) -> bool:
+    return bool(w[:1].isdigit()) or w in UNITS or w in TEENS or w in TENS or w in REPEAT
+
+
+def _clock(before, piece, after) -> bool:
+    """A time of day, or a range of them, with no other digits crowding it: in "four nine to one" the time is part of a number
+    (numbers.hours_apart reads a slot with the same care)."""
+    if not CLOCK.match(piece):
+        return False
+    said, rest = words_in(before), words_in(after)
+    pair = len(said) >= 2 and said[-1] in _JOINS and CLOCK.match(said[-2]) is not None  # the other half of "eleven to eleven"
+    if said and _digit_word(said[-1]) and not pair:
+        return False  # digits stand right before this one, so they may all be one number
+    if pair and len(said) >= 3 and _digit_word(said[-3]):
+        return False  # and before that half too
+    after_time = CLOCK_AFTER.match(after)
+    if after_time and (nxt := words_in(after[after_time.end() :])) and _digit_word(nxt[0]):
+        after_time = None  # the digits run on past the time
+    if rest and _digit_word(rest[0]) and not after_time:
+        return False
+    if CLOCK_BEFORE.search(before):
+        return True
+    head = re.sub(rf"(?:\W+|\b{_HOUR}\b|\b{_JOIN}\b)+$", "", before, flags=re.I)  # the words before the time itself
+    return bool((after_time or pair) and not NAMED_BY_UNKNOWN.search(head + " "))
+
+
+def _core(piece: str, n: int) -> tuple[str, int]:
+    """The run without the words at its ends that merely sound like a digit, and how many digits it then holds. "it two fifty", "two fifty for
+    the thali", "eleven at" -- an edge word like that is a word, not a digit. Decision 33 counts it, which finds a damaged number but makes an
+    ordinary price or time look like a long number nobody named. A sound-alike between two digits still counts."""
+    words = words_in(piece)
+    while len(words) > 1 and words[0] in SOUNDS_LIKE and words[0] not in UNITS and words[1] not in REPEAT:
+        words, n = words[1:], n - 1
+    while len(words) > 1 and words[-1] in SOUNDS_LIKE and words[-1] not in UNITS and words[-2] not in REPEAT:
+        words, n = words[:-1], n - 1
+    return " ".join(words), n
 
 
 def _mentions_secret(text) -> bool:
@@ -80,7 +152,12 @@ def _harmless(text, h, risky) -> bool:
     if IS_SECRET.match(after) or FOR_ORDER.search(before) or risky and SECRET.search(" ".join(before.split()[-3:])):
         return False
     named = n < 12 and not ABOUT_ORDER.search(before) and (ORDER_NAME.search(before) or MENTION.search(before) and not SECRET.search(before))
-    return bool(named or n == 6 and POSTAL.search(before) and not PAYING.search(text) or not risky and spelled(text[h.start : h.end]) < 3 and DATE.fullmatch(h.digits)  # an OTP can look like a date: 871909 is 8 7 1909
+    piece, said_apart = text[h.start : h.end], spelled(text[h.start : h.end])
+    # A clock time and a price are what a restaurant and a hospital say all day. Both are set aside only when the turn mentions no secret at all,
+    # and only when the digits were not said one at a time, which is how an ID or an OTP is given.
+    arrived = ARRIVED.search(before) and not CALLED.search(before)  # what the bank sent is an OTP, whatever shape it has (decision 40)
+    ordinary = not risky and not arrived and said_apart < 3 and (_clock(before, piece, after) or SPENT.search(before) is not None)
+    return bool(named or ordinary or n == 6 and POSTAL.search(before) and not PAYING.search(text) or not risky and said_apart < 3 and DATE.fullmatch(h.digits)  # an OTP can look like a date: 871909 is 8 7 1909
                 or (RUPEES if risky else MONEY).match(after))
 
 
@@ -97,11 +174,14 @@ def _together(text, runs) -> list[list[Heard]]:
 
 def _unnamed(text, start, end, digits, beside=WITH_NUMBER) -> bool:
     """Digits with other words around them that do not say what they are."""
-    piece, n = text[start:end], len(digits)
+    before, after = text[:start], text[end:]
+    # Digits handed over by a word nobody knows, or that arrived in a message, are counted exactly as they were heard: there the phantom
+    # digit of an edge sound-alike is the safe mistake.
+    guarded = NAMED_BY_UNKNOWN.search(before) or ARRIVED.search(before) and not CALLED.search(before)
+    piece, n = (text[start:end], len(digits)) if guarded else _core(text[start:end], len(digits))
     apart = spelled(piece) >= 3
     if not 3 <= n <= 11 or not apart and (n < 4 or DATE.fullmatch(digits) or n == 4 and digits[:2] in ("19", "20")):
         return False
-    before, after = text[:start], text[end:]
     if len(digits) <= 3 and re.match(r"\W*times?\b", after, re.I):
         return False  # "I restarted it two three times"
     arrived = ARRIVED.search(before) and not CALLED.search(before) and n < 10

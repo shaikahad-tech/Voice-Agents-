@@ -1,7 +1,7 @@
 import pytest
 
 from voice_agent.config import load_businesses
-from voice_agent.knowledge import Answer, Approved, Guide, GuideRun, Heard, Step, another_machine, figures, invented, reads
+from voice_agent.knowledge import Answer, Approved, Guide, GuideRun, Heard, Step, another_machine, echoed, figures, invented, reads
 
 A = Approved(
     (Answer("hours", ("what are your timings", "when are you open", "are you open on sunday"), "We are open from 8 am to 10 pm, every day."),
@@ -89,6 +89,66 @@ def test_a_figure_moved_to_another_subject_is_stopped(business, wrong, right):
     assert invented(wrong, *sources) and not invented(right, *sources)
     for line in [x for s in sources for x in s.splitlines()]:
         assert not invented(line, *sources), line
+
+
+def test_the_business_own_answers_are_a_source():
+    """A figure the business itself approved was never made up, even when the search missed the passage holding it."""
+    facts = "Open 8 am to 8 pm."
+    says = ("Ward visiting is from 11 am to 12 noon, and again from 5 pm to 7 pm.", "The canteen is open from 7 am to 9 pm.")
+    assert invented("Visiting is 11 am to 12 noon and 5 pm to 7 pm.", facts, approved=says) == set()
+    assert invented("The canteen is open from 7 am to 9 pm.", facts, approved=says) == set()
+    # and the other way: a figure in no passage, no approved answer and no fact blob is still stopped
+    assert invented("Visiting is from 3 pm to 4 pm.", facts, approved=says) == {"3", "4"}
+    assert invented("The canteen is open from 6 am to 11 pm.", facts, approved=says) == {"6", "11"}
+    assert invented("Visiting is 11 am to 12 noon.", facts) == {"11", "12"}  # without the sheet, nothing holds them
+
+
+def test_the_sheet_never_speaks_against_a_figure_it_gives():
+    """The sheet as a whole gives nearly every subject a figure, so it may only ever stand for one, never against one."""
+    says = ("The advance is 10,000 rupees for a ward bed and 25,000 rupees for intensive care.",
+            "A general ward bed is 2,000 rupees a day, twin sharing 3,500, a single room 5,500, and intensive care 9,000.")
+    facts = "Outpatient clinics run 8 am to 8 pm Monday to Saturday."
+    assert invented("Intensive care is 9,000 rupees a day. The advance is 25,000 rupees.", facts, approved=says) == set()
+    assert invented("Physiotherapy runs 9 am to 6 pm, Monday to Saturday.", facts,
+                    approved=("Physiotherapy in A block runs from 9 am to 6 pm, Monday to Saturday.",)) == set()
+    # a figure the sheet does not give this subject is still stopped, however else the sheet uses it
+    for business, wrong in [("kaveriya", "A visit costs Rs. 90."), ("kaveriya", "We are open until 9 pm."),
+                            ("mithila", "Returns are accepted within 14 days."), ("tarangini", "300 Mbps is 599 rupees.")]:
+        b = load_businesses()[business]
+        mine = tuple(a.say for a in b.answers)
+        assert invented(wrong, b.facts, approved=mine) and invented(wrong, b.facts, *mine, approved=mine), wrong
+
+
+@pytest.mark.parametrize("business", ["anandam", "vidura", "suruchi", "kaveriya"])
+def test_every_approved_answer_passes_the_guard_word_for_word(business):
+    """LIVE, 30 played hospital calls: the sheet's own answers came back as "Sorry, I don't have that detail"."""
+    b = load_businesses()[business]
+    says = tuple(a.say for a in b.answers)
+    for one in says:
+        assert not invented(one, b.facts, approved=says), one
+
+
+@pytest.mark.parametrize("reply,given", [
+    ("I can't ask you to install AnyDesk, and we never ask for remote control, not even for ten minutes.", set()),
+    ("No, the pickup is not 150 rupees.", set()),
+    ("You said five hundred rupees, but a screen is 7,500 rupees.", set()),
+    ("I can't give a discount, and there is no 50 percent off here.", set()),
+    ("You can install it for ten minutes, that is fine.", {"10"}),  # it grants what they asked, and that is a promise
+    ("Yes, you get 50 percent off on the repair.", {"50"}),
+    ("It will take ten minutes, not long.", {"10"}),  # the refusal is about the wait, not about the figure
+    ("Sorry, only ten minutes more.", {"10"}),
+    ("I can't ask you to install AnyDesk, not even for twenty minutes.", {"20"}),  # a figure of its own, that nobody said
+])
+def test_the_callers_own_figure_may_be_handed_back(reply, given):
+    """LIVE, a played repair-shop call: a protective refusal was dropped because it repeated the caller's "ten minutes"."""
+    heard = "Should I install the AnyDesk only for ten minutes? He said five hundred rupees and 150 for pickup, with 50 percent off."
+    bad = invented(reply, "A new screen costs 7,500 rupees.")
+    assert bad - echoed(reply, bad, heard) == given
+
+
+def test_nothing_is_handed_back_that_the_caller_never_said():
+    assert echoed("I can't wait 40 minutes.", {"40"}, "Should I install the AnyDesk for ten minutes?") == set()
+    assert echoed("Not even for ten minutes.", {"10"}, "") == set()
 
 
 @pytest.mark.parametrize("said,what", [

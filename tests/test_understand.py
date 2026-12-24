@@ -188,8 +188,8 @@ def test_one_one_two_is_a_number_to_call_and_nothing_else(repairs, said):
 def test_when_a_person_is_hurt_it_repeats_the_help_and_offers_nothing_else(repairs, said):
     store, new = repairs
     got = names(talk(new(), said, "what do I do", "yes", "okay", "yes please"))
-    help_, more, check = ("danger_self", "danger_self_again", "danger_check_you") if "die" in said else ("danger_person", "danger_person_stay",
-        "danger_check")
+    help_, more, check = ("danger_self", "danger_self_again", "danger_check_you") if "die" in said else ("danger_person_only",
+        "danger_person_stay", "danger_check_awake")
     assert got == [help_, more, check, help_, more]  # "okay" to the question is no yes, and nothing is offered
     assert not any(store.open_requests().values())
 
@@ -279,7 +279,8 @@ def test_nothing_is_offered_while_someone_is_down(repairs):
         "Yes I will call, but you send your technician also",
                      "Father is still not getting up! Someone help!", "Not repair! He is not getting up, he is cold!", "is there a visit charge",
                      "he is not okay"))
-    assert set(got) == {"danger_person", "danger_person_again", "danger_check"} and all(a != b for a, b in zip(got, got[1:], strict=False))
+    # the fridge is named, so this one keeps the wire
+    assert set(got) == {"danger_person", "danger_person_again", "danger_check_awake"} and all(a != b for a, b in zip(got, got[1:], strict=False))
     assert names(talk(d, "the ambulance has come")) == ["danger_sure"]
     assert not any(store.open_requests().values())
 
@@ -383,9 +384,9 @@ def test_what_only_sounds_like_good_news_does_not(repairs, said):
 
 def test_a_plain_yes_to_the_question_lets_them_out(repairs):
     said = ("my father collapsed", "what do I do", "what now")
-    assert names(talk(repairs[1](), *said, "yes")) == ["danger_person", "danger_person_stay", "danger_check", "danger_sure"]
-    assert names(talk(repairs[1](), *said, "yes but he is not breathing"))[-1] == "danger_person"
-    assert names(talk(repairs[1](), *said, "no"))[-1] == "danger_person"
+    assert names(talk(repairs[1](), *said, "yes")) == ["danger_person_only", "danger_person_stay", "danger_check_awake", "danger_sure"]
+    assert names(talk(repairs[1](), *said, "yes but he is not breathing"))[-1] == "danger_person_only"
+    assert names(talk(repairs[1](), *said, "no"))[-1] == "danger_person_only"
 
 
 def test_the_machine_is_named_only_if_there_was_one(repairs):

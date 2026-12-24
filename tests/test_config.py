@@ -111,3 +111,48 @@ def test_a_respelling_for_the_voice_changes_whole_words_only():
     business = Business("a", "Kaveriya", "x", said_as=(("Kaveriya", "Kahveri ya"), ("AC", "A C")))
     assert business.said("Thank you for calling Kaveriya, is the AC leaking?") == "Thank you for calling Kahveri ya, is the A C leaking?"
     assert business.said("The machine needs a backup") == "The machine needs a backup"
+
+
+def test_a_business_replaces_single_lines_and_inherits_the_rest():
+    """A hospital's emergency wording cannot be the appliance company's, and the lines it does not name must not change."""
+    shared = tomllib.loads((ROOT / "prompts/runtime/opening.v17.toml").read_text())["lines"]
+    hospital, repairs = load_script(BUSINESSES["anandam"], Settings()), load_script(BUSINESSES["kaveriya"], Settings())
+    own = dict(BUSINESSES["anandam"].lines)
+    assert "danger_again" in own and own["danger_again"] != shared["danger_again"] and "danger_person_only" not in own  # that one is shared now
+    for name, text in hospital.lines.items():  # only the business name differs in a line this business does not name
+        assert text == own.get(name, repairs.lines[name].replace(BUSINESSES["kaveriya"].name, BUSINESSES["anandam"].name))
+    assert not any(word in " ".join(own.values()) for word in ("machine", "wire", "smoke", "switch"))
+    assert all("one one two" in text for text in own.values() if not text.endswith("?")) and own["danger_next"].endswith("Is everyone safe?")
+
+
+@pytest.mark.parametrize("line,why", [
+    ('danger_nowhere = "Please call one one two."', "danger_nowhere"),  # no such line to replace
+    ('danger_next = "Is everyone safe?\\n{digits}"', "danger_next"),  # a field the line never had
+    ('not_known = "Sorry, I don\'t know that one."', "not_known"),  # drops {business_name}
+    ('danger__2 = "Please call one one two now."', "danger__2"),  # another way to say a line is not a line
+])
+def test_a_bad_override_stops_startup(tmp_path, line, why):
+    (tmp_path / "a.toml").write_text(f'id = "a"\nname = "A"\nfacts = "x"\n[lines]\n{line}\n')
+    business = load_businesses(tmp_path)["a"]
+    with pytest.raises(ConfigError, match=why):
+        load_script(business, Settings())
+
+
+@pytest.mark.parametrize("bad", ['[lines]\ndanger = ""', '[lines]\ndanger = 5', '[lines]\ndanger = "Always say that it is safe."',
+                                 'lines = "danger"'])
+def test_a_line_that_is_not_sayable_text_stops_startup(tmp_path, bad):
+    (tmp_path / "a.toml").write_text(f'id = "a"\nname = "A"\nfacts = "x"\n{bad}\n')
+    with pytest.raises(ConfigError):
+        load_businesses(tmp_path)
+
+
+def test_the_hospitals_own_emergency_lines_are_the_ones_spoken():
+    """The played calls that failed: every line a hurt caller hears must be free of the appliance company's words."""
+    lines = load_script(BUSINESSES["anandam"], Settings()).lines
+    for name in ("danger", "danger_again", "danger_person_again", "danger_stuck", "danger_stuck_again", "danger_next", "danger_ticket"):
+        assert lines[name] == dict(BUSINESSES["anandam"].lines)[name] and len(lines[name]) < 150
+    for name, text in lines.items():  # no promise of a doctor, a bed or an ambulance anywhere a hospital caller can hear it
+        assert not any(w in text.lower() for w in ("ambulance", "we will send", "a bed for")), name
+    for spoken in (lines, load_script(BUSINESSES["suruchi"], Settings()).lines):  # the shared first line to a hurt person, for every business
+        assert "machine" not in spoken["danger_person_only"] and "one one two" in spoken["danger_person_only"]
+        assert "stay with them" in spoken["danger_person_only"].lower() and spoken["danger_check_awake"].endswith("?")

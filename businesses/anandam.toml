@@ -1080,3 +1080,16 @@ steps = [
     { say = "Ask the counter for an item wise print of the bill.", check = "Did they print it for you?" },
     { say = "If it still looks wrong, the billing manager sits at the same counter until 6 pm.", check = "Is that clear?", later = true },
 ]
+
+# This hospital's own wording for the fixed lines whose shared wording assumes an appliance, smoke or a wire.
+# Same shape and same promise as the shared file: one one two first, no medical advice, no triage, no promise of
+# an ambulance, a bed or a doctor, and the same kind of question, because voice_agent/emergency.py still chooses
+# which line is said when. Every other line is inherited from prompts/runtime/opening.<version>.toml.
+[lines]
+danger = "This sounds serious. Please call emergency services on one one two now, they are the fastest help you can get."
+danger_again = "If you haven't called one one two yet, please call them now. Stay on that call and do exactly what they tell you."
+danger_person_again = "Help comes from one one two, so do exactly what they say on that call. I can't give medical advice or send anyone from here."
+danger_stuck = "Please call one one two straight away. Don't pull anything free while you wait, and keep everyone else clear."
+danger_stuck_again = "I'm here with you. Please don't pull, even gently, and stay on the call to one one two so they can guide you."
+danger_next = "One one two can guide you through this, and I can't give any medical advice. Is everyone safe?"
+danger_ticket = "I'm glad you're safe. Our team can look into what happened, though I can't arrange a doctor or a bed. Shall I raise a ticket for that?"

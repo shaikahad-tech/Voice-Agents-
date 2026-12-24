@@ -52,8 +52,10 @@ class Business:
     phone: str = ""  # the number customers call, digits with country code
     whatsapp: str = ""  # WhatsApp's phone number ID
     asks_area: bool = False  # it visits homes, so a ticket for a visit needs the area
+    checks_orders: bool = True  # it can look an order up. A business that cannot must never ask a caller to prove one
     keep_days: dict = field(default_factory=dict)  # how long tickets and callbacks are kept, if not the usual time
     said_as: tuple[tuple[str, str], ...] = ()  # words the local voice gets wrong, and how to write them for it
+    lines: tuple[tuple[str, str], ...] = ()  # this business's own wording for single fixed lines, merged over the shared opening file
 
     def said(self, text: str) -> str:
         """Whole words only: a business writing `AC = "A C"` must not mangle every word holding those letters."""
@@ -171,6 +173,11 @@ def _extras(file, data) -> dict:
     said_as = data.pop("said_as", {})
     if not isinstance(said_as, dict) or not all(isinstance(v, str) and v.strip() for v in said_as.values()):
         raise ConfigError(f"{file}: said_as must give words and how to write them for the voice, such as {{ Kaveriya = \"Kahveri ya\" }}")
+    own_lines = data.pop("lines", {})
+    if not isinstance(own_lines, dict):
+        raise ConfigError(f"{file}: lines must give a fixed line's name and this business's own wording for it, "
+                          "such as { danger_next = \"...\" }")
+    own_lines = {k: text(v) for k, v in own_lines.items()}  # which names exist, and their fields, are checked in load_script
     hours, closed = tuple(data.pop("hours", (10, 19))), tuple(data.pop("closed", ()))
     if len(hours) != 2 or not all(isinstance(h, int) for h in hours) or not 0 <= hours[0] <= hours[1] - 6 <= 18:
         raise ConfigError(f"{file}: hours must be two whole hours at least six apart, such as [10, 19]")
@@ -199,8 +206,10 @@ def _extras(file, data) -> dict:
     if not isinstance(keep, dict) or not set(keep) <= {"tickets", "callbacks"} or not all(
             isinstance(n, int) and 1 <= n <= 1100 for n in keep.values()):
         raise ConfigError(f"{file}: keep_days may set tickets and callbacks to whole numbers of days, such as {{ tickets = 90 }}")
-    return {"said_as": tuple(said_as.items()), "asks_area": data.pop("asks_area", False) is True, "keep_days": keep,
-            "about": about, "phone": phone, "whatsapp": whatsapp, "answers": answers, "guides": guides, "hours": hours, "closed": closed}
+    return {"said_as": tuple(said_as.items()), "lines": tuple(own_lines.items()), "asks_area": data.pop("asks_area", False) is True,
+            "checks_orders": data.pop("checks_orders", True) is not False,
+            "keep_days": keep, "about": about, "phone": phone, "whatsapp": whatsapp, "answers": answers, "guides": guides,
+            "hours": hours, "closed": closed}
 
 
 def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
@@ -214,7 +223,9 @@ def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
         more = _extras(path.name, data)
         if set(data) != {"id", "name", "facts"} or not all(isinstance(v, str) and v.strip() for v in data.values()):
             raise ConfigError(f"{path.name} must have id, name and facts, all non-empty text, "
-                              "and may have order_digits, about, answers, guides, hours, closed, holidays, asks_area, said_as, keep_days and sources")
+                              "and may have order_digits, about, answers, guides, hours, closed, holidays, asks_area, checks_orders, "
+                              "said_as, lines, "
+                              "keep_days and sources")
         if not re.fullmatch(r"[a-z0-9_-]{1,40}", data["id"]) or data["id"] in found:
             raise ConfigError(f"{path.name}: id must be unique and use only a-z, 0-9, - and _")
         if bad := planted(data["facts"]):
@@ -262,8 +273,21 @@ verify_phone verify_failed verify_locked order_status order_status_no_day ticket
 callback_done write_cancelled write_failed write_unknown write_gave_up nothing_done goodbye""".split())
 
 
+@cache
+def _line_names(folder: Path) -> frozenset[str]:
+    """Every fixed line any opening file has, so a business's own wording for a line nobody says is caught on an old version too."""
+    return frozenset(k for p in folder.glob("opening.*.toml") for k in tomllib.loads(p.read_text())["lines"])
+
+
 def load_script(business: Business, settings: Settings, folder: Path = ROOT / "prompts/runtime") -> Script:
     fixed = tomllib.loads((folder / f"opening.{settings.opening_version}.toml").read_text())
+    for k, v in business.lines:  # a business replaces single lines and inherits the rest. Every check below then runs on its wording too
+        if k not in _line_names(folder):
+            raise ConfigError(f"{business.id}: lines.{k} is not a fixed line of any opening file in {folder.name}")
+        if k in fixed["lines"]:  # an older opening file may not have the line at all, and then nobody says it for any business
+            if set(FIELD.findall(v)) != set(FIELD.findall(fixed["lines"][k])):
+                raise ConfigError(f"{business.id}: lines.{k} must use the same {{fields}} as opening.{settings.opening_version}.toml")
+            fixed["lines"][k] = v
     # Transcripts are always stored, so "neither" is never true here and must never be said.
     disclosure = "recorded" if settings.record_audio else "transcribed"
     say = lambda text, **more: fill(text, business_name=business.name, call_notice=fixed["call_notice"][disclosure], **more)  # noqa: E731

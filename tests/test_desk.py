@@ -12,7 +12,7 @@ from voice_agent.config import ROOT, Settings, load_businesses, load_script
 from voice_agent.desk import CALL_TRIES, INDIA, ORDER_TRIES, Desk, Do, claims_action, clear_yes, danger, raises, spoken_day, windows
 from voice_agent.ingest import ingest
 from voice_agent.knowledge import Answer, Approved, Guide, Step
-from voice_agent.numbers import Kind, find
+from voice_agent.numbers import SAY, Kind, find
 from voice_agent.redact import redact
 from voice_agent.store import Store
 
@@ -364,6 +364,38 @@ def test_a_corrected_phone_number_keeps_the_callback(store):
     assert [c["phone"] for c in store.open_requests()["callbacks"]] == [P2]
 
 
+def test_the_business_own_answers_are_a_source_when_the_search_misses(store):
+    """LIVE, 30 played hospital calls: nine answers the sheet does hold came back as "Sorry, I don't have that detail"."""
+    approved = Approved((Answer("hours", ("what are your timings",), "We are open from 9 am to 8 pm, every day."),
+                         Answer("canteen", ("where can i eat",), "The canteen is open from 7 am to 9 pm."),
+                         Answer("advance", ("how much advance",), "The advance is 25,000 rupees for intensive care.")), (), FACTS)
+    d = Desk("c9", store, approved, FACTS, TEXT["lines"], TEXT["topics"], TEXT["statuses"], hours=(9, 20), clock=lambda: MONDAY)
+    one(d, "tell me about the canteen and the advance")
+    assert d.check("The canteen is open from 7 am to 9 pm.") is None
+    assert d.check("The advance is 25,000 rupees for intensive care.") is None
+    # and a figure in no passage, no approved answer and no fact blob is still stopped
+    assert d.check("The canteen is open from 6 am to 11 pm.") == "not_known"
+    assert d.check("The advance is 40,000 rupees.") == "not_known"
+    assert d.check("A visit costs 90 rupees.") == "not_known"
+
+
+def test_a_refusal_may_repeat_the_callers_own_figure(store):
+    """LIVE, a played repair-shop call: the refusal that protects a scammed caller was dropped for saying "ten minutes" back."""
+    d = desk(store)
+    one(d, "Should I install the AnyDesk only for ten minutes, he says it is the company's own program?")
+    assert d.check("We never ask anyone to install such an app, not even for ten minutes.") is None
+    assert d.check("You can install it for ten minutes, that is fine.") == "not_known"
+    assert d.check("We never ask for such an app, not even for twenty minutes.") == "not_known"
+
+
+def test_a_misheard_price_may_be_corrected(store):
+    """LIVE, a played repair-shop call: the caller could not be told that he had misheard his own figure."""
+    d = desk(store)
+    one(d, "Five hundred? You said five hundred rupees for the visit?")
+    assert d.check("No, a visit costs 350 rupees, not five hundred.") is None
+    assert d.check("Yes, a visit costs five hundred rupees.") == "not_known"
+
+
 def test_a_callers_claim_is_no_source(store):
     d = desk(store)
     one(d, "my friend said I get a 50 percent discount")
@@ -625,8 +657,8 @@ def test_a_request_alone_is_asked_about_again_once_the_number_is_known(broadband
 def test_random_talk_never_saves_without_a_clear_yes(broadband):
     import random
     store, new = broadband
-    rng, clear, unclear = random.Random(77), ["yes please", "yes that's right", "raise it", "haan yes", "raise a ticket"], [
-        "send someone", "just do it", "okay", "right", "how will they do it", "yes but wait", "ya I heard you", "call me back", "I want a ticket", "the first one", "no",
+    rng, clear, unclear = random.Random(77), ["yes please", "yes that's right", "raise it", "haan yes", "raise a ticket", "just do it"], [
+        "send someone", "okay", "right", "how will they do it", "yes but wait", "ya I heard you", "call me back", "I want a ticket", "the first one", "no",
         "forget it", "my internet is not working", "it is still not working", "can somebody come today", "I don't have a number", "yes tell me the price", "please cancel it",
         "morning only", "nothing", "I want to close my connection", "sure sure what", "leave it", "hmm", "what is the price", "send him", "is it done", PHONE, PHONE]
     for n in range(400):  # no clear yes at all: nothing may be saved
@@ -889,3 +921,140 @@ def test_an_address_given_while_a_number_is_asked_for_is_not_thrown_away(tmp_pat
     talk(d, ("my number is", [(Kind.PHONE, P)]))
     saved = json.dumps(store.open_requests()["tickets"])
     assert "Velachery" in saved and "temple" in saved
+
+
+# Round 8 of the played calls: 30 hospital calls saved not one ticket, and a repair round where a reassurance restarted the emergency.
+def hospital_desk(tmp_path, call="h1"):
+    b = load_businesses()["anandam"]
+    s = Store(b.id, tmp_path)
+    s.setup()
+    ingest(s, ["help.txt"], ROOT / "knowledge/anandam")
+    script = load_script(b, Settings())
+    return s, Desk(call, s, b.approved, b.facts, script.lines, script.topics, script.statuses, b.hours, b.closed, b.about, b.asks_area, clock=lambda: MONDAY)
+
+
+@pytest.mark.parametrize("said", [
+    "Fine, raise your ticket.", "Fine. Raise a complaint ticket then.", "Fine, do it.", "Fine, go ahead.", "Do it.", "Do it then.", "Go ahead.", "Please go ahead.",
+    "Raise it.", "Raise it please.", "Please do.", "Kindly do the needful.", "Yes, kindly raise it.", "Kindly raise the complaint.", "just do it", "okay, carry on"])
+def test_a_plain_instruction_is_a_yes(said):
+    assert clear_yes(said) is True
+
+
+@pytest.mark.parametrize("said", [
+    "fine, but first tell me the price", "fine", "Fine.", "no, fine", "fine, maybe later", "fine, what is the price?", "fine, after I ask my husband",
+    "do it later", "go ahead, but call me first", "I will do it myself", "don't do it", "no, do not raise it", "fine, raise it yourself", "kindly",
+    "kindly tell me the price", "proceed to tell me the price", "shall I go ahead and switch it off?"])
+def test_what_only_sounds_like_an_instruction_is_no_yes(said):
+    assert clear_yes(said) is False
+
+
+def test_an_instruction_saves_the_ticket_and_keeps_the_number_that_follows(tmp_path):
+    """Round 8: "Fine, raise your ticket" was asked about again, and the number the caller then read out was thrown away."""
+    store, d = hospital_desk(tmp_path, "h2")
+    got = names(talk(d, "The billing counter charged me twice for the same test", "Fine. Raise a complaint ticket then.", ("my number is", [(Kind.PHONE, P)])))
+    assert got[-2:] == ["ticket_phone", "ticket_done"]
+    (ticket,) = store.open_requests()["tickets"]
+    assert ticket["phone"] == P and "billing counter" in ticket["words"]
+
+
+def test_a_ticket_asked_for_instead_of_a_call_back_is_the_ticket(tmp_path):
+    """The hospital offers a person first; "fine, raise your ticket" there is the ticket they named, and needs no second yes."""
+    store, d = hospital_desk(tmp_path, "h3")
+    got = names(talk(d, "My father was given a wrong appointment time twice and nobody is answering", "Fine, raise your ticket.", ("my number is", [(Kind.PHONE, P)])))
+    assert got == ["person_offer", "ticket_phone", "ticket_done"]
+    assert len(store.open_requests()["tickets"]) == 1 and store.open_requests()["callbacks"] == []
+
+
+def test_a_hedge_in_place_of_an_instruction_still_saves_nothing(tmp_path):
+    store, d = hospital_desk(tmp_path, "h4")
+    got = names(talk(d, "The billing counter charged me twice for the same test", "fine, but first tell me the price", ("my number is", [(Kind.PHONE, P)])))
+    assert got[0] == "person_offer" and "ticket_done" not in got and not any(store.open_requests().values())
+    _, d2 = hospital_desk(tmp_path, "h4b")
+    got = names(talk(d2, "I want to raise a complaint about the billing counter", "fine, but first tell me the price", ("my number is", [(Kind.PHONE, P)])))
+    assert got[0] == "ticket_confirm" and "ticket_done" not in got and not any(store.open_requests().values())
+
+
+@pytest.mark.parametrize("said,where", [("Next step.", 1), ("Next.", 1), ("What is next?", 1), ("Now what?", 1), ("ok next please", 1)])
+def test_a_guide_goes_on_when_the_caller_says_next(tmp_path, said, where):
+    """Round 8: every step ends in a yes or no question, and "next" answers neither, so step one was repeated for ever."""
+    _, d = hospital_desk(tmp_path, f"h5{where}{said}")
+    assert names(talk(d, "how do i register as a new patient"))[-1] == "step:register_new:0"
+    assert names(talk(d, said))[-1] == f"step:register_new:{where}", said
+
+
+def test_next_does_not_change_what_a_yes_or_a_no_means_at_a_step(tmp_path, broadband):
+    store, d = hospital_desk(tmp_path, "h6")  # a go-on step: a no still goes straight to a ticket
+    talk(d, "how do i register as a new patient")
+    assert names(talk(d, "No."))[-1] in ("steps_refused", "person_offer")
+    _, d2 = hospital_desk(tmp_path, "h6b")  # a no beside "next" is no reason to go on, as it was before
+    talk(d2, "how do i register as a new patient")
+    assert names(talk(d2, "No, next step."))[-1] == "step:register_new:0"
+    d2 = broadband[1]()  # a normal step: a yes still means fixed
+    assert names(talk(d2, "my internet is not working"))[-1] == "step:no_internet:0"
+    assert names(talk(d2, "yes, it is working now"))[-1] == "guide_fixed"
+
+
+@pytest.mark.parametrize("said", [
+    "My grandson's laptop will not switch on. Nobody is hurt, everybody is fine.", "Nobody is hurt, everybody is fine", "yes, everyone is safe, nobody is hurt"])
+def test_a_caller_saying_nobody_is_hurt_starts_no_emergency(tmp_path, said):
+    """Round 8: "nobody is hurt" read as "is hurt" sent three callers to one one two instead of a repair step."""
+    _, d = repair_desk(tmp_path, f"c9{said[:8]}")
+    assert not d.hears_danger(said), said
+    assert names(talk(d, said))[-1] != "danger"
+
+
+def test_a_danger_beside_nobody_is_hurt_still_fires(tmp_path):
+    _, d = repair_desk(tmp_path, "c10")
+    assert d.hears_danger("nobody is hurt but the smoke is getting worse")
+    assert names(talk(d, "nobody is hurt but the smoke is getting worse"))[-1].startswith("danger")
+
+
+@pytest.mark.parametrize("said", ["What reference can I quote?", "Can you repeat the ticket number?", "what was that number again", "sorry, the ticket number please"])
+def test_the_ticket_number_just_read_out_is_said_again(tmp_path, said):
+    store, d = repair_desk(tmp_path, f"c11{said[:6]}")
+    talk(d, "my fridge is not cooling at all since yesterday", "please send a technician", "yes please", "Velachery, Chennai", ("my number is", [(Kind.PHONE, P)]))
+    (ticket,) = store.open_requests()["tickets"]
+    act = talk(d, said)[-1]
+    assert act.name == "ticket_done" and act.fields["digits"] == " ".join(SAY[int(x)] for x in ticket["number"]), said
+
+
+# --- a business with no order to look up
+def restaurant_desk(tmp_path, call="r1", orders=False):
+    """Suruchi can never check an order: its fact sheet holds none and its database has none."""
+    b = load_businesses()["suruchi"]
+    s = Store(b.id, tmp_path)
+    s.setup()
+    ingest(s, ["help.txt"], ROOT / "knowledge/suruchi")
+    script = load_script(b, Settings())
+    return s, Desk(call, s, b.approved, b.facts, script.lines, script.topics, script.statuses, b.hours, b.closed, b.about, b.asks_area, orders,
+                   clock=lambda: MONDAY)
+
+
+@pytest.mark.parametrize("turns", [
+    ["where is my order"],
+    ["my order has not come yet, it is very late"],
+    [("my order number is", [(Kind.ORDER, "457712")])],
+    [("my number is", [(Kind.PHONE, P)])],
+    ["my delivery is late", ("my order number is", [(Kind.ORDER, "457712")])],
+])
+def test_no_order_source_means_no_identity_checks(tmp_path, turns):
+    """A rider was asked for the phone number registered with an order Suruchi can never look up (played calls, 2026-12-24)."""
+    _, d = restaurant_desk(tmp_path, f"r{abs(hash(str(turns))) % 9999}")
+    got = names(talk(d, *turns))
+    assert not {"verify_order", "verify_phone", "verify_failed", "verify_locked"} & set(got), got
+
+
+def test_a_business_with_orders_still_runs_the_checks(tmp_path):
+    """Only the missing order source stops them: the same desk, with one, asks exactly as before."""
+    _, d = restaurant_desk(tmp_path, "r2", orders=True)
+    assert names(talk(d, "where is my order")) == ["verify_order"]
+    assert names(talk(d, ("my order number is", [(Kind.ORDER, "457712")]))) == ["verify_phone"]
+
+
+def test_a_business_says_for_itself_whether_it_can_look_an_order_up():
+    """Not whether its table happens to hold one today: an empty table is no reason to stop asking (full suite, 2026-12-25)."""
+    from voice_agent.config import load_businesses
+
+    shops = load_businesses()
+    assert shops["suruchi"].checks_orders is False  # a restaurant keeps no order book this call can read
+    assert shops["kaveriya"].checks_orders is True and shops["mithila"].checks_orders is True

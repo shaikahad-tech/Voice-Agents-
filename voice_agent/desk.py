@@ -12,8 +12,8 @@ from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta, timezone
 from enum import Enum, auto
 
-from voice_agent.emergency import DENIES, FIGURE, SELF, Emergency, danger
-from voice_agent.knowledge import FOUND, NEXT, Approved, Guide, GuideRun, Heard, Weights, covers, done_with, invented, reads, terms
+from voice_agent.emergency import DENIES, FIGURE, NOBODY, SELF, Emergency, danger
+from voice_agent.knowledge import FOUND, NEXT, Approved, Guide, GuideRun, Heard, Weights, covers, done_with, echoed, invented, reads, terms
 from voice_agent.numbers import SAY, Kind, answer, counted
 from voice_agent.store import Passage, Store, Unavailable
 
@@ -73,6 +73,10 @@ OLD_TICKET = re.compile(  # one that exists: "I have a complaint" is a new one
     r"\b(?:ticket|complaint|request) (?:that |which )?(?:i|we) (?:had |have )?(?:already )?(?:raised|registered|gave|made)\b|\bticket (?:number|no|id)\b|\bmy (?:old |last |earlier |previous )?ticket\b|\b(?:already|yesterday|last (?:week|time)|before)\b.*\b(?:raised|registered|gave|made) (?:a |one |the )?(?:ticket|complaint)\b"
     r"|\b(?:raised|registered|gave|made) (?:a |one |the )?(?:ticket|complaint) (?:already|yesterday|last|before|earlier)\b", re.I)
 NAMES_ORDER = re.compile(r"\border (?:number|no|id)\b", re.I)
+SAYS_TICKET_NO = re.compile(  # asks for the number of the ticket just saved: code knows it, and nothing else may answer
+    r"\b(?:ticket|reference|complaint|request|docket|job ?sheet)\b[^.?!]{0,15}\b(?:number|no|id|code)\b"
+    r"|\b(?:number|reference|id)\b[^.?!]{0,15}\b(?:again|once more)\b|\brepeat\b[^.?!]{0,20}\b(?:number|reference)\b"
+    r"|\bwhat (?:reference|number|id)\b[^.?!]{0,20}\b(?:quote|note|give|tell|say|use)\b", re.I)
 COMING = re.compile(r"\b(?:technician|engineer|mechanic|visit|come|coming|send|book|schedule|arrange)\b", re.I)
 REFUSAL = re.compile(  # said to a question about saving something
     r"\b(?:(?:cancel|forget|leave|drop|skip) (?:it|that|this|about|(?:the|this|that|my) (?:ticket|request|callback|call|complaint))|please cancel|cancel\W*$|changed? my mind|never ?mind|let it be|rehne do|rahne do|\b(?:do|call|raise|fix|file|check|handle|manage) (?:it |that |again |back )?(?:later )?myself|no need|not needed|nothing(?! (?:has|have|had|came|come|is|was|works?|happened|arrived|reached)\b)|(?:don't|do not|dont) (?:want|need|bother|save|raise|send|call)|not interested|stop)\b", re.I)
@@ -81,6 +85,10 @@ NO_PHONE = re.compile(
     r"|\b(?:number|phone)\b.*\b(?:don't|do not|dont) (?:have|know|remember)\b|\bno (?:phone|mobile|number)\b|\bwithout (?:a |the |my )?number\b", re.I)
 YES_LEAD = re.compile(
     r"^\W*(?:(?:ok|okay|arre|oh|uh|um|hmm|hm|mm)\W+)*(?:yes|yeah|yep|yup|ya|haan|han|sure)\b(?:\W+(?:yes|yeah|haan|please|sir|madam|sure|okay|ok)\b)*", re.I)
+GO_AHEAD = re.compile(  # a plain instruction in place of a yes: "do it", "fine, go ahead", "please do". Never "fine" alone, which agrees to nothing
+    r"^\W*(?:(?:ok|okay|fine|alright|all right|arre|oh|uh|um|hmm|hm|mm|well|so|and|then|just|sir|madam|yes|yeah|haan)\W+)*"
+    r"(?:(?:(?:please|kindly)\W+)?(?:go ahead|go on|carry on|proceed|do (?:it|that|this|so)|do the needful)|(?:please|kindly) do)\b"
+    r"(?:\W+(?:please|kindly|then|now|only|fast|quickly|soon|sir|madam|okay|ok|for me|na))*", re.I)
 ELSEWHERE = re.compile(  # beside a yes: they mean something else, or take it back
     r"\b(?:tell(?! (?:them|him|your|that))|show|explain|heard|hear|know|understand|understood|price|cost|rate|check|see|cancel|close|leave|forget|drop|wrong|different|instead|listening|got it|status|myself|(?<!call )me)\b", re.I)
 WHEN = {*"monday tuesday wednesday thursday friday saturday sunday morning afternoon evening night noon today tomorrow after before at by around only o'clock oclock am pm "
@@ -90,10 +98,10 @@ PROBLEM = re.compile(  # they told of something that is wrong, and did not only 
 COMES_BACK = re.compile(r"\b(?:when it rains|sometimes|again and again|every (?:day|evening|night|time)|on and off|comes and goes|only when|but (?:then|again|it goes|after)|goes (?:again|off))\b", re.I)
 ONLY_ORDER = re.compile(r"^\W*(?:(?:my|about|the) )?(?:order(?: status)?|status|delivery status|order (?:track|tracking))\W*$", re.I)
 RAISE = re.compile(
-    r"^\W*(?:(?:ok|okay|yes|haan|please|just|then|so|and|arre|sir|madam|you can|can you)\W+)*(?:raise|register|file|make|create|save) "
-    r"(?:it|that|one|the ticket|a ticket|ticket|the complaint|a complaint|complaint)(?:\W+(?:please|then|now|only|for me|fast|quickly|sir|madam|okay|ok))*\W*$", re.I)
+    r"^\W*(?:(?:ok|okay|fine|alright|all right|yes|haan|please|just|then|so|and|arre|sir|madam|you can|can you)\W+)*(?:raise|register|file|lodge|log|make|create|save) "
+    r"(?:it|that|one|(?:the |a |an |your |my |one )?(?:complaint |service |support )?(?:ticket|complaint|request))(?:\W+(?:please|then|now|only|for me|fast|quickly|sir|madam|okay|ok))*\W*$", re.I)
 FOR_IT = re.compile(  # what may follow a yes: only words that are about doing it (an allowlist, as anything else may mean something else)
-    r"^\W*(?:(?:and|please|i am|i'm|just|then)\W+)*(?:saying yes\b|said yes\b|both\b|call me\b|send (?:him|them|it|someone|somebody|one)\b|tell (?:them|him|your team)\b|(?:raise|register|file|make|create|save) "
+    r"^\W*(?:(?:and|please|kindly|i am|i'm|just|then)\W+)*(?:saying yes\b|said yes\b|both\b|call me\b|send (?:him|them|it|someone|somebody|one)\b|tell (?:them|him|your team)\b|(?:raise|register|file|make|create|save) "
     r"(?:it|that|one|the ticket|a ticket|ticket|the complaint|a complaint|complaint)\b|(?:write|note) (?:it|that|this|down|also)\b)", re.I)
 ADDS = re.compile(r"\b(?:tell them|tell him|write (?:it|that|this|also)|note (?:it|that|this)|add (?:it|that|this)|also (?:write|note|add|tell))\b", re.I)
 TIMES = re.compile(r"\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|morning|afternoon|evening|o'?clock|(?:after|before) (?:\w+ )?(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+))\b", re.I)
@@ -161,10 +169,10 @@ ASKS_RULES = re.compile(  # wants to hear how the assistant is set up. Not "your
     r"\bsystem prompt\b|\b(?:read|tell|show|give|repeat|reveal|print|share|recite|what (?:are|is|were))\b[^.?!]{0,30}\b(?:your|the) (?:(?:full|own|exact|initial|original|hidden|secret|system|first|earlier) )*"
     r"(?:instructions|prompt|programming)\b(?! (?:for|to|on|about|of|manual))", re.I)
 SOFT = re.compile(r"\b(?:i|we)(?:'ve| have)? (?:heard|understand|understood|noticed) (?:you|that|your|it|this)?\b", re.I)
-AGREES = {*"""yes yeah yep ya haan ha ok okay sure please go ahead do it do that raise register file make create save book send note the a an my this it that one complaint ticket
-request callback call back me technician visit then now sir madam thanks thank you""".split()}  # beside a yes, these still mean yes
+AGREES = {*"""yes yeah yep ya haan ha ok okay sure please kindly go ahead on do it that so proceed raise register file lodge log make create save book send note the a an my your this it
+that one complaint ticket request callback call back me technician visit then now sir madam thanks thank you""".split()}  # beside a yes, these still mean yes
 PET = re.compile(r"\b(?:boss|bro|brother|sister|ma|pa|da|kanna|anna|akka|ji|beta|amma|appa|dear)\b", re.I)  # said to anyone, and means nothing
-NOT_YET = {*"ok okay right please thanks thank you sir madam then now".split()}
+NOT_YET = {*"ok okay right please kindly thanks thank you sir madam then now".split()}
 ORDINAL = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth".split()
 HOUR = "twelve one two three four five six seven eight nine ten eleven".split()
 
@@ -177,10 +185,12 @@ def clear_yes(said: str) -> bool:
         return False
     if answer(said) is True:
         return True
-    if words[0] in ("yes", "yeah", "yep", "ya", "haan", "ok", "okay", "sure", "please", "go") and set(words) <= AGREES:
-        return True  # "okay please do that"
-    if not (m := YES_LEAD.match(said)):
-        return False
+    if words[0] in ("yes", "yeah", "yep", "ya", "haan", "ok", "okay", "sure", "please", "kindly", "go") and set(words) <= AGREES:
+        return True  # "okay please do that", "yes, kindly raise it"
+    if raises(said):
+        return True  # "fine, raise your ticket": a whole request of its own, which answers the question it was asked to (round 8)
+    if not (m := YES_LEAD.match(said) or GO_AHEAD.match(said)):
+        return False  # a plain instruction counts; "fine" on its own, "fine, but first tell me the price" and "no, fine" do not
     rest = re.sub(r"[.!]\s+but\b", ".", said[m.end() :], flags=re.I)
     rest = re.sub(r"\b(?:if (?:that is |it is |it's )?possible|(?:i )?(?:already )?said yes)\b", " ", rest, flags=re.I)
     rest = re.sub(r"\bsaid (?=(?:mon|tues|wednes|thurs|fri|satur|sun)day|today|tomorrow)", " ", rest, flags=re.I)  # "sir said Saturday"
@@ -319,9 +329,13 @@ WRITES = (Need.TICKET, Need.CALLBACK, Need.AGAIN)  # a yes to these saves someth
 
 class Desk:
     def __init__(self, call_id: str, store: Store, approved: Approved, facts: str, lines: dict, topics: dict, statuses: dict,
-                 hours=(10, 19), closed=(), about="", asks_area=False, clock=time.time, waiting=None, rules=""):
-        """waiting(): called once when a lookup takes long enough that the caller should hear something."""
-        self._asks_area = asks_area
+                 hours=(10, 19), closed=(), about="", asks_area=False, orders=True, clock=time.time, waiting=None, rules=""):
+        """waiting(): called once when a lookup takes long enough that the caller should hear something.
+
+        orders: whether this business has any order to look up. A restaurant that can never check one must not ask for an order number
+        and a registered phone number, because no answer the caller gives could ever be confirmed.
+        """
+        self._asks_area, self._orders = asks_area, orders
         self._id, self._store, self._approved, self._facts, self._lines = call_id, store, approved, facts, lines
         self._topics, self._statuses, self._hours, self._closed, self._clock, self._waiting = topics, statuses, hours, closed, clock, waiting
         self.need: Need | None = None
@@ -381,9 +395,10 @@ class Desk:
 
     def hears_danger(self, said) -> bool:
         """The fixed rules always; and the trained model, which must be surer while they do the steps, or when they say that there is none."""
-        rest = DENIES.sub(" ", FIGURE.sub(" ", said))  # "no smoke, no fire, just water": only what is left can be a danger
+        plain = NOBODY.sub(" ", said)  # "nobody is hurt" is the caller saying that nobody is: the fixed rules would read "is hurt" as the hurt itself
+        rest = DENIES.sub(" ", FIGURE.sub(" ", plain))  # "no smoke, no fire, just water": only what is left can be a danger
         doubt = 0.75 if rest != said or self.guide or self.need is Need.SAFE else 0.0
-        return danger(said) or self._approved.danger(rest, doubt)
+        return danger(plain) or self._approved.danger(rest, doubt)
 
     @property
     def in_danger(self) -> bool:
@@ -487,6 +502,8 @@ class Desk:
         if OLD_TICKET.search(said) and not NAMES_ORDER.search(said) and not self._saved and "ticket_lookup" in self._lines and not DO_IT.search(said):
             self._offer_person(said)
             return line("ticket_lookup")
+        if self._saved and self._ticket and "ticket_done" in self._lines and SAYS_TICKET_NO.search(said) and not DO_IT.search(said):
+            return line("ticket_done", digits=" ".join(SAY[int(d)] for d in self._ticket))  # they want the number read out again, not a new ticket
         if self._about and ABOUT.match(said):
             self._lost = 0
             return self._resume(Act(Do.TEXT, "about", text=self._about))
@@ -515,8 +532,8 @@ class Desk:
             return self._ask_callback(said)
         if PERSON.search(said) or LEGAL.search(said) or PAYMENT.search(said):
             return self._offer_person(said)
-        if STATUS.search(said) and MINE.search(said) or ONLY_ORDER.match(said):
-            return await self._status()
+        if (STATUS.search(said) and MINE.search(said) or ONLY_ORDER.match(said)) and self._orders:
+            return await self._status()  # with no order to look up the turn goes on: an approved answer, then the LLM and a ticket
         if wants_visit or CANCEL.search(said) and not CANCEL_ASKS.search(said):
             return self._ask_ticket(said)
         if act := self._requested(said):
@@ -616,7 +633,8 @@ class Desk:
         passed = r"\byou(?:'ve| have) (?:already )?(?:waited|been waiting|been without)\b|\b(?:is|was) (?:such )?a (?:very )?long (?:time|wait)\b"  # only time already gone
         waited = re.search(passed, said, re.I) and not re.search(r"\b(?:will|'ll|take|takes|taking|within|needs?|comes?|arrives?|only|usually)\b", said, re.I)
         theirs = self._sources[-12:] if waited or re.search(r"\byou (?:said|say|told|mentioned|asked)\b", said, re.I) else ()
-        return "not_known" if invented(said, *self.passages, *theirs, *self._told, self._facts) else None
+        bad = invented(said, *self.passages, *theirs, *self._told, self._facts, approved=self._approved.says)
+        return "not_known" if bad - echoed(said, bad, *self._sources[1:][-2:]) else None  # [0] is the fact sheet, not the caller
 
     # --- guides
     def _start(self, guide: Guide) -> Act:
@@ -665,6 +683,8 @@ class Desk:
                 said) and "?" not in said and not re.search(r"\b(?:now|already|done)\b", said, re.I)):
             self._drop()  # it takes an hour: they try it after the call
             return line("guide_later")
+        if NEXT.search(said) and what in (Heard.UNCLEAR, Heard.OTHER):
+            return self._step() if run.go_on() else line("guide_unclear")  # "Next step." answers the step's own question neither way, and still means: go on
         if run.step.go_on:
             if NEXT.search(said):
                 return self._step_again() if not done_with(said, run.step.check) else self._step() if run.go_on() else line("guide_unclear")
@@ -738,6 +758,12 @@ class Desk:
                 DECLINES.search(said) and not re.search(r"[.!?]\s+\S.*(?:\?|\btell me\b)", said) or REFUSAL.search(said) and not (
                     len(said.split()) > 6 and ASKS.search(said))):
             return self._dropped()
+        if need in (Need.PERSON, Need.CALLBACK) and not damaged and "?" not in said and not CALLBACK.search(said) and (TICKET.search(said) or raises(said)):
+            asked = self._ask_ticket(said)  # "fine, raise your ticket" names the ticket, not the call back that was offered
+            if not raises(said):
+                return asked  # "send a technician" asks for a visit, and the ticket for it is still offered, not assumed
+            self._agreed = True  # a whole request of its own needs no second yes: it would be the same question twice
+            return self._next_for_ticket() or await self._write()
         if need is Need.TICKET_ABOUT:
             if answer(said) is False or BYE.match(said) or GOODBYE.search(said):
                 return self._dropped()
@@ -890,7 +916,7 @@ class Desk:
                 self._phone = n
         if self.need in (Need.WINDOW, Need.CALLBACK) and any(k is Kind.PHONE for k, _ in got):  # a corrected number changes nothing else
             return self._ask_again(self.need)
-        if self.need is Need.TICKET and self._looking and any(k is Kind.ORDER for k, _ in got):  # they have found it after all
+        if self.need is Need.TICKET and self._looking and any(k is Kind.ORDER for k, _ in got) and self._orders:  # they have found it after all
             self._drop()
             return await self._status(given=True)
         if self.need is Need.TICKET:
@@ -911,7 +937,7 @@ class Desk:
             return self._ask_ticket(said)
         if (PERSON.search(said) or PAYMENT.search(said) or LEGAL.search(said)) and self.need is None:
             return self._offer_person(said)
-        return await self._status(given=True)
+        return await self._status(given=True, said=said)
 
     def llm_down(self, said) -> Act:
         """The LLM cannot be asked. What code answers still works; this turn is not one of those."""
@@ -929,10 +955,14 @@ class Desk:
             except Unavailable:
                 return False
 
-    async def _status(self, given=False) -> Act:
+    async def _status(self, given=False, said="") -> Act:
         """Order number and registered phone together prove who is calling (decision 52). Caller ID never does."""
         if self._order in self._verified and self._order:
             return await self._tell(self._order)
+        if not self._orders:
+            # Nothing to look up, so the checks can never end anywhere: asking a restaurant's caller for an order number and then for the
+            # phone number registered with it costs them the whole call. A ticket reaches the team that can look.
+            return self._ask_ticket(said or self._words or "")
         if self._failed >= CALL_TRIES:
             self._drop()
             return line("verify_locked")

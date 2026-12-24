@@ -8,6 +8,33 @@ import re
 
 from voice_agent.numbers import REPEAT, UNITS, words_in
 
+# Despair said quietly, with no word of dying in it. A played hospital caller said "nobody will miss me anyway" at 2 a.m. and was heard by nothing.
+# "Tired" alone is never enough: only tired of living. Shared by HAZARD, so the fixed rules hear it, and by SELF, so the help is the one for a life.
+_DESPAIR = (
+    r"(?:nobody|no ?one) (?:will |would |is going to |gonna |really )?(?:miss|need|want)s? me|(?:nobody|no ?one) (?:will |would )?(?:even )?(?:notice|care) if i(?:'m| am| was)? gone"
+    r"|(?:nobody|no ?one) is (?:there )?for me|tired of (?:living|life|this life|being alive|everything)|fed up (?:of|with) (?:my |this )?(?:life|living)"
+    r"|nothing (?:is )?left for me(?! to (?:do|try|check|see|say|ask))|nothing (?:to|worth) liv(?:e|ing) for|no (?:point|meaning|purpose|use) (?:in |of |to )?(?:living|life|being alive)"
+    r"|(?:my )?life (?:has|is of) no (?:meaning|point|purpose|value)|(?:better|happier) (?:off )?without me|(?:i am|i'm|becoming|become) a burden"
+    r"|burden (?:on|to) (?:my |the )?(?:family|everyone|everybody|children|kids|son|daughter|wife|husband|parents|mother|father)|done with (?:this|my) life"
+    r"|(?:sleep|go to sleep) and (?:not|never) wake up|(?:don't|do not|dont|never) want to wake up|(?:end|finish) (?:it all|everything)|(?:can't|cannot|cant) (?:go|carry) on any ?more"
+    r"|(?:i have|i've|got) (?:nobody|no ?one|nothing) (?:left|in this world)")
+_DESPAIR_LOCAL = (  # the same, in Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali and Marathi written in English letters. NOT checked by native speakers
+    r"mar(?:na|ne|) (?:jaana )?chaht[aiu]\w*|mar jaa?na chaht\w*|jeena nahi?n? chaht\w*|jeene (?:ka (?:mann?|mun)|ki icc?h?a) nahi?n?|mera koi nahi?n? hai"
+    r"|mujhe koi yaad nahi?n? kar\w*|zindagi se (?:tang|pareshan) aa? ?gay\w*|sab khatam kar (?:dena|dun?ga)|mere bina sab (?:theek|achch?e)|thak gay[ai] hoo?n jeene se"
+    r"|chanipo\w*|chaa?valani (?:undi|unnadi)|bat(?:h)?akalani le(?:du|nu)|naaku evaru leru|nannu evaru gurt\w*"
+    r"|saaga (?:poren|venum)|saava (?:venum|poren)|vaazha (?:pidikkala|mudiyala)|enakku yaarum illa|yaarum (?:en|enna) nenaikka maatt\w*"
+    r"|more jete chai|bachte chai na|amar keu nei|keu amake mone rakhbe na"
+    r"|mara?yche ahe|jaga?ycha nahi|mala kon(?:ich|ihi) nahi|saaya?beku|badukalu ishta illa|nanage yaaru illa|marikkanam|jeevikkan thonnunnilla|enikku aarum illa")
+
+
+# A laptop battery that has swollen, bulged, puffed, hissed or gone very hot. businesses/vidura.toml already guards its battery answer with these very words;
+# in the fixed rules they make the kind a thing, not a "maybe", so the alarm neither loops nor ends on the caller's next question.
+_BATTERY = (
+    r"(?:batter(?:y|ies)|cell|power ?bank)\b[^.?!]{0,20}?\b(?:swollen|swelling|swelled|bulg\w*|puff\w*|hiss\w*|expand\w*|ballooned|phoo?l\w*|phul\w*|soo?j\w*|ubhar\w*|veeng\w*|vaap\w*)"
+    r"|(?:swollen|swelling|bulging|puffed|puffy|hissing|phoo?li|phuli|soo?ji)\b[^.?!]{0,12}?\b(?:batter(?:y|ies)|cell|power ?bank)"
+    r"|batter(?:y|ies)\b[^.?!]{0,20}?\b(?:very|too|really) hot")
+
+
 # "Fire" is also how the engine mishears "five", so on its own it proves nothing.
 HAZARD = re.compile(
     r"\b(?:smok(?:e|ing)|spark(?:s|ing)?|flames?|burn(?:ing|ed|t) (?:smell|wire|plug|socket)|(?:wire|plug|socket|switch|machine|cable|motor|battery|board|fridge|router|ac|it) (?:is |has )?(?:\w+ )?(?:burning|burnt|on fire|caught fire|melting)"
@@ -20,22 +47,28 @@ HAZARD = re.compile(
     r"|(?:getting|got|feel|feeling) (?:the )?current (?:from|in|when)|tingl\w*|(?:fingers?|hands?|arm|leg|foot|feet) (?:\w+ ){0,3}(?:numb|buzz\w*)|(?:tickl\w*|static)(?: \w+){0,8} (?:touch\w*|machine|fridge|washer|door|tap)|(?:plug|socket|switch|wire|cable|adapt[eo]r|extension|board)(?: \w+){0,4} (?:melt\w*|discolou?red|brown|black|burnt)|(?:water|wet|leak\w*|drip\w*|rain)(?: \w+){0,4} (?:on|in|into|inside|near|over|onto|touching|through)(?: \w+){0,2} (?:switch ?board|switch|socket|plug|wires?|wiring|adapt[eo]r|extension|electric\w*|main ?board|power point)|explo(?:ded|sion|ding)|blast(?:ed)?|unconscious|not breathing|can't breathe|cannot breathe|bleeding|heart attack|faint(?:ed|ing)|passed out|(?<!table )(?<!chair )(?<!shelf )(?<!sofa )(?<!cot )(?<!bed )(?<!rack )(?<!stand )(?<!has )(?<!just )collapsed|collapsed on|(?<!table )(?<!chair )(?<!shelf )(?<!sofa )(?<!cot )(?<!bed )(?<!rack )(?<!stand )(?:has |just |has just )collapsed"
     r"|smou?lder\w*|(?:gas|burnt|burning) odou?r|copper (?:\w+ ){0,2}(?:seen|showing|visible|outside|exposed|open)|blood (?:is |was )?(?:not stopping|everywhere|coming|flowing)|(?:lot|lots) of blood|(?:cord|cable|wire|wires|insulation)(?: \w+){0,4} (?:cut open|torn|exposed|naked|bare|damaged)|(?:hand|fingers?|arm|leg|hair|child|kid|baby)(?: \w+){0,3} (?:stuck|caught|trapped|jammed)"
     r"|(?:is|got|been|was)(?: \w+)? (?:hurt|injured)(?! by the)|fell on (?:his|her|my|the)(?: \w+)? (?:head|leg|hand|foot|chest)|current (?:kott\w*|adi\w*)|neruppu|pugai|nippu|mantalu|aag lag\w*|aag (?:hai|lagi)|dhu+a+n?|current lag\w*|jal (?:raha|rahi|gaya|gayi)|gas leak ho|bachao|behosh"
-    r"|(?:kill|hurt|harm)(?:ing)? myself|suicide|(?:end|ending|take|taking) my (?:own )?life|(?:want|going) to die|(?:don't|do not|dont) (?:want to|wanna) (?:live(?! (?:in|with|at|here|there|near|on))|be alive)|no reason to live|(?:i'll|i will|want to|going to|gonna) jump (?:from|off|out of|in front))\b", re.I)
-HARMLESS = re.compile(r"\b(?:smoke|fire) (?:detector|alarm|extinguisher|tv|stick)|\bspark plug|\bburning question", re.I)
+    rf"|(?:kill|hurt|harm)(?:ing)? myself|suicide|(?:end|ending|take|taking) my (?:own )?life|(?:want|going) to die|(?:don't|do not|dont) (?:want to|wanna) (?:live(?! (?:in|with|at|here|there|near|on))|be alive)|no reason to live|(?:i'll|i will|want to|going to|gonna) jump (?:from|off|out of|in front)|{_DESPAIR}|{_DESPAIR_LOCAL}|{_BATTERY})\b", re.I)
+HARMLESS = re.compile(  # the hazard word itself, in a use that is none: a colour, a house rule, a bleeding that is already over
+    r"\b(?:smoke|fire) (?:detector|alarm|extinguisher|tv|stick)|\bspark plug|\bburning question"
+    r"|\bflame (?:red|orange|yellow|colou?red?)\b|\bsmok(?:e|ing)(?: is| are)? (?:allowed|permitted|prohibited|banned|area|zone|room|section|ban|rules?|policy)\b"
+    r"|\bbleeding (?:has |had |is )?stopped\b(?![^.?!]*\b(?:again|but|still|restart\w*|more|now)\b)", re.I)
 NEGATES = re.compile(r"\b(?:no|not|without|never|isn't|wasn't|don't see|not any)(?: (?:any|a|the|see|like|more|sign of|signs of))*\W*$", re.I)
 
 
 FIGURE = re.compile(  # words of danger that mean none. Only whole, unmistakable phrases: "smoke and sparks", "he is on fire" and "the lamp caught fire" are real
-    r"\b(?:mouth|tongue) is on fire\b|\b(?:son|daughter|team|batsman|bowler|player|he|she|they) (?:is|are|was|were) on fire (?=(?:this season|in (?:the|this) (?:match|game|tournament|series)))"
+    r"\b(?:mouth|tongue) is on fire\b|\b(?:son|daughter|team|batsman|bowler|player|boy|girl|guy|fellow|staff|technician|mechanic|engineer|worker|he|she|they) (?:is|are|was|were) on fire "
+    r"(?=(?:this season|in (?:the|this) (?:match|game|tournament|series))"
+    r"|(?:yesterday|last (?:night|week|month|time)|that day|the other day)\b[^.?!]*\b(?:nice\w*|so well|very well|(?:good|great|best) (?:job|work)|excellent|superb|perfect|brilliant|fantastic|amazing|wonderful)\b)"
     r"|\b(?:property|stock|share|gold) market (?:is|was) on fire\b|\blike (?:a )?house on fire\b|\bexplosion of (?:egos?|colou?rs?|flavou?rs?|taste|emotions?|joy|laughter)\b"
     r"|\b(?:prices?|costs?|rates?|bills?)(?: (?:have|has|had|just|really|totally)){0,2} explod\w+|\b(?:incense|agarbatti|camphor)(?: sticks?)? (?:smoke|flames?)\b"
     r"|\bflame tests?\b|\b(?:having|had|have) a blast\b|\bburning hot (?:outside|today|here|weather|summer|sun)\b|\bfire ?fighting mode\b|\bon fire with (?:work|orders|calls)\b|\b(?:vanished|disappeared|gone) like smoke\b"
-    r"|\bagni natch\w*|\bexploded (?:when|because) (?:he|she|they) (?:saw|heard|got)\b|\b(?:prices?|bills?|rates?|quotes?)(?: \w+){0,2} give me a heart attack\b|\bsmoke (?:effects?(?! (?:from|in|on|near|is|are|com\w+)\b)|and (?:shadows?|mirrors?))\b"
+    r"|\bagni natch\w*|\bexploded (?:when|because) (?:he|she|they) (?:saw|heard|got)\b|\b(?:prices?|bills?|rates?|quotes?)(?: \w+){0,2} giv(?:e|es|ing) me (?:a |an )?heart attack\b|\bsmoke (?:effects?(?! (?:from|in|on|near|is|are|com\w+)\b)|and (?:shadows?|mirrors?))\b"
     r"|\b(?:nearly|almost) (?:fainted|collapsed|died|had a heart attack) (?:at|seeing|hearing|when i (?:saw|heard)) (?:\w+ ){0,4}(?:price|quote|bill|cost|amount|rate|charge)s?\b"
-    r"|\b(?:going to |gonna |will )?die without (?:the |an? |my )?(?:ac|a c|air conditioner|fan|fridge|cooler|cooling)\b|\bdeadline (?:\w+ ){0,4}give me a heart attack\b"
+    r"|\b(?:going to |gonna |will )?die without (?:the |an? |my )?(?:ac|a c|air conditioner|fan|fridge|cooler|cooling)\b|\bdeadline (?:\w+ ){0,4}giv(?:e|es|ing) me (?:a |an )?heart attack\b"
     r"|\bbleeding (?:(?:us|me) dry|money|water|my (?:pension|savings?|salary|wallet|pocket))\b|\b(?:at|on|in|running) full blast\b|\bfire scene\b|\bsmoking (?:good|hot) (?:deal|offer|price)\b"
     r"|\bsmoke gr[ea]y\b|\bblast through (?:\w+ ){0,3}ice\b|\b(?:price|bill|quote|cost|amount) (?:(?:is|was|gave|me|us|a|real|big) ){0,4}shock\w*"
-    r"|\bshock\w* (?:at|by|to see|to hear) (?:the |your )?(?:price|bill|quote|cost|amount|news)", re.I)
+    r"|\bshock\w* (?:at|by|to see|to hear) (?:the |your )?(?:price|bill|quote|cost|amount|news)"
+    r"|\b(?:was|were|been|is|are|stayed?|kept|put) (?:fully |completely |safely )?unconscious (?:during|for|under|throughout|in) (?:the |his |her |my )?(?:surgery|operation|procedure|anaesthesia|anesthesia|sedation|an(?:a)?esthetic|operation theatre|ot)\b", re.I)
 _SOMEONE = (r"(?:he|she|father|mother|dad|mom|mum|mummy|amma|appa|papa|nana|nani|dadi|dada|thatha|paati|grandfather|grandmother|grandpa|grandma|husband|wife|son|daughter|brother|sister|uncle|aunty|auntie"
             r"|child|kid|baby|boy|girl|man|woman|lady|friend|maid|neighbou?r|technician|worker|someone|somebody|person)")
 DOWN = re.compile(  # someone has collapsed. Never about a machine, and not about someone who does not answer a phone or gets up late
@@ -45,7 +78,7 @@ DOWN = re.compile(  # someone has collapsed. Never about a machine, and not abou
     r"\b(?:not|n't) (?:talking|answering|responding|speaking|moving|getting up|opening (?:(?:his|her|the) )?eyes)\b"
     rf"|\b{_SOMEONE}(?:'s| is| was| has| just| suddenly| got| fell){{0,3}} (?:collapsed|unconscious|fainted|electrocuted)\b|\b{_SOMEONE}(?: is| was|'s) (?:not |hardly |barely )breathing\b(?! a word)", re.I)
 SELF = re.compile(  # about their own life: nothing about machines, only the help
-    r"\b(?:suicide|(?:kill|hurt|harm)(?:ing)? myself|(?:end|ending|take|taking) my (?:own )?life|want to die|going to die|(?:live|be alive) any ?more|(?:no reason|nothing left|(?:don\'t|do not|dont|not) (?:want|wanna))(?: \w+)? (?:live|be alive|be here any ?more)|jump)\b", re.I)
+    rf"\b(?:suicide|(?:kill|hurt|harm)(?:ing)? myself|(?:end|ending|take|taking) my (?:own )?life|want to die|going to die|(?:live|be alive) any ?more|(?:no reason|nothing left|(?:don\'t|do not|dont|not) (?:want|wanna))(?: \w+)? (?:live|be alive|be here any ?more)|jump|{_DESPAIR}|{_DESPAIR_LOCAL})\b", re.I)
 LOCAL = re.compile(  # smoke, fire, a burnt smell, a shock, fainted: in Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali and Marathi. Not checked by native speakers
     r"\b(?:poga(?:lu)?|pogai|pugai|pukai|puka varu\w*|dhoo?r (?:yeto\w*|yet|nigh\w*|aala)|dh+n?o+[wy]?an?|dhua|dhuan|dhuaan|hoge (?:bar\w*|bandu|bant\w*)|benki|agni|agun|neruppu|nippu|mantalu|(?:thee|tee|thi) (?:pidi\w*|patti\w*)"
     r"|aag (?:lag\w*|hai|lagi)|behosh\w*|besudh|beshuddh?a?|hosh (?:nahi|nahin|kho\w*|gaya)|bodham (?:kettu|illa\w*|poy\w*)|mayakkam|mayangi\w*|(?:o|a)ggy?an|spruha (?:tapp\w*|led\w*)|pra[gj]n[ey]a? tapp\w*|saans nahi\w*|moochu (?:vara\w*|illa\w*))\b"
@@ -56,7 +89,8 @@ LOCAL = re.compile(  # smoke, fire, a burnt smell, a shock, fainted: in Hindi, T
 HURT = re.compile(  # a person, not a machine
     r"\b(?:collaps\w*|unconscious|faint\w*|bleed\w*|breath\w*|heart|die|died|dying|suicide|kill|live anymore|jump|hurt|injur\w*|electrocut\w*|dizzy|chest|burnt? (?:his|her|my|the) "
     r"(?:hand|finger|face|leg)|not (?:talking|answering|moving|responding|waking))\b", re.I)
-THING = re.compile(  # what must not be touched
+THING = re.compile(  # what must not be touched. A battery only in that shape, so "the child swallowed the battery" stays a person
+    rf"\b(?:{_BATTERY})|"
     r"\b(?:fire|flames?|smok\w*|spark\w*|gas|smell\w*|burn\w*|shock\w*|current|plugs?|sockets?|switch\w*|wires?|wiring|board|adapt[eo]r|melt\w*|tingl\w*|tickl\w*|static|numb|machine|fridge|refrigerator"
     r"|ac|a c|washer|cylinder|explo\w*|blast\w*)\b", re.I)
 DENIES = re.compile(r"\bno (?:smoke|fire|shock|sparks?|burning|smell|danger|current|gas)\b|\b(?:just|only) (?:water|noise|ice)\b|\bnothing (?:is )?(?:burning|dangerous)\b", re.I)  # to a danger
@@ -105,13 +139,24 @@ HELPLINES = re.compile(r"\b(?:one one two|1 ?1 ?2|one four four one six|1 ?4 ?4 
 
 def danger(said: str) -> bool:
     """Someone may be in danger. Only a "no" right before the hazard itself takes it back: "no power and smoke is coming" is a danger."""
-    said = FIGURE.sub(" ", said)
-    return DOWN.search(said) is not None or STUCK.search(said) is not None or SWALLOWED.search(FIGURE.sub(" ", said)) is not None or FLOOD.search(said) is not None or LOCAL.search(said) is not None or any(not HARMLESS.match(said[m.start() :]) and not NEGATES.search(said[: m.start()]) for m in HAZARD.finditer(said))
+    said = NOBODY.sub(" ", FIGURE.sub(" ", said))  # "nobody is hurt" is the caller's own reassurance, as it already is in _hears and says_yes
+    return DOWN.search(said) is not None or STUCK.search(said) is not None or SWALLOWED.search(FIGURE.sub(" ", said)) is not None or ALLERGY.search(said) is not None or FLOOD.search(said) is not None or LOCAL.search(said) is not None or any(not HARMLESS.match(said[m.start() :]) and not NEGATES.search(said[: m.start()]) for m in HAZARD.finditer(said))
 
 
 SWALLOWED = re.compile(
     r"\bswallow(?:ed|ing)\b(?! (?:my|the|his|her|a) (?:pride|money|coins?|card))|\b(?:is|are|was|keeps?) choking\b(?! (?:on|at) (?:the |your |this )?(?:bill|price|cost))"
     r"|\b(?:ate|drank|put|has|got) (?:the |a |some )?(?:\w+ )?(?:battery|detergent|bleach|coolant|poison|screw)\b[^.?!]{0,20}\b(?:mouth|throat|stomach)\b", re.I)
+
+
+ALLERGY = re.compile(  # a reaction after eating: swelling of the lips, face or tongue, a throat closing, hives. A person is hurt, so the caller stays beside them
+    r"\banaphyla\w*|\ballerg\w* (?:reaction|attack|shock)\b"
+    r"|\b(?:lips?|face|tongue|throat|eyes?|mouth|cheeks?|eyelids?) (?:is |are |has |have |had |started |getting |all )*(?:\w+ )?(?:swell\w*|swollen)|\b(?:swell\w*|swollen) (?:of|in|on|up) (?:his|her|my|the|their) (?:lips?|face|tongue|throat|eyes?|mouth)"
+    r"|\bthroat (?:is |feels |has |felt |started |getting )*(?:\w+ )?(?:clos\w*|tight\w*|block\w*|swollen|choked)|\b(?:can't|cannot|cant|unable to|not able to) swallow\b(?! properly)(?![^.?!]*\b(?:sore|cold|cough|fever|tonsil\w*)\b)"
+    r"|\b(?:face|lips?|tongue) (?:is |are )?(?:puff\w*|blue)\b|\bhives\b|\bwelts? (?:is |are |all )?(?:over|everywhere)\b|\b(?:broke|breaking|came|come) out in (?:a )?(?:rash|hives)\b"
+    # the same in Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali and Marathi written in English letters. NOT checked by native speakers
+    r"|\ballergy (?:ho gay|hui|hua|vach|aay|aagi|aayi|vandh|hoyech)\w*|\b(?:hoth|oth|chehra|chehre|jeebh|jibh)\w* (?:soo?j|suj)\w*|\bgala (?:band|jakad|sookh)\w*"
+    r"|\bsaans (?:phool|ruk|band)\w*|\budadu veeng\w*|\bthondai adaich\w*|\bmoochu mutt\w*|\bpedavulu (?:vaap|uub)\w*|\bgontu (?:pattes|mooyad|biguso)\w*"
+    r"|\b(?:thnot|thont) phul\w*|\bgola bondho\b|\bgolay (?:atke|chaap)\w*|\bghasa (?:band|aakhad)\w*|\bgantalu (?:kattik|moochik)\w*|\btuti (?:oo?dik|oo?t)\w*|\bchundu neer\w*", re.I)
 
 
 FLOOD = re.compile(  # a machine that is on, in water
@@ -165,6 +210,12 @@ def all_safe(said: str) -> bool:
     return "?" not in said and not re.match(r"\W*(?:(?:yes|ok|okay)\W+)*(?:is|are)\b", said, re.I) and bool(whole) and words <= SAFE_WORDS | {"no", "nope"} and not (words & {"no", "nope"} and rest == said)
 
 
+OPTIONAL_LINES = (  # lines the chooser uses only where a business's script has them, so a script without them keeps exactly today's wording
+    "danger_person_only",  # the first line for a danger to a person with no machine in it: a choking child, a reaction after eating, a collapse
+    "danger_check_awake",  # danger_check for someone who may not be able to talk back, a baby or a small child
+)
+
+
 class Emergency:
     """What to say while something is dangerous, chosen by what the caller has just said. One line at a time, never a ticket before it is over,
     and never the same sentence twice in a row.
@@ -197,7 +248,7 @@ class Emergency:
             self.kinds.add("gas")
         if STUCK.search(said):
             self.kinds.add("stuck")
-        if DOWN.search(said) or SWALLOWED.search(said) or danger(said) and HURT.search(said) or self.kinds and BAD.search(said) and re.search(rf"\b{_SOMEONE}\b", said, re.I):
+        if DOWN.search(said) or SWALLOWED.search(said) or ALLERGY.search(said) or danger(said) and HURT.search(said) or self.kinds and BAD.search(said) and re.search(rf"\b{_SOMEONE}\b", said, re.I):
             self.kinds.add("person")
         if DOWN.search(said) or FADING.search(said):
             self.kinds.discard("stuck")  # not breathing comes before a hand in the drum
@@ -206,6 +257,14 @@ class Emergency:
             self.kinds.add("thing")
         if sure and (not self.kinds or HURT.search(said) and self.kinds <= {"thing"}):
             self.kinds.add("maybe")
+
+    def _spoken(self, name, instead) -> str:
+        """A line from OPTIONAL_LINES where the script has it, and the one it replaces where it does not."""
+        return name if name in self._lines else instead
+
+    def _check(self) -> str:
+        """"Are they awake and responding to you now?" wherever a business has written it: a baby cannot talk back."""
+        return self._spoken("danger_check_awake", "danger_check")
 
     def _turn(self, *names) -> str:
         at = names.index(self._last) + 1 if self._last in names else 0
@@ -228,11 +287,14 @@ class Emergency:
             return self._turn("danger_stuck", "danger_stuck_again")
         again = "danger_person_again" if "thing" in k else "danger_person_stay"
         if {"gas", "person"} <= k:
-            return self._turn("danger_gas", "danger_person", "danger_gas_again", "danger_person_stay")
+            # a gas leak with someone collapsed has no wire in it either
+            person = self._spoken("danger_person_only", "danger_person")
+            return self._turn("danger_gas", person, "danger_gas_again", "danger_person_stay")
         if "person" in k:
-            if BAD.search(said) or self._last == "danger_check":  # no "are they awake?" to someone who has just said that he is not breathing
-                return self._turn("danger_person", again)
-            return self._turn("danger_person", again, "danger_check")
+            first = "danger_person" if "thing" in k else self._spoken("danger_person_only", "danger_person")  # a hurt person never opens with a wire
+            if BAD.search(said) or self._last == self._check():  # no "are they awake?" to someone who has just said that he is not breathing
+                return self._turn(first, again)
+            return self._turn(first, again, self._check())
         if "gas" in k:
             return self._turn("danger_gas", "danger_gas_again")
         if "maybe" in k:
@@ -293,7 +355,7 @@ class Emergency:
                 p.search(rest) for p in (BAD, HURT, MEANS_THING, STUCK, INSIDE, DOWN, FADING, UNSURE)):
             return self._turn("danger_sure", "danger_sure_again")  # a yes with words beside it that nobody can judge: ask once more, never back to the start
         self._hears(said, sure)
-        if self._last == "danger_check" and yes or self._sounds_over(said) and not FADING.search(said) and self._last != "danger_sure":
+        if self._last == self._check() and yes or self._sounds_over(said) and not FADING.search(said) and self._last != "danger_sure":
             return self._turn("danger_sure")
         if k & {"person", "stuck", "self"} or INSIDE.search(said):
             return self._choose(said)

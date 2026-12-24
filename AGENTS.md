@@ -7,10 +7,16 @@
 - Run heavy work, such as large accuracy tests and benchmarks, on the user's Kaggle instead of their Mac, which overheats. Keep only light work on the Mac.
 - Use Kaggle's GPU whenever a job is faster on one, and say so when a job is not: speech models in PyTorch and any training gain from it, while the spoken-number gate stays on the same processor as the Mac, because its evidence rests on both giving the same text.
 - Judge calls by how effective they are: the caller's problem gets solved, not just answered. Study examples of similar real calls online and apply what works.
-- Improve the product in repeated rounds of test, fix and retest, with several dedicated subagents writing and choosing the prompts.
+- Improve the product in repeated rounds of test, fix and retest, with a swarm of dedicated auto-looping subagents, one per business or task, writing and choosing the prompts; run them in parallel to finish faster.
 - Spend at most ₹20 on Sarvam speech unless the user raises the limit.
+- Keep going until the whole product works, not just until tests pass: voices that sound smart and smooth like a person, with live support.
+- Leave part of Groq's 100 free requests a day for the user's own calls, and ask before moving to a paid key.
+- When a push is due, hand it to a separate subagent that does nothing but push, so the agents still editing files are not disturbed.
 
 ## Learned Workspace Facts
 
 - To save or replace a provider key, have the user run `sh tools/set_key.sh` for Groq or `sh tools/set_key.sh sarvam` for Sarvam. It opens a pop-up and writes `.env`, so the key never goes through the chat.
-- The GitHub repository is public, and the user wants it kept public. Check commits for keys, call records and personal details before a push, and push only when the user says so.
+- The GitHub repository is public, and the user wants it kept public. Check commits for keys, call records and personal details before a push, and push only when the user says so. Enumerate every blob the commits introduce and read each from git's object store rather than trusting the net diff, which hides a file added and then deleted inside the range.
+- Each business is a `businesses/<name>.toml` with its fact sheet in `training/<name>/facts.md` and its trained intent model at `businesses/<name>.intents.npz`; the pipeline covers restaurant, hospital and tech-support businesses alongside the appliance-repair one.
+- Keep training and test material in separate hands: an agent writing a business's `test_*.jsonl` must not read that business's `train_*.jsonl`, and sealed sets are scored once.
+- `~/.gitconfig` pins the GitHub credential helper to a `gh` binary under `/tmp` that no longer exists, so any push fails until the user repairs those lines; use the real `gh` at `~/bin/gh` meanwhile.

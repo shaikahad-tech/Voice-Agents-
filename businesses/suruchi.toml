@@ -4,6 +4,8 @@
 id = "suruchi"
 name = "Suruchi Kitchens"
 order_digits = 6
+# A restaurant keeps no order book this call can read, so a caller is never asked to prove an order number
+checks_orders = false
 facts = """
 A pure vegetarian South Indian and North Indian restaurant with two branches: Jayanagar 4th Block in Bengaluru and Kondapur in Hyderabad.
 Dine-in, takeaway and delivery. Open from 7 in the morning to 11 at night, every day, with the last order at half past ten.
@@ -642,3 +644,9 @@ steps = [
     { say = "Please open the gift card page on our website.", check = "Is that page open?", go_on = true },
     { say = "Type the twelve digits in the box, and press check.", check = "Can you see the balance now?" },
 ]
+
+# The restaurant's own wording for the second line to a caller beside someone hurt. The shared one ends "away from the machine",
+# which a restaurant cannot say. Same shape and promise: one one two first, no medical advice, no triage, nobody promised.
+# The first line is danger_person_only in the shared file, and voice_agent/emergency.py chooses which line is said when.
+[lines]
+danger_person_again = "Help comes from one one two, so do exactly what they say on that call. I can't give medical advice or send anyone from here."

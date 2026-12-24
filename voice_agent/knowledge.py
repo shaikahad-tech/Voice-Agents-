@@ -129,6 +129,7 @@ class Approved:
         """intents(text) -> name or None: a trained model (voice_agent.understand). Without one, only the wording is compared."""
         self._intents = intents
         self.answers, self.guides = answers, guides
+        self.says = tuple(a.say for a in answers)  # every answer the business approved: a figure in one of them is not invented
         self._weights = Weights([" ".join(x.ask) for x in (*answers, *guides)] + facts.splitlines())
 
     def _best(self, question, entries):
@@ -236,7 +237,9 @@ _NONE = re.compile(r"\b(?:no (?:\w+ )?(?:water|air|cooling|light|power)|nothing(
 _MIXED = re.compile(r"\b(?:but|only|except)\b", re.I)
 
 
-NEXT = re.compile(r"\b(?:next step|what(?:'s| is) next|now what|then what|after that what)\b", re.I)
+NEXT = re.compile(  # "go on": it answers no yes-or-no question, and a guide step must still move
+    r"\b(?:next step|next one|what(?:'s| is) next|now what|then what|after that what)\b"
+    r"|^\W*(?:(?:ok|okay|yes|yeah|right|fine|so|and|then|please|kindly|sir|madam|uh|um|hmm)\W+)*next(?:\W+(?:step|one|please|kindly|then|now|sir|madam))*\W*$", re.I)
 _CANNOT = re.compile(r"\b(?:can't|cannot|can not|won't|will not|don't want|not able|unable|not going to)\b", re.I)
 
 
@@ -395,13 +398,17 @@ def _subject(text) -> set[str]:
     return {w for w in terms(text) if w not in NOT_A_SUBJECT and not w.isdigit()}
 
 
-def _about_something_else(said: str, sources) -> set[str]:
+def _about_something_else(said: str, sources, approved=()) -> set[str]:
     """Figures that the sources give only for another subject: delivery takes 14 days there, and here returns are accepted within 14 days.
 
     Two figures said together must belong together too: "300 Mbps is 599 rupees" is wrong if 599 is the price of 100 Mbps.
     Lexical, so "delivery costs 999 rupees" still passes where delivery is free above 999.
+
+    The business's own approved answers only ever speak for a figure here, never against one: the sheet as a whole gives
+    nearly every subject some figure, so read as the source for this one question it would block the sheet's own answers.
     """
     known = [(measures(c), _subject(c)) for s in sources for line in s.splitlines() for c in re.split(r"(?<=[a-z])[.!?]\s+", line)]
+    theirs = [(figures(c), _subject(c)) for s in approved for line in s.splitlines() for c in re.split(r"(?<=[a-z])[.!?]\s+", line)]
     parts = [measures(p) for s in sources for p in re.split(r"(?<=[a-z])[.!?]\s+|\n|,\s+|\band\b", s)]
     bad = set()
     for clause in filter(None, CLAUSE.split(said)):
@@ -413,7 +420,8 @@ def _about_something_else(said: str, sources) -> set[str]:
                     bad.add(b[0])
         for m in here:
             same = [found for found, words in known if words & subject and any(kind == m[1] for _, kind in found)]
-            if same and not any(m in found for found in same):  # the sources do give this subject such a figure, and it is another one
+            if same and not any(m in found for found in same) and not any(  # the sources do give this subject such a figure,
+                    m[0] in found and words & subject for found, words in theirs):  # it is another one, and the sheet never gives it here
                 bad.add(m[0])
     return bad
 
@@ -422,19 +430,46 @@ CALLS_HELP = re.compile(r"\b(?:call|calling|dial|phone|ring|emergency|ambulance)
 EMERGENCY = re.compile(rf"\b(?:one[ ,-]+one[ ,-]+two|1[ -]?1[ -]?2)\b(?!\W*(?:{'|'.join(KINDS)}|percent|km|times)\b)", re.I)
 
 
-def invented(said: str, *sources: str) -> set[str]:
+def invented(said: str, *sources: str, approved: tuple[str, ...] = ()) -> set[str]:
     """Figures in a reply that none of its sources hold, or hold only for something else: a 90 day warranty is no 90 rupee visit.
 
     "One" on its own is left out, because it is mostly just a word, as in "one moment". "One year" is not.
+
+    approved: every answer the business itself approved. A figure standing in one of them was never made up, wherever in the
+    sheet it stands, so it counts as held. It says nothing about the subject asked about, though: only the sources retrieved
+    for this question decide whether a figure belongs to something else, as the whole sheet gives nearly every subject a figure.
     """
     if CALLS_HELP.search(said):  # the one number that must never be held back, as a number to call and not as a price or a count
         said = EMERGENCY.sub("them", said)
-    known, counted = set().union(*(figures(s) for s in sources)), set().union(*(measures(s) for s in sources))
+    held = (*sources, *approved)
+    known, counted = set().union(*(figures(s) for s in held)), set().union(*(measures(s) for s in held))
     bad = figures(said) - {"1"} - known
     for n, kind in measures(said):
         if (n, kind) not in counted and (n == "1" or any(n == c for c, _ in counted)):
             bad.add(n)
-    return bad | _about_something_else(said, sources)
+    return bad | _about_something_else(said, sources, approved)
+
+
+HOLDS_BACK = re.compile(  # this piece of a reply claims nothing of its own: it refuses, denies, or gives the caller their own words back
+    r"\b(?:not|no|never|cannot|none)\b|n't\b|\byou (?:said|say|told|were told|mentioned|asked|heard)\b", re.I)
+OFFERS = re.compile(  # ... unless the same piece also grants something, and then a figure in it is a promise
+    r"\byou (?:get|will get|are getting|can have|will have|qualify|are eligible)\b|\bwe (?:will give|give you|can give|will do)\b"
+    r"|\b(?:yes|sure|certainly)\b|\bof course\b|\bthat'?s (?:correct|right|fine)\b|\bi can (?:give|offer|arrange|do)\b", re.I)
+
+
+def echoed(said: str, bad: set[str], *heard: str) -> set[str]:
+    """Of the figures a reply's sources do not hold, those the caller themself just said and the reply only hands back.
+
+    A caller has to be correctable and refusable in their own words: "not even for ten minutes", "not five hundred rupees".
+    A piece that grants or promises anything hands nothing back, so a figure standing in one of those is still invented.
+    """
+    theirs = set().union(*(figures(h) for h in heard)) if heard else set()
+    out = set()
+    for clause in filter(None, CLAUSE.split(said)):  # the refusal has to stand with the figure: "it will take three weeks, not long" promises it
+        mine = figures(clause) & bad & theirs
+        if mine and HOLDS_BACK.search(clause) and not OFFERS.search(clause):
+            out |= mine
+    return out
 
 
 UNKNOWN = 0.7  # in a search, how much a word that the business never uses counts against a match

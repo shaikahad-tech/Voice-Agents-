@@ -193,3 +193,38 @@ def test_codes_that_look_like_dates_or_order_letters(text):
 def test_digits_that_arrived_in_a_message_are_removed(said):
     d = "four eight two nine one three"
     assert "nine" not in redact(said.format(d)) and d in redact(f"I received a message, my order number is {d}")
+
+
+# The played calls of 2026-12-24: five restaurant callers and two at the hospital lost whole conversations to the OTP warning,
+# because an ordinary price or closing time was read as a number nobody had named.
+@pytest.mark.parametrize("text", [
+    "two fifty", "It is two fifty for the mini thali", "four seventy", "eight twelve and eight thirteen", "eleven ... eleven at night",
+    "one one two", "Eleven to twelve, and five to seven", "CBC 350 ... billing 7 to 9", "is it two fifty or three fifty",
+    "we are open eleven to eleven", "the CBC is three fifty and billing is seven to nine", "so two fifty for the thali, right",
+    "you said two fifty", "visiting hours are four to six", "ICU visiting is five to seven", "the OPD closes at eight thirty",
+    "open from seven in the morning to eleven at night", "the thali is two fifty and the dosa is one eighty",
+    "my slot was 9 to 12 and nobody turned up", "is icu visiting also 11 to 12 like the ward", "Tables are booked for 2 to 8 people",
+])
+def test_a_price_or_a_time_is_not_a_secret(text):
+    assert redact(text) == text
+    assert redact(text, asked=True) == text
+    assert redact(text, agent=True) == text
+
+
+@pytest.mark.parametrize("text", [  # the same shapes, where they are a secret after all
+    "my OTP is eleven to twelve", "my PIN is nine to five", "my ATM pin is nine to five", "the CVV is two fifty",
+    "my card number is eleven to twelve nine to five eight to four", "my aadhaar is eleven to twelve nine to five eight to four",
+    "the audifi is eleven to twelve", "my lysin is four to nine", "Myphen is nine to five", "the Dotp is eleven to twelve",
+    "they sent 11 to 12", "the bank sent me eleven to twelve", "it came on whatsapp five to seven", "they sent two fifty for the thali",
+    "two three for five six seven ate nine zero one to three", "my order P is four eight two nine one three",
+])
+def test_a_time_or_a_price_never_hides_a_secret(text):
+    for asked in (False, True):
+        assert "[removed]" in redact(text, asked=asked), (text, asked)
+
+
+@pytest.mark.parametrize("text", [
+    "please call 112", "I will call one one two", "the helpline is 1906", "call 14416 for help", "call one one two now",
+])
+def test_the_emergency_numbers_are_never_secrets(text):
+    assert redact(text) == text and redact(text, agent=True) == text

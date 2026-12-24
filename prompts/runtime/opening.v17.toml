@@ -11,6 +11,8 @@
 # v16 is v15 plus danger_sure_again, danger_not_picking and danger_self_someone.
 # v17 is v16 with the everyday lines reworded to sound like a person on a live call. Danger, number, keypad and privacy lines are unchanged.
 #   A key ending in __2 or __3 is another way to say the same line, so that nobody hears one sentence twice in a call.
+#   Added after the played hospital and restaurant calls: danger_person_only and danger_check_awake, for a danger to a person with no machine
+#   in it. The chooser in voice_agent/emergency.py uses each only where a script has it, so older openings keep exactly their own wording.
 
 [opening]
 # Transcripts stored, audio not recorded. This is the default.
@@ -91,6 +93,8 @@ danger = "This sounds dangerous. Please get to safety and call emergency service
 danger_again = "Keep well back, and go outside if there is smoke. If you haven't called one one two yet, please call them now."
 # A person has collapsed, is hurt or got a shock. No ticket and no guide until there is good news.
 danger_person = "Please call one one two right now. Don't touch them if they may still be touching the machine or a wire."
+# The same, where no machine is in it: a choking child, a reaction after eating, a collapse. The first line, before they have called anyone.
+danger_person_only = "Please call one one two right now. Stay with them, keep the way clear for help, and tell one one two what you can see."
 danger_person_again = "Help comes from one one two, so do exactly what they say on that call. Keep everyone, yourself too, away from the machine."
 # The same, when no machine was named.
 danger_person_stay = "Help comes from one one two, so stay on that call and do what they say. Please stay beside them until help arrives."
@@ -104,6 +108,8 @@ danger_not_picking = "Please keep trying one one two, don't stop. If anyone is n
 danger_self_someone = "Yes, please do. Call them now if you haven't, and stay with them. One four four one six is there for you too."
 # Every third time, a question that lets them out: a clear yes means that the person is all right.
 danger_check = "Are they awake and talking to you now?"
+# The same question where the person may not be able to talk back, a baby or a small child. A clear yes still means that they are all right.
+danger_check_awake = "Are they awake and responding to you now?"
 # Someone who speaks of ending their own life. 14416 is Tele MANAS, the Ministry of Health's free 24 hour line (dghs.mohfw.gov.in, checked 2026-12-24).
 danger_self = "I'm glad you told me. If you're in danger right now, call one one two. To talk to someone, day or night, call one four four one six."
 danger_self_again = "You don't have to face this alone. People at one four four one six will listen, free, at any hour. If you feel unsafe now, call one one two."
