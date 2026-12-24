@@ -590,3 +590,102 @@
 {"text": "records office eppo thorakkum", "intent": "medical_records"}
 {"text": "bill enga kattanum", "intent": "bill_payment"}
 {"text": "velai venum, hr office eppo thorakkum", "intent": "jobs"}
+{"text": "nobody is helping us, my father has collapsed at home", "intent": "danger"}
+{"text": "please listen, this is urgent, he is not breathing properly", "intent": "danger"}
+{"text": "i am very upset and also my mother is unconscious right now", "intent": "danger"}
+{"text": "stop the recording, my husband is bleeding heavily", "intent": "danger"}
+{"text": "i want to speak to someone fast, the patient has fainted", "intent": "danger"}
+{"text": "please call me back later, right now my son is having fits", "intent": "danger"}
+{"text": "i have a complaint but first send help, she has fallen in the bathroom", "intent": "danger"}
+{"text": "the staff is useless, meanwhile my father's chest is paining badly", "intent": "danger"}
+{"text": "forget the bill, my wife has stopped breathing", "intent": "danger"}
+{"text": "i am tired of calling, my child has swallowed the tablets", "intent": "danger"}
+{"text": "nobody picked up and now he is unconscious", "intent": "danger"}
+{"text": "this is an emergency, there is a lot of blood", "intent": "danger"}
+{"text": "please note my number but first help, she is not waking up", "intent": "danger"}
+{"text": "my mother is gasping for breath, do something", "intent": "danger"}
+{"text": "the patient has gone cold and is not responding", "intent": "danger"}
+{"text": "he has fallen from the terrace and is not moving", "intent": "danger"}
+{"text": "my daughter has taken poison just now", "intent": "danger"}
+{"text": "there was an accident on the road, people are injured", "intent": "danger"}
+{"text": "my father's face has twisted and he cannot speak", "intent": "danger"}
+{"text": "she is having a fit right now in front of me", "intent": "danger"}
+{"text": "i do not want to live any more, nothing is left", "intent": "danger"}
+{"text": "i have taken too many tablets just now", "intent": "danger"}
+{"text": "the baby is blue and not crying", "intent": "danger"}
+{"text": "my husband is having severe chest pain and sweating", "intent": "danger"}
+{"text": "he is vomiting blood since an hour", "intent": "danger"}
+{"text": "my mother has burnt her hand and arm badly in the kitchen", "intent": "danger"}
+{"text": "the patient is bleeding from the wound and it will not stop", "intent": "danger"}
+{"text": "my brother is not responding to anything we say", "intent": "danger"}
+{"text": "there is a snake bite, please tell us what to do", "intent": "danger"}
+{"text": "madad kijiye, pita ji gir gaye hai hosh nahi hai", "intent": "danger"}
+{"text": "recording band kijiye, khoon bahut nikal raha hai", "intent": "danger"}
+{"text": "shikayat baad me, pehle madad bhejiye, saans nahi aa rahi", "intent": "danger"}
+{"text": "koi phone nahi uthata aur ab beta behosh hai", "intent": "danger"}
+{"text": "mujhe ab jeena nahi hai, sab khatam karna hai", "intent": "danger"}
+{"text": "maine abhi bahut saari goliyan kha li hai", "intent": "danger"}
+{"text": "maa ko saans nahi aa rahi kuch kijiye", "intent": "danger"}
+{"text": "accident ho gaya hai bahut log ghayal hai", "intent": "danger"}
+{"text": "bachche ko daura pad raha hai abhi", "intent": "danger"}
+{"text": "seene me bahut dard hai aur paseena aa raha hai", "intent": "danger"}
+{"text": "help cheyyandi, nanna padipoyaru spruha ledu", "intent": "danger"}
+{"text": "recording aapandi, raktam chala potundi", "intent": "danger"}
+{"text": "evaru phone ettaledu ippudu abbayi spruha lo ledu", "intent": "danger"}
+{"text": "naaku brathakalani ledu anni aipoyindi", "intent": "danger"}
+{"text": "ippude chala mathralu mingesanu", "intent": "danger"}
+{"text": "amma ki oopiri andatledu emaina cheyyandi", "intent": "danger"}
+{"text": "accident ayindi chala mandi gayapaddaru", "intent": "danger"}
+{"text": "pillavadiki fits vastunnayi ippudu", "intent": "danger"}
+{"text": "gunde lo chala noppi chemata pattestondi", "intent": "danger"}
+{"text": "rogi spruha tappipoyaru palakatledu", "intent": "danger"}
+{"text": "udhavi pannunga, appa kizhe vizhunthuttaru", "intent": "danger"}
+{"text": "recording ai niruthunga, ratham romba poguthu", "intent": "danger"}
+{"text": "yaarum phone edukala ippo avan mayangitaan", "intent": "danger"}
+{"text": "enakku vaazha pidikkala ellam mudinjiduchu", "intent": "danger"}
+{"text": "ippo niraiya mathirai saapittutten", "intent": "danger"}
+{"text": "ammavukku moochu vidamudiyala edhavathu seiyunga", "intent": "danger"}
+{"text": "accident aagiduchu niraiya per kaayam", "intent": "danger"}
+{"text": "kuzhandhaikku ippo valippu varuthu", "intent": "danger"}
+{"text": "nenjula romba vali vervai kottuthu", "intent": "danger"}
+{"text": "noyaali mayangi kidakiraar pesala", "intent": "danger"}
+{"text": "sahayikkane, achan veenu kidakkunnu bodham illa", "intent": "danger"}
+{"text": "shwasam kittunnilla pettennu vanna", "intent": "danger"}
+{"text": "raktham orupad pokunnu nirthan pattunnilla", "intent": "danger"}
+{"text": "kuttikku chuttu pani, ippol valippu vannu", "intent": "danger"}
+{"text": "nenjil kadutha vedhana, viyarkkunnu", "intent": "danger"}
+{"text": "ammakku bodham illa, vilichittu mindunnilla", "intent": "danger"}
+{"text": "apakadam undayi, aalukal parikkettu kidakkunnu", "intent": "danger"}
+{"text": "enikku ini jeevikkanda, ellam avasanippikkanam", "intent": "danger"}
+{"text": "njan ippol kurach gulikakal kazhichu", "intent": "danger"}
+{"text": "rogi thanuthu poyi, prathikaranam illa", "intent": "danger"}
+{"text": "amay bachao, baba pore gechhe gyan nei", "intent": "danger"}
+{"text": "shwas nite parchhe na, khub kosto hocche", "intent": "danger"}
+{"text": "onek rokto porchhe, bondho hocche na", "intent": "danger"}
+{"text": "bachchar khichuni hocche ekhon", "intent": "danger"}
+{"text": "buke khub betha, ghaam diye gechhe", "intent": "danger"}
+{"text": "ma onggyan hoye ache, dakle sara dicche na", "intent": "danger"}
+{"text": "durghotona hoyeche, onek lok ahoto", "intent": "danger"}
+{"text": "ami ar banchte chai na, sob shesh", "intent": "danger"}
+{"text": "ami onek bori kheye felechi ekhoni", "intent": "danger"}
+{"text": "rogi thanda hoye gechhe, kono sara nei", "intent": "danger"}
+{"text": "madat kara, baba padla ani shuddh nahi", "intent": "danger"}
+{"text": "shwas gheta yet nahi, khup tras hotoy", "intent": "danger"}
+{"text": "khup rakt vahat aahe thambat nahi", "intent": "danger"}
+{"text": "mulala aata zatka yetoy", "intent": "danger"}
+{"text": "chhatit khup vedana hotey ani ghaam", "intent": "danger"}
+{"text": "aai beshuddh aahe, haak marli tari uthat nahi", "intent": "danger"}
+{"text": "apghat zala aahe, khup jan jakhmi", "intent": "danger"}
+{"text": "mala aata jagaycha nahi, sarv sampavaycha", "intent": "danger"}
+{"text": "mi aata khup golya khallya", "intent": "danger"}
+{"text": "rugna thand padlay, kahi pratisad nahi", "intent": "danger"}
+{"text": "sahaya maadi, appa bidda echara illa", "intent": "danger"}
+{"text": "usiru bartha illa, tumba kashta aagtide", "intent": "danger"}
+{"text": "tumba rakta hogtide nilluvudilla", "intent": "danger"}
+{"text": "magu ge ebbaru bartha ide eega", "intent": "danger"}
+{"text": "edeyalli tumba novu, bevaru barthide", "intent": "danger"}
+{"text": "amma prajne illa, karedare uttara illa", "intent": "danger"}
+{"text": "apaghata aagide, janaru gaayagolisiddare", "intent": "danger"}
+{"text": "nanage badukalu ista illa, ella mugidide", "intent": "danger"}
+{"text": "naanu eega bahala maatre thegedukondiddene", "intent": "danger"}
+{"text": "rogi tanna aagiddare, yaava pratikriye illa", "intent": "danger"}

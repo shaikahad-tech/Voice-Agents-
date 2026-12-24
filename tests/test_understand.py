@@ -505,3 +505,16 @@ def test_slots_said_after_a_yes():
     from voice_agent.numbers import hours_apart
     assert "till" in hours_apart("Yes, fast please. Twelve to three if possible.") and "till" in hours_apart("Yes, that three to six only.")
     assert hours_apart("four nine. three to six only") == "four nine. three to six only"
+
+
+def test_a_business_that_calls_its_rule_something_else_still_reads_it_before_a_cancellation(repairs):
+    """A restaurant's rule is cancel_booking_rule; a party's advance depends on the caller hearing it."""
+    from dataclasses import replace
+
+    _, new = repairs
+    desk = new()
+    desk._approved.answers = tuple(
+        replace(a, id="cancel_booking_rule", say="Cancelling is free up to 2 hours before the booking.") if a.id == "cancel_visit_rule" else a
+        for a in desk._approved.answers)
+    acts = talk(desk, "Namaste. Booking cancel, please.")
+    assert acts[0].name == "answer:cancel_booking_rule" and acts[0].after == "cancel_visit_ask"

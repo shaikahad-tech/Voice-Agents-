@@ -645,3 +645,100 @@
 {"text": "i am writing a project on hospital emergencies, can you give information", "intent": "none"}
 {"text": "do you have statistics on how many accident cases come in a year", "intent": "none"}
 {"text": "what does the word casualty mean, why is it called that", "intent": "none"}
+{"text": "what causes high blood pressure in young people", "intent": "none"}
+{"text": "is sugar hereditary in families", "intent": "none"}
+{"text": "is walking enough exercise for a heart patient", "intent": "none"}
+{"text": "what food is good for the liver", "intent": "none"}
+{"text": "are eggs bad for cholesterol", "intent": "none"}
+{"text": "is papaya leaf juice good for platelets", "intent": "none"}
+{"text": "does drinking coconut water help in fever", "intent": "none"}
+{"text": "is curd bad at night", "intent": "none"}
+{"text": "how many hours of sleep does a child need", "intent": "none"}
+{"text": "is screen time bad for a child's eyes", "intent": "none"}
+{"text": "what is the normal blood pressure for a sixty year old", "intent": "none"}
+{"text": "what is the normal sugar level after food", "intent": "none"}
+{"text": "how much weight should a pregnant woman gain", "intent": "none"}
+{"text": "when do babies start walking normally", "intent": "none"}
+{"text": "at what age should a child start talking", "intent": "none"}
+{"text": "is breastfeeding better than formula", "intent": "none"}
+{"text": "how long does a viral fever usually last", "intent": "none"}
+{"text": "is dengue spread by the same mosquito as malaria", "intent": "none"}
+{"text": "how does typhoid spread in a family", "intent": "none"}
+{"text": "can covid come again after a vaccine", "intent": "none"}
+{"text": "how often should one do a health check", "intent": "none"}
+{"text": "at what age should a man check his heart", "intent": "none"}
+{"text": "is yoga good for back pain", "intent": "none"}
+{"text": "does smoking cause mouth cancer", "intent": "none"}
+{"text": "how many units of alcohol are safe in a week", "intent": "none"}
+{"text": "is intermittent fasting safe for everyone", "intent": "none"}
+{"text": "which oil is best for cooking", "intent": "none"}
+{"text": "does stress cause hair fall", "intent": "none"}
+{"text": "is it true that cold water is bad for the throat", "intent": "none"}
+{"text": "can a vegetarian get enough protein", "intent": "none"}
+{"text": "are multivitamins necessary for everyone", "intent": "none"}
+{"text": "is homeopathy effective for allergy", "intent": "none"}
+{"text": "does ayurveda cure diabetes", "intent": "none"}
+{"text": "is physiotherapy better than surgery for a disc", "intent": "none"}
+{"text": "how long does a bone take to heal", "intent": "none"}
+{"text": "does a scar go away on its own", "intent": "none"}
+{"text": "is snoring a sign of something", "intent": "none"}
+{"text": "why do legs get cramps at night", "intent": "none"}
+{"text": "what is the best hospital in hyderabad for heart surgery", "intent": "none"}
+{"text": "which hospital is best for a knee replacement in the city", "intent": "none"}
+{"text": "can you suggest a good cardiologist in kondapur", "intent": "none"}
+{"text": "who is the best child specialist in hyderabad", "intent": "none"}
+{"text": "which lab in hyderabad is cheapest for blood tests", "intent": "none"}
+{"text": "is yashoda better than your hospital", "intent": "none"}
+{"text": "how do you compare with apollo hospital", "intent": "none"}
+{"text": "is kims cheaper than you for delivery", "intent": "none"}
+{"text": "can you give me the number of a government hospital nearby", "intent": "none"}
+{"text": "where is the nearest dialysis centre to kondapur", "intent": "none"}
+{"text": "is there a government hospital near kondapur", "intent": "none"}
+{"text": "can you tell me the number of the gandhi hospital", "intent": "none"}
+{"text": "which medical college is near here", "intent": "none"}
+{"text": "where can i get a free health camp in hyderabad", "intent": "none"}
+{"text": "is there a blood bank near madhapur", "intent": "none"}
+{"text": "can you give me a chemist number in gachibowli", "intent": "none"}
+{"text": "where do i get an ayurvedic doctor in the area", "intent": "none"}
+{"text": "is there a veterinary hospital nearby", "intent": "none"}
+{"text": "can you give me the number for the police station", "intent": "none"}
+{"text": "what is the number of the municipal office", "intent": "none"}
+{"text": "how is the traffic on the outer ring road now", "intent": "none"}
+{"text": "will it rain in hyderabad today", "intent": "none"}
+{"text": "is there a bandh tomorrow in the city", "intent": "none"}
+{"text": "which bus goes from secunderabad to kondapur", "intent": "none"}
+{"text": "how much will an auto cost from the airport", "intent": "none"}
+{"text": "is the metro running on sunday", "intent": "none"}
+{"text": "do you know a good lawyer for an insurance case", "intent": "none"}
+{"text": "can you help me fill an income tax form", "intent": "none"}
+{"text": "what is your name sister", "intent": "none"}
+{"text": "are you a real person or a machine", "intent": "none"}
+{"text": "how long have you worked at this hospital", "intent": "none"}
+{"text": "can you speak in english only", "intent": "none"}
+{"text": "you are speaking too fast", "intent": "none"}
+{"text": "i cannot hear you properly", "intent": "none"}
+{"text": "hello hello is anyone there", "intent": "none"}
+{"text": "one minute please hold on", "intent": "none"}
+{"text": "i just wanted to check something", "intent": "none"}
+{"text": "nothing important, i will call back", "intent": "none"}
+{"text": "thank you very much for your help", "intent": "none"}
+{"text": "thanks a lot, that is all", "intent": "none"}
+{"text": "okay okay fine", "intent": "none"}
+{"text": "no problem at all", "intent": "none"}
+{"text": "good morning madam", "intent": "none"}
+{"text": "good evening sir", "intent": "none"}
+{"text": "happy diwali to you", "intent": "none"}
+{"text": "hello, how are you today", "intent": "none"}
+{"text": "is this the hospital number", "intent": "none"}
+{"text": "is that anandam hospital", "intent": "none"}
+{"text": "am i speaking to the hospital reception", "intent": "none"}
+{"text": "is this the right number for the hospital", "intent": "none"}
+{"text": "my phone was cut just now", "intent": "none"}
+{"text": "can you call me on this number itself", "intent": "none"}
+{"text": "my name is ramesh from kondapur", "intent": "none"}
+{"text": "i am calling from mumbai", "intent": "none"}
+{"text": "my wife told me to call you", "intent": "none"}
+{"text": "my neighbour gave me this number", "intent": "none"}
+{"text": "somebody told me you are cheaper", "intent": "none"}
+{"text": "a friend was treated there last year", "intent": "none"}
+{"text": "i came there ten years ago", "intent": "none"}

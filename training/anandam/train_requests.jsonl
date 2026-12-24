@@ -1,0 +1,226 @@
+{"text": "can i speak to a person please", "intent": "wants_person"}
+{"text": "i do not want to talk to a machine", "intent": "wants_person"}
+{"text": "please put me on to someone in the office", "intent": "wants_person"}
+{"text": "is there any human there i can talk to", "intent": "wants_person"}
+{"text": "give the phone to a staff member", "intent": "wants_person"}
+{"text": "i want to talk to the manager", "intent": "wants_person"}
+{"text": "connect me to the duty officer", "intent": "wants_person"}
+{"text": "let me speak to someone in charge", "intent": "wants_person"}
+{"text": "put me through to the administrator", "intent": "wants_person"}
+{"text": "i want to speak to the hospital manager, not a recording", "intent": "wants_person"}
+{"text": "is the supervisor available, let me talk to him", "intent": "wants_person"}
+{"text": "please transfer this call to a real person", "intent": "wants_person"}
+{"text": "can someone from the help desk come on the line", "intent": "wants_person"}
+{"text": "i would rather explain this to a person", "intent": "wants_person"}
+{"text": "this is not working, give me a human", "intent": "wants_person"}
+{"text": "who is the senior person there, let me speak to them", "intent": "wants_person"}
+{"text": "kindly connect me to the front office staff", "intent": "wants_person"}
+{"text": "i need to talk to the person who handles this", "intent": "wants_person"}
+{"text": "can the manager come on the phone now", "intent": "wants_person"}
+{"text": "stop this recording and give me someone", "intent": "wants_person"}
+{"text": "aap machine ho, kisi aadmi se baat karwaiye", "intent": "wants_person"}
+{"text": "manager se baat karni hai mujhe", "intent": "wants_person"}
+{"text": "kisi staff ko phone dijiye", "intent": "wants_person"}
+{"text": "office me koi hai to unse baat karwa dijiye", "intent": "wants_person"}
+{"text": "insaan se baat karni hai recording se nahi", "intent": "wants_person"}
+{"text": "bade sahab se baat karwaiye please", "intent": "wants_person"}
+{"text": "manager tho matladali", "intent": "wants_person"}
+{"text": "evarina manishi tho matladali", "intent": "wants_person"}
+{"text": "staff evarina unnara phone ivvandi", "intent": "wants_person"}
+{"text": "duty officer tho matladalanukuntunnanu", "intent": "wants_person"}
+{"text": "office lo evarina unte vallaki ivvandi", "intent": "wants_person"}
+{"text": "manager udan pesanum", "intent": "wants_person"}
+{"text": "oru manushan kitta pesanum", "intent": "wants_person"}
+{"text": "staff yaaravathu irundha phone kudunga", "intent": "wants_person"}
+{"text": "i am not getting anywhere, please let me speak to a human being", "intent": "wants_person"}
+{"text": "enough of this, call the manager to the phone", "intent": "wants_person"}
+{"text": "my problem is complicated, i need a person to hear it", "intent": "wants_person"}
+{"text": "can you give me the number of a person in the office", "intent": "wants_person"}
+{"text": "please let someone from the administration speak to me", "intent": "wants_person"}
+{"text": "i want to talk to the in charge of the ward counter", "intent": "wants_person"}
+{"text": "i am very unhappy with the treatment we got", "intent": "complaint"}
+{"text": "the staff at the counter was very rude to us", "intent": "complaint"}
+{"text": "we waited three hours and nobody attended to us", "intent": "complaint"}
+{"text": "i want to complain about the behaviour of the nurse", "intent": "complaint"}
+{"text": "the ward was dirty and nobody cleaned it", "intent": "complaint"}
+{"text": "this is very bad service from a hospital like yours", "intent": "complaint"}
+{"text": "nobody listens to the patient's family here", "intent": "complaint"}
+{"text": "we were made to run from one counter to another", "intent": "complaint"}
+{"text": "the doctor did not even look at the patient properly", "intent": "complaint"}
+{"text": "i am not at all satisfied with how we were treated", "intent": "complaint"}
+{"text": "the attendant was shouted at by your security", "intent": "complaint"}
+{"text": "we were kept waiting the whole morning without any reason", "intent": "complaint"}
+{"text": "the toilet in the ward was not cleaned for two days", "intent": "complaint"}
+{"text": "your counter staff spoke very badly to my mother", "intent": "complaint"}
+{"text": "i have a serious grievance about yesterday's visit", "intent": "complaint"}
+{"text": "the food given to the patient was not proper at all", "intent": "complaint"}
+{"text": "nobody came when we rang the bell in the ward", "intent": "complaint"}
+{"text": "we are very upset with the whole experience there", "intent": "complaint"}
+{"text": "i want to register my unhappiness about the service", "intent": "complaint"}
+{"text": "this kind of treatment is not acceptable at all", "intent": "complaint"}
+{"text": "the ward boy asked us for money, this is wrong", "intent": "complaint"}
+{"text": "i waited from eight in the morning and still was not seen", "intent": "complaint"}
+{"text": "staff ne bahut kharab behaviour kiya hamare saath", "intent": "complaint"}
+{"text": "teen ghante bitha ke rakha kisi ne nahi dekha", "intent": "complaint"}
+{"text": "ward bilkul ganda tha koi safai nahi hui", "intent": "complaint"}
+{"text": "aapke yahan ka service bahut bura hai", "intent": "complaint"}
+{"text": "nurse ne badtameezi ki hai mere saath", "intent": "complaint"}
+{"text": "mujhe shikayat darj karani hai service ki", "intent": "complaint"}
+{"text": "staff chala tappuga matladaru maatho", "intent": "complaint"}
+{"text": "mudu gantalu kurchobettaru evaru pattinchukoledu", "intent": "complaint"}
+{"text": "ward chala mailaga undi evaru clean cheyyaledu", "intent": "complaint"}
+{"text": "mee service chala daridram ga undi", "intent": "complaint"}
+{"text": "nurse maatho chala rudely matladindi", "intent": "complaint"}
+{"text": "naaku complaint ivvali mee service meeda", "intent": "complaint"}
+{"text": "staff mosamaga nadanthukonga", "intent": "complaint"}
+{"text": "moondru mani neram kaathirunthom yaarum paarkalai", "intent": "complaint"}
+{"text": "ungal service romba mosam", "intent": "complaint"}
+{"text": "i am calling to complain, nobody at your hospital helped my father", "intent": "complaint"}
+{"text": "we have been treated very badly and i want it recorded", "intent": "complaint"}
+{"text": "my complaint is about the night staff in b block", "intent": "complaint"}
+{"text": "i have been charged twice for the same test", "intent": "charged_wrong"}
+{"text": "the bill has an item we never took", "intent": "charged_wrong"}
+{"text": "i paid at the counter and it is still showing as due", "intent": "charged_wrong"}
+{"text": "you have charged me more than what was told", "intent": "charged_wrong"}
+{"text": "the refund has not come to my account yet", "intent": "charged_wrong"}
+{"text": "i was charged nine hundred for a general consultation", "intent": "charged_wrong"}
+{"text": "money was deducted twice from my card", "intent": "charged_wrong"}
+{"text": "the scan was not done but it is in the bill", "intent": "charged_wrong"}
+{"text": "i paid the advance and they are asking again", "intent": "charged_wrong"}
+{"text": "the amount taken is more than the rate you told me", "intent": "charged_wrong"}
+{"text": "a refund was promised two weeks back and nothing came", "intent": "charged_wrong"}
+{"text": "the upi payment went through but the receipt was not given", "intent": "charged_wrong"}
+{"text": "i was billed for a room we did not use", "intent": "charged_wrong"}
+{"text": "extra charges have been added to my bill without telling us", "intent": "charged_wrong"}
+{"text": "the card was swiped twice by mistake at the counter", "intent": "charged_wrong"}
+{"text": "i am being asked to pay again for the same registration", "intent": "charged_wrong"}
+{"text": "the insurance was approved but you still charged me full", "intent": "charged_wrong"}
+{"text": "the discount that was promised was not given in the bill", "intent": "charged_wrong"}
+{"text": "double payment has happened, please return one", "intent": "charged_wrong"}
+{"text": "my money has been cut but the test is not booked", "intent": "charged_wrong"}
+{"text": "do baar paisa kat gaya mera", "intent": "charged_wrong"}
+{"text": "ek hi test ka do baar charge laga diya", "intent": "charged_wrong"}
+{"text": "jo bataya tha usse zyada paisa liya gaya", "intent": "charged_wrong"}
+{"text": "refund ab tak nahi aaya mere account me", "intent": "charged_wrong"}
+{"text": "bill me aisa item hai jo humne liya hi nahi", "intent": "charged_wrong"}
+{"text": "paise de diye phir bhi due dikha raha hai", "intent": "charged_wrong"}
+{"text": "rendu sarlu charge chesaru oke test ki", "intent": "charged_wrong"}
+{"text": "cheppina dani kante ekkuva teesukunnaru", "intent": "charged_wrong"}
+{"text": "refund inka raaledu na account lo", "intent": "charged_wrong"}
+{"text": "bill lo manam teeskoni item undi", "intent": "charged_wrong"}
+{"text": "paisalu rendu sarlu kat ayyayi", "intent": "charged_wrong"}
+{"text": "rendu murai kaasu pidichiruchu", "intent": "charged_wrong"}
+{"text": "solliya thokkai vida athigam vaangitaanga", "intent": "charged_wrong"}
+{"text": "refund innum varala", "intent": "charged_wrong"}
+{"text": "i want my extra money back, it was charged wrongly at the billing counter", "intent": "charged_wrong"}
+{"text": "the final bill is higher than the estimate and nobody explains why", "intent": "charged_wrong"}
+{"text": "please check, the same scan is billed twice in my bill", "intent": "charged_wrong"}
+{"text": "can someone call me back on this number", "intent": "callback"}
+{"text": "please ask the office to call me", "intent": "callback"}
+{"text": "take my number and have someone ring me", "intent": "callback"}
+{"text": "i am busy now, call me back in the evening", "intent": "callback"}
+{"text": "let the help desk call me when they are free", "intent": "callback"}
+{"text": "please arrange a call back for me", "intent": "callback"}
+{"text": "can you have someone phone me about this", "intent": "callback"}
+{"text": "i would like a call back once it is checked", "intent": "callback"}
+{"text": "note my number and call me after you find out", "intent": "callback"}
+{"text": "ask the billing counter to call me back", "intent": "callback"}
+{"text": "can the insurance desk call me back today", "intent": "callback"}
+{"text": "please have the records office ring me", "intent": "callback"}
+{"text": "somebody should call me back about my complaint", "intent": "callback"}
+{"text": "i will be free after six, call me then", "intent": "callback"}
+{"text": "can you call back on my wife's number instead", "intent": "callback"}
+{"text": "please call me once the matter is looked into", "intent": "callback"}
+{"text": "have someone from the ward counter call me", "intent": "callback"}
+{"text": "mujhe call back kar dijiye is number par", "intent": "callback"}
+{"text": "mera number note kar lijiye aur phone karwa dijiye", "intent": "callback"}
+{"text": "abhi busy hoon shaam ko phone kijiye", "intent": "callback"}
+{"text": "koi mujhe wapas phone kar sakta hai kya", "intent": "callback"}
+{"text": "office se phone karwa dijiye mujhe", "intent": "callback"}
+{"text": "naaku call back cheyyandi ee number ki", "intent": "callback"}
+{"text": "na number rasukoni phone cheyyandi", "intent": "callback"}
+{"text": "ippudu busy ga unnanu sayantram phone cheyyandi", "intent": "callback"}
+{"text": "evarina naaku tirigi phone cheyyandi", "intent": "callback"}
+{"text": "enakku thirumba phone pannunga", "intent": "callback"}
+{"text": "en number eduthukittu kooppidunga", "intent": "callback"}
+{"text": "please get someone to call me back tomorrow morning about this", "intent": "callback"}
+{"text": "i cannot keep calling, let your office call me instead", "intent": "callback"}
+{"text": "can a call back be arranged from the help desk", "intent": "callback"}
+{"text": "i want to change my appointment to another day", "intent": "move_visit"}
+{"text": "can the appointment be shifted to friday", "intent": "move_visit"}
+{"text": "please postpone my scan to next week", "intent": "move_visit"}
+{"text": "i cannot come on monday, give me another date", "intent": "move_visit"}
+{"text": "can we move the health check to saturday", "intent": "move_visit"}
+{"text": "shift my slot to the afternoon please", "intent": "move_visit"}
+{"text": "i want to reschedule the appointment i have taken", "intent": "move_visit"}
+{"text": "can the ct scan time be changed to the evening", "intent": "move_visit"}
+{"text": "please change my booking to a later date", "intent": "move_visit"}
+{"text": "my appointment is tomorrow, can it be pushed by a week", "intent": "move_visit"}
+{"text": "we want to prepone the admission to this thursday", "intent": "move_visit"}
+{"text": "can the master health check be moved to another morning", "intent": "move_visit"}
+{"text": "please change the slot that was given to us", "intent": "move_visit"}
+{"text": "i need a different time for the scan that is booked", "intent": "move_visit"}
+{"text": "can you shift the appointment to after diwali", "intent": "move_visit"}
+{"text": "appointment ko dusre din karwa dijiye", "intent": "move_visit"}
+{"text": "meri date badal dijiye please", "intent": "move_visit"}
+{"text": "somvaar ko nahi aa sakta, aage kar dijiye", "intent": "move_visit"}
+{"text": "scan ka time shaam ka kar dijiye", "intent": "move_visit"}
+{"text": "appointment vere roju ki marchandi", "intent": "move_visit"}
+{"text": "na date marchagalara", "intent": "move_visit"}
+{"text": "somavaram raaleanu, inko roju ivvandi", "intent": "move_visit"}
+{"text": "scan time sayantram ki marchandi", "intent": "move_visit"}
+{"text": "appointment vera naal ku maathunga", "intent": "move_visit"}
+{"text": "en date maathi kudunga", "intent": "move_visit"}
+{"text": "please move the appointment we fixed, something has come up at home", "intent": "move_visit"}
+{"text": "can my mother's slot be changed to a day when i am free", "intent": "move_visit"}
+{"text": "please cancel my appointment", "intent": "cancel_visit"}
+{"text": "i do not want the appointment any more, cancel it", "intent": "cancel_visit"}
+{"text": "cancel the scan that was booked for tomorrow", "intent": "cancel_visit"}
+{"text": "we are not coming, please cancel the booking", "intent": "cancel_visit"}
+{"text": "kindly cancel the health check we had fixed", "intent": "cancel_visit"}
+{"text": "i want to cancel the slot given to me", "intent": "cancel_visit"}
+{"text": "cancel my mother's appointment for monday", "intent": "cancel_visit"}
+{"text": "please remove the booking, we will come later", "intent": "cancel_visit"}
+{"text": "we have decided not to come, cancel it please", "intent": "cancel_visit"}
+{"text": "cancel the admission we had planned for friday", "intent": "cancel_visit"}
+{"text": "the patient is better now, cancel the appointment", "intent": "cancel_visit"}
+{"text": "please cancel and i will take a new one later", "intent": "cancel_visit"}
+{"text": "mera appointment cancel kar dijiye", "intent": "cancel_visit"}
+{"text": "booking cancel karni hai mujhe", "intent": "cancel_visit"}
+{"text": "kal ka scan cancel kar dijiye", "intent": "cancel_visit"}
+{"text": "ab nahi aana hai, cancel kar dijiye", "intent": "cancel_visit"}
+{"text": "na appointment cancel cheyyandi", "intent": "cancel_visit"}
+{"text": "booking cancel cheyyali", "intent": "cancel_visit"}
+{"text": "repu scan cancel cheyyandi", "intent": "cancel_visit"}
+{"text": "en appointment cancel pannunga", "intent": "cancel_visit"}
+{"text": "booking cancel panna venum", "intent": "cancel_visit"}
+{"text": "we cannot make it at all, please cancel whatever was booked for us", "intent": "cancel_visit"}
+{"text": "what happened to the complaint i gave last week", "intent": "visit_status"}
+{"text": "is there any update on my request", "intent": "visit_status"}
+{"text": "has anyone looked at the ticket i raised", "intent": "visit_status"}
+{"text": "where has my matter reached", "intent": "visit_status"}
+{"text": "i gave a request four days back, what is the status", "intent": "visit_status"}
+{"text": "has the billing counter looked into my case", "intent": "visit_status"}
+{"text": "any progress on the complaint about the ward", "intent": "visit_status"}
+{"text": "nobody has come back to me on what i reported", "intent": "visit_status"}
+{"text": "did the office take up the issue i raised", "intent": "visit_status"}
+{"text": "what is the position of the request i made", "intent": "visit_status"}
+{"text": "i called last monday and nothing has happened since", "intent": "visit_status"}
+{"text": "has my refund request moved at all", "intent": "visit_status"}
+{"text": "can you check what happened to my earlier call", "intent": "visit_status"}
+{"text": "is my complaint still pending with someone", "intent": "visit_status"}
+{"text": "i was told it would be looked into, what happened", "intent": "visit_status"}
+{"text": "pichhle hafte jo shikayat di thi uska kya hua", "intent": "visit_status"}
+{"text": "mere request ka kya status hai", "intent": "visit_status"}
+{"text": "jo ticket banaya tha uska kuch hua kya", "intent": "visit_status"}
+{"text": "koi jawab nahi aaya ab tak", "intent": "visit_status"}
+{"text": "kahan tak pahuncha mera matter", "intent": "visit_status"}
+{"text": "gata vaaram ichhina complaint enti ayindi", "intent": "visit_status"}
+{"text": "na request status enti", "intent": "visit_status"}
+{"text": "ticket meeda em ayindi", "intent": "visit_status"}
+{"text": "inka evaru tirigi cheppaledu", "intent": "visit_status"}
+{"text": "na vishayam ekkada varaku vachindi", "intent": "visit_status"}
+{"text": "poana vaaram kudutha complaint enna aachu", "intent": "visit_status"}
+{"text": "en request status enna", "intent": "visit_status"}
+{"text": "i raised this with your office earlier, has anything been done about it", "intent": "visit_status"}
+{"text": "it has been ten days since i complained, what is happening", "intent": "visit_status"}

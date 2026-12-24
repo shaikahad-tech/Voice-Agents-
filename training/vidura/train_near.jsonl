@@ -200,11 +200,8 @@
 {"text": "is my laptop fully repaired now", "intent": "none"}
 {"text": "is my machine safe to use now", "intent": "none"}
 {"text": "has my repair been completed", "intent": "none"}
-{"text": "what is the status of my job right now", "intent": "none"}
-{"text": "which stage is my repair in", "intent": "none"}
 {"text": "has the technician started on my laptop", "intent": "none"}
 {"text": "is the part fitted already", "intent": "none"}
-{"text": "did the centre receive my laptop from the pickup", "intent": "none"}
 {"text": "has my laptop left the centre for delivery", "intent": "none"}
 {"text": "is my desktop ready for collection", "intent": "none"}
 {"text": "is there any discount if the repair is delayed", "intent": "none"}
@@ -377,3 +374,302 @@
 {"text": "can you tell on the phone why my laptop is not switching on", "intent": "none"}
 {"text": "is a laptop that does not switch on repairable at all", "intent": "none"}
 {"text": "is it worth repairing a laptop that is completely dead", "intent": "none"}
+{"text": "how much is a new ram stick for my laptop", "intent": "none"}
+{"text": "what is the price of an ssd upgrade", "intent": "none"}
+{"text": "how much does a motherboard replacement cost", "intent": "none"}
+{"text": "what is the cost of a hinge replacement", "intent": "none"}
+{"text": "how much for a new laptop fan", "intent": "none"}
+{"text": "what do you charge for a new speaker", "intent": "none"}
+{"text": "how much is a webcam replacement", "intent": "none"}
+{"text": "what is the price of a new palmrest", "intent": "none"}
+{"text": "how much for a new bottom panel", "intent": "none"}
+{"text": "what is the cost of a wifi card", "intent": "none"}
+{"text": "how much is a new hard disk", "intent": "none"}
+{"text": "what does a dvd drive cost at your centre", "intent": "none"}
+{"text": "how much is a cmos battery for my desktop", "intent": "none"}
+{"text": "what is the price of a new monitor stand", "intent": "none"}
+{"text": "how much do you charge for a new power adapter pin", "intent": "none"}
+{"text": "what is the cost of replacing the screen bezel", "intent": "none"}
+{"text": "how much for a new desktop cabinet fan", "intent": "none"}
+{"text": "what is the price of a new display cable", "intent": "none"}
+{"text": "how much does a new laptop lid cost", "intent": "none"}
+{"text": "what do you charge for a new usb port repair", "intent": "none"}
+{"text": "how much is a new audio jack", "intent": "none"}
+{"text": "what is the price of thermal paste alone", "intent": "none"}
+{"text": "how much for a new laptop hinge cover", "intent": "none"}
+{"text": "what is the cost of a graphics card for my desktop", "intent": "none"}
+{"text": "how much is a new smps for my desktop", "intent": "none"}
+{"text": "what do you charge for a new mouse", "intent": "none"}
+{"text": "what is the price of a keyboard for a desktop", "intent": "none"}
+{"text": "how much for a new monitor panel", "intent": "none"}
+{"text": "naya ram lagwane ka kitna charge hai", "intent": "none"}
+{"text": "ssd ka rate kya hai aapke centre pe", "intent": "none"}
+{"text": "motherboard badalne ka kitna lagega", "intent": "none"}
+{"text": "hinge theek karwane ka kitna paisa lagta hai", "intent": "none"}
+{"text": "fan badalne ka charge kitna hai", "intent": "none"}
+{"text": "hard disk ka price kya hai", "intent": "none"}
+{"text": "do you recover data from a dead hard disk", "intent": "none"}
+{"text": "can you remove a virus from my laptop", "intent": "none"}
+{"text": "do you do chip level repair at your centre", "intent": "none"}
+{"text": "can you upgrade my laptop to a bigger ssd", "intent": "none"}
+{"text": "will you install ms office for me", "intent": "none"}
+{"text": "do you clean up a laptop for gaming performance", "intent": "none"}
+{"text": "can you sell me a refurbished laptop", "intent": "none"}
+{"text": "do you buy back my old vidura laptop", "intent": "none"}
+{"text": "do you give laptops on rent", "intent": "none"}
+{"text": "do you repair at my home or office", "intent": "none"}
+{"text": "do you crack software for customers", "intent": "none"}
+{"text": "can you set up a network at my shop", "intent": "none"}
+{"text": "do you do annual maintenance for offices", "intent": "none"}
+{"text": "can you teach me how to use windows", "intent": "none"}
+{"text": "do you fit a second hard disk for me", "intent": "none"}
+{"text": "can you convert my laptop to linux", "intent": "none"}
+{"text": "can you shift my data to a new laptop you do not sell", "intent": "none"}
+{"text": "do you repair the monitor i bought separately", "intent": "none"}
+{"text": "can you make my laptop faster by changing parts", "intent": "none"}
+{"text": "do you handle insurance claims for laptops", "intent": "none"}
+{"text": "do you give a loaner laptop while mine is repaired", "intent": "none"}
+{"text": "can your centre install a pirated operating system", "intent": "none"}
+{"text": "virus hata dete ho kya aap log", "intent": "none"}
+{"text": "data recovery karte ho kya", "intent": "none"}
+{"text": "ssd upgrade hota hai kya aapke yahan", "intent": "none"}
+{"text": "ghar aake repair karte ho kya", "intent": "none"}
+{"text": "purana laptop kharidte ho kya aap", "intent": "none"}
+{"text": "can my warranty be transferred to the person who buys my laptop", "intent": "none"}
+{"text": "is the warranty valid if i take the laptop abroad", "intent": "none"}
+{"text": "is the extended warranty valid in a city where you have no centre", "intent": "none"}
+{"text": "if i buy the extra year, do i get pickup free", "intent": "none"}
+{"text": "is the warranty void if i open the back cover myself", "intent": "none"}
+{"text": "can the warranty start from the delivery date instead of the bill date", "intent": "none"}
+{"text": "is the warranty shorter for a laptop bought in a sale", "intent": "none"}
+{"text": "can i buy a third year of warranty", "intent": "none"}
+{"text": "is the pickup free inside the warranty", "intent": "none"}
+{"text": "can you pick up from my town, it is sixty kilometres from pune", "intent": "none"}
+{"text": "can the pickup and the return happen on the same day", "intent": "none"}
+{"text": "is the three hundred charged both ways for pickup", "intent": "none"}
+{"text": "can you pick up from a courier office instead of my house", "intent": "none"}
+{"text": "will the pickup person carry a spare laptop for me", "intent": "none"}
+{"text": "can i get pickup from the airport cargo", "intent": "none"}
+{"text": "do you pick up on a sunday", "intent": "none"}
+{"text": "can someone else hand over the laptop at pickup time", "intent": "none"}
+{"text": "can you pick up from outside india", "intent": "none"}
+{"text": "does the pickup include packing material", "intent": "none"}
+{"text": "is the pickup charge different for a far away address", "intent": "none"}
+{"text": "can i pay the pickup charge after the repair", "intent": "none"}
+{"text": "who insures my laptop while it is in your pickup", "intent": "none"}
+{"text": "can the pickup be done from my relative's address in another city", "intent": "none"}
+{"text": "if i cancel after pickup, do i pay the three hundred", "intent": "none"}
+{"text": "pickup gaon se hota hai kya", "intent": "none"}
+{"text": "warranty doosre aadmi ke naam transfer hoti hai kya", "intent": "none"}
+{"text": "bill nahi hai lekin dabba hai, warranty milegi kya", "intent": "none"}
+{"text": "does your whatsapp line answer at night", "intent": "none"}
+{"text": "what are your email support timings", "intent": "none"}
+{"text": "is there a chat support window in the afternoon", "intent": "none"}
+{"text": "what time does the billing counter at the centre close for the day", "intent": "none"}
+{"text": "do the engineers take a lunch break at the centre", "intent": "none"}
+{"text": "is the centre counter open earlier than the workshop", "intent": "none"}
+{"text": "are your centres open on a bandh day", "intent": "none"}
+{"text": "does the ameerpet centre have different hours from kolkata", "intent": "none"}
+{"text": "is the support line open on new year day", "intent": "none"}
+{"text": "is the helpline open during a cyclone warning", "intent": "none"}
+{"text": "do you have a toll free night line", "intent": "none"}
+{"text": "my laptop does not switch on and there is a clicking inside", "intent": "none"}
+{"text": "can i open the back cover to check the power connector", "intent": "none"}
+{"text": "is it safe to remove the laptop battery to reset it", "intent": "none"}
+{"text": "my monitor has no power, is the cable at fault", "intent": "none"}
+{"text": "do you support the bag that came with my laptop", "intent": "none"}
+{"text": "is the mouse sold with the laptop covered by you", "intent": "none"}
+{"text": "do you support a docking station bought from you", "intent": "none"}
+{"text": "can i have the name of your service manager", "intent": "none"}
+{"text": "give me the direct landline of the ameerpet centre", "intent": "none"}
+{"text": "what is the mobile number of the engineer handling my laptop", "intent": "none"}
+{"text": "who is the head of vidura computers", "intent": "none"}
+{"text": "can you give me the email id of your centre manager", "intent": "none"}
+{"text": "what is the head office address of your company", "intent": "none"}
+{"text": "how many staff work at the jayanagar centre", "intent": "none"}
+{"text": "can i have your employee code for this call", "intent": "none"}
+{"text": "what is your name and which city are you sitting in", "intent": "none"}
+{"text": "give me the whatsapp number of the pune centre", "intent": "none"}
+{"text": "can i get the phone number of the salt lake centre counter", "intent": "none"}
+{"text": "who is the owner of vidura computers", "intent": "none"}
+{"text": "is your manager a technical person or not", "intent": "none"}
+{"text": "what is the number of your complaints department", "intent": "none"}
+{"text": "tell me the name of the engineer who repaired my laptop last time", "intent": "none"}
+{"text": "what time does the courier office near your centre close", "intent": "none"}
+{"text": "what are the timings of the bank next to your centre", "intent": "none"}
+{"text": "till what time is the mall open where your centre is", "intent": "none"}
+{"text": "what are the visiting hours at the hospital", "intent": "none"}
+{"text": "when does the post office open in ameerpet", "intent": "none"}
+{"text": "what time does the metro start in bengaluru", "intent": "none"}
+{"text": "what are the working hours of a vidura dealer showroom", "intent": "none"}
+{"text": "till what time can i park outside your centre", "intent": "none"}
+{"text": "what time does the parcel service pick up from your centre", "intent": "none"}
+{"text": "when does the electricity office open in my area", "intent": "none"}
+{"text": "there is a power cut in our area every day, will my laptop be harmed", "intent": "none"}
+{"text": "the power socket in my house has stopped giving current", "intent": "none"}
+{"text": "my extension board is not giving any power to the charger", "intent": "none"}
+{"text": "the voltage at home is low, is that a problem for the desktop", "intent": "none"}
+{"text": "our generator supply is unsteady, can i run the desktop on it", "intent": "none"}
+{"text": "my inverter is beeping and the power goes off", "intent": "none"}
+{"text": "is it safe to use the laptop during a thunderstorm", "intent": "none"}
+{"text": "my wall plug sparks a little when i put the charger in", "intent": "none"}
+{"text": "the mcb trips when i switch on the desktop", "intent": "none"}
+{"text": "which laptop brand has the best service in india", "intent": "none"}
+{"text": "is an imported laptop better than an indian one", "intent": "none"}
+{"text": "how much do other companies charge for a screen replacement", "intent": "none"}
+{"text": "should i buy a gaming laptop or a normal one", "intent": "none"}
+{"text": "is vidura cheaper than the other brands", "intent": "none"}
+{"text": "which processor is the best for students", "intent": "none"}
+{"text": "how long do laptops usually last these days", "intent": "none"}
+{"text": "is it worth repairing a laptop that is six years old", "intent": "none"}
+{"text": "do other brands give longer warranty than you", "intent": "none"}
+{"text": "what is the resale value of my laptop", "intent": "none"}
+{"text": "which laptop should i buy for my daughter in college", "intent": "none"}
+{"text": "are refurbished laptops reliable", "intent": "none"}
+{"text": "is a desktop better value than a laptop for home use", "intent": "none"}
+{"text": "how many laptops does your company sell in a year", "intent": "none"}
+{"text": "which city has the most laptop repair shops", "intent": "none"}
+{"text": "what is the gst rate on laptops in india", "intent": "none"}
+{"text": "how much does a screen cost at a local repair shop", "intent": "none"}
+{"text": "what is the market price of a laptop screen outside", "intent": "none"}
+{"text": "how much will a screen cost if i order it online myself", "intent": "none"}
+{"text": "what is the price of a screen for a seventeen inch laptop", "intent": "none"}
+{"text": "how much is a touch screen replacement for a laptop", "intent": "none"}
+{"text": "what does a second hand screen cost", "intent": "none"}
+{"text": "is the screen cheaper in the grey market", "intent": "none"}
+{"text": "how much do roadside shops charge to change a display", "intent": "none"}
+{"text": "my laptop switches off on its own after some time", "intent": "none"}
+{"text": "the laptop shuts down suddenly while i am working", "intent": "none"}
+{"text": "my desktop restarts by itself again and again", "intent": "none"}
+{"text": "it switches off the moment i remove the charger", "intent": "none"}
+{"text": "my laptop is not charging even though it is plugged in", "intent": "none"}
+{"text": "the charging light does not come on when i connect the charger", "intent": "none"}
+{"text": "my laptop drops dead at twenty percent battery", "intent": "none"}
+{"text": "the machine powers off when i move it", "intent": "none"}
+{"text": "my laptop switched off and started again on its own", "intent": "none"}
+{"text": "the desktop goes off when the fan speeds up", "intent": "none"}
+{"text": "when is the best time to call you to avoid the queue", "intent": "none"}
+{"text": "how long will i have to wait on this call", "intent": "none"}
+{"text": "how many hours a day do you people work", "intent": "none"}
+{"text": "do you work in shifts on this helpline", "intent": "none"}
+{"text": "what time do you take your lunch break on the line", "intent": "none"}
+{"text": "at what time is your line least busy", "intent": "none"}
+{"text": "how many hours of use will the battery give in a day", "intent": "none"}
+{"text": "by what time will my laptop be delivered to my house", "intent": "none"}
+{"text": "how many hours does the laptop take to charge fully", "intent": "none"}
+{"text": "do you support a vidura laptop that was bought abroad", "intent": "none"}
+{"text": "can you service my laptop if i am in nepal", "intent": "none"}
+{"text": "do you support a vidura laptop i bought second hand", "intent": "none"}
+{"text": "can you help if my laptop was bought from an online seller", "intent": "none"}
+{"text": "do you service vidura machines outside india", "intent": "none"}
+{"text": "is support available for a laptop bought at an auction", "intent": "none"}
+{"text": "do you support a vidura laptop given to me by my office", "intent": "none"}
+{"text": "can you service a laptop whose warranty card is in another name", "intent": "none"}
+{"text": "do you support machines bought through a government tender", "intent": "none"}
+{"text": "is the support different for a corporate laptop", "intent": "none"}
+{"text": "will you courier my laptop back after the repair", "intent": "none"}
+{"text": "who pays the courier charges for the return", "intent": "none"}
+{"text": "can i send the laptop by post to your centre", "intent": "none"}
+{"text": "do you deliver the repaired machine to my office", "intent": "none"}
+{"text": "is there a delivery charge apart from the pickup charge", "intent": "none"}
+{"text": "can my laptop be returned to a different address", "intent": "none"}
+{"text": "do you pack the laptop in a box for the return", "intent": "none"}
+{"text": "is there parking at your ameerpet centre", "intent": "none"}
+{"text": "is your jayanagar centre on the ground floor", "intent": "none"}
+{"text": "is the centre easy to reach by metro", "intent": "none"}
+{"text": "is there a lift to your centre", "intent": "none"}
+{"text": "do i get a token number at the counter", "intent": "none"}
+{"text": "how long is the waiting time at the centre counter", "intent": "none"}
+{"text": "is there a seating area at the service centre", "intent": "none"}
+{"text": "can i watch while the engineer opens my laptop", "intent": "none"}
+{"text": "can i wait at the centre till the repair is finished", "intent": "none"}
+{"text": "is gst extra on top of the repair charges", "intent": "none"}
+{"text": "can i get the invoice in my company name", "intent": "none"}
+{"text": "do you give an invoice with my gst number on it", "intent": "none"}
+{"text": "can i pay the repair charge in instalments", "intent": "none"}
+{"text": "do you accept a cheque at the centre", "intent": "none"}
+{"text": "can i pay in dollars from abroad", "intent": "none"}
+{"text": "is there any emi option for a costly repair", "intent": "none"}
+{"text": "can my company be billed directly for the repair", "intent": "none"}
+{"text": "do you take a deposit before starting the repair", "intent": "none"}
+{"text": "how much ram does my laptop model have", "intent": "none"}
+{"text": "what is the model number of my laptop", "intent": "none"}
+{"text": "where do i find the serial number on the machine", "intent": "none"}
+{"text": "what is the exact configuration of my desktop", "intent": "none"}
+{"text": "which year was my laptop model launched", "intent": "none"}
+{"text": "is my model still being manufactured", "intent": "none"}
+{"text": "how heavy is my laptop model", "intent": "none"}
+{"text": "how many days to change only a screen", "intent": "none"}
+{"text": "how long does a keyboard replacement take by itself", "intent": "none"}
+{"text": "how many days for a battery change at the centre", "intent": "none"}
+{"text": "is a software job faster than a hardware job", "intent": "none"}
+{"text": "how long does a data copy take at the centre", "intent": "none"}
+{"text": "we have forty laptops in our office, is there a bulk rate", "intent": "none"}
+{"text": "do you give a discount for a company with many machines", "intent": "none"}
+{"text": "is there a separate desk for business customers", "intent": "none"}
+{"text": "can you sign a non disclosure agreement for our data", "intent": "none"}
+{"text": "can you permanently erase my data before i sell the laptop", "intent": "none"}
+{"text": "do you give a data destruction certificate", "intent": "none"}
+{"text": "are the spare parts you fit original or local", "intent": "none"}
+{"text": "where are your spare parts manufactured", "intent": "none"}
+{"text": "do you fit a used part if the new one is not there", "intent": "none"}
+{"text": "can i take the old part home with me", "intent": "none"}
+{"text": "does the centre test the machine before returning it", "intent": "none"}
+{"text": "will the engineer explain what he did to my laptop", "intent": "none"}
+{"text": "can i get a written report of the fault", "intent": "none"}
+{"text": "can i speak to the same person i spoke to yesterday", "intent": "none"}
+{"text": "can you read out what the earlier agent noted", "intent": "none"}
+{"text": "is the same agent available if i call again", "intent": "none"}
+{"text": "can you tell me which person attended my call last time", "intent": "none"}
+{"text": "can i request a particular engineer at the centre", "intent": "none"}
+{"text": "is there a lady staff member at the counter", "intent": "none"}
+{"text": "do your staff speak marathi at the pune centre", "intent": "none"}
+{"text": "can someone explain this to my father in bengali", "intent": "none"}
+{"text": "my laptop beeps three times and does not start", "intent": "none"}
+{"text": "the laptop starts and then goes off in two seconds", "intent": "none"}
+{"text": "my desktop makes a grinding noise and will not boot", "intent": "none"}
+{"text": "the power light blinks but nothing else happens", "intent": "none"}
+{"text": "my laptop only works when the charger is connected", "intent": "none"}
+{"text": "the laptop starts only after i press power many times", "intent": "none"}
+{"text": "my machine switches on but the keyboard light stays off", "intent": "none"}
+{"text": "do you support a vidura laptop that my school gave me", "intent": "none"}
+{"text": "can you service a laptop assembled by a local shop", "intent": "none"}
+{"text": "do you support a desktop built with vidura parts", "intent": "none"}
+{"text": "is support given for a laptop with a modified operating system", "intent": "none"}
+{"text": "do you help if someone else repaired it before", "intent": "none"}
+{"text": "can you support a laptop whose warranty was claimed abroad", "intent": "none"}
+{"text": "is this helpline only for india", "intent": "none"}
+{"text": "do you have a support number for overseas customers", "intent": "none"}
+{"text": "what is your toll free number", "intent": "none"}
+{"text": "is calling this number free from a landline", "intent": "none"}
+{"text": "do you charge for the phone call itself", "intent": "none"}
+{"text": "is there a call back number i should save", "intent": "none"}
+{"text": "do you have an app for service requests", "intent": "none"}
+{"text": "can i raise a request on your website instead", "intent": "none"}
+{"text": "is there an online form for repairs", "intent": "none"}
+{"text": "do you reply on twitter to complaints", "intent": "none"}
+{"text": "can i send photos of the damage on whatsapp", "intent": "none"}
+{"text": "how much is a laptop battery in the open market", "intent": "none"}
+{"text": "what does a local battery cost outside", "intent": "none"}
+{"text": "is a duplicate battery cheaper than the original", "intent": "none"}
+{"text": "how much is a battery for another brand of laptop", "intent": "none"}
+{"text": "can i buy a battery online and bring it to the centre", "intent": "none"}
+{"text": "how much is a battery for a model you no longer sell", "intent": "none"}
+{"text": "is the battery price the same in every city", "intent": "none"}
+{"text": "do your prices change when gst changes", "intent": "none"}
+{"text": "is the battery cheaper if i give the old one back", "intent": "none"}
+{"text": "what is the price of a bigger capacity battery", "intent": "none"}
+{"text": "what are the timings of your pickup team", "intent": "none"}
+{"text": "from what time does the pickup person come", "intent": "none"}
+{"text": "what time will the delivery of my laptop happen", "intent": "none"}
+{"text": "till what time is the pickup service available in a day", "intent": "none"}
+{"text": "what time is it there right now", "intent": "none"}
+{"text": "how many minutes before closing can i reach the centre", "intent": "none"}
+{"text": "what time does the queue at the centre become short", "intent": "none"}
+{"text": "am i talking to a machine or a person", "intent": "none"}
+{"text": "are you a human or a computer", "intent": "none"}
+{"text": "is this a recorded voice", "intent": "none"}
+{"text": "is this an automated line", "intent": "none"}
+{"text": "is a real person listening to this call", "intent": "none"}
+{"text": "is your system recording this conversation", "intent": "none"}
+{"text": "how do you know all these answers", "intent": "none"}

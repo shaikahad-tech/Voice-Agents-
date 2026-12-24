@@ -1021,12 +1021,14 @@ class Desk:
     def _ask_cancel(self, said) -> Act:
         """Nothing is cancelled on the call. What it may cost is said before they agree."""
         act = self._ask_ticket(said)
-        charge = next((a.say for a in self._approved.answers if a.id == "cancel_visit_rule"), "")
-        if not charge or "cancel_visit_ask" not in self._lines:
+        # Any cancel_*_rule, not one fixed id: a restaurant calls it cancel_booking_rule, and a party's advance depends on hearing it.
+        rule = next((a for a in self._approved.answers if a.id.startswith("cancel") and a.id.endswith("_rule")), None)
+        if rule is None or "cancel_visit_ask" not in self._lines:
             return act
+        charge = rule.say
         self._story = self._story or [said]
         self._cancelling, self._topic = True, "visit" if "visit" in self._topics else self._topic
-        return Act(Do.TEXT, "answer:cancel_visit_rule", text=charge, after="cancel_visit_ask")
+        return Act(Do.TEXT, f"answer:{rule.id}", text=charge, after="cancel_visit_ask")
 
     def _dropped(self) -> Act:
         """They do not want it any more. Nothing was saved, and none is offered again unasked."""

@@ -400,3 +400,23 @@
 {"text": "i smell something burning in the kitchen, it is my cooking", "intent": "none"}
 {"text": "my hair dryer is smoking, not the laptop", "intent": "none"}
 {"text": "my iron box smells of burning", "intent": "none"}
+{"text": "the laptop is hissing, please arrange a pickup", "intent": "danger"}
+{"text": "my battery is swollen, please arrange a pickup for it", "intent": "danger"}
+{"text": "there is smoke from my laptop, book a pickup immediately", "intent": "danger"}
+{"text": "the battery has puffed up, raise a ticket and send someone", "intent": "danger"}
+{"text": "smoke came out of my desktop, i want to talk to a manager", "intent": "danger"}
+{"text": "my laptop sparked, write down my complaint", "intent": "danger"}
+{"text": "i got a shock from the laptop, call me back on this number", "intent": "danger"}
+{"text": "the battery is very hot, cancel my pickup and tell me what to do", "intent": "danger"}
+{"text": "my laptop is burning hot and hissing, what is the status of my job", "intent": "danger"}
+{"text": "there is a burning smell, please register a repair request", "intent": "danger"}
+{"text": "the battery is leaking, arrange for collection today", "intent": "danger"}
+{"text": "my child got a shock from the charger, connect me to a person", "intent": "danger"}
+{"text": "the laptop caught fire, note my complaint please", "intent": "danger"}
+{"text": "a spark came from the socket and the laptop went off, book a pickup", "intent": "danger"}
+{"text": "my battery is bulging, change my pickup to today itself", "intent": "danger"}
+{"text": "there is smoke and a burning smell, somebody should call me back", "intent": "danger"}
+{"text": "the battery hissed and swelled, i want to raise a job for it", "intent": "danger"}
+{"text": "my laptop gave me a current, please take down a complaint", "intent": "danger"}
+{"text": "sparks are coming from the desktop, send a technician right now", "intent": "danger"}
+{"text": "the battery is hot and swollen, where has my repair reached", "intent": "danger"}

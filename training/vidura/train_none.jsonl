@@ -599,3 +599,73 @@
 {"text": "what time does the temple open in the morning", "intent": "none"}
 {"text": "what are the gym timings near jayanagar", "intent": "none"}
 {"text": "what time does the library open", "intent": "none"}
+{"text": "my laptop", "intent": "none"}
+{"text": "about my laptop", "intent": "none"}
+{"text": "regarding my laptop", "intent": "none"}
+{"text": "it is a vidura laptop", "intent": "none"}
+{"text": "i have a vidura desktop at home", "intent": "none"}
+{"text": "my laptop is two years old", "intent": "none"}
+{"text": "i bought it last year", "intent": "none"}
+{"text": "i am calling about my laptop", "intent": "none"}
+{"text": "i am calling from pune", "intent": "none"}
+{"text": "my name is ravi", "intent": "none"}
+{"text": "my name is ravi and i have your laptop", "intent": "none"}
+{"text": "one minute, let me bring the laptop", "intent": "none"}
+{"text": "hold on, the laptop is in the other room", "intent": "none"}
+{"text": "let me check the bill once", "intent": "none"}
+{"text": "my wife will call you later about it", "intent": "none"}
+{"text": "the thing with my laptop is", "intent": "none"}
+{"text": "so about the screen", "intent": "none"}
+{"text": "it is like this sir", "intent": "none"}
+{"text": "i wanted to ask something", "intent": "none"}
+{"text": "can i ask one thing", "intent": "none"}
+{"text": "i have a question for you", "intent": "none"}
+{"text": "i need some information", "intent": "none"}
+{"text": "listen", "intent": "none"}
+{"text": "are you there", "intent": "none"}
+{"text": "hello hello", "intent": "none"}
+{"text": "the line is not clear", "intent": "none"}
+{"text": "speak a little louder", "intent": "none"}
+{"text": "yes i am listening", "intent": "none"}
+{"text": "go ahead", "intent": "none"}
+{"text": "please tell me", "intent": "none"}
+{"text": "just a second", "intent": "none"}
+{"text": "sorry, what", "intent": "none"}
+{"text": "come again", "intent": "none"}
+{"text": "repeat that once", "intent": "none"}
+{"text": "i did not understand", "intent": "none"}
+{"text": "say that again", "intent": "none"}
+{"text": "thanks a lot", "intent": "none"}
+{"text": "that was helpful", "intent": "none"}
+{"text": "ok fine", "intent": "none"}
+{"text": "alright then", "intent": "none"}
+{"text": "that is all", "intent": "none"}
+{"text": "nothing else", "intent": "none"}
+{"text": "bye", "intent": "none"}
+{"text": "good night", "intent": "none"}
+{"text": "take care", "intent": "none"}
+{"text": "shukriya", "intent": "none"}
+{"text": "dhanyavaad", "intent": "none"}
+{"text": "theek hai, bye", "intent": "none"}
+{"text": "ek minute", "intent": "none"}
+{"text": "haan bolo", "intent": "none"}
+{"text": "sun raha hoon", "intent": "none"}
+{"text": "line clear nahi hai", "intent": "none"}
+{"text": "mai pune se bol raha hoon", "intent": "none"}
+{"text": "mera naam ravi hai", "intent": "none"}
+{"text": "mere paas vidura laptop hai", "intent": "none"}
+{"text": "laptop do saal purana hai", "intent": "none"}
+{"text": "pichle saal kharida tha", "intent": "none"}
+{"text": "baat karni thi thoda", "intent": "none"}
+{"text": "ek baat poochni thi", "intent": "none"}
+{"text": "kuch jaankari chahiye thi", "intent": "none"}
+{"text": "bas itna hi", "intent": "none"}
+{"text": "aur kuch nahi", "intent": "none"}
+{"text": "accha theek hai phir", "intent": "none"}
+{"text": "dekhiye baat yeh hai", "intent": "none"}
+{"text": "haan to sir", "intent": "none"}
+{"text": "mai baad mein baat karta hoon", "intent": "none"}
+{"text": "arre haan", "intent": "none"}
+{"text": "kya bola aapne", "intent": "none"}
+{"text": "samajh nahi aaya", "intent": "none"}
+{"text": "phir se boliye", "intent": "none"}

@@ -297,3 +297,1142 @@
 {"text": "do you treat road accident victims free for the first day", "intent": "none"}
 {"text": "is there a cashless scheme for accident cases", "intent": "none"}
 {"text": "what happens if we cannot pay the casualty charge", "intent": "none"}
+{"text": "how much does an hba1c test cost here", "intent": "none"}
+{"text": "what is the price of the hba1c sugar test", "intent": "none"}
+{"text": "what do you charge for a dengue ns1 test", "intent": "none"}
+{"text": "how much is the dengue test in your lab", "intent": "none"}
+{"text": "what is the rate for a typhoid widal test", "intent": "none"}
+{"text": "how much for a malaria smear test", "intent": "none"}
+{"text": "how much is lft in your laboratory", "intent": "none"}
+{"text": "what do you charge for a kidney function test here", "intent": "none"}
+{"text": "what is the price of a serum creatinine test", "intent": "none"}
+{"text": "how much is a blood urea test", "intent": "none"}
+{"text": "how much does an ecg cost in your hospital", "intent": "none"}
+{"text": "what is the charge for an ecg at the casualty", "intent": "none"}
+{"text": "how much is a two d echo here", "intent": "none"}
+{"text": "what is the price of an echo of the heart", "intent": "none"}
+{"text": "what do you charge for a treadmill test", "intent": "none"}
+{"text": "how much is a tmt stress test", "intent": "none"}
+{"text": "what is the cost of an eeg", "intent": "none"}
+{"text": "how much is a nerve conduction test", "intent": "none"}
+{"text": "what is the rate of a mammogram here", "intent": "none"}
+{"text": "how much does a biopsy cost in your lab", "intent": "none"}
+{"text": "what is the charge for a pap smear test", "intent": "none"}
+{"text": "how much is a psa test for prostate", "intent": "none"}
+{"text": "what is the price of a blood grouping test", "intent": "none"}
+{"text": "how much do you charge to check blood group", "intent": "none"}
+{"text": "what is the cost of an rt pcr test now", "intent": "none"}
+{"text": "how much is a covid antigen test here", "intent": "none"}
+{"text": "what do you charge for an allergy panel", "intent": "none"}
+{"text": "how much is a thyroid antibody test", "intent": "none"}
+{"text": "what is the price of a cortisol test", "intent": "none"}
+{"text": "how much is a testosterone test in your lab", "intent": "none"}
+{"text": "what is the charge for a semen analysis", "intent": "none"}
+{"text": "how much does a stool test cost", "intent": "none"}
+{"text": "what is the price of a stool culture", "intent": "none"}
+{"text": "how much is a urine culture test", "intent": "none"}
+{"text": "what do you charge for a blood culture", "intent": "none"}
+{"text": "what is the cost of a sputum test for tb", "intent": "none"}
+{"text": "how much is a mantoux test", "intent": "none"}
+{"text": "what is the price of a pulmonary function test", "intent": "none"}
+{"text": "how much is a spirometry test here", "intent": "none"}
+{"text": "what do you charge for a bone density scan", "intent": "none"}
+{"text": "how much is a dexa scan in your hospital", "intent": "none"}
+{"text": "what is the cost of a colour doppler of the leg", "intent": "none"}
+{"text": "how much is a carotid doppler", "intent": "none"}
+{"text": "what do you charge for a ct with contrast", "intent": "none"}
+{"text": "how much extra is the dye for a ct scan", "intent": "none"}
+{"text": "what is the price of an mri with contrast", "intent": "none"}
+{"text": "how much is an mri of the whole spine", "intent": "none"}
+{"text": "what do you charge for a ct angiogram", "intent": "none"}
+{"text": "how much is an endoscopy here", "intent": "none"}
+{"text": "what is the price of a colonoscopy in your hospital", "intent": "none"}
+{"text": "how much does an ultrasound of the abdomen cost separately", "intent": "none"}
+{"text": "what is the charge for a pregnancy ultrasound scan", "intent": "none"}
+{"text": "how much is a nuchal scan in pregnancy", "intent": "none"}
+{"text": "what do you charge for an anomaly scan", "intent": "none"}
+{"text": "how much is a foetal doppler scan", "intent": "none"}
+{"text": "what is the price of a urine pregnancy test", "intent": "none"}
+{"text": "how much is a beta hcg blood test", "intent": "none"}
+{"text": "what do you charge for an iron studies panel", "intent": "none"}
+{"text": "how much is a ferritin test", "intent": "none"}
+{"text": "what is the price of a vitamin b12 test", "intent": "none"}
+{"text": "how much is a calcium blood test", "intent": "none"}
+{"text": "what do you charge for an electrolyte test", "intent": "none"}
+{"text": "how much is a crp test in your lab", "intent": "none"}
+{"text": "what is the cost of an esr test", "intent": "none"}
+{"text": "how much is a d dimer test here", "intent": "none"}
+{"text": "what do you charge for a coagulation profile", "intent": "none"}
+{"text": "how much is an inr test", "intent": "none"}
+{"text": "what is the price of a hepatitis b test", "intent": "none"}
+{"text": "how much is an hiv test in your laboratory", "intent": "none"}
+{"text": "what do you charge for a widal and dengue together", "intent": "none"}
+{"text": "how much is a full body blood panel", "intent": "none"}
+{"text": "what is the price of a diabetes package in your lab", "intent": "none"}
+{"text": "how much is a cardiac package here", "intent": "none"}
+{"text": "what do you charge for a thyroid scan", "intent": "none"}
+{"text": "how much is a renal scan", "intent": "none"}
+{"text": "what is the price of a barium study", "intent": "none"}
+{"text": "how much is an ivp test", "intent": "none"}
+{"text": "what do you charge for an x ray of both knees together", "intent": "none"}
+{"text": "how much is a dental x ray here", "intent": "none"}
+{"text": "what is the price of an opg dental scan", "intent": "none"}
+{"text": "how much is a skull x ray", "intent": "none"}
+{"text": "what do you charge for a portable x ray in the ward", "intent": "none"}
+{"text": "how much is an x ray film copy", "intent": "none"}
+{"text": "what is the price of a scan cd copy", "intent": "none"}
+{"text": "how much is a holter monitor test", "intent": "none"}
+{"text": "what do you charge for an ambulatory bp monitor", "intent": "none"}
+{"text": "what is the price of a hearing test here", "intent": "none"}
+{"text": "how much is an eye power test in your hospital", "intent": "none"}
+{"text": "what do you charge for a retina scan", "intent": "none"}
+{"text": "how much is an oct eye scan", "intent": "none"}
+{"text": "what is the price of a fundus photo", "intent": "none"}
+{"text": "how much is a visual field test", "intent": "none"}
+{"text": "what do you charge for a skin patch test", "intent": "none"}
+{"text": "how much is a biopsy of a skin lesion", "intent": "none"}
+{"text": "what is the price of a frozen section test", "intent": "none"}
+{"text": "how much is a histopathology report", "intent": "none"}
+{"text": "what do you charge for a cytology test", "intent": "none"}
+{"text": "how much is a karyotype test", "intent": "none"}
+{"text": "what is the price of a genetic test here", "intent": "none"}
+{"text": "how much is a newborn screening test", "intent": "none"}
+{"text": "what do you charge for a hearing screening for a baby", "intent": "none"}
+{"text": "how much is a jaundice test for a newborn", "intent": "none"}
+{"text": "what is the price of a bilirubin test", "intent": "none"}
+{"text": "how much is a blood gas test", "intent": "none"}
+{"text": "what do you charge for a troponin test", "intent": "none"}
+{"text": "how much is a cardiac enzyme test", "intent": "none"}
+{"text": "what is the price of a lipid profile with vldl", "intent": "none"}
+{"text": "how much is a sugar test after food", "intent": "none"}
+{"text": "what do you charge for a glucose tolerance test", "intent": "none"}
+{"text": "how much is a post prandial sugar test", "intent": "none"}
+{"text": "what is the price of a microalbumin test", "intent": "none"}
+{"text": "how much is a uric acid test", "intent": "none"}
+{"text": "what do you charge for an amylase test", "intent": "none"}
+{"text": "how much is a lipase test in your lab", "intent": "none"}
+{"text": "what is the price of a magnesium test", "intent": "none"}
+{"text": "how much is a phosphorus test here", "intent": "none"}
+{"text": "should the bladder be full before an ultrasound", "intent": "none"}
+{"text": "do i need to drink water before the abdomen scan", "intent": "none"}
+{"text": "how many hours of fasting before a ct scan", "intent": "none"}
+{"text": "do i have to fast before an mri", "intent": "none"}
+{"text": "can i take my morning tablets before the fasting test", "intent": "none"}
+{"text": "is water allowed during the twelve hours of fasting", "intent": "none"}
+{"text": "should i stop my blood thinner before the biopsy", "intent": "none"}
+{"text": "how long before an endoscopy should the patient stop eating", "intent": "none"}
+{"text": "do i need an empty stomach for a hba1c test", "intent": "none"}
+{"text": "is fasting needed for a vitamin b12 test", "intent": "none"}
+{"text": "do i have to fast before an ecg", "intent": "none"}
+{"text": "should the child fast before the immunisation", "intent": "none"}
+{"text": "is any preparation needed before a mammogram", "intent": "none"}
+{"text": "what should i wear for an mri scan", "intent": "none"}
+{"text": "can i wear my chain inside the mri room", "intent": "none"}
+{"text": "is a metal implant a problem for the mri", "intent": "none"}
+{"text": "do i need to remove my dentures for the ct", "intent": "none"}
+{"text": "should i come with a full bladder for the pregnancy scan", "intent": "none"}
+{"text": "is an enema needed before a colonoscopy", "intent": "none"}
+{"text": "what diet should be followed the day before a colonoscopy", "intent": "none"}
+{"text": "do i need to stop smoking before the lung test", "intent": "none"}
+{"text": "how long before the test should i stop coffee", "intent": "none"}
+{"text": "can i have tea without sugar before a fasting sugar test", "intent": "none"}
+{"text": "should the sample be the first urine of the morning", "intent": "none"}
+{"text": "how do i collect a twenty four hour urine sample", "intent": "none"}
+{"text": "can the stool sample be brought from home", "intent": "none"}
+{"text": "how long can a sample be kept before bringing it in", "intent": "none"}
+{"text": "do i need to stop my thyroid tablet before the thyroid test", "intent": "none"}
+{"text": "is any preparation needed for a psa test", "intent": "none"}
+{"text": "should the patient be fasting for a blood culture", "intent": "none"}
+{"text": "do you need a referral letter for a scan", "intent": "none"}
+{"text": "is a doctor prescription needed for a blood test", "intent": "none"}
+{"text": "can i get a test done without a doctor note", "intent": "none"}
+{"text": "should i book the fasting test a day earlier", "intent": "none"}
+{"text": "do i need to come fasting for the master health check", "intent": "none"}
+{"text": "what time should i reach for the health check in the morning", "intent": "none"}
+{"text": "is breakfast given after the health check", "intent": "none"}
+{"text": "can my diabetes injection be taken before the lab test", "intent": "none"}
+{"text": "should the patient stop eating before the surgery", "intent": "none"}
+{"text": "how long before the operation should the patient be nil by mouth", "intent": "none"}
+{"text": "is shaving needed before the operation", "intent": "none"}
+{"text": "do i need to bring an old film for the new x ray", "intent": "none"}
+{"text": "should the child be asleep for the hearing test", "intent": "none"}
+{"text": "is sedation given to a child for an mri", "intent": "none"}
+{"text": "can i eat before an eye power test", "intent": "none"}
+{"text": "are the eyes dilated for the retina check", "intent": "none"}
+{"text": "how long does the eye stay blurred after the drops", "intent": "none"}
+{"text": "should i avoid cream before the skin patch test", "intent": "none"}
+{"text": "is any preparation needed before a dental x ray", "intent": "none"}
+{"text": "can a pregnant woman have an x ray here", "intent": "none"}
+{"text": "is the ct safe during pregnancy", "intent": "none"}
+{"text": "how many days of abstinence before a semen test", "intent": "none"}
+{"text": "do you have a urology department", "intent": "none"}
+{"text": "is there a nephrology unit in your hospital", "intent": "none"}
+{"text": "do you have a gastroenterology department here", "intent": "none"}
+{"text": "is there a neurology clinic in your hospital", "intent": "none"}
+{"text": "do you have a pulmonology department", "intent": "none"}
+{"text": "is there a chest and tb clinic here", "intent": "none"}
+{"text": "do you have an endocrinology department", "intent": "none"}
+{"text": "is there a diabetes clinic in your hospital", "intent": "none"}
+{"text": "do you have a rheumatology department", "intent": "none"}
+{"text": "is there a pain clinic here", "intent": "none"}
+{"text": "do you have a plastic surgery unit", "intent": "none"}
+{"text": "is there a cosmetology department in your hospital", "intent": "none"}
+{"text": "do you have a vascular surgery unit", "intent": "none"}
+{"text": "is there a cardiac surgery department here", "intent": "none"}
+{"text": "do you have a neonatal intensive care unit", "intent": "none"}
+{"text": "is there a special newborn nursery in your hospital", "intent": "none"}
+{"text": "do you have a fertility or ivf unit", "intent": "none"}
+{"text": "is there an andrology clinic here", "intent": "none"}
+{"text": "do you have a sleep study unit", "intent": "none"}
+{"text": "is there a geriatric clinic in your hospital", "intent": "none"}
+{"text": "do you have a palliative care unit", "intent": "none"}
+{"text": "is there a hospice service here", "intent": "none"}
+{"text": "do you have a dietician in your hospital", "intent": "none"}
+{"text": "is there a nutrition clinic here", "intent": "none"}
+{"text": "do you have a speech therapy unit", "intent": "none"}
+{"text": "is there an occupational therapy department in your hospital", "intent": "none"}
+{"text": "do you have an audiology unit", "intent": "none"}
+{"text": "is there a hearing aid centre here", "intent": "none"}
+{"text": "do you have an optical shop in the hospital", "intent": "none"}
+{"text": "is there a spectacle counter here", "intent": "none"}
+{"text": "do you have a hair transplant unit", "intent": "none"}
+{"text": "is there a laser treatment centre in your hospital", "intent": "none"}
+{"text": "do you have an infertility counselling service", "intent": "none"}
+{"text": "is there a genetic counselling clinic here", "intent": "none"}
+{"text": "do you have a vaccination clinic for adults", "intent": "none"}
+{"text": "is there a travel vaccination service in your hospital", "intent": "none"}
+{"text": "do you have a well woman clinic", "intent": "none"}
+{"text": "is there a menopause clinic here", "intent": "none"}
+{"text": "do you have an adolescent clinic", "intent": "none"}
+{"text": "is there a school health programme in your hospital", "intent": "none"}
+{"text": "do you have a smoking cessation clinic", "intent": "none"}
+{"text": "is there a de addiction centre here", "intent": "none"}
+{"text": "is there a cath lab in your hospital", "intent": "none"}
+{"text": "do you have an angioplasty facility", "intent": "none"}
+{"text": "is there a stroke unit here", "intent": "none"}
+{"text": "do you have an epilepsy clinic", "intent": "none"}
+{"text": "is there a memory clinic in your hospital", "intent": "none"}
+{"text": "do you have a spine clinic", "intent": "none"}
+{"text": "is there a joint replacement unit here", "intent": "none"}
+{"text": "do you have a sports injury clinic", "intent": "none"}
+{"text": "is there a hand surgery unit in your hospital", "intent": "none"}
+{"text": "do you have a burns unit", "intent": "none"}
+{"text": "is there a wound care clinic here", "intent": "none"}
+{"text": "do you have a stoma clinic", "intent": "none"}
+{"text": "is there a colorectal clinic in your hospital", "intent": "none"}
+{"text": "do you have a liver clinic", "intent": "none"}
+{"text": "is there a hepatology unit here", "intent": "none"}
+{"text": "do you have a thyroid clinic", "intent": "none"}
+{"text": "is there a breast clinic in your hospital", "intent": "none"}
+{"text": "do you have a transplant unit of any kind", "intent": "none"}
+{"text": "is there an organ donation desk here", "intent": "none"}
+{"text": "do you have a nuclear medicine department", "intent": "none"}
+{"text": "is there a pet ct machine in your hospital", "intent": "none"}
+{"text": "do you have an mri of three tesla", "intent": "none"}
+{"text": "is there a robotic surgery system here", "intent": "none"}
+{"text": "do you have a laparoscopy unit", "intent": "none"}
+{"text": "is there an endoscopy suite in your hospital", "intent": "none"}
+{"text": "is there an operation theatre complex here", "intent": "none"}
+{"text": "do you have a milk bank", "intent": "none"}
+{"text": "is there a kangaroo mother care unit in your hospital", "intent": "none"}
+{"text": "do you have an immunisation cold chain store", "intent": "none"}
+{"text": "is there a research department here", "intent": "none"}
+{"text": "do you have a teaching programme for students", "intent": "none"}
+{"text": "is there a nursing college attached to the hospital", "intent": "none"}
+{"text": "do you have a paramedical training centre", "intent": "none"}
+{"text": "is there a second opinion clinic in your hospital", "intent": "none"}
+{"text": "do you have a telemedicine room", "intent": "none"}
+{"text": "is there a video consultation service here", "intent": "none"}
+{"text": "do you have a corporate health desk", "intent": "none"}
+{"text": "is there an occupational health clinic in your hospital", "intent": "none"}
+{"text": "do you have a vaccination drive for staff", "intent": "none"}
+{"text": "is there a yoga or wellness centre here", "intent": "none"}
+{"text": "do you have an ayurveda section", "intent": "none"}
+{"text": "is there a homeopathy clinic in your hospital", "intent": "none"}
+{"text": "is there a hydrotherapy pool here", "intent": "none"}
+{"text": "do you have a prosthetics and orthotics unit", "intent": "none"}
+{"text": "is there a limb fitting centre in your hospital", "intent": "none"}
+{"text": "do you have a blood component separation unit", "intent": "none"}
+{"text": "is there an apheresis machine here", "intent": "none"}
+{"text": "do you have a plasma donation facility", "intent": "none"}
+{"text": "is there a platelet donor registry in your hospital", "intent": "none"}
+{"text": "do you have a biomedical waste plant", "intent": "none"}
+{"text": "is there a solar plant on the building", "intent": "none"}
+{"text": "is there a trauma centre separate from casualty", "intent": "none"}
+{"text": "do you have a poison control desk", "intent": "none"}
+{"text": "is there a snake bite unit here", "intent": "none"}
+{"text": "do you have an isolation ward for infectious cases", "intent": "none"}
+{"text": "is there a covid ward still running", "intent": "none"}
+{"text": "do you have a quarantine room", "intent": "none"}
+{"text": "is there a negative pressure room in your hospital", "intent": "none"}
+{"text": "what time does the eye clinic run", "intent": "none"}
+{"text": "when is the eye outpatient clinic open", "intent": "none"}
+{"text": "what are the ent clinic timings", "intent": "none"}
+{"text": "when does the ear nose throat doctor sit", "intent": "none"}
+{"text": "what time is the orthopaedics clinic", "intent": "none"}
+{"text": "when does the bone doctor sit in the clinic", "intent": "none"}
+{"text": "what are the cardiology clinic timings", "intent": "none"}
+{"text": "when is the heart clinic open here", "intent": "none"}
+{"text": "what time does the general surgery clinic run", "intent": "none"}
+{"text": "when does the surgeon sit in the outpatient", "intent": "none"}
+{"text": "what are the general medicine clinic timings", "intent": "none"}
+{"text": "when is the physician clinic open", "intent": "none"}
+{"text": "when does the help desk open in the morning", "intent": "none"}
+{"text": "what are the help desk timings", "intent": "none"}
+{"text": "until what time is the help desk manned", "intent": "none"}
+{"text": "what time does the registration counter open", "intent": "none"}
+{"text": "when does the registration counter close", "intent": "none"}
+{"text": "what are the scan counter timings", "intent": "none"}
+{"text": "until what time can i take a slot at the scan counter", "intent": "none"}
+{"text": "what time does the ward counter open", "intent": "none"}
+{"text": "is the ward counter open at night", "intent": "none"}
+{"text": "what are the insurance desk timings on saturday", "intent": "none"}
+{"text": "is the insurance desk open on sunday", "intent": "none"}
+{"text": "is the medical records office open on saturday", "intent": "none"}
+{"text": "does the medical records office work on sunday", "intent": "none"}
+{"text": "is the billing counter open on sunday", "intent": "none"}
+{"text": "does the billing counter work on a holiday", "intent": "none"}
+{"text": "is the canteen open on sunday", "intent": "none"}
+{"text": "does the blood bank donation counter work on sunday", "intent": "none"}
+{"text": "is the blood donation camp held on any fixed day", "intent": "none"}
+{"text": "what time does the skin clinic sit on saturday", "intent": "none"}
+{"text": "what time does the main gate close at night", "intent": "none"}
+{"text": "is the basement parking open all night", "intent": "none"}
+{"text": "what time does the ambulance desk work", "intent": "none"}
+{"text": "is the ambulance desk manned at night", "intent": "none"}
+{"text": "are the outpatient clinics open on sankranti", "intent": "none"}
+{"text": "do the clinics work on diwali", "intent": "none"}
+{"text": "what is the rate of a deluxe room per day", "intent": "none"}
+{"text": "how much is a suite room in your hospital", "intent": "none"}
+{"text": "what is the charge for a day care bed", "intent": "none"}
+{"text": "how much is a bed in the special ward", "intent": "none"}
+{"text": "what is the nursing charge per day", "intent": "none"}
+{"text": "how much do you charge for the doctor visit in the ward", "intent": "none"}
+{"text": "what is the surgeon fee for an operation", "intent": "none"}
+{"text": "how much is the operation theatre charge", "intent": "none"}
+{"text": "what is the anaesthetist charge", "intent": "none"}
+{"text": "what do you charge for oxygen per day", "intent": "none"}
+{"text": "how much is a dressing done at the clinic", "intent": "none"}
+{"text": "what is the injection charge at the clinic", "intent": "none"}
+{"text": "how much is a nebulisation at the clinic", "intent": "none"}
+{"text": "what do you charge for a drip at the casualty", "intent": "none"}
+{"text": "how much is suturing a cut at the casualty", "intent": "none"}
+{"text": "what is the plaster charge for a fracture", "intent": "none"}
+{"text": "how much do you charge to remove stitches", "intent": "none"}
+{"text": "what is the catheter charge", "intent": "none"}
+{"text": "how much is a physiotherapy session", "intent": "none"}
+{"text": "what do you charge for a physiotherapy package of ten sittings", "intent": "none"}
+{"text": "how much is a normal delivery package", "intent": "none"}
+{"text": "what is the cost of a caesarean delivery here", "intent": "none"}
+{"text": "how much is an appendix operation", "intent": "none"}
+{"text": "what do you charge for a hernia operation", "intent": "none"}
+{"text": "how much is a gall bladder operation", "intent": "none"}
+{"text": "what is the cost of a cataract operation", "intent": "none"}
+{"text": "how much is a tooth extraction at the dental clinic", "intent": "none"}
+{"text": "what do you charge for a root canal", "intent": "none"}
+{"text": "how much is a dental cleaning", "intent": "none"}
+{"text": "what is the charge for a dental filling", "intent": "none"}
+{"text": "how much is a vaccination for a child", "intent": "none"}
+{"text": "what do you charge for the tetanus injection", "intent": "none"}
+{"text": "how much is a flu shot here", "intent": "none"}
+{"text": "what is the price of a rabies injection course", "intent": "none"}
+{"text": "how much is an anti d injection", "intent": "none"}
+{"text": "what do you charge for a blood transfusion", "intent": "none"}
+{"text": "how much is one unit of blood", "intent": "none"}
+{"text": "what is the blood bank processing charge", "intent": "none"}
+{"text": "what do you charge for plasma", "intent": "none"}
+{"text": "how much is the attendant food in the canteen", "intent": "none"}
+{"text": "what is the price of a meal in your canteen", "intent": "none"}
+{"text": "how much is a cup of tea in the canteen", "intent": "none"}
+{"text": "what do you charge for a second attendant pass", "intent": "none"}
+{"text": "how much is a duplicate hospital card", "intent": "none"}
+{"text": "what is the charge to change the name on the card", "intent": "none"}
+{"text": "how much is a duplicate bill copy", "intent": "none"}
+{"text": "what do you charge for a birth certificate copy", "intent": "none"}
+{"text": "how much is a death certificate copy", "intent": "none"}
+{"text": "what is the charge for a medical certificate", "intent": "none"}
+{"text": "how much is a fitness certificate", "intent": "none"}
+{"text": "what do you charge for an insurance claim form signature", "intent": "none"}
+{"text": "how much is an estimate letter for insurance", "intent": "none"}
+{"text": "what is the service charge on a cashless case", "intent": "none"}
+{"text": "how much is the co payment on a cashless admission", "intent": "none"}
+{"text": "what do you charge extra for a weekend admission", "intent": "none"}
+{"text": "how much is the registration for a follow up after a month", "intent": "none"}
+{"text": "what is the charge for a home sample collection", "intent": "none"}
+{"text": "how much do you charge for a home visit", "intent": "none"}
+{"text": "what is the ambulance charge to go outside the city per kilometre", "intent": "none"}
+{"text": "what is the charge for a dead body van", "intent": "none"}
+{"text": "how much is the mortuary charge per day", "intent": "none"}
+{"text": "what do you charge for an embalming", "intent": "none"}
+{"text": "how much is a postmortem charge", "intent": "none"}
+{"text": "what is the charge for a wheelchair deposit", "intent": "none"}
+{"text": "how much is a stretcher charge", "intent": "none"}
+{"text": "what do you charge for a hospital gown", "intent": "none"}
+{"text": "how much is a bedsheet or blanket in the ward", "intent": "none"}
+{"text": "what is the laundry charge in the room", "intent": "none"}
+{"text": "how much is the television charge in a room", "intent": "none"}
+{"text": "what do you charge for an attendant cot", "intent": "none"}
+{"text": "how much is the air conditioning charge in a ward", "intent": "none"}
+{"text": "what is the charge for a telephone call from the room", "intent": "none"}
+{"text": "how much is the wifi charge in the room", "intent": "none"}
+{"text": "what do you charge for a locker in the ward", "intent": "none"}
+{"text": "how much is the discount for a cash payment", "intent": "none"}
+{"text": "what concession do you give senior citizens", "intent": "none"}
+{"text": "is there a staff discount on tests", "intent": "none"}
+{"text": "how much discount is there on a package of tests", "intent": "none"}
+{"text": "how much do you charge for a referral letter", "intent": "none"}
+{"text": "what is the charge for a transfer summary", "intent": "none"}
+{"text": "how much is a case summary in english for a visa", "intent": "none"}
+{"text": "what do you charge for an attestation of documents", "intent": "none"}
+{"text": "how much is the charge to courier a report", "intent": "none"}
+{"text": "what is the charge for a report in hard copy", "intent": "none"}
+{"text": "how much do you charge for a repeat test if the sample fails", "intent": "none"}
+{"text": "what is the charge if i cancel a scan slot", "intent": "none"}
+{"text": "how much do you refund if the test is not done", "intent": "none"}
+{"text": "what is the cancellation charge for a health check", "intent": "none"}
+{"text": "how much is the advance for a day care procedure", "intent": "none"}
+{"text": "what is the advance for a normal delivery", "intent": "none"}
+{"text": "how much advance is needed for an operation", "intent": "none"}
+{"text": "what is the minimum bill at the casualty", "intent": "none"}
+{"text": "how much is an observation bed for six hours", "intent": "none"}
+{"text": "what do you charge for a casualty bed overnight", "intent": "none"}
+{"text": "how much is the charge for a doctor called at night", "intent": "none"}
+{"text": "what is the emergency consultation charge after eight", "intent": "none"}
+{"text": "how much extra is a sunday consultation", "intent": "none"}
+{"text": "is star health accepted for cashless here", "intent": "none"}
+{"text": "do you have a tie up with new india assurance", "intent": "none"}
+{"text": "is hdfc ergo empanelled with your hospital", "intent": "none"}
+{"text": "do you work with aditya birla health insurance", "intent": "none"}
+{"text": "is care health insurance accepted here", "intent": "none"}
+{"text": "do you take niva bupa cashless", "intent": "none"}
+{"text": "is the oriental insurance panel list with you", "intent": "none"}
+{"text": "do you accept united india insurance", "intent": "none"}
+{"text": "is the ex servicemen scheme accepted here", "intent": "none"}
+{"text": "do you take echs cards", "intent": "none"}
+{"text": "is the railway health scheme accepted", "intent": "none"}
+{"text": "do you work with the lic health policy", "intent": "none"}
+{"text": "is tata aig accepted for cashless", "intent": "none"}
+{"text": "do you take the reliance health card", "intent": "none"}
+{"text": "is the bank employees scheme accepted here", "intent": "none"}
+{"text": "what is the co pay on my policy", "intent": "none"}
+{"text": "will my policy cover the room rent fully", "intent": "none"}
+{"text": "is there a waiting period for my policy here", "intent": "none"}
+{"text": "does my insurance cover the consultation fee", "intent": "none"}
+{"text": "will the insurance pay for the lab tests", "intent": "none"}
+{"text": "is the health check covered by insurance", "intent": "none"}
+{"text": "does cashless cover the pharmacy bill", "intent": "none"}
+{"text": "will the insurance cover a day care procedure", "intent": "none"}
+{"text": "is maternity covered under cashless here", "intent": "none"}
+{"text": "does the policy cover the attendant food", "intent": "none"}
+{"text": "how much of the bill will the insurer pass", "intent": "none"}
+{"text": "what is the sum insured needed for admission here", "intent": "none"}
+{"text": "will my claim be rejected if i do not inform in advance", "intent": "none"}
+{"text": "how many days before should i inform the insurer", "intent": "none"}
+{"text": "can i claim reimbursement later if cashless is refused", "intent": "none"}
+{"text": "what papers are needed for a reimbursement claim", "intent": "none"}
+{"text": "how long does a reimbursement take to come", "intent": "none"}
+{"text": "who signs the claim form at your hospital", "intent": "none"}
+{"text": "can the insurance desk tell me my policy balance", "intent": "none"}
+{"text": "is my policy active right now", "intent": "none"}
+{"text": "can you check my policy number for me", "intent": "none"}
+{"text": "can the cashless be started after admission", "intent": "none"}
+{"text": "what if the insurer approves only part of the bill", "intent": "none"}
+{"text": "can i pay the difference by card at discharge", "intent": "none"}
+{"text": "is there a deposit even with cashless", "intent": "none"}
+{"text": "do you charge extra on a cashless case", "intent": "none"}
+{"text": "which tpa do you work with for my policy", "intent": "none"}
+{"text": "is medi assist your tpa", "intent": "none"}
+{"text": "do you deal with paramount tpa", "intent": "none"}
+{"text": "can i change my insurer at the desk", "intent": "none"}
+{"text": "do you send someone home to take a blood sample", "intent": "none"}
+{"text": "can a phlebotomist come to my house for the test", "intent": "none"}
+{"text": "is home sample collection available in kondapur", "intent": "none"}
+{"text": "does the lab collect samples from home in the morning", "intent": "none"}
+{"text": "can a doctor come to my home for a visit", "intent": "none"}
+{"text": "do you provide a home visit by a physician", "intent": "none"}
+{"text": "is there a home nursing service from your hospital", "intent": "none"}
+{"text": "can you send a nurse to the house for dressing", "intent": "none"}
+{"text": "do you arrange a physiotherapist to come home", "intent": "none"}
+{"text": "is home physiotherapy available from your unit", "intent": "none"}
+{"text": "can medicines be delivered to my house", "intent": "none"}
+{"text": "does the pharmacy deliver to kondapur", "intent": "none"}
+{"text": "can i order medicines on the phone for home delivery", "intent": "none"}
+{"text": "do you courier medicines outside the city", "intent": "none"}
+{"text": "can the report be couriered to my address", "intent": "none"}
+{"text": "do you post reports to the house", "intent": "none"}
+{"text": "can the report be sent on whatsapp", "intent": "none"}
+{"text": "can you email me the report", "intent": "none"}
+{"text": "can you send the report to my doctor directly", "intent": "none"}
+{"text": "do you have a home care package after discharge", "intent": "none"}
+{"text": "is there a home oxygen service", "intent": "none"}
+{"text": "can an oxygen cylinder be arranged for the house", "intent": "none"}
+{"text": "do you rent out a hospital bed for home use", "intent": "none"}
+{"text": "can a ventilator be arranged at home", "intent": "none"}
+{"text": "do you send a nurse for an injection at home", "intent": "none"}
+{"text": "can an ecg be done at home", "intent": "none"}
+{"text": "is a portable x ray done at home", "intent": "none"}
+{"text": "do you have a home physiotherapy charge list", "intent": "none"}
+{"text": "can an attendant be arranged for the house", "intent": "none"}
+{"text": "do you provide an ayah or a caretaker at home", "intent": "none"}
+{"text": "is there a doctor on call for the colony at night", "intent": "none"}
+{"text": "can a patient be seen at home in an emergency", "intent": "none"}
+{"text": "do you take patients from home to the hospital for a check up", "intent": "none"}
+{"text": "can the ambulance bring the patient home after discharge", "intent": "none"}
+{"text": "do you drop the patient home after a day care procedure", "intent": "none"}
+{"text": "is there a pick up service for senior citizens", "intent": "none"}
+{"text": "can a sample be given at a collection centre near my house", "intent": "none"}
+{"text": "do you have a collection centre in gachibowli", "intent": "none"}
+{"text": "is there a branch of your lab in madhapur", "intent": "none"}
+{"text": "do you have another hospital in hyderabad", "intent": "none"}
+{"text": "is there a clinic of yours near miyapur", "intent": "none"}
+{"text": "do you plan to open a centre in kukatpally", "intent": "none"}
+{"text": "can i do the health check at a camp near my office", "intent": "none"}
+{"text": "do you hold health camps in apartments", "intent": "none"}
+{"text": "can you come to my office for a vaccination camp", "intent": "none"}
+{"text": "do you do corporate health checks at the company site", "intent": "none"}
+{"text": "is a doctor sent for a school medical check", "intent": "none"}
+{"text": "do you provide a nurse for an event", "intent": "none"}
+{"text": "can you give a first aid team for a function", "intent": "none"}
+{"text": "do you give an ambulance for a marriage function standby", "intent": "none"}
+{"text": "is an ambulance kept at a sports event", "intent": "none"}
+{"text": "can my brother collect the report without the receipt", "intent": "none"}
+{"text": "can a neighbour collect my report with a letter", "intent": "none"}
+{"text": "what if i have lost the lab receipt", "intent": "none"}
+{"text": "can the report be kept at the counter for a week", "intent": "none"}
+{"text": "how long do you keep an uncollected report", "intent": "none"}
+{"text": "can i get a duplicate print of an old report", "intent": "none"}
+{"text": "how many years of old reports do you keep", "intent": "none"}
+{"text": "can i get a report from two years ago", "intent": "none"}
+{"text": "is the old scan film given back", "intent": "none"}
+{"text": "can i take the scan images on a pen drive", "intent": "none"}
+{"text": "is the ct film given with the report", "intent": "none"}
+{"text": "does the report come with the doctor's opinion written", "intent": "none"}
+{"text": "is the radiologist report given the same day", "intent": "none"}
+{"text": "how long does a biopsy report take", "intent": "none"}
+{"text": "when will the culture sensitivity part come", "intent": "none"}
+{"text": "can the report be shown to the doctor directly without me", "intent": "none"}
+{"text": "does the doctor get a copy of the report automatically", "intent": "none"}
+{"text": "can the report be sent to another hospital", "intent": "none"}
+{"text": "is a report from another lab accepted by your doctors", "intent": "none"}
+{"text": "can you compare my old report with the new one", "intent": "none"}
+{"text": "is the online report password protected", "intent": "none"}
+{"text": "what if i forget the hospital number for the online report", "intent": "none"}
+{"text": "can i log in to the report page with my phone number", "intent": "none"}
+{"text": "is there an app for the reports", "intent": "none"}
+{"text": "can i get an sms when the report is ready", "intent": "none"}
+{"text": "do you call when the report is ready", "intent": "none"}
+{"text": "is a reminder sent for the pending report", "intent": "none"}
+{"text": "can i check the report status on the phone", "intent": "none"}
+{"text": "can the receipt be shown on the phone screen at the counter", "intent": "none"}
+{"text": "is the report given on a sunday", "intent": "none"}
+{"text": "can the report be collected at night", "intent": "none"}
+{"text": "is a report given from the casualty counter", "intent": "none"}
+{"text": "can a report be given to a person with the patient's card", "intent": "none"}
+{"text": "is a signature needed to collect a report", "intent": "none"}
+{"text": "can the attendant with the pass take the report", "intent": "none"}
+{"text": "does the report counter close for lunch", "intent": "none"}
+{"text": "is there a separate counter for scan reports", "intent": "none"}
+{"text": "can the discharge summary be collected later", "intent": "none"}
+{"text": "how many copies of the discharge summary are given", "intent": "none"}
+{"text": "can i get the discharge summary by email", "intent": "none"}
+{"text": "do you have generic medicines at the pharmacy", "intent": "none"}
+{"text": "is there a discount at the hospital pharmacy", "intent": "none"}
+{"text": "can medicines be returned to the pharmacy", "intent": "none"}
+{"text": "do you refund for an unopened strip of medicine", "intent": "none"}
+{"text": "can i buy medicines without admission at your pharmacy", "intent": "none"}
+{"text": "does the pharmacy keep ayurvedic medicines", "intent": "none"}
+{"text": "is baby formula sold at the pharmacy", "intent": "none"}
+{"text": "do you sell surgical items at the counter", "intent": "none"}
+{"text": "is a glucometer available at the pharmacy", "intent": "none"}
+{"text": "do you keep crutches and walkers for sale", "intent": "none"}
+{"text": "can i buy a blood pressure machine here", "intent": "none"}
+{"text": "is a nebuliser available at your pharmacy", "intent": "none"}
+{"text": "do you keep oxygen cylinders for sale", "intent": "none"}
+{"text": "is o negative blood available in the blood bank right now", "intent": "none"}
+{"text": "how many units of b positive do you have", "intent": "none"}
+{"text": "is platelet available in the blood bank today", "intent": "none"}
+{"text": "do you have fresh frozen plasma in stock", "intent": "none"}
+{"text": "can blood be reserved for a planned operation", "intent": "none"}
+{"text": "is a donor needed before blood is given", "intent": "none"}
+{"text": "do you accept blood from an outside donor", "intent": "none"}
+{"text": "is there a blood donor list i can see", "intent": "none"}
+{"text": "can i register as a regular donor", "intent": "none"}
+{"text": "do you store blood for a family member", "intent": "none"}
+{"text": "is the blood bank short of any group now", "intent": "none"}
+{"text": "how many icu beds does the hospital have", "intent": "none"}
+{"text": "how many beds are there in the hospital in total", "intent": "none"}
+{"text": "is the operation theatre free on monday", "intent": "none"}
+{"text": "is a scan slot free tomorrow morning", "intent": "none"}
+{"text": "is the mri machine working today", "intent": "none"}
+{"text": "is the ct scanner down for service", "intent": "none"}
+{"text": "is the lift in b block working", "intent": "none"}
+{"text": "is the ventilator free in the icu", "intent": "none"}
+{"text": "is there a shortage of staff this week", "intent": "none"}
+{"text": "is there wifi for patients in the wards", "intent": "none"}
+{"text": "what is the wifi password in the waiting hall", "intent": "none"}
+{"text": "is there an atm inside the hospital", "intent": "none"}
+{"text": "is there a bank branch in the building", "intent": "none"}
+{"text": "is there a cash counter for large payments", "intent": "none"}
+{"text": "do you have a lift to the second block", "intent": "none"}
+{"text": "is there a ramp at the main entrance", "intent": "none"}
+{"text": "is there a separate toilet for the disabled", "intent": "none"}
+{"text": "is there a feeding room for mothers", "intent": "none"}
+{"text": "is there a creche in the hospital", "intent": "none"}
+{"text": "is there a prayer room in the building", "intent": "none"}
+{"text": "is there a temple inside the campus", "intent": "none"}
+{"text": "is there a waiting hall for attendants at night", "intent": "none"}
+{"text": "can an attendant sleep in the waiting hall", "intent": "none"}
+{"text": "is bedding given to the attendant", "intent": "none"}
+{"text": "is hot water available in the ward bathroom", "intent": "none"}
+{"text": "is there a geyser in the single room", "intent": "none"}
+{"text": "is a fridge given in the room", "intent": "none"}
+{"text": "is there a microwave for attendants", "intent": "none"}
+{"text": "can food be brought from outside for the patient", "intent": "none"}
+{"text": "is outside food allowed in the ward", "intent": "none"}
+{"text": "can i bring home cooked food for my father", "intent": "none"}
+{"text": "is a special diet made in the canteen", "intent": "none"}
+{"text": "does the canteen make south indian breakfast", "intent": "none"}
+{"text": "is there a coffee shop on the campus", "intent": "none"}
+{"text": "is there a juice counter in the hospital", "intent": "none"}
+{"text": "is a water cooler available on every floor", "intent": "none"}
+{"text": "is bottled water sold inside", "intent": "none"}
+{"text": "is smoking allowed anywhere on the campus", "intent": "none"}
+{"text": "is alcohol checked at the gate", "intent": "none"}
+{"text": "are pets allowed in the campus", "intent": "none"}
+{"text": "is photography allowed inside the hospital", "intent": "none"}
+{"text": "can i record a video in the ward", "intent": "none"}
+{"text": "is a mobile phone allowed in the icu", "intent": "none"}
+{"text": "can a laptop be used in the room", "intent": "none"}
+{"text": "is a television kept in the general ward", "intent": "none"}
+{"text": "is there a newspaper given in the room", "intent": "none"}
+{"text": "is there a library for patients", "intent": "none"}
+{"text": "is there a garden to sit in", "intent": "none"}
+{"text": "is there a smoking zone for attendants", "intent": "none"}
+{"text": "is there a cloak room for luggage", "intent": "none"}
+{"text": "can bags be kept somewhere at the gate", "intent": "none"}
+{"text": "is there a locker for valuables in the ward", "intent": "none"}
+{"text": "who is responsible if money is lost in the ward", "intent": "none"}
+{"text": "is there a security guard on every floor", "intent": "none"}
+{"text": "are cctv cameras put in the wards", "intent": "none"}
+{"text": "is there a lost and found desk", "intent": "none"}
+{"text": "is a stretcher kept at the main gate", "intent": "none"}
+{"text": "is there a trolley for luggage", "intent": "none"}
+{"text": "is there a separate entrance for ambulances", "intent": "none"}
+{"text": "is there a drop off point at the casualty gate", "intent": "none"}
+{"text": "is valet parking available at the gate", "intent": "none"}
+{"text": "can a car be parked overnight in the basement", "intent": "none"}
+{"text": "is two wheeler parking separate from car parking", "intent": "none"}
+{"text": "is there parking space for an ambulance", "intent": "none"}
+{"text": "how many floors does the hospital have", "intent": "none"}
+{"text": "how old is the hospital", "intent": "none"}
+{"text": "when was the hospital started", "intent": "none"}
+{"text": "who is the owner of the hospital", "intent": "none"}
+{"text": "is this hospital run by a trust", "intent": "none"}
+{"text": "is the hospital nabh accredited", "intent": "none"}
+{"text": "do you have an iso certificate", "intent": "none"}
+{"text": "how many doctors work in the hospital", "intent": "none"}
+{"text": "how many nurses are on duty at night", "intent": "none"}
+{"text": "is a lady doctor available in the clinic", "intent": "none"}
+{"text": "can i ask for a lady doctor for the scan", "intent": "none"}
+{"text": "is a female attendant given for an examination", "intent": "none"}
+{"text": "is a translator available for hindi speakers", "intent": "none"}
+{"text": "do your staff speak telugu at the counter", "intent": "none"}
+{"text": "is a wheelchair attendant given for a senior citizen", "intent": "none"}
+{"text": "is help given to fill the forms", "intent": "none"}
+{"text": "is there a patient counsellor in the hospital", "intent": "none"}
+{"text": "is there a grievance officer in the hospital", "intent": "none"}
+{"text": "is there a feedback form at the counter", "intent": "none"}
+{"text": "is there a suggestion box in the hospital", "intent": "none"}
+{"text": "do you have a website address i can note", "intent": "none"}
+{"text": "what is your email id", "intent": "none"}
+{"text": "do you have a whatsapp number for enquiries", "intent": "none"}
+{"text": "are you on any social media", "intent": "none"}
+{"text": "is there a toll free number for the hospital", "intent": "none"}
+{"text": "is there a separate number for the wards", "intent": "none"}
+{"text": "can i get the ward extension number", "intent": "none"}
+{"text": "can you give me the doctor's personal number", "intent": "none"}
+{"text": "how do i get a birth certificate for my newborn", "intent": "none"}
+{"text": "where is the birth registration done for a baby born here", "intent": "none"}
+{"text": "how many days to get the birth certificate", "intent": "none"}
+{"text": "how do i get a death certificate from the hospital", "intent": "none"}
+{"text": "who signs the death certificate here", "intent": "none"}
+{"text": "how do i get a disability certificate", "intent": "none"}
+{"text": "where is a blood group certificate issued", "intent": "none"}
+{"text": "can you give a certificate for school admission", "intent": "none"}
+{"text": "do you give an immunisation card for a child", "intent": "none"}
+{"text": "can a lost immunisation card be remade", "intent": "none"}
+{"text": "how do i get a sick leave letter for my office", "intent": "none"}
+{"text": "can the hospital give a letter for my employer", "intent": "none"}
+{"text": "is an rest advice letter given in writing", "intent": "none"}
+{"text": "how do i take discharge against medical advice", "intent": "none"}
+{"text": "what paper is signed for leaving against advice", "intent": "none"}
+{"text": "can a patient be transferred to another hospital from here", "intent": "none"}
+{"text": "who arranges a transfer to a bigger hospital", "intent": "none"}
+{"text": "do you give a referral to a government hospital", "intent": "none"}
+{"text": "how is a police case registered at casualty", "intent": "none"}
+{"text": "what happens in a medico legal case here", "intent": "none"}
+{"text": "do you inform the police for an accident case", "intent": "none"}
+{"text": "can a statement be given to the police at the hospital", "intent": "none"}
+{"text": "is a postmortem done in this hospital", "intent": "none"}
+{"text": "where is the mortuary in the hospital", "intent": "none"}
+{"text": "how long can a body be kept here", "intent": "none"}
+{"text": "who releases the body to the family", "intent": "none"}
+{"text": "what papers are needed to take the body", "intent": "none"}
+{"text": "is organ donation registered at your hospital", "intent": "none"}
+{"text": "how do i pledge my organs", "intent": "none"}
+{"text": "is a consent form needed for an operation", "intent": "none"}
+{"text": "who signs the consent if the patient is alone", "intent": "none"}
+{"text": "can a relative sign for an unconscious patient", "intent": "none"}
+{"text": "is a guardian needed for a minor's operation", "intent": "none"}
+{"text": "how do i complain to the medical council about a doctor", "intent": "none"}
+{"text": "can i see my full case sheet in the ward", "intent": "none"}
+{"text": "can i photograph the case sheet in the ward", "intent": "none"}
+{"text": "is the case sheet given on the day of discharge", "intent": "none"}
+{"text": "can a lawyer ask for the records", "intent": "none"}
+{"text": "are records given to an insurance company directly", "intent": "none"}
+{"text": "can records be given to the police", "intent": "none"}
+{"text": "how long do you keep the case sheet", "intent": "none"}
+{"text": "can the records office post the copy to me", "intent": "none"}
+{"text": "is a soft copy of the case sheet given", "intent": "none"}
+{"text": "can i get the records of a patient who has died", "intent": "none"}
+{"text": "who can request a dead patient's records", "intent": "none"}
+{"text": "is an affidavit needed for the records request", "intent": "none"}
+{"text": "hba1c test ka kitna charge hai", "intent": "none"}
+{"text": "dengue test kitne ka padega aapke lab me", "intent": "none"}
+{"text": "typhoid ki jaanch ka rate kya hai", "intent": "none"}
+{"text": "lft test kitne rupaye ka hai", "intent": "none"}
+{"text": "ecg kitne ka hota hai aapke yahan", "intent": "none"}
+{"text": "echo test ka charge kya hai", "intent": "none"}
+{"text": "tmt test kitne ka hai", "intent": "none"}
+{"text": "mammogram ka rate bataiye", "intent": "none"}
+{"text": "biopsy ka kharcha kitna aata hai", "intent": "none"}
+{"text": "blood group check karne ke kitne paise lagte hai", "intent": "none"}
+{"text": "endoscopy kitne ki hoti hai", "intent": "none"}
+{"text": "colonoscopy ka charge kya hai", "intent": "none"}
+{"text": "pregnancy scan kitne ka hai", "intent": "none"}
+{"text": "anomaly scan ka rate kya hai", "intent": "none"}
+{"text": "urine culture kitne ka hai", "intent": "none"}
+{"text": "sputum test ka charge bataiye", "intent": "none"}
+{"text": "bone density scan kitne ka hai", "intent": "none"}
+{"text": "doppler test ka kharcha kitna hai", "intent": "none"}
+{"text": "contrast ke liye alag paise lagte hai kya", "intent": "none"}
+{"text": "mri me contrast ka extra charge kitna hai", "intent": "none"}
+{"text": "ultrasound se pehle paani peena hai kya", "intent": "none"}
+{"text": "ct scan se pehle kitne ghante khali pet rehna hai", "intent": "none"}
+{"text": "mri me chain pehen kar ja sakte hai kya", "intent": "none"}
+{"text": "endoscopy se pehle kitni der kuch nahi khana hai", "intent": "none"}
+{"text": "bacche ko injection se pehle khali pet rakhna hai kya", "intent": "none"}
+{"text": "subah ki dawai test se pehle le sakte hai kya", "intent": "none"}
+{"text": "urology department hai kya aapke yahan", "intent": "none"}
+{"text": "neurology ki opd hai kya", "intent": "none"}
+{"text": "gastro ka doctor baithta hai kya", "intent": "none"}
+{"text": "diabetes clinic hai kya aapke hospital me", "intent": "none"}
+{"text": "chest aur tb clinic hai kya", "intent": "none"}
+{"text": "ivf center hai kya yahan", "intent": "none"}
+{"text": "nicu hai kya aapke hospital me", "intent": "none"}
+{"text": "dietician se milna ho to kahan jaye", "intent": "none"}
+{"text": "speech therapy hoti hai kya yahan", "intent": "none"}
+{"text": "cath lab hai kya aapke hospital me", "intent": "none"}
+{"text": "angioplasty hoti hai kya yahan", "intent": "none"}
+{"text": "burns unit hai kya", "intent": "none"}
+{"text": "labour room hai kya aapke yahan", "intent": "none"}
+{"text": "isolation ward hai kya", "intent": "none"}
+{"text": "aankh ki opd kis time hoti hai", "intent": "none"}
+{"text": "ent clinic ka time kya hai", "intent": "none"}
+{"text": "haddi ke doctor kab baithte hai", "intent": "none"}
+{"text": "dil ke doctor ka time kya hai", "intent": "none"}
+{"text": "help desk kitne baje khulta hai", "intent": "none"}
+{"text": "registration counter kab band hota hai", "intent": "none"}
+{"text": "insurance desk shanivaar ko khula rehta hai kya", "intent": "none"}
+{"text": "medical records office shanivaar ko khula hai kya", "intent": "none"}
+{"text": "billing counter ravivaar ko khula rehta hai kya", "intent": "none"}
+{"text": "blood donation counter ravivaar ko chalta hai kya", "intent": "none"}
+{"text": "canteen ravivaar ko khula rehta hai kya", "intent": "none"}
+{"text": "ambulance desk raat me chalta hai kya", "intent": "none"}
+{"text": "basement parking raat bhar khuli rehti hai kya", "intent": "none"}
+{"text": "diwali ko opd chalti hai kya", "intent": "none"}
+{"text": "sankranti ke din clinic khula hai kya", "intent": "none"}
+{"text": "suite room kitne ka hai", "intent": "none"}
+{"text": "day care bed ka charge kya hai", "intent": "none"}
+{"text": "nursing charge kitna lagta hai roz ka", "intent": "none"}
+{"text": "operation theatre ka charge kitna hai", "intent": "none"}
+{"text": "surgeon ki fees kitni hoti hai", "intent": "none"}
+{"text": "ventilator ka charge kitna hai din ka", "intent": "none"}
+{"text": "oxygen ka charge alag lagta hai kya", "intent": "none"}
+{"text": "dressing karane ke kitne paise lagte hai", "intent": "none"}
+{"text": "injection lagwane ka charge kya hai", "intent": "none"}
+{"text": "casualty me drip ka kitna lagta hai", "intent": "none"}
+{"text": "fracture ka plaster kitne ka hai", "intent": "none"}
+{"text": "physiotherapy ke ek session ka kitna hai", "intent": "none"}
+{"text": "normal delivery ka package kitne ka hai", "intent": "none"}
+{"text": "caesarean ka kharcha kitna aata hai", "intent": "none"}
+{"text": "appendix ke operation ka kitna lagega", "intent": "none"}
+{"text": "hernia operation ka rate kya hai", "intent": "none"}
+{"text": "motiyabind ke operation ka kharcha kitna hai", "intent": "none"}
+{"text": "daant nikalwane ka charge kya hai", "intent": "none"}
+{"text": "root canal kitne ka hai", "intent": "none"}
+{"text": "bacche ke tike ka kitna charge hai", "intent": "none"}
+{"text": "tetanus ka injection kitne ka hai", "intent": "none"}
+{"text": "rabies ka course kitne ka padta hai", "intent": "none"}
+{"text": "khoon chadhane ka charge kitna hai", "intent": "none"}
+{"text": "ek unit blood kitne ka milta hai", "intent": "none"}
+{"text": "canteen me khane ka kitna lagta hai", "intent": "none"}
+{"text": "dusra attendant pass ke paise lagte hai kya", "intent": "none"}
+{"text": "duplicate hospital card ka charge kya hai", "intent": "none"}
+{"text": "medical certificate ke kitne paise lagte hai", "intent": "none"}
+{"text": "insurance form bharne ka charge lagta hai kya", "intent": "none"}
+{"text": "estimate letter ke paise lagte hai kya", "intent": "none"}
+{"text": "shehar ke bahar ambulance ka per kilometre kitna hai", "intent": "none"}
+{"text": "dead body van ka kiraya kitna hai", "intent": "none"}
+{"text": "mortuary me body rakhne ka charge kya hai", "intent": "none"}
+{"text": "postmortem ka charge lagta hai kya", "intent": "none"}
+{"text": "hospital gown ka paisa lagta hai kya", "intent": "none"}
+{"text": "kamre me tv ka charge alag hai kya", "intent": "none"}
+{"text": "attendant ke bed ka charge kya hai", "intent": "none"}
+{"text": "ac ward ka extra charge kitna hai", "intent": "none"}
+{"text": "kamre me wifi ka charge lagta hai kya", "intent": "none"}
+{"text": "cash me pay karne par discount milta hai kya", "intent": "none"}
+{"text": "senior citizen ko koi chhoot hai kya", "intent": "none"}
+{"text": "star health cashless chalta hai kya", "intent": "none"}
+{"text": "new india assurance se tie up hai kya", "intent": "none"}
+{"text": "hdfc ergo empanelled hai kya aapke yahan", "intent": "none"}
+{"text": "echs card chalta hai kya", "intent": "none"}
+{"text": "railway scheme accept karte hai kya", "intent": "none"}
+{"text": "meri policy me co pay kitna hai", "intent": "none"}
+{"text": "room rent poora cover hoga kya", "intent": "none"}
+{"text": "policy me waiting period hai kya", "intent": "none"}
+{"text": "consultation ka paisa insurance deta hai kya", "intent": "none"}
+{"text": "cashless me dawai ka bill cover hota hai kya", "intent": "none"}
+{"text": "claim reject ho gaya to reimbursement kaise milega", "intent": "none"}
+{"text": "reimbursement kitne din me aata hai", "intent": "none"}
+{"text": "aapka tpa kaunsa hai", "intent": "none"}
+{"text": "ghar aakar blood sample lete hai kya", "intent": "none"}
+{"text": "ghar par nurse bhej sakte hai kya", "intent": "none"}
+{"text": "dawai ghar tak pahunchati hai kya", "intent": "none"}
+{"text": "report ghar bhej dete hai kya", "intent": "none"}
+{"text": "report whatsapp par mil sakti hai kya", "intent": "none"}
+{"text": "report email kar sakte hai kya", "intent": "none"}
+{"text": "ghar par physiotherapy ki suvidha hai kya", "intent": "none"}
+{"text": "discharge ke baad home care package hai kya", "intent": "none"}
+{"text": "ghar ke liye oxygen cylinder mil sakta hai kya", "intent": "none"}
+{"text": "bina receipt ke report mil jayegi kya", "intent": "none"}
+{"text": "receipt kho gayi to kya karein", "intent": "none"}
+{"text": "purani report ki copy mil sakti hai kya", "intent": "none"}
+{"text": "report kitne din tak counter par rakhte hai", "intent": "none"}
+{"text": "scan ki film wapas milti hai kya", "intent": "none"}
+{"text": "scan pen drive me mil sakta hai kya", "intent": "none"}
+{"text": "online report ka password kya hota hai", "intent": "none"}
+{"text": "hospital number bhool gaye to report kaise dekhein", "intent": "none"}
+{"text": "report ke liye sms aata hai kya", "intent": "none"}
+{"text": "pharmacy me generic dawai milti hai kya", "intent": "none"}
+{"text": "pharmacy me discount milta hai kya", "intent": "none"}
+{"text": "dawai wapas kar sakte hai kya", "intent": "none"}
+{"text": "o negative blood abhi stock me hai kya", "intent": "none"}
+{"text": "platelet aaj available hai kya", "intent": "none"}
+{"text": "operation ke liye blood reserve kar sakte hai kya", "intent": "none"}
+{"text": "donor laana zaroori hai kya", "intent": "none"}
+{"text": "hospital me kitne bed hai total", "intent": "none"}
+{"text": "icu me kitne bed hai", "intent": "none"}
+{"text": "mri machine aaj chalu hai kya", "intent": "none"}
+{"text": "lift kaam kar rahi hai kya b block ki", "intent": "none"}
+{"text": "ward me wifi milta hai kya", "intent": "none"}
+{"text": "hospital me atm hai kya", "intent": "none"}
+{"text": "attendant waiting hall me so sakta hai kya", "intent": "none"}
+{"text": "ward me garam paani milta hai kya", "intent": "none"}
+{"text": "bahar ka khana ward me le ja sakte hai kya", "intent": "none"}
+{"text": "ghar ka khana le aaye to chalega kya", "intent": "none"}
+{"text": "saman rakhne ke liye cloak room hai kya", "intent": "none"}
+{"text": "ward me locker hai kya", "intent": "none"}
+{"text": "hospital kitna purana hai", "intent": "none"}
+{"text": "hospital kis trust ka hai", "intent": "none"}
+{"text": "nabh certificate hai kya aapka", "intent": "none"}
+{"text": "raat me kitne nurse hoti hai", "intent": "none"}
+{"text": "lady doctor available hai kya", "intent": "none"}
+{"text": "aapki website ka address kya hai", "intent": "none"}
+{"text": "aapka email id kya hai", "intent": "none"}
+{"text": "whatsapp number hai kya enquiry ke liye", "intent": "none"}
+{"text": "ward ka extension number mil sakta hai kya", "intent": "none"}
+{"text": "doctor ka personal number de dijiye", "intent": "none"}
+{"text": "bacche ka birth certificate kaise milega", "intent": "none"}
+{"text": "death certificate kaise lena hai", "intent": "none"}
+{"text": "disability certificate kahan banta hai", "intent": "none"}
+{"text": "office ke liye sick leave letter milega kya", "intent": "none"}
+{"text": "discharge against medical advice kaise hota hai", "intent": "none"}
+{"text": "dusre hospital transfer kaise karwaye", "intent": "none"}
+{"text": "police case casualty me kaise banta hai", "intent": "none"}
+{"text": "postmortem yahin hota hai kya", "intent": "none"}
+{"text": "body kitne din rakh sakte hai", "intent": "none"}
+{"text": "body le jaane ke liye kaun se kagaz chahiye", "intent": "none"}
+{"text": "organ donation ka form yahan milta hai kya", "intent": "none"}
+{"text": "operation ka consent kaun sign karega", "intent": "none"}
+{"text": "case sheet ward me dekh sakte hai kya", "intent": "none"}
+{"text": "records insurance company ko seedha dete hai kya", "intent": "none"}
+{"text": "case sheet kitne saal rakhte hai", "intent": "none"}
+{"text": "mare hue mareez ka record mil sakta hai kya", "intent": "none"}
+{"text": "hba1c test ki entha avutundi", "intent": "none"}
+{"text": "dengue test rate entha mee lab lo", "intent": "none"}
+{"text": "typhoid test ki entha charge", "intent": "none"}
+{"text": "lft test entha", "intent": "none"}
+{"text": "ecg ki entha charge avutundi", "intent": "none"}
+{"text": "echo test entha mee hospital lo", "intent": "none"}
+{"text": "tmt test rate cheppandi", "intent": "none"}
+{"text": "mammogram ki entha", "intent": "none"}
+{"text": "biopsy ki entha kharchu avutundi", "intent": "none"}
+{"text": "blood group test entha", "intent": "none"}
+{"text": "endoscopy ki entha charge", "intent": "none"}
+{"text": "colonoscopy rate entha", "intent": "none"}
+{"text": "pregnancy scan entha avutundi", "intent": "none"}
+{"text": "urine culture entha", "intent": "none"}
+{"text": "bone density scan ki entha", "intent": "none"}
+{"text": "doppler test entha", "intent": "none"}
+{"text": "contrast ki extra charge unda", "intent": "none"}
+{"text": "scan ki mundu neellu thagali ya", "intent": "none"}
+{"text": "ct scan ki entha sepu pasthu undali", "intent": "none"}
+{"text": "mri lo gold chain pettukoni vellocha", "intent": "none"}
+{"text": "endoscopy ki mundu enni gantalu thinakudadu", "intent": "none"}
+{"text": "urology department unda mee hospital lo", "intent": "none"}
+{"text": "neurology opd unda", "intent": "none"}
+{"text": "gastro doctor vastara", "intent": "none"}
+{"text": "diabetes clinic unda ikkada", "intent": "none"}
+{"text": "tb clinic unda mee hospital lo", "intent": "none"}
+{"text": "ivf unit unda", "intent": "none"}
+{"text": "nicu unda mee hospital lo", "intent": "none"}
+{"text": "dietician ni kalavali ante ekkada", "intent": "none"}
+{"text": "speech therapy chestara ikkada", "intent": "none"}
+{"text": "cath lab unda", "intent": "none"}
+{"text": "angioplasty chestara mee hospital lo", "intent": "none"}
+{"text": "labour room unda", "intent": "none"}
+{"text": "isolation ward unda", "intent": "none"}
+{"text": "kanti opd time entha", "intent": "none"}
+{"text": "ent clinic time cheppandi", "intent": "none"}
+{"text": "bone doctor eppudu untaru", "intent": "none"}
+{"text": "heart doctor time entha", "intent": "none"}
+{"text": "help desk eppudu teruchutaru", "intent": "none"}
+{"text": "registration counter eppudu mustaru", "intent": "none"}
+{"text": "insurance desk saniwaram terichi untunda", "intent": "none"}
+{"text": "medical records office saniwaram pani chestunda", "intent": "none"}
+{"text": "billing counter aadivaram terichi untunda", "intent": "none"}
+{"text": "canteen aadivaram terichi untunda", "intent": "none"}
+{"text": "ambulance desk ratri pani chestunda", "intent": "none"}
+{"text": "diwali roju opd pani chestunda", "intent": "none"}
+{"text": "deluxe room rate roju ki entha", "intent": "none"}
+{"text": "suite room entha", "intent": "none"}
+{"text": "nursing charge roju ki entha", "intent": "none"}
+{"text": "operation theatre charge entha", "intent": "none"}
+{"text": "surgeon fees entha avutundi", "intent": "none"}
+{"text": "ventilator charge roju ki entha", "intent": "none"}
+{"text": "oxygen charge separate ga unda", "intent": "none"}
+{"text": "dressing ki entha charge", "intent": "none"}
+{"text": "injection ki entha", "intent": "none"}
+{"text": "plaster ki entha charge fracture ki", "intent": "none"}
+{"text": "physiotherapy oka session ki entha", "intent": "none"}
+{"text": "normal delivery package entha", "intent": "none"}
+{"text": "caesarean ki entha kharchu", "intent": "none"}
+{"text": "appendix operation ki entha", "intent": "none"}
+{"text": "cataract operation ki entha", "intent": "none"}
+{"text": "pallu teeyinchukovadaniki entha", "intent": "none"}
+{"text": "root canal entha", "intent": "none"}
+{"text": "pillala tikala ki entha charge", "intent": "none"}
+{"text": "tetanus injection entha", "intent": "none"}
+{"text": "blood oka unit entha", "intent": "none"}
+{"text": "canteen lo meals entha", "intent": "none"}
+{"text": "rendava attendant pass ki entha", "intent": "none"}
+{"text": "duplicate hospital card entha", "intent": "none"}
+{"text": "medical certificate ki entha", "intent": "none"}
+{"text": "city bayata ambulance ki kilometre ki entha", "intent": "none"}
+{"text": "dead body van charge entha", "intent": "none"}
+{"text": "mortuary charge roju ki entha", "intent": "none"}
+{"text": "hospital gown ki charge unda", "intent": "none"}
+{"text": "room lo tv charge separate ya", "intent": "none"}
+{"text": "ac ward ki extra charge entha", "intent": "none"}
+{"text": "cash ichhina discount vastunda", "intent": "none"}
+{"text": "senior citizens ki concession unda", "intent": "none"}
+{"text": "star health cashless pani chestunda", "intent": "none"}
+{"text": "new india assurance tie up unda", "intent": "none"}
+{"text": "echs card panichestunda", "intent": "none"}
+{"text": "na policy lo co pay entha", "intent": "none"}
+{"text": "room rent full ga cover avutunda", "intent": "none"}
+{"text": "policy lo waiting period unda", "intent": "none"}
+{"text": "cashless lo medicines bill cover avutunda", "intent": "none"}
+{"text": "reimbursement enni rojullo vastundi", "intent": "none"}
+{"text": "mee tpa evaru", "intent": "none"}
+{"text": "intiki vachi blood sample teesukuntara", "intent": "none"}
+{"text": "intiki nurse ni pamputara", "intent": "none"}
+{"text": "medicines intiki delivery chestara", "intent": "none"}
+{"text": "report intiki pamputara", "intent": "none"}
+{"text": "report whatsapp lo vastunda", "intent": "none"}
+{"text": "report email cheyagalara", "intent": "none"}
+{"text": "intlo physiotherapy service unda", "intent": "none"}
+{"text": "oxygen cylinder intiki istara", "intent": "none"}
+{"text": "receipt lekunda report istara", "intent": "none"}
+{"text": "receipt poyindi ippudu ela", "intent": "none"}
+{"text": "pata report copy dorukutunda", "intent": "none"}
+{"text": "scan film tirigi istara", "intent": "none"}
+{"text": "scan pen drive lo istara", "intent": "none"}
+{"text": "online report password enti", "intent": "none"}
+{"text": "hospital number marchipoyanu report ela chudali", "intent": "none"}
+{"text": "pharmacy lo generic medicines unnaya", "intent": "none"}
+{"text": "pharmacy lo discount unda", "intent": "none"}
+{"text": "medicines tirigi teesukuntara", "intent": "none"}
+{"text": "o negative blood ippudu unda", "intent": "none"}
+{"text": "platelet ivala unda", "intent": "none"}
+{"text": "operation ki blood reserve cheyyocha", "intent": "none"}
+{"text": "donor ni teesukuravali ya", "intent": "none"}
+{"text": "hospital lo motham enni beds unnayi", "intent": "none"}
+{"text": "icu lo enni beds unnayi", "intent": "none"}
+{"text": "mri machine ivala pani chestunda", "intent": "none"}
+{"text": "b block lift pani chestunda", "intent": "none"}
+{"text": "ward lo wifi unda", "intent": "none"}
+{"text": "hospital lo atm unda", "intent": "none"}
+{"text": "attendant waiting hall lo padukovacha", "intent": "none"}
+{"text": "ward lo vedi neellu unnaya", "intent": "none"}
+{"text": "bayata food ward lo teesukellocha", "intent": "none"}
+{"text": "intlo vanta food teesukuravacha", "intent": "none"}
+{"text": "hospital lo gudi unda", "intent": "none"}
+{"text": "saman pettukovadaniki cloak room unda", "intent": "none"}
+{"text": "hospital entha pathadi", "intent": "none"}
+{"text": "nabh certificate unda mee hospital ki", "intent": "none"}
+{"text": "lady doctor available ga untara", "intent": "none"}
+{"text": "mee website address cheppandi", "intent": "none"}
+{"text": "mee email id enti", "intent": "none"}
+{"text": "enquiry ki whatsapp number unda", "intent": "none"}
+{"text": "ward extension number istara", "intent": "none"}
+{"text": "doctor personal number ivvandi", "intent": "none"}
+{"text": "baby birth certificate ela vastundi", "intent": "none"}
+{"text": "death certificate ela teesukovali", "intent": "none"}
+{"text": "disability certificate ekkada istaru", "intent": "none"}
+{"text": "office ki sick leave letter istara", "intent": "none"}
+{"text": "discharge against medical advice ela chestaru", "intent": "none"}
+{"text": "vere hospital ki transfer ela", "intent": "none"}
+{"text": "police case casualty lo ela register avutundi", "intent": "none"}
+{"text": "postmortem ikkade chestara", "intent": "none"}
+{"text": "body enni rojulu unchukovacha", "intent": "none"}
+{"text": "body teesukellataniki ye papers kavali", "intent": "none"}
+{"text": "organ donation form ikkada dorukutunda", "intent": "none"}
+{"text": "operation consent evaru sign cheyyali", "intent": "none"}
+{"text": "case sheet ward lo chudavacha", "intent": "none"}
+{"text": "case sheet enni samvatsaralu unchutaru", "intent": "none"}
+{"text": "hba1c test evvalavu aagum", "intent": "none"}
+{"text": "dengue test kattanam evvalavu", "intent": "none"}
+{"text": "typhoid test evvalavu ungal lab il", "intent": "none"}
+{"text": "lft test evvalavu aagum", "intent": "none"}
+{"text": "ecg kattanam evvalavu", "intent": "none"}
+{"text": "echo test evvalavu ungal hospital il", "intent": "none"}
+{"text": "tmt test evvalavu", "intent": "none"}
+{"text": "mammogram evvalavu aagum", "intent": "none"}
+{"text": "biopsy kattanam evvalavu", "intent": "none"}
+{"text": "blood group test evvalavu", "intent": "none"}
+{"text": "endoscopy evvalavu aagum", "intent": "none"}
+{"text": "pregnancy scan evvalavu", "intent": "none"}
+{"text": "bone density scan evvalavu", "intent": "none"}
+{"text": "doppler test kattanam evvalavu", "intent": "none"}
+{"text": "contrast ku thani kattanam unda", "intent": "none"}
+{"text": "scan ku munnadi thanni kudikkanuma", "intent": "none"}
+{"text": "ct scan ku ethanai mani saappidaama irukkanum", "intent": "none"}
+{"text": "mri il chain poattukitu polaama", "intent": "none"}
+{"text": "urology department irukka ungal hospital il", "intent": "none"}
+{"text": "neurology opd irukka", "intent": "none"}
+{"text": "gastro doctor varuvaanga", "intent": "none"}
+{"text": "diabetes clinic irukka inga", "intent": "none"}
+{"text": "tb clinic irukka", "intent": "none"}
+{"text": "ivf unit irukka ungalidam", "intent": "none"}
+{"text": "nicu irukka hospital il", "intent": "none"}
+{"text": "dietician ai paarkanum enna pannanum", "intent": "none"}
+{"text": "speech therapy pannuveengala", "intent": "none"}
+{"text": "cath lab irukka", "intent": "none"}
+{"text": "labour room irukka", "intent": "none"}
+{"text": "kan opd time enna", "intent": "none"}
+{"text": "ent clinic time solunga", "intent": "none"}
+{"text": "elumbu doctor eppo irupaaru", "intent": "none"}
+{"text": "heart doctor time enna", "intent": "none"}
+{"text": "help desk eppo thorakkum", "intent": "none"}
+{"text": "registration counter eppo moodum", "intent": "none"}
+{"text": "insurance desk sanikizhamai thorakkuma", "intent": "none"}
+{"text": "billing counter gnayitrukizhamai thorakkuma", "intent": "none"}
+{"text": "canteen gnayitrukizhamai thorakkuma", "intent": "none"}
+{"text": "ambulance desk raathiri velai seiyuma", "intent": "none"}
+{"text": "deluxe room kattanam oru naalaikku evvalavu", "intent": "none"}
+{"text": "suite room evvalavu", "intent": "none"}
+{"text": "nursing charge oru naalaikku evvalavu", "intent": "none"}
+{"text": "operation theatre kattanam evvalavu", "intent": "none"}
+{"text": "surgeon fees evvalavu", "intent": "none"}
+{"text": "ventilator kattanam naalaikku evvalavu", "intent": "none"}
+{"text": "oxygen kattanam thaniya varuma", "intent": "none"}
+{"text": "dressing kattanam evvalavu", "intent": "none"}
+{"text": "injection potta evvalavu", "intent": "none"}
+{"text": "fracture ku plaster evvalavu", "intent": "none"}
+{"text": "physiotherapy oru session evvalavu", "intent": "none"}
+{"text": "normal delivery package evvalavu", "intent": "none"}
+{"text": "caesarean ku evvalavu aagum", "intent": "none"}
+{"text": "appendix operation evvalavu", "intent": "none"}
+{"text": "cataract operation evvalavu", "intent": "none"}
+{"text": "pal eduka evvalavu aagum", "intent": "none"}
+{"text": "root canal evvalavu", "intent": "none"}
+{"text": "kuzhandhai thadupoosi kattanam evvalavu", "intent": "none"}
+{"text": "tetanus injection evvalavu", "intent": "none"}
+{"text": "oru unit ratham evvalavu", "intent": "none"}
+{"text": "canteen il saapaadu evvalavu", "intent": "none"}
+{"text": "rendaavathu attendant pass ku kaasu aaguma", "intent": "none"}
+{"text": "duplicate hospital card evvalavu", "intent": "none"}
+{"text": "medical certificate ku evvalavu", "intent": "none"}
+{"text": "city vilagi ambulance kilometre ku evvalavu", "intent": "none"}
+{"text": "dead body van kattanam evvalavu", "intent": "none"}
+{"text": "mortuary kattanam naalaikku evvalavu", "intent": "none"}
+{"text": "room il tv kattanam thaniya varuma", "intent": "none"}
+{"text": "ac ward ku kooduthal kattanam evvalavu", "intent": "none"}
+{"text": "cash kudutha discount undaa", "intent": "none"}
+{"text": "mootha kudimaganukku salugai undaa", "intent": "none"}
+{"text": "star health cashless velai seiyuma", "intent": "none"}
+{"text": "new india assurance tie up irukka", "intent": "none"}
+{"text": "en policy il co pay evvalavu", "intent": "none"}
+{"text": "room rent muzhusa cover aaguma", "intent": "none"}
+{"text": "cashless il marundhu bill cover aaguma", "intent": "none"}
+{"text": "reimbursement ethanai naal aagum", "intent": "none"}
+{"text": "veetukku vandhu blood sample eduppeengala", "intent": "none"}
+{"text": "veetukku nurse anuppuveengala", "intent": "none"}
+{"text": "marundhu veetukku delivery pannuveengala", "intent": "none"}
+{"text": "report veetukku anuppuveengala", "intent": "none"}
+{"text": "report whatsapp il kidaikkuma", "intent": "none"}
+{"text": "report email pannuveengala", "intent": "none"}
+{"text": "veetil physiotherapy service irukka", "intent": "none"}
+{"text": "oxygen cylinder veetukku kidaikkuma", "intent": "none"}
+{"text": "receipt illama report kidaikkuma", "intent": "none"}
+{"text": "receipt thodachitten enna pannanum", "intent": "none"}
+{"text": "pazhaya report copy kidaikkuma", "intent": "none"}
+{"text": "scan film thirumba tharuveengala", "intent": "none"}
+{"text": "online report password enna", "intent": "none"}
+{"text": "hospital number marandhuten report eppadi paarkanum", "intent": "none"}
+{"text": "pharmacy il generic marundhu irukka", "intent": "none"}
+{"text": "pharmacy il discount undaa", "intent": "none"}
+{"text": "marundhu thirumba vaanguveengala", "intent": "none"}
+{"text": "o negative ratham ippo irukka", "intent": "none"}
+{"text": "platelet indru irukka", "intent": "none"}
+{"text": "operation ku ratham reserve panna mudiyuma", "intent": "none"}
+{"text": "donor ai kootitu varanuma", "intent": "none"}
+{"text": "hospital il motham ethanai beds", "intent": "none"}
+{"text": "icu il ethanai beds", "intent": "none"}
+{"text": "mri machine indru velai seiyuma", "intent": "none"}
+{"text": "ward il wifi irukka", "intent": "none"}
+{"text": "hospital il atm irukka", "intent": "none"}
+{"text": "attendant waiting hall il thoongalaama", "intent": "none"}
+{"text": "ward il soodana thanni kidaikkuma", "intent": "none"}
+{"text": "veetu saapaadu ward il kondu varalaama", "intent": "none"}
+{"text": "hospital il kovil irukka", "intent": "none"}
+{"text": "hospital ethanai pazhasu", "intent": "none"}
+{"text": "nabh certificate irukka", "intent": "none"}
+{"text": "lady doctor kidaippaanga", "intent": "none"}
+{"text": "ungal website address solunga", "intent": "none"}
+{"text": "ungal email id enna", "intent": "none"}
+{"text": "ward extension number tharuveengala", "intent": "none"}
+{"text": "doctor personal number kudunga", "intent": "none"}
+{"text": "kuzhandhai birth certificate eppadi kidaikkum", "intent": "none"}
+{"text": "death certificate eppadi vaanguvathu", "intent": "none"}
+{"text": "office ku sick leave letter tharuveengala", "intent": "none"}
+{"text": "vera hospital ku transfer eppadi", "intent": "none"}
+{"text": "police case casualty il eppadi register aagum", "intent": "none"}
+{"text": "postmortem ingeye pannuveengala", "intent": "none"}
+{"text": "body ethanai naal vaikkalaam", "intent": "none"}
+{"text": "body eduthu polla enna papers venum", "intent": "none"}
+{"text": "operation consent yaar sign pannanum", "intent": "none"}
+{"text": "case sheet ward il paarkalaama", "intent": "none"}
+{"text": "case sheet ethanai varudam vaippeengala", "intent": "none"}

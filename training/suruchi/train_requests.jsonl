@@ -1,0 +1,116 @@
+{"text": "I want a table held for a business lunch tomorrow", "intent": "book_visit"}
+{"text": "I want to book for my mothers sixtieth at the party room", "intent": "book_visit"}
+{"text": "arrange a table near your counter for us at six thirty", "intent": "book_visit"}
+{"text": "can you note a booking for monday lunch for eight", "intent": "book_visit"}
+{"text": "can you put us down for the party room next saturday", "intent": "book_visit"}
+{"text": "ek party room chahiye agle hafte book kar do", "intent": "book_visit"}
+{"text": "hold a table for three at kondapur this evening", "intent": "book_visit"}
+{"text": "mehmaan aa rahe hain table rakh lo aath baje", "intent": "book_visit"}
+{"text": "mera table book karwa dijiye shaam saat baje", "intent": "book_visit"}
+{"text": "my brother is coming from abroad book a table for five", "intent": "book_visit"}
+{"text": "naanga ezhu per varrom table pathivu pannunga", "intent": "book_visit"}
+{"text": "note down a booking for six people day after tomorrow", "intent": "book_visit"}
+{"text": "please keep a table ready for us at half past eight", "intent": "book_visit"}
+{"text": "please register my booking for thursday night", "intent": "book_visit"}
+{"text": "put my name down for a table at nine", "intent": "book_visit"}
+{"text": "reserve the party room for my sons birthday", "intent": "book_visit"}
+{"text": "table book kar do chaar logon ka", "intent": "book_visit"}
+{"text": "mujhe wapas phone karo", "intent": "callback"}
+{"text": "thirumba koopidunga", "intent": "callback"}
+{"text": "enakku oru call pannunga appuram", "intent": "callback"}
+{"text": "naaku malli phone cheyandi", "intent": "callback"}
+{"text": "call me back in ten minutes I am driving", "intent": "callback"}
+{"text": "please note my number and call me", "intent": "callback"}
+{"text": "somebody please return my call today itself", "intent": "callback"}
+{"text": "call back call back I am at work", "intent": "callback"}
+{"text": "shaam ko phone kar lena", "intent": "callback"}
+{"text": "raathiri phone pannunga", "intent": "callback"}
+{"text": "saayantram call cheyandi", "intent": "callback"}
+{"text": "naa number ki call cheyyandi please", "intent": "callback"}
+{"text": "cancel my booking of tomorrow night and tell me it is done", "intent": "cancel_visit"}
+{"text": "cancel my catering order for sunday", "intent": "cancel_visit"}
+{"text": "cancel the saturday booking under my name", "intent": "cancel_visit"}
+{"text": "kal ka table cancel kar dena", "intent": "cancel_visit"}
+{"text": "remove my booking from your list", "intent": "cancel_visit"}
+{"text": "the wedding got postponed cancel the catering", "intent": "cancel_visit"}
+{"text": "oru vela varamaatom booking a cancel pannidunga", "intent": "cancel_visit"}
+{"text": "we will take a walk in instead cancel the booking", "intent": "cancel_visit"}
+{"text": "cancel our table we will come some other day", "intent": "cancel_visit"}
+{"text": "drop my booking for tomorrow", "intent": "cancel_visit"}
+{"text": "flight cancel ho gaya booking bhi cancel kar do", "intent": "cancel_visit"}
+{"text": "heavy rain we are not coming cancel the table", "intent": "cancel_visit"}
+{"text": "mee daggara booking undi daanini cancel cheyyandi", "intent": "cancel_visit"}
+{"text": "my daughter says cancel her birthday booking", "intent": "cancel_visit"}
+{"text": "we changed our plan no table needed cancel", "intent": "cancel_visit"}
+{"text": "forget the table we are eating at home cancel it", "intent": "cancel_visit"}
+{"text": "please cancel the booking made by my husband", "intent": "cancel_visit"}
+{"text": "I am being overcharged every time at your counter", "intent": "charged_wrong"}
+{"text": "I was made to pay delivery on a takeaway", "intent": "charged_wrong"}
+{"text": "cheppina dhani kanna ekkuva teesukunnaru", "intent": "charged_wrong"}
+{"text": "en card la koodudhalaa pidichirukkaanga", "intent": "charged_wrong"}
+{"text": "jitna bola tha usse zyada le liya", "intent": "charged_wrong"}
+{"text": "menu la irukkura rate ku mela vasool pannitaanga", "intent": "charged_wrong"}
+{"text": "my son paid at the counter and they took more than the printed total", "intent": "charged_wrong"}
+{"text": "the advance I gave for the party was not adjusted in the final bill", "intent": "charged_wrong"}
+{"text": "the bill total is higher than what the dishes add up to", "intent": "charged_wrong"}
+{"text": "the discount was not applied and I was charged full", "intent": "charged_wrong"}
+{"text": "the packing charge was added though I ate at the restaurant", "intent": "charged_wrong"}
+{"text": "the party advance of two thousand was taken and the room was never given", "intent": "charged_wrong"}
+{"text": "I am disgusted with the way your branch runs", "intent": "complaint"}
+{"text": "I am extremely angry with the behaviour of your team", "intent": "complaint"}
+{"text": "I am very unhappy with the service at jayanagar", "intent": "complaint"}
+{"text": "I am writing a bad review unless you note my complaint", "intent": "complaint"}
+{"text": "I waited forty minutes for a table nobody informed anything", "intent": "complaint"}
+{"text": "I want this complaint to reach the owner", "intent": "complaint"}
+{"text": "I want to make a complaint about the staff", "intent": "complaint"}
+{"text": "aapka staff bahut badtameez hai", "intent": "complaint"}
+{"text": "complaint complaint I am not happy at all", "intent": "complaint"}
+{"text": "food baagaledu complaint ivvali", "intent": "complaint"}
+{"text": "khana bilkul bekaar tha aaj", "intent": "complaint"}
+{"text": "mee service chaala baaga ledu complaint cheyyali", "intent": "complaint"}
+{"text": "I booked for twelve noon I want three in the afternoon", "intent": "move_visit"}
+{"text": "booking a vera naal ku maathittu solunga", "intent": "move_visit"}
+{"text": "booking aaj ki thi kal kar dijiye", "intent": "move_visit"}
+{"text": "booking ko kal kar do aaj nahi", "intent": "move_visit"}
+{"text": "can you move tomorrows booking to the day after", "intent": "move_visit"}
+{"text": "change my catering booking to the twenty second", "intent": "move_visit"}
+{"text": "ee week kaadu next week ki marchandi", "intent": "move_visit"}
+{"text": "indha vaaram vendaam adutha vaaram maathunga", "intent": "move_visit"}
+{"text": "mera table ka time badal dijiye", "intent": "move_visit"}
+{"text": "move my table from friday to saturday", "intent": "move_visit"}
+{"text": "prepone my booking to six o clock", "intent": "move_visit"}
+{"text": "shaniwar ki booking agle shaniwar kar do", "intent": "move_visit"}
+{"text": "uh can the party room booking move to sunday", "intent": "move_visit"}
+{"text": "we want to come earlier than booked can you adjust", "intent": "move_visit"}
+{"text": "move it move it I cannot come at that time", "intent": "move_visit"}
+{"text": "en booking a naalaikku maathunga", "intent": "move_visit"}
+{"text": "not seven make it eight", "intent": "move_visit"}
+{"text": "I called and booked somebody confirm it for me", "intent": "visit_status"}
+{"text": "I want to know the status of my party booking", "intent": "visit_status"}
+{"text": "booking ka status bataiye", "intent": "visit_status"}
+{"text": "did you get my booking for tonight", "intent": "visit_status"}
+{"text": "en pathivu status enna", "intent": "visit_status"}
+{"text": "is the party room confirmed for sunday", "intent": "visit_status"}
+{"text": "meri booking hai bhi ya nahi dekh lijiye", "intent": "visit_status"}
+{"text": "my husband booked a table is it showing", "intent": "visit_status"}
+{"text": "naa booking status cheppandi", "intent": "visit_status"}
+{"text": "no confirmation came for my table did you note it", "intent": "visit_status"}
+{"text": "what happened to my booking request did anyone see it", "intent": "visit_status"}
+{"text": "what time did I book for I forgot", "intent": "visit_status"}
+{"text": "en booking confirm aagiduchaa", "intent": "visit_status"}
+{"text": "my sons booking is it registered or not", "intent": "visit_status"}
+{"text": "the branch said they will confirm my catering nothing came", "intent": "visit_status"}
+{"text": "I got no message about my booking is it done", "intent": "visit_status"}
+{"text": "booking confirm ayindaa ledaa", "intent": "visit_status"}
+{"text": "I am calling for my grandmother she wants to speak to a person", "intent": "wants_person"}
+{"text": "I do not trust machines with this let a person hear it", "intent": "wants_person"}
+{"text": "I do not want to talk to a recording", "intent": "wants_person"}
+{"text": "I have been talking to a computer for five minutes enough", "intent": "wants_person"}
+{"text": "I want customer care not this automated thing", "intent": "wants_person"}
+{"text": "I want to speak to the person who runs the kitchen", "intent": "wants_person"}
+{"text": "I want to talk to a real human being not a machine", "intent": "wants_person"}
+{"text": "aap robot ho mujhe insaan se baat karni hai", "intent": "wants_person"}
+{"text": "agent agent agent", "intent": "wants_person"}
+{"text": "connect me to the branch please", "intent": "wants_person"}
+{"text": "give me to the front desk somebody who can talk", "intent": "wants_person"}
+{"text": "give the line to the manager", "intent": "wants_person"}

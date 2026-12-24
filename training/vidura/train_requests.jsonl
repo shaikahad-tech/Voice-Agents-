@@ -1,0 +1,394 @@
+{"text": "i want to talk to a human being", "intent": "wants_person"}
+{"text": "can you put me through to a person", "intent": "wants_person"}
+{"text": "i do not want to talk to a machine", "intent": "wants_person"}
+{"text": "are you a robot, give me a real person", "intent": "wants_person"}
+{"text": "please connect me to your customer care executive", "intent": "wants_person"}
+{"text": "let me speak to the manager", "intent": "wants_person"}
+{"text": "i want to speak to your supervisor", "intent": "wants_person"}
+{"text": "transfer this call to someone in the office", "intent": "wants_person"}
+{"text": "is there anybody in the office, give them the phone", "intent": "wants_person"}
+{"text": "put a live agent on the line please", "intent": "wants_person"}
+{"text": "i would rather explain this to a person", "intent": "wants_person"}
+{"text": "this recording is of no use to me, give me a human", "intent": "wants_person"}
+{"text": "can i talk to the centre manager directly", "intent": "wants_person"}
+{"text": "connect me to the person in charge of the ameerpet centre", "intent": "wants_person"}
+{"text": "i need to speak to a senior person about this", "intent": "wants_person"}
+{"text": "give the phone to whoever is sitting there", "intent": "wants_person"}
+{"text": "please hand the call to one of your staff", "intent": "wants_person"}
+{"text": "i want to discuss this with an actual technician, not an automated line", "intent": "wants_person"}
+{"text": "can someone from your team come on the line", "intent": "wants_person"}
+{"text": "my father is old, let a person speak to him slowly", "intent": "wants_person"}
+{"text": "i cannot explain this to a computer, get me an agent", "intent": "wants_person"}
+{"text": "kisi insaan se baat karao", "intent": "wants_person"}
+{"text": "manager se baat karni hai mujhe", "intent": "wants_person"}
+{"text": "mujhe koi asli aadmi chahiye phone par", "intent": "wants_person"}
+{"text": "aap machine ho na, kisi staff ko do phone", "intent": "wants_person"}
+{"text": "office mein koi hai to unko line par bulao", "intent": "wants_person"}
+{"text": "recording se nahi, kisi se seedha baat karni hai", "intent": "wants_person"}
+{"text": "bade sahab se baat karwa dijiye", "intent": "wants_person"}
+{"text": "customer care wale se jodiye mujhe", "intent": "wants_person"}
+{"text": "mujhe supervisor chahiye abhi", "intent": "wants_person"}
+{"text": "koi hindi bolne wala staff hai to usse baat karao", "intent": "wants_person"}
+{"text": "oru manidhan kitta pesanum", "intent": "wants_person"}
+{"text": "manager kitta connect pannunga", "intent": "wants_person"}
+{"text": "indha machine kitta pesa mudiyadhu, oru aal kudunga", "intent": "wants_person"}
+{"text": "manishi tho matladali, machine tho kaadu", "intent": "wants_person"}
+{"text": "manager gaari ki phone ivvandi", "intent": "wants_person"}
+{"text": "i am not getting anywhere with you, give me your senior", "intent": "wants_person"}
+{"text": "please escalate this to a human agent", "intent": "wants_person"}
+{"text": "can you give me to the complaint officer", "intent": "wants_person"}
+{"text": "let me talk to someone who can actually decide this", "intent": "wants_person"}
+{"text": "i want the head of your service department on the line", "intent": "wants_person"}
+{"text": "kindly connect me to the kolkata centre in charge", "intent": "wants_person"}
+{"text": "nobody is understanding me here, give me a person", "intent": "wants_person"}
+{"text": "i have been going in circles, put a manager on", "intent": "wants_person"}
+{"text": "can a real staff member call take over this call", "intent": "wants_person"}
+{"text": "please pass the phone to a colleague of yours", "intent": "wants_person"}
+{"text": "is there a team leader i can speak with", "intent": "wants_person"}
+{"text": "i want to talk to the owner of the company", "intent": "wants_person"}
+{"text": "this needs a person, not an answering system", "intent": "wants_person"}
+{"text": "give me someone senior to you right now", "intent": "wants_person"}
+{"text": "can you connect me to a service advisor at the centre", "intent": "wants_person"}
+{"text": "i prefer speaking to a live representative", "intent": "wants_person"}
+{"text": "put me on hold and get a human, i will wait", "intent": "wants_person"}
+{"text": "koi officer se baat karwaiye", "intent": "wants_person"}
+{"text": "mujhe bot nahi, banda chahiye", "intent": "wants_person"}
+{"text": "i only trust a person, please bring one on the call", "intent": "wants_person"}
+{"text": "i want to make a complaint about your service centre", "intent": "complaint"}
+{"text": "please write down my complaint", "intent": "complaint"}
+{"text": "the technician at the centre was very rude to me", "intent": "complaint"}
+{"text": "i am very unhappy with the repair work done on my laptop", "intent": "complaint"}
+{"text": "the centre returned my laptop with new scratches", "intent": "complaint"}
+{"text": "your staff kept me waiting two hours and then sent me away", "intent": "complaint"}
+{"text": "i want to lodge a formal complaint against the jayanagar centre", "intent": "complaint"}
+{"text": "the engineer did a careless job and left screws loose", "intent": "complaint"}
+{"text": "note my complaint, the bill has charges for work that was never done", "intent": "complaint"}
+{"text": "my laptop came back dirtier than i gave it", "intent": "complaint"}
+{"text": "the centre lost my charger and nobody takes responsibility", "intent": "complaint"}
+{"text": "i am not satisfied at all with how my case was handled", "intent": "complaint"}
+{"text": "your staff spoke very badly to my mother at the counter", "intent": "complaint"}
+{"text": "record my grievance, this is the third time i am calling", "intent": "complaint"}
+{"text": "the service was pathetic, i want it written down somewhere", "intent": "complaint"}
+{"text": "the person at the counter refused to even listen to me", "intent": "complaint"}
+{"text": "i want to complain that the centre opened late and we stood outside", "intent": "complaint"}
+{"text": "the job sheet has wrong details and the staff shouted when i asked", "intent": "complaint"}
+{"text": "please register a complaint, my machine came back with a dent", "intent": "complaint"}
+{"text": "nobody at the centre explained anything, i am disgusted", "intent": "complaint"}
+{"text": "the repair was done badly and i want it on record", "intent": "complaint"}
+{"text": "i have a serious complaint about the behaviour of your engineer", "intent": "complaint"}
+{"text": "write it down that i am not happy with the shivajinagar centre", "intent": "complaint"}
+{"text": "your centre staff made fun of me when i asked a question", "intent": "complaint"}
+{"text": "i want to complain about the way my laptop was handled", "intent": "complaint"}
+{"text": "my laptop was kept on the floor at your counter, i am angry", "intent": "complaint"}
+{"text": "shikayat likhwani hai mujhe", "intent": "complaint"}
+{"text": "aapke technician ne bahut laparwahi se kaam kiya", "intent": "complaint"}
+{"text": "service bilkul bekaar thi, main naraz hoon", "intent": "complaint"}
+{"text": "centre wale ne meri maa se badtameezi ki", "intent": "complaint"}
+{"text": "mujhe aapke centre ke khilaf complaint karni hai", "intent": "complaint"}
+{"text": "meri shikayat note kar lijiye", "intent": "complaint"}
+{"text": "laptop wapas aaya to uspar nayi scratch thi, shikayat hai", "intent": "complaint"}
+{"text": "bill mein aisa kaam likha hai jo hua hi nahi, shikayat darj karo", "intent": "complaint"}
+{"text": "centre pe do ghante bithaya aur phir laut diya, bahut gussa hai", "intent": "complaint"}
+{"text": "pugaar pathivu pannunga, unga technician romba mosam", "intent": "complaint"}
+{"text": "unga service ku naan thirupthi illai, complaint kudukkanum", "intent": "complaint"}
+{"text": "mee centre lo sibbandi chala mosamga matladaru, complaint cheyali", "intent": "complaint"}
+{"text": "naa complaint raasukondi", "intent": "complaint"}
+{"text": "i waited the whole day at the counter and still no one attended me", "intent": "complaint"}
+{"text": "your centre gave my laptop to the wrong person by mistake, i am furious", "intent": "complaint"}
+{"text": "the staff promised one thing and did another, note this down", "intent": "complaint"}
+{"text": "i want this noted officially, the centre damaged my lid", "intent": "complaint"}
+{"text": "there is no discipline at your centre and i want to say so", "intent": "complaint"}
+{"text": "the engineer smelt of smoke and handled my laptop roughly", "intent": "complaint"}
+{"text": "i am raising a complaint about the delay and the rude replies", "intent": "complaint"}
+{"text": "my job sheet was filled wrongly and nobody corrected it", "intent": "complaint"}
+{"text": "please take down my complaint about the pune centre counter staff", "intent": "complaint"}
+{"text": "they kept the laptop for weeks and did nothing, i want to complain", "intent": "complaint"}
+{"text": "your centre did not give me a bill and argued with me", "intent": "complaint"}
+{"text": "i want my dissatisfaction recorded against this job", "intent": "complaint"}
+{"text": "i am calling to complain, not to ask anything", "intent": "complaint"}
+{"text": "the attitude of your people is terrible, write that down", "intent": "complaint"}
+{"text": "somebody should know how badly i was treated at the centre", "intent": "complaint"}
+{"text": "put my complaint on record please", "intent": "complaint"}
+{"text": "i have been charged twice for the same repair", "intent": "charged_wrong"}
+{"text": "the centre took more money than you quoted me", "intent": "charged_wrong"}
+{"text": "money went from my account but the repair was never done", "intent": "charged_wrong"}
+{"text": "i paid by upi and the amount got deducted two times", "intent": "charged_wrong"}
+{"text": "they told me six hundred and charged me two thousand", "intent": "charged_wrong"}
+{"text": "i was charged for a part that was never fitted", "intent": "charged_wrong"}
+{"text": "my card was debited twice at your counter", "intent": "charged_wrong"}
+{"text": "the bill amount and the amount taken from me are different", "intent": "charged_wrong"}
+{"text": "you charged me for checking even though it was inside warranty", "intent": "charged_wrong"}
+{"text": "i paid the pickup charge but no one came to collect it", "intent": "charged_wrong"}
+{"text": "they took cash from my father and also upi from me for one job", "intent": "charged_wrong"}
+{"text": "the bank message shows a higher amount than the bill", "intent": "charged_wrong"}
+{"text": "i was charged labour even though the repair is under warranty", "intent": "charged_wrong"}
+{"text": "there is an extra amount on my bill that nobody can explain", "intent": "charged_wrong"}
+{"text": "i paid in advance and the machine came back unrepaired", "intent": "charged_wrong"}
+{"text": "two payments went out for one job number", "intent": "charged_wrong"}
+{"text": "the amount was taken but the job was cancelled by your centre", "intent": "charged_wrong"}
+{"text": "i was overcharged at the salt lake centre", "intent": "charged_wrong"}
+{"text": "they charged me for a new battery and put back the old one", "intent": "charged_wrong"}
+{"text": "my money is gone and there is no job sheet for it", "intent": "charged_wrong"}
+{"text": "the centre charged me for windows which i already had", "intent": "charged_wrong"}
+{"text": "i was billed for backup service that i never asked for", "intent": "charged_wrong"}
+{"text": "the deduction happened twice, please check my job number", "intent": "charged_wrong"}
+{"text": "mujhse do baar paise liye gaye hai", "intent": "charged_wrong"}
+{"text": "bataya kuch aur tha, charge kuch aur kiya", "intent": "charged_wrong"}
+{"text": "paise kat gaye lekin repair hua hi nahi", "intent": "charged_wrong"}
+{"text": "upi se do baar amount gaya hai ek hi repair ka", "intent": "charged_wrong"}
+{"text": "warranty mein hone ke bawjood paisa liya gaya", "intent": "charged_wrong"}
+{"text": "part laga hi nahi aur uska paisa bill mein jod diya", "intent": "charged_wrong"}
+{"text": "pickup ka charge liya lekin koi aaya hi nahi", "intent": "charged_wrong"}
+{"text": "bill se zyada paisa cut gaya mere card se", "intent": "charged_wrong"}
+{"text": "rendu sarlu dabbulu teesukunnaru oke repair ki", "intent": "charged_wrong"}
+{"text": "cheppina dhara kante ekkuva vasulu chesaru", "intent": "charged_wrong"}
+{"text": "rendu vaati kaasu eduthuttaanga oru repair ku", "intent": "charged_wrong"}
+{"text": "sonna vilai kaatilum adhigama vaangittaanga", "intent": "charged_wrong"}
+{"text": "i was made to pay the check charge twice, once at each visit", "intent": "charged_wrong"}
+{"text": "the centre collected money and gave no receipt for it", "intent": "charged_wrong"}
+{"text": "an amount was taken from my account yesterday for a closed job", "intent": "charged_wrong"}
+{"text": "the quotation said one figure and the counter demanded another", "intent": "charged_wrong"}
+{"text": "they charged a service fee on top without telling me", "intent": "charged_wrong"}
+{"text": "i paid for a screen and they fitted a cheaper one", "intent": "charged_wrong"}
+{"text": "my mother was charged extra because she did not know the rates", "intent": "charged_wrong"}
+{"text": "one repair, two bills, both paid", "intent": "charged_wrong"}
+{"text": "i was charged for a home visit that never happened", "intent": "charged_wrong"}
+{"text": "the gst on my bill looks wrong and the total is too high", "intent": "charged_wrong"}
+{"text": "money was deducted while the payment failed on the machine", "intent": "charged_wrong"}
+{"text": "the centre billed me for a part i had brought myself", "intent": "charged_wrong"}
+{"text": "i was charged after the free check was promised", "intent": "charged_wrong"}
+{"text": "please call me back in the evening", "intent": "callback"}
+{"text": "can someone ring me back after an hour", "intent": "callback"}
+{"text": "i am driving right now, call me later", "intent": "callback"}
+{"text": "my battery is low, please call me again", "intent": "callback"}
+{"text": "call me back on this number once you have the details", "intent": "callback"}
+{"text": "can you give me a call tomorrow morning", "intent": "callback"}
+{"text": "i am in a meeting, ring me after lunch", "intent": "callback"}
+{"text": "please call my son, he knows about the laptop", "intent": "callback"}
+{"text": "call back on my wife's number, she is at home", "intent": "callback"}
+{"text": "somebody should call me back about this", "intent": "callback"}
+{"text": "i will be free after six, call me then", "intent": "callback"}
+{"text": "the network here is bad, please call again later", "intent": "callback"}
+{"text": "can you call me back once the centre replies", "intent": "callback"}
+{"text": "i want a call back on a different number", "intent": "callback"}
+{"text": "call me back after eight at night please", "intent": "callback"}
+{"text": "please note my number and ring me", "intent": "callback"}
+{"text": "i am at the hospital, call me in two hours", "intent": "callback"}
+{"text": "can you call again when i am at home with the laptop", "intent": "callback"}
+{"text": "ring my office number during working hours", "intent": "callback"}
+{"text": "i am on the road, call me when i reach", "intent": "callback"}
+{"text": "call me back tomorrow, today i am travelling", "intent": "callback"}
+{"text": "please take my number and call me back", "intent": "callback"}
+{"text": "mujhe wapas phone kijiye shaam ko", "intent": "callback"}
+{"text": "abhi gaadi chala raha hoon, baad mein call karna", "intent": "callback"}
+{"text": "ek ghante baad phone kar lijiye", "intent": "callback"}
+{"text": "mere bete ko phone kar lijiye, woh batayega", "intent": "callback"}
+{"text": "phone ki battery khatam ho rahi hai, dobara call karo", "intent": "callback"}
+{"text": "kal subah call kar lena mujhe", "intent": "callback"}
+{"text": "meri patni ke number par call kijiye", "intent": "callback"}
+{"text": "kisi se bolo mujhe wapas call kare", "intent": "callback"}
+{"text": "naalaikku enakku oru call kudunga", "intent": "callback"}
+{"text": "ippo bus la irukken, apparam phone pannunga", "intent": "callback"}
+{"text": "naku taruvata phone cheyandi", "intent": "callback"}
+{"text": "oka gantalo malli call cheyandi", "intent": "callback"}
+{"text": "please schedule a call back for me this evening", "intent": "callback"}
+{"text": "i would like to be called back once there is an update", "intent": "callback"}
+{"text": "can i get a return call on my mobile", "intent": "callback"}
+{"text": "call this number back, i may get cut now", "intent": "callback"}
+{"text": "i am at work, please call after seven", "intent": "callback"}
+{"text": "please have someone call me at home tonight", "intent": "callback"}
+{"text": "take down my number and get back to me", "intent": "callback"}
+{"text": "can you ring me back when the queue is less", "intent": "callback"}
+{"text": "my signal keeps dropping, call me back", "intent": "callback"}
+{"text": "call back on whatsapp number, i will pick up", "intent": "callback"}
+{"text": "i need a callback regarding my laptop", "intent": "callback"}
+{"text": "please call again, i am outside right now", "intent": "callback"}
+{"text": "kindly return my call after some time", "intent": "callback"}
+{"text": "please arrange a pickup for my laptop", "intent": "book_visit"}
+{"text": "i want to give my laptop for repair, register it", "intent": "book_visit"}
+{"text": "send someone to collect my laptop from my house", "intent": "book_visit"}
+{"text": "please raise a ticket for my repair", "intent": "book_visit"}
+{"text": "i want to book a pickup for my vidura laptop", "intent": "book_visit"}
+{"text": "note down my repair request please", "intent": "book_visit"}
+{"text": "can you arrange for my laptop to be collected", "intent": "book_visit"}
+{"text": "i want to open a job for my laptop repair", "intent": "book_visit"}
+{"text": "please register my laptop for service", "intent": "book_visit"}
+{"text": "arrange a pickup from my address in ameerpet", "intent": "book_visit"}
+{"text": "put in a request for my desktop to be looked at", "intent": "book_visit"}
+{"text": "please note my repair in your system", "intent": "book_visit"}
+{"text": "i want to hand over my laptop, please book it", "intent": "book_visit"}
+{"text": "kindly raise a service request for my machine", "intent": "book_visit"}
+{"text": "book a pickup, i cannot come to the centre", "intent": "book_visit"}
+{"text": "create a ticket for my screen problem", "intent": "book_visit"}
+{"text": "i want to arrange the collection of my laptop", "intent": "book_visit"}
+{"text": "please take down the details and raise a job for me", "intent": "book_visit"}
+{"text": "i would like to request a pickup this week", "intent": "book_visit"}
+{"text": "i want to put my laptop in for repair", "intent": "book_visit"}
+{"text": "please start a repair request for my keyboard problem", "intent": "book_visit"}
+{"text": "set up a pickup for my laptop please", "intent": "book_visit"}
+{"text": "log a service request for my desktop", "intent": "book_visit"}
+{"text": "i want to register my complaint as a repair job", "intent": "book_visit"}
+{"text": "please book my laptop in for the screen replacement", "intent": "book_visit"}
+{"text": "can you take down my repair request now", "intent": "book_visit"}
+{"text": "mera laptop repair ke liye pickup lagwa dijiye", "intent": "book_visit"}
+{"text": "laptop le jaane ke liye kisi ko bhej dijiye", "intent": "book_visit"}
+{"text": "meri repair ki request note kar lijiye", "intent": "book_visit"}
+{"text": "mujhe laptop repair ke liye dena hai, ticket banaiye", "intent": "book_visit"}
+{"text": "pickup book kar dijiye mere ghar se", "intent": "book_visit"}
+{"text": "mera desktop dikhwana hai, job khol dijiye", "intent": "book_visit"}
+{"text": "laptop service ke liye register kar dijiye", "intent": "book_visit"}
+{"text": "en laptop ku pickup pathivu pannunga", "intent": "book_visit"}
+{"text": "repair ku oru ticket podunga", "intent": "book_visit"}
+{"text": "naa laptop ki pickup book cheyandi", "intent": "book_visit"}
+{"text": "repair request raasukondi", "intent": "book_visit"}
+{"text": "please arrange for my laptop to be picked up from my office", "intent": "book_visit"}
+{"text": "i want a job raised against my laptop serial number", "intent": "book_visit"}
+{"text": "kindly note my request for a battery replacement job", "intent": "book_visit"}
+{"text": "start a pickup request for the jayanagar area", "intent": "book_visit"}
+{"text": "i want to send my laptop in for the keyboard repair", "intent": "book_visit"}
+{"text": "please take my address and arrange collection", "intent": "book_visit"}
+{"text": "raise a ticket in my name for this fault", "intent": "book_visit"}
+{"text": "can you enter my repair request in your records", "intent": "book_visit"}
+{"text": "i want to give my desktop at the centre, please note it", "intent": "book_visit"}
+{"text": "book me in for a repair, i will bring the bill", "intent": "book_visit"}
+{"text": "please create a service job for my overheating laptop", "intent": "book_visit"}
+{"text": "take down my details for a pickup from salt lake", "intent": "book_visit"}
+{"text": "i would like to request a technician to look at my desktop", "intent": "book_visit"}
+{"text": "please note that i want my laptop repaired", "intent": "book_visit"}
+{"text": "can you make a note of my repair and the fault", "intent": "book_visit"}
+{"text": "open a service request for my laptop charger problem", "intent": "book_visit"}
+{"text": "i want to put in for a pickup tomorrow", "intent": "book_visit"}
+{"text": "please change the date of my pickup", "intent": "move_visit"}
+{"text": "can you shift my pickup to another day", "intent": "move_visit"}
+{"text": "i want to reschedule the collection of my laptop", "intent": "move_visit"}
+{"text": "move my pickup from monday to wednesday", "intent": "move_visit"}
+{"text": "please postpone my pickup by a week", "intent": "move_visit"}
+{"text": "can you prepone my pickup, i need it done sooner", "intent": "move_visit"}
+{"text": "i will not be at home that day, change the pickup", "intent": "move_visit"}
+{"text": "please move my pickup to the afternoon instead of morning", "intent": "move_visit"}
+{"text": "shift my collection to next week please", "intent": "move_visit"}
+{"text": "change my repair booking to another date", "intent": "move_visit"}
+{"text": "i gave the wrong date, please correct my pickup day", "intent": "move_visit"}
+{"text": "can the pickup come a day later instead", "intent": "move_visit"}
+{"text": "please reschedule my job to saturday", "intent": "move_visit"}
+{"text": "my pickup is tomorrow, make it the day after", "intent": "move_visit"}
+{"text": "i have to travel, so please move my collection", "intent": "move_visit"}
+{"text": "kindly change the pickup slot to the evening", "intent": "move_visit"}
+{"text": "can you push my pickup to the end of the month", "intent": "move_visit"}
+{"text": "i want a new date for my pickup", "intent": "move_visit"}
+{"text": "please change the address and the day for my pickup", "intent": "move_visit"}
+{"text": "reschedule my laptop collection, there is a function at home", "intent": "move_visit"}
+{"text": "mera pickup ka din badal dijiye", "intent": "move_visit"}
+{"text": "pickup somvaar ki jagah budhvaar kar dijiye", "intent": "move_visit"}
+{"text": "mujhe pickup aage badhwana hai", "intent": "move_visit"}
+{"text": "us din ghar pe koi nahi hoga, pickup change kar dijiye", "intent": "move_visit"}
+{"text": "pickup ka time shaam ka kar dijiye", "intent": "move_visit"}
+{"text": "mera collection agle hafte kar dijiye", "intent": "move_visit"}
+{"text": "galat date bata di thi, pickup theek kar dijiye", "intent": "move_visit"}
+{"text": "en pickup date a maathunga", "intent": "move_visit"}
+{"text": "pickup a adutha vaaram ku thalli vidunga", "intent": "move_visit"}
+{"text": "naa pickup date marchandi", "intent": "move_visit"}
+{"text": "pickup ni repu kaakunda ellundi pettandi", "intent": "move_visit"}
+{"text": "please change my pickup to a weekday, weekends i am away", "intent": "move_visit"}
+{"text": "can you adjust my collection time to after three", "intent": "move_visit"}
+{"text": "i need my pickup moved because of a death in the family", "intent": "move_visit"}
+{"text": "shift my repair booking to the next slot you have", "intent": "move_visit"}
+{"text": "please alter the day of the laptop collection", "intent": "move_visit"}
+{"text": "i want to change the date on my job, something came up", "intent": "move_visit"}
+{"text": "could you move my pickup to a morning slot instead", "intent": "move_visit"}
+{"text": "please change my collection to my office address and another day", "intent": "move_visit"}
+{"text": "my exam is that day, so reschedule the pickup", "intent": "move_visit"}
+{"text": "can you delay my pickup by two days", "intent": "move_visit"}
+{"text": "change my booking date please, my mother is unwell", "intent": "move_visit"}
+{"text": "i want the pickup earlier than the date given", "intent": "move_visit"}
+{"text": "please move my collection to after diwali", "intent": "move_visit"}
+{"text": "please cancel my pickup", "intent": "cancel_visit"}
+{"text": "i want to cancel the collection of my laptop", "intent": "cancel_visit"}
+{"text": "cancel my repair booking, the laptop is working now", "intent": "cancel_visit"}
+{"text": "no need to come, please cancel the pickup", "intent": "cancel_visit"}
+{"text": "i want to cancel the job i opened yesterday", "intent": "cancel_visit"}
+{"text": "please drop my pickup request", "intent": "cancel_visit"}
+{"text": "cancel my booking, i will bring it to the centre myself", "intent": "cancel_visit"}
+{"text": "my son fixed it, so cancel the pickup", "intent": "cancel_visit"}
+{"text": "i have decided not to repair it, cancel my request", "intent": "cancel_visit"}
+{"text": "please remove my pickup from your list", "intent": "cancel_visit"}
+{"text": "the laptop is fine now, cancel the collection", "intent": "cancel_visit"}
+{"text": "cancel it, i am going out of town", "intent": "cancel_visit"}
+{"text": "i booked by mistake, please cancel", "intent": "cancel_visit"}
+{"text": "we got it repaired elsewhere, cancel your pickup", "intent": "cancel_visit"}
+{"text": "the price is too much, so cancel my repair request", "intent": "cancel_visit"}
+{"text": "please cancel, my husband is not agreeing to the repair", "intent": "cancel_visit"}
+{"text": "i do not want the pickup any more", "intent": "cancel_visit"}
+{"text": "cancel my laptop collection for tomorrow", "intent": "cancel_visit"}
+{"text": "the machine was sold, so cancel the job", "intent": "cancel_visit"}
+{"text": "please cancel the pickup i asked for this morning", "intent": "cancel_visit"}
+{"text": "mera pickup cancel kar dijiye", "intent": "cancel_visit"}
+{"text": "pickup ki zarurat nahi hai, cancel karo", "intent": "cancel_visit"}
+{"text": "maine galti se booking kar di thi, cancel kar dijiye", "intent": "cancel_visit"}
+{"text": "laptop ab chal raha hai, collection cancel kar dijiye", "intent": "cancel_visit"}
+{"text": "repair nahi karwana, meri request hata dijiye", "intent": "cancel_visit"}
+{"text": "kisi aur se theek karwa liya, pickup cancel karo", "intent": "cancel_visit"}
+{"text": "en pickup a cancel pannunga", "intent": "cancel_visit"}
+{"text": "pickup vendaam, ratthu seyyunga", "intent": "cancel_visit"}
+{"text": "naa pickup cancel cheyandi", "intent": "cancel_visit"}
+{"text": "pickup avasaram ledu, cancel cheyandi", "intent": "cancel_visit"}
+{"text": "please cancel my request, i am shifting to another city", "intent": "cancel_visit"}
+{"text": "i no longer need the collection, kindly cancel it", "intent": "cancel_visit"}
+{"text": "cancel the repair job raised in my name", "intent": "cancel_visit"}
+{"text": "take my name off for the pickup please", "intent": "cancel_visit"}
+{"text": "i want to withdraw my repair request", "intent": "cancel_visit"}
+{"text": "cancel the pickup, nobody will be home all month", "intent": "cancel_visit"}
+{"text": "please close the job without the pickup", "intent": "cancel_visit"}
+{"text": "my daughter also raised one for the same laptop, cancel mine", "intent": "cancel_visit"}
+{"text": "cancel my booking, i changed my mind about the repair", "intent": "cancel_visit"}
+{"text": "i waited long enough, just cancel my pickup", "intent": "cancel_visit"}
+{"text": "please cancel the collection and do not send anyone", "intent": "cancel_visit"}
+{"text": "where has my laptop repair reached", "intent": "visit_status"}
+{"text": "what is happening with my job number", "intent": "visit_status"}
+{"text": "can you check the status of my repair", "intent": "visit_status"}
+{"text": "has the work on my laptop started", "intent": "visit_status"}
+{"text": "how far has my repair got", "intent": "visit_status"}
+{"text": "what stage is my laptop at in the centre", "intent": "visit_status"}
+{"text": "please tell me where my machine is right now", "intent": "visit_status"}
+{"text": "is my part ordered or not yet", "intent": "visit_status"}
+{"text": "can you check what is going on with my job", "intent": "visit_status"}
+{"text": "tell me the progress on my repair", "intent": "visit_status"}
+{"text": "what is the update on my laptop", "intent": "visit_status"}
+{"text": "is my laptop still with the engineer", "intent": "visit_status"}
+{"text": "has my laptop been looked at yet", "intent": "visit_status"}
+{"text": "where is my desktop now, at the centre or the factory", "intent": "visit_status"}
+{"text": "any news on where my repair job stands", "intent": "visit_status"}
+{"text": "please check my job and tell me where it stands", "intent": "visit_status"}
+{"text": "what is the current position of my service request", "intent": "visit_status"}
+{"text": "has the pickup been arranged for my laptop or not", "intent": "visit_status"}
+{"text": "did my laptop reach the centre", "intent": "visit_status"}
+{"text": "is my job still open or closed", "intent": "visit_status"}
+{"text": "can you look up my job number and tell me the status", "intent": "visit_status"}
+{"text": "what is the status of my job right now", "intent": "visit_status"}
+{"text": "which stage is my repair in", "intent": "visit_status"}
+{"text": "mera laptop kahan tak pahuncha hai", "intent": "visit_status"}
+{"text": "mere job ka kya status hai", "intent": "visit_status"}
+{"text": "repair kahan tak pahuncha hai bataiye", "intent": "visit_status"}
+{"text": "mera laptop centre pahuncha ya nahi", "intent": "visit_status"}
+{"text": "kaam shuru hua ya nahi mere laptop ka", "intent": "visit_status"}
+{"text": "part order hua hai ya nahi", "intent": "visit_status"}
+{"text": "mera job abhi kis stage mein hai", "intent": "visit_status"}
+{"text": "laptop engineer ke paas hai kya abhi", "intent": "visit_status"}
+{"text": "mere repair ka update dijiye", "intent": "visit_status"}
+{"text": "en laptop eppadi irukku ippo", "intent": "visit_status"}
+{"text": "en job status a sollunga", "intent": "visit_status"}
+{"text": "naa job status cheppandi", "intent": "visit_status"}
+{"text": "repair ekkada varaku vachindi", "intent": "visit_status"}
+{"text": "has the engineer opened my laptop yet", "intent": "visit_status"}
+{"text": "please tell me which engineer has my job now", "intent": "visit_status"}
+{"text": "is my laptop ready for collection or still in queue", "intent": "visit_status"}
+{"text": "where exactly is my machine in the process", "intent": "visit_status"}
+{"text": "can you trace my job number for me", "intent": "visit_status"}
+{"text": "has my job moved to the next stage", "intent": "visit_status"}
+{"text": "what is the position of my pickup request", "intent": "visit_status"}
+{"text": "is anyone working on my laptop today", "intent": "visit_status"}
+{"text": "tell me if my part has arrived at the centre", "intent": "visit_status"}
+{"text": "did the centre receive my laptop from the pickup", "intent": "visit_status"}
+{"text": "please check whether my job has been assigned to an engineer", "intent": "visit_status"}
+{"text": "what does my job sheet show now", "intent": "visit_status"}
+{"text": "is my repair at the testing stage", "intent": "visit_status"}

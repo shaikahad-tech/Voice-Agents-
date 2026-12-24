@@ -2033,3 +2033,450 @@
 {"text": "should i take out my files before handing the laptop over to you", "intent": "backup_before"}
 {"text": "do you advise customers to copy their data before a repair", "intent": "backup_before"}
 {"text": "is there a risk that my data goes during the service", "intent": "backup_before"}
+{"text": "my laptop is lying at the centre for twenty days now", "intent": "repair_late"}
+{"text": "it is already past the five days you promised", "intent": "repair_late"}
+{"text": "the delay on my job is going beyond all limits", "intent": "repair_late"}
+{"text": "my repair is late, please take it up with the centre", "intent": "repair_late"}
+{"text": "the centre has crossed even the ten day limit for the part", "intent": "repair_late"}
+{"text": "i am calling again because my repair is still not done after three weeks", "intent": "repair_late"}
+{"text": "the promised day came and went and my laptop is still there", "intent": "repair_late"}
+{"text": "my laptop is overdue, please raise this with the centre", "intent": "repair_late"}
+{"text": "too much delay on my repair, somebody should push it", "intent": "repair_late"}
+{"text": "the job is sitting idle, nobody has touched it for days", "intent": "repair_late"}
+{"text": "it is the fourth week and my laptop has not come back", "intent": "repair_late"}
+{"text": "my repair has crossed the time you told me on the phone", "intent": "repair_late"}
+{"text": "the centre is dragging my repair on and on", "intent": "repair_late"}
+{"text": "so many days gone and my laptop is still not ready", "intent": "repair_late"}
+{"text": "my repair is badly delayed and i need it for my exams", "intent": "repair_late"}
+{"text": "the time given for my job is over long back", "intent": "repair_late"}
+{"text": "mera repair tay samay se bahut late hai", "intent": "repair_late"}
+{"text": "pandrah din ho gaye, laptop abhi tak nahi mila", "intent": "repair_late"}
+{"text": "the fault you repaired has come back within the ninety days", "intent": "same_fault"}
+{"text": "my laptop developed the same problem again after the service", "intent": "same_fault"}
+{"text": "the same complaint has returned after your repair", "intent": "same_fault"}
+{"text": "after the repair the identical fault started again", "intent": "same_fault"}
+{"text": "the problem you fixed is back and i am calling about it", "intent": "same_fault"}
+{"text": "the replaced screen has the same defect again", "intent": "same_fault"}
+{"text": "the same thing has happened again after the centre fixed it", "intent": "same_fault"}
+{"text": "my machine is showing the old problem again after repair", "intent": "same_fault"}
+{"text": "jo kharabi theek ki thi wahi dobara aa gayi hai", "intent": "same_fault"}
+{"text": "repair ke baad bhi wahi dikkat hai phir se", "intent": "same_fault"}
+{"text": "the fault repeated inside the repair warranty period", "intent": "same_fault"}
+{"text": "the part changed at the centre has failed with the same problem", "intent": "same_fault"}
+{"text": "in which cities do you have a service centre", "intent": "centres"}
+{"text": "is there a vidura service centre in pune", "intent": "centres"}
+{"text": "where do i find your centre in bengaluru", "intent": "centres"}
+{"text": "which locality is your hyderabad centre in", "intent": "centres"}
+{"text": "is your kolkata centre in salt lake", "intent": "centres"}
+{"text": "which areas are your four centres in", "intent": "centres"}
+{"text": "do you have a centre in bengaluru or only hyderabad", "intent": "centres"}
+{"text": "tell me all the places where you have centres", "intent": "centres"}
+{"text": "is there a vidura centre in my city of pune", "intent": "centres"}
+{"text": "where are your service centres located", "intent": "centres"}
+{"text": "your centre in hyderabad is in which area", "intent": "centres"}
+{"text": "what are the opening hours of the service centre", "intent": "centre_hours"}
+{"text": "till what time is the service centre open", "intent": "centre_hours"}
+{"text": "which days of the week is the centre open", "intent": "centre_hours"}
+{"text": "what time does the service centre shut", "intent": "centre_hours"}
+{"text": "are the centres open on saturday", "intent": "centre_hours"}
+{"text": "is the centre shut on sundays", "intent": "centre_hours"}
+{"text": "from what time can i go to the centre", "intent": "centre_hours"}
+{"text": "is the centre working on sunday or closed", "intent": "centre_hours"}
+{"text": "the centre is open between what hours", "intent": "centre_hours"}
+{"text": "what are the working days and timings of your centre", "intent": "centre_hours"}
+{"text": "can you collect my laptop from home", "intent": "pickup"}
+{"text": "is there a pickup facility for laptops", "intent": "pickup"}
+{"text": "how much is the pickup charge and how many days", "intent": "pickup"}
+{"text": "is pickup available in my city", "intent": "pickup"}
+{"text": "how many days does the pickup take each way", "intent": "pickup"}
+{"text": "what does it cost to get my laptop collected", "intent": "pickup"}
+{"text": "is pickup faster than going to the centre myself", "intent": "pickup"}
+{"text": "tell me about your pickup service", "intent": "pickup"}
+{"text": "is collection from home possible for a laptop", "intent": "pickup"}
+{"text": "how long does pickup and return take altogether", "intent": "pickup"}
+{"text": "what will i pay if my laptop is out of warranty", "intent": "out_of_warranty"}
+{"text": "my warranty is over, what are the charges now", "intent": "out_of_warranty"}
+{"text": "what are the total charges outside the warranty period", "intent": "out_of_warranty"}
+{"text": "how much does a repair cost once the warranty ends", "intent": "out_of_warranty"}
+{"text": "my laptop is three years old, what will the repair cost", "intent": "out_of_warranty"}
+{"text": "what do i pay for labour and checking outside warranty", "intent": "out_of_warranty"}
+{"text": "the warranty has expired, tell me the charges", "intent": "out_of_warranty"}
+{"text": "what is the labour charge for an out of warranty repair", "intent": "out_of_warranty"}
+{"text": "if my warranty is finished what do i have to pay", "intent": "out_of_warranty"}
+{"text": "charges after warranty expiry, please tell me", "intent": "out_of_warranty"}
+{"text": "can you help me with a windows problem on the phone", "intent": "software_support"}
+{"text": "do you charge for software help on the call", "intent": "software_support"}
+{"text": "will you help me install the vidura drivers", "intent": "software_support"}
+{"text": "my laptop is slow, can you help on the phone itself", "intent": "software_support"}
+{"text": "is phone help for windows setup free", "intent": "software_support"}
+{"text": "what kind of software help do you give on the call", "intent": "software_support"}
+{"text": "can you guide me on setting up windows", "intent": "software_support"}
+{"text": "do you help with drivers over the phone", "intent": "software_support"}
+{"text": "is there a charge if you help me with windows on the call", "intent": "software_support"}
+{"text": "can you help me on the phone for a slow machine", "intent": "software_support"}
+{"text": "where do i find the job number on my sheet", "intent": "job_number"}
+{"text": "what is this nine digit number on my job sheet", "intent": "job_number"}
+{"text": "i do not know my job number, where is it written", "intent": "job_number"}
+{"text": "which number should i tell you for my repair", "intent": "job_number"}
+{"text": "is the job number on the paper the centre gave me", "intent": "job_number"}
+{"text": "my job sheet has many numbers, which is the job number", "intent": "job_number"}
+{"text": "tell me how to identify my job number", "intent": "job_number"}
+{"text": "is the job number nine digits long", "intent": "job_number"}
+{"text": "job number kahan likha hota hai", "intent": "job_number"}
+{"text": "mera job number kaunsa hai sheet par", "intent": "job_number"}
+{"text": "are there any openings at your company", "intent": "jobs"}
+{"text": "i am looking for a job in your service centre", "intent": "jobs"}
+{"text": "how do i apply for work with vidura", "intent": "jobs"}
+{"text": "do you have vacancies for technicians", "intent": "jobs"}
+{"text": "where should i come with my resume", "intent": "jobs"}
+{"text": "can i send my cv for a job", "intent": "jobs"}
+{"text": "my son is looking for a job with you, what should he do", "intent": "jobs"}
+{"text": "naukri ke liye kya karna padega", "intent": "jobs"}
+{"text": "job chahiye aapke yahan, kaise apply karu", "intent": "jobs"}
+{"text": "i spilled tea on my laptop keyboard", "intent": "liquid_spill"}
+{"text": "water fell on my laptop, what do i do", "intent": "liquid_spill"}
+{"text": "my coffee went into the laptop, is it covered", "intent": "liquid_spill"}
+{"text": "juice spilled on the keys, what should i do now", "intent": "liquid_spill"}
+{"text": "my child poured water on the laptop", "intent": "liquid_spill"}
+{"text": "some liquid has gone inside my laptop", "intent": "liquid_spill"}
+{"text": "laptop par paani gir gaya hai kya karu", "intent": "liquid_spill"}
+{"text": "chai gir gayi laptop par", "intent": "liquid_spill"}
+{"text": "milk got spilled on my laptop keyboard", "intent": "liquid_spill"}
+{"text": "my laptop stops at the vidura logo and stays there", "intent": "stuck_starting"}
+{"text": "it is frozen on the starting screen", "intent": "stuck_starting"}
+{"text": "the laptop hangs while booting up", "intent": "stuck_starting"}
+{"text": "it does not go past the logo screen", "intent": "stuck_starting"}
+{"text": "my desktop is stuck at startup and will not move", "intent": "stuck_starting"}
+{"text": "the starting screen just stays there forever", "intent": "stuck_starting"}
+{"text": "boot hone mein atak gaya hai", "intent": "stuck_starting"}
+{"text": "logo par hi ruk jata hai laptop", "intent": "stuck_starting"}
+{"text": "it stays on the loading circle and never starts", "intent": "stuck_starting"}
+{"text": "my laptop is hanging at the boot logo", "intent": "stuck_starting"}
+{"text": "does the centre copy my data for a fee", "intent": "backup_service"}
+{"text": "how much do you charge to back up my files", "intent": "backup_service"}
+{"text": "is there a paid backup at the service centre", "intent": "backup_service"}
+{"text": "can your centre save my photos before the repair", "intent": "backup_service"}
+{"text": "what is the limit and charge for data copying at the centre", "intent": "backup_service"}
+{"text": "i want the centre to take a backup, what does it cost", "intent": "backup_service"}
+{"text": "can the centre copy two hundred gb of my files", "intent": "backup_service"}
+{"text": "do i have to sign anything for the backup service", "intent": "backup_service"}
+{"text": "centre pe data copy karne ka kitna charge hai", "intent": "backup_service"}
+{"text": "backup service ka rate kya hai", "intent": "backup_service"}
+{"text": "my model is quite old, will you have the part", "intent": "old_parts"}
+{"text": "for how many years do you keep spare parts", "intent": "old_parts"}
+{"text": "my laptop is seven years old, can you still repair it", "intent": "old_parts"}
+{"text": "do you stock parts after a model stops selling", "intent": "old_parts"}
+{"text": "will i get parts for an old vidura laptop", "intent": "old_parts"}
+{"text": "purane model ke parts milte hai kya", "intent": "old_parts"}
+{"text": "kitne saal tak parts rakhte ho aap", "intent": "old_parts"}
+{"text": "my model is not sold any more, is the part there", "intent": "old_parts"}
+{"text": "how long after a model is stopped do you keep parts", "intent": "old_parts"}
+{"text": "can i get my money back for this laptop", "intent": "refund_replacement"}
+{"text": "will the company take the laptop back and return the money", "intent": "refund_replacement"}
+{"text": "i want a new unit instead of this one", "intent": "refund_replacement"}
+{"text": "can you give a replacement without the centre seeing it", "intent": "refund_replacement"}
+{"text": "is there a money back option for a bad laptop", "intent": "refund_replacement"}
+{"text": "nayi machine milegi kya iske badle", "intent": "refund_replacement"}
+{"text": "mujhe paisa wapas chahiye laptop ka", "intent": "refund_replacement"}
+{"text": "my laptop troubled me from day one, i want a refund", "intent": "refund_replacement"}
+{"text": "i want the laptop changed, not repaired again", "intent": "refund_replacement"}
+{"text": "can you sanction a replacement on the phone", "intent": "refund_replacement"}
+{"text": "my laptop becomes very hot while working", "intent": "overheating"}
+{"text": "the fan runs loudly and the laptop is hot", "intent": "overheating"}
+{"text": "it heats up a lot near the base", "intent": "overheating"}
+{"text": "my laptop is burning hot on my lap", "intent": "overheating"}
+{"text": "the machine gets hot and the fan makes a lot of noise", "intent": "overheating"}
+{"text": "laptop bahut garam ho jata hai", "intent": "overheating"}
+{"text": "fan bahut awaaz karta hai aur garmi hoti hai", "intent": "overheating"}
+{"text": "it heats up within ten minutes of starting", "intent": "overheating"}
+{"text": "my desktop gets hot and the fan is loud", "intent": "overheating"}
+{"text": "the laptop is too hot to keep on my legs", "intent": "overheating"}
+{"text": "some keys on my laptop are not typing", "intent": "keyboard_touchpad"}
+{"text": "the touchpad is not responding at all", "intent": "keyboard_touchpad"}
+{"text": "my laptop keyboard has stopped working", "intent": "keyboard_touchpad"}
+{"text": "the cursor does not move with the touchpad", "intent": "keyboard_touchpad"}
+{"text": "neither the keys nor the touchpad work", "intent": "keyboard_touchpad"}
+{"text": "keyboard kaam nahi kar raha laptop ka", "intent": "keyboard_touchpad"}
+{"text": "touchpad band ho gaya hai", "intent": "keyboard_touchpad"}
+{"text": "a few letters do not type on my keyboard", "intent": "keyboard_touchpad"}
+{"text": "the touch pad clicks but does not move the pointer", "intent": "keyboard_touchpad"}
+{"text": "my laptop keys stopped responding suddenly", "intent": "keyboard_touchpad"}
+{"text": "my hard disk has failed, will i get my files back", "intent": "data_lost"}
+{"text": "can you recover data from a dead drive", "intent": "data_lost"}
+{"text": "my photos are gone after the drive failed", "intent": "data_lost"}
+{"text": "is data recovery possible if the disk is not detected", "intent": "data_lost"}
+{"text": "will my files come back if the drive is replaced", "intent": "data_lost"}
+{"text": "drive kharab ho gaya, data wapas milega kya", "intent": "data_lost"}
+{"text": "mera data gaya to wapas aayega kya", "intent": "data_lost"}
+{"text": "my files were on a failed disk, can they be restored", "intent": "data_lost"}
+{"text": "can you promise my data will come back", "intent": "data_lost"}
+{"text": "the drive is dead, what about my documents", "intent": "data_lost"}
+{"text": "can you help me with tally on my laptop", "intent": "third_party_software"}
+{"text": "my antivirus from another company is not working", "intent": "third_party_software"}
+{"text": "do you support games on the laptop", "intent": "third_party_software"}
+{"text": "my photoshop is giving an error, can you fix it", "intent": "third_party_software"}
+{"text": "can you help with the accounting software i bought", "intent": "third_party_software"}
+{"text": "dusri company ka software support karte ho kya", "intent": "third_party_software"}
+{"text": "my purchased antivirus is expiring, can you help", "intent": "third_party_software"}
+{"text": "do you solve problems of other companies programs", "intent": "third_party_software"}
+{"text": "can you fix my browser extension issue", "intent": "third_party_software"}
+{"text": "my office software from another vendor is crashing", "intent": "third_party_software"}
+{"text": "the laptop starts but the screen is completely black", "intent": "no_display"}
+{"text": "power light is on but nothing shows on the display", "intent": "no_display"}
+{"text": "my screen stays dark though the fan is running", "intent": "no_display"}
+{"text": "no picture at all when i switch on", "intent": "no_display"}
+{"text": "the display is blank after switching on", "intent": "no_display"}
+{"text": "screen par kuch nahi aata, laptop chalu hai", "intent": "no_display"}
+{"text": "display kaala hi rehta hai", "intent": "no_display"}
+{"text": "i can hear it start but the screen shows nothing", "intent": "no_display"}
+{"text": "the monitor is black though the desktop is on", "intent": "no_display"}
+{"text": "screen does not light up at all", "intent": "no_display"}
+{"text": "what does a fan cleaning cost at your centre", "intent": "cooling_price"}
+{"text": "how much for cleaning the fan and new paste", "intent": "cooling_price"}
+{"text": "what is the charge for thermal paste change", "intent": "cooling_price"}
+{"text": "how much to service the cooling of my laptop", "intent": "cooling_price"}
+{"text": "price for fan service and paste please", "intent": "cooling_price"}
+{"text": "fan cleaning ka kitna charge hai", "intent": "cooling_price"}
+{"text": "thermal paste lagwane ka kitna lagega", "intent": "cooling_price"}
+{"text": "how much does the centre take for cooling service", "intent": "cooling_price"}
+{"text": "what is the cost of a cooling clean up", "intent": "cooling_price"}
+{"text": "charge for cleaning the fan and applying paste", "intent": "cooling_price"}
+{"text": "will anyone look at my personal files at the centre", "intent": "data_safe"}
+{"text": "is my data private when i give the laptop", "intent": "data_safe"}
+{"text": "do your people open my photos and documents", "intent": "data_safe"}
+{"text": "what happens to my old drive if it is changed", "intent": "data_safe"}
+{"text": "will i get the replaced drive back", "intent": "data_safe"}
+{"text": "mera data safe rahega kya centre mein", "intent": "data_safe"}
+{"text": "koi meri files dekhega to nahi", "intent": "data_safe"}
+{"text": "is my information safe with your engineers", "intent": "data_safe"}
+{"text": "do you return the old hard disk to me", "intent": "data_safe"}
+{"text": "can i trust the centre with my private files", "intent": "data_safe"}
+{"text": "how much to change the keyboard of my laptop", "intent": "keyboard_price"}
+{"text": "what is the rate for a laptop keyboard replacement", "intent": "keyboard_price"}
+{"text": "keyboard badalne ka kitna kharcha hai", "intent": "keyboard_price"}
+{"text": "cost of fitting a new laptop keyboard please", "intent": "keyboard_price"}
+{"text": "what will a keyboard replacement come to with labour", "intent": "keyboard_price"}
+{"text": "how much is a laptop keyboard at your centre", "intent": "keyboard_price"}
+{"text": "keyboard replacement charge kitna hai", "intent": "keyboard_price"}
+{"text": "what do you charge to replace laptop keys", "intent": "keyboard_price"}
+{"text": "tell me the price for a new laptop keyboard", "intent": "keyboard_price"}
+{"text": "is the keyboard change around two thousand", "intent": "keyboard_price"}
+{"text": "what does a new battery cost for my laptop", "intent": "battery_price"}
+{"text": "how much to replace the battery", "intent": "battery_price"}
+{"text": "battery badalne ka kitna charge lagta hai", "intent": "battery_price"}
+{"text": "tell me the price of a laptop battery with fitting", "intent": "battery_price"}
+{"text": "how much will a battery change cost me", "intent": "battery_price"}
+{"text": "what is the rate of a vidura battery", "intent": "battery_price"}
+{"text": "battery ka price kya hai aapke paas", "intent": "battery_price"}
+{"text": "cost of a new battery including labour please", "intent": "battery_price"}
+{"text": "how much for a battery replacement at the centre", "intent": "battery_price"}
+{"text": "is the battery around four thousand five hundred", "intent": "battery_price"}
+{"text": "my battery drains very fast after one year", "intent": "battery_health"}
+{"text": "the backup has reduced a lot, is it a fault", "intent": "battery_health"}
+{"text": "battery lasts only an hour now", "intent": "battery_health"}
+{"text": "is low backup after a year normal", "intent": "battery_health"}
+{"text": "battery backup bahut kam ho gaya hai", "intent": "battery_health"}
+{"text": "is this a battery defect or just wear", "intent": "battery_health"}
+{"text": "my laptop battery has weakened over time", "intent": "battery_health"}
+{"text": "the charge does not last like before", "intent": "battery_health"}
+{"text": "how do i pay for the repair at the centre", "intent": "payment"}
+{"text": "do you take upi at the service centre", "intent": "payment"}
+{"text": "when do i pay, before or after the repair", "intent": "payment"}
+{"text": "will i get a bill for the payment", "intent": "payment"}
+{"text": "card se payment hoti hai kya centre pe", "intent": "payment"}
+{"text": "what are the payment modes at the centre", "intent": "payment"}
+{"text": "is cash accepted at your centre", "intent": "payment"}
+{"text": "do you give a receipt after payment", "intent": "payment"}
+{"text": "my laptop has become very slow", "intent": "very_slow"}
+{"text": "everything takes forever to open on my machine", "intent": "very_slow"}
+{"text": "the laptop is slow and lags a lot", "intent": "very_slow"}
+{"text": "my desktop crawls while working", "intent": "very_slow"}
+{"text": "it has slowed down a lot recently", "intent": "very_slow"}
+{"text": "bahut dheere chal raha hai mera laptop", "intent": "very_slow"}
+{"text": "programs take very long to open", "intent": "very_slow"}
+{"text": "my machine is sluggish all the time", "intent": "very_slow"}
+{"text": "the laptop freezes and is very slow", "intent": "very_slow"}
+{"text": "my laptop is completely dead, no lights", "intent": "no_power"}
+{"text": "pressing the power button does nothing", "intent": "no_power"}
+{"text": "the desktop does not start at all", "intent": "no_power"}
+{"text": "no response when i press power", "intent": "no_power"}
+{"text": "my laptop will not turn on even with the charger", "intent": "no_power"}
+{"text": "laptop bilkul band hai, chalu nahi ho raha", "intent": "no_power"}
+{"text": "power button dabane se kuch nahi hota", "intent": "no_power"}
+{"text": "there is no sign of life in my laptop", "intent": "no_power"}
+{"text": "the machine does not boot, nothing happens", "intent": "no_power"}
+{"text": "my desktop shows no power at all", "intent": "no_power"}
+{"text": "how long if the part has to be ordered", "intent": "part_from_factory"}
+{"text": "what if the part is not in stock at the centre", "intent": "part_from_factory"}
+{"text": "how many days when the part comes from the factory", "intent": "part_from_factory"}
+{"text": "my part is being arranged, how long will it take", "intent": "part_from_factory"}
+{"text": "is it ten working days if the part is ordered", "intent": "part_from_factory"}
+{"text": "part bahar se aayega to kitna time lagega", "intent": "part_from_factory"}
+{"text": "factory se part aane mein kitne din", "intent": "part_from_factory"}
+{"text": "how long does an ordered part take to arrive", "intent": "part_from_factory"}
+{"text": "if the spare is not there how many days extra", "intent": "part_from_factory"}
+{"text": "what is the maximum time when a part is ordered", "intent": "part_from_factory"}
+{"text": "what is the cost of a new laptop screen", "intent": "screen_price"}
+{"text": "how much to replace the display of my fourteen inch laptop", "intent": "screen_price"}
+{"text": "screen badalne ka kitna charge hai", "intent": "screen_price"}
+{"text": "tell me the screen replacement price with labour", "intent": "screen_price"}
+{"text": "what will a new display cost for my laptop", "intent": "screen_price"}
+{"text": "how much is a screen for a fourteen inch vidura", "intent": "screen_price"}
+{"text": "screen ka rate kya hai", "intent": "screen_price"}
+{"text": "cost of changing the laptop screen please", "intent": "screen_price"}
+{"text": "is the screen around seven thousand five hundred", "intent": "screen_price"}
+{"text": "what do you charge to fit a new screen", "intent": "screen_price"}
+{"text": "which windows comes with a vidura machine", "intent": "os_licence"}
+{"text": "do i have to pay extra for windows", "intent": "os_licence"}
+{"text": "is the windows licence tied to my laptop", "intent": "os_licence"}
+{"text": "is the operating system part of the laptop price", "intent": "os_licence"}
+{"text": "windows ka licence laptop ke saath aata hai kya", "intent": "os_licence"}
+{"text": "windows ke liye alag paisa dena hota hai kya", "intent": "os_licence"}
+{"text": "what version of windows is given with your laptops", "intent": "os_licence"}
+{"text": "is my windows genuine and included", "intent": "os_licence"}
+{"text": "does the price of the laptop include windows", "intent": "os_licence"}
+{"text": "what is excluded from the warranty", "intent": "warranty_not_covered"}
+{"text": "is a broken screen covered under warranty", "intent": "warranty_not_covered"}
+{"text": "does the warranty cover water damage", "intent": "warranty_not_covered"}
+{"text": "if an outside shop opened it, is warranty valid", "intent": "warranty_not_covered"}
+{"text": "is normal wear covered by the warranty", "intent": "warranty_not_covered"}
+{"text": "warranty mein kya cover nahi hota", "intent": "warranty_not_covered"}
+{"text": "tuti screen warranty mein aati hai kya", "intent": "warranty_not_covered"}
+{"text": "is liquid damage part of the warranty", "intent": "warranty_not_covered"}
+{"text": "does warranty apply if another shop repaired it", "intent": "warranty_not_covered"}
+{"text": "which damages are not covered by you", "intent": "warranty_not_covered"}
+{"text": "what should i bring when i come to the centre", "intent": "walk_in"}
+{"text": "can i just walk in to the service centre", "intent": "walk_in"}
+{"text": "do i need to carry the bill to the centre", "intent": "walk_in"}
+{"text": "should i bring the charger along", "intent": "walk_in"}
+{"text": "between what times can i walk in to the centre", "intent": "walk_in"}
+{"text": "centre pe kya kya le jana hoga", "intent": "walk_in"}
+{"text": "bill le jana zaroori hai kya centre", "intent": "walk_in"}
+{"text": "what do i need to carry for a repair at the centre", "intent": "walk_in"}
+{"text": "is an appointment needed or can i come directly", "intent": "walk_in"}
+{"text": "tell me what to bring and when to come", "intent": "walk_in"}
+{"text": "should i copy my files before giving the laptop", "intent": "backup_before"}
+{"text": "do i need to take a backup before the service", "intent": "backup_before"}
+{"text": "will my data be erased during the repair", "intent": "backup_before"}
+{"text": "is it better to save my files somewhere first", "intent": "backup_before"}
+{"text": "what should i do with my data before handing it in", "intent": "backup_before"}
+{"text": "repair se pehle data copy karna chahiye kya", "intent": "backup_before"}
+{"text": "backup lena zaroori hai kya service se pehle", "intent": "backup_before"}
+{"text": "can the drive get wiped during the repair", "intent": "backup_before"}
+{"text": "should i move my documents out before the centre takes it", "intent": "backup_before"}
+{"text": "do you advise a backup before a repair", "intent": "backup_before"}
+{"text": "are you closed on any national holiday", "intent": "holidays"}
+{"text": "does the centre work on republic day", "intent": "holidays"}
+{"text": "is the phone line open on independence day", "intent": "holidays"}
+{"text": "which holidays do your centres take", "intent": "holidays"}
+{"text": "is the support line open on festival days", "intent": "holidays"}
+{"text": "centre kis chutti par band rehta hai", "intent": "holidays"}
+{"text": "republic day ko centre khula rehta hai kya", "intent": "holidays"}
+{"text": "do you shut on gazetted holidays", "intent": "holidays"}
+{"text": "is the helpline available on a holiday", "intent": "holidays"}
+{"text": "on which two days is the centre closed", "intent": "holidays"}
+{"text": "which machines do you give support for", "intent": "products"}
+{"text": "do you support vidura desktops too", "intent": "products"}
+{"text": "is the monitor that came with my desktop supported", "intent": "products"}
+{"text": "do you cover the charger sold with the laptop", "intent": "products"}
+{"text": "what all does your support cover", "intent": "products"}
+{"text": "aap kaun kaun si cheezein support karte ho", "intent": "products"}
+{"text": "desktop ka bhi support milta hai kya", "intent": "products"}
+{"text": "is the keyboard that came with my machine supported", "intent": "products"}
+{"text": "do you help with both laptops and desktops", "intent": "products"}
+{"text": "what products are handled on this line", "intent": "products"}
+{"text": "can i order a new laptop on this number", "intent": "sales"}
+{"text": "i want to buy a vidura laptop, can you take the order", "intent": "sales"}
+{"text": "can i purchase a charger from this line", "intent": "sales"}
+{"text": "is this number for sales also", "intent": "sales"}
+{"text": "naya laptop phone se order kar sakte hai kya", "intent": "sales"}
+{"text": "parts phone pe bik te hai kya", "intent": "sales"}
+{"text": "can i buy anything by calling you", "intent": "sales"}
+{"text": "do you take orders for machines here", "intent": "sales"}
+{"text": "is this a sales line or support only", "intent": "sales"}
+{"text": "how long is the warranty on a vidura laptop", "intent": "warranty"}
+{"text": "what is the warranty period of my desktop", "intent": "warranty"}
+{"text": "is the battery under warranty too", "intent": "warranty"}
+{"text": "from when does the one year warranty start", "intent": "warranty"}
+{"text": "does the warranty cover parts and labour", "intent": "warranty"}
+{"text": "warranty kitne din ki hoti hai", "intent": "warranty"}
+{"text": "battery pe warranty milti hai kya", "intent": "warranty"}
+{"text": "how many years of warranty do i get", "intent": "warranty"}
+{"text": "is there a one year guarantee on your machines", "intent": "warranty"}
+{"text": "what does the standard warranty include", "intent": "warranty"}
+{"text": "can i take an extra year of warranty", "intent": "warranty_extend"}
+{"text": "what does extending the warranty cost", "intent": "warranty_extend"}
+{"text": "by when must i buy the extended warranty", "intent": "warranty_extend"}
+{"text": "is there an additional warranty plan", "intent": "warranty_extend"}
+{"text": "how much for one more year of cover", "intent": "warranty_extend"}
+{"text": "warranty badhane ka kitna paisa lagta hai", "intent": "warranty_extend"}
+{"text": "extended warranty kab tak le sakte hai", "intent": "warranty_extend"}
+{"text": "can i add warranty after one month of buying", "intent": "warranty_extend"}
+{"text": "what is the price of extending the warranty", "intent": "warranty_extend"}
+{"text": "is the extra warranty two thousand five hundred", "intent": "warranty_extend"}
+{"text": "how much does the centre charge to reinstall windows", "intent": "os_reinstall_price"}
+{"text": "windows dalwane ka kitna charge hai", "intent": "os_reinstall_price"}
+{"text": "price for a fresh windows installation at the centre", "intent": "os_reinstall_price"}
+{"text": "how much to put windows again on my laptop", "intent": "os_reinstall_price"}
+{"text": "what do you charge for an os reinstall", "intent": "os_reinstall_price"}
+{"text": "format karke windows dalne ka rate kya hai", "intent": "os_reinstall_price"}
+{"text": "is the windows reinstall nine hundred rupees", "intent": "os_reinstall_price"}
+{"text": "cost of reloading windows at your centre please", "intent": "os_reinstall_price"}
+{"text": "how much for operating system installation", "intent": "os_reinstall_price"}
+{"text": "my laptop is not connecting to the wifi", "intent": "wifi_not_connecting"}
+{"text": "wifi shows but does not connect on my machine", "intent": "wifi_not_connecting"}
+{"text": "the internet does not connect on my laptop", "intent": "wifi_not_connecting"}
+{"text": "my wifi keeps disconnecting again and again", "intent": "wifi_not_connecting"}
+{"text": "wifi connect nahi hota mere laptop mein", "intent": "wifi_not_connecting"}
+{"text": "my laptop cannot see any wifi network", "intent": "wifi_not_connecting"}
+{"text": "the wireless does not join my home network", "intent": "wifi_not_connecting"}
+{"text": "wifi is not working on my desktop", "intent": "wifi_not_connecting"}
+{"text": "my laptop will not attach to the router", "intent": "wifi_not_connecting"}
+{"text": "how many days does a repair take at the centre", "intent": "repair_time"}
+{"text": "what is the usual time for a repair", "intent": "repair_time"}
+{"text": "kitne din mein repair ho jata hai", "intent": "repair_time"}
+{"text": "how long will you keep the laptop for a repair", "intent": "repair_time"}
+{"text": "what is the normal turnaround at your centre", "intent": "repair_time"}
+{"text": "repair hone mein kitna samay lagta hai", "intent": "repair_time"}
+{"text": "in how many working days is a repair done", "intent": "repair_time"}
+{"text": "is three to five days the usual time", "intent": "repair_time"}
+{"text": "how soon will my laptop be ready normally", "intent": "repair_time"}
+{"text": "how long does a standard repair take", "intent": "repair_time"}
+{"text": "do you charge to check the machine", "intent": "diagnosis_price"}
+{"text": "is checking free under warranty", "intent": "diagnosis_price"}
+{"text": "what is the inspection fee at the centre", "intent": "diagnosis_price"}
+{"text": "how much to just diagnose the fault", "intent": "diagnosis_price"}
+{"text": "is the check charge adjusted if i get it repaired", "intent": "diagnosis_price"}
+{"text": "check karne ka paisa lagta hai kya", "intent": "diagnosis_price"}
+{"text": "inspection free hai kya warranty mein", "intent": "diagnosis_price"}
+{"text": "what does it cost only to examine the laptop", "intent": "diagnosis_price"}
+{"text": "is the five hundred waived if i repair it", "intent": "diagnosis_price"}
+{"text": "is the diagnosis charge refunded on repair", "intent": "diagnosis_price"}
+{"text": "there is no sound from my laptop speakers", "intent": "no_sound"}
+{"text": "the speakers are silent on my machine", "intent": "no_sound"}
+{"text": "audio is not coming from the laptop", "intent": "no_sound"}
+{"text": "no sound at all when i play a video", "intent": "no_sound"}
+{"text": "laptop se awaaz nahi aa rahi", "intent": "no_sound"}
+{"text": "speaker kaam nahi kar raha laptop ka", "intent": "no_sound"}
+{"text": "the sound has gone completely on my desktop", "intent": "no_sound"}
+{"text": "i cannot hear anything from the speakers", "intent": "no_sound"}
+{"text": "my laptop plays no audio", "intent": "no_sound"}
+{"text": "the speakers stopped working suddenly", "intent": "no_sound"}
+{"text": "how do i find out if my laptop is in warranty", "intent": "warranty_check"}
+{"text": "from which date is my warranty counted", "intent": "warranty_check"}
+{"text": "do i need the bill to check my warranty", "intent": "warranty_check"}
+{"text": "how do i know when my warranty ends", "intent": "warranty_check"}
+{"text": "is the warranty counted from the bill date", "intent": "warranty_check"}
+{"text": "warranty kab tak hai kaise pata karu", "intent": "warranty_check"}
+{"text": "bill ki date se warranty chalu hoti hai kya", "intent": "warranty_check"}
+{"text": "how can i confirm my warranty is still on", "intent": "warranty_check"}
+{"text": "what document is needed to check my warranty", "intent": "warranty_check"}
+{"text": "is my warranty over, how do i check", "intent": "warranty_check"}
+{"text": "i am unhappy because the same fault is back after your repair", "intent": "same_fault"}
+{"text": "your centre repaired it and the very same problem returned", "intent": "same_fault"}
+{"text": "i paid for the repair and the identical fault is here again", "intent": "same_fault"}
+{"text": "the fault you charged me for has come back, what is the cover", "intent": "same_fault"}
+{"text": "after all that money the same complaint has returned", "intent": "same_fault"}
+{"text": "i am annoyed that the same defect is back within a month", "intent": "same_fault"}
+{"text": "the repair did not last and the same trouble is back", "intent": "same_fault"}
+{"text": "the same problem returned, do i have to pay the full amount again", "intent": "same_fault"}

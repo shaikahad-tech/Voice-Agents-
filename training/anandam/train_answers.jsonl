@@ -2747,3 +2747,542 @@
 {"text": "is today's clinic doctor the same as last week", "intent": "doctor_availability"}
 {"text": "can you check your system for the medicine availability", "intent": "pharmacy_stock"}
 {"text": "tell me the medicine rate in your pharmacy before i come", "intent": "pharmacy_stock"}
+{"text": "what are the general visiting hours in the wards", "intent": "visiting_hours"}
+{"text": "when can relatives come and see the patient in the ward", "intent": "visiting_hours"}
+{"text": "what is the evening visiting time for the ward", "intent": "visiting_hours"}
+{"text": "till what time is visiting allowed in the evening", "intent": "visiting_hours"}
+{"text": "how many visitors are allowed at a time in the ward", "intent": "visiting_hours"}
+{"text": "is ward visiting allowed on sunday also", "intent": "visiting_hours"}
+{"text": "when does the morning visiting start in the ward", "intent": "visiting_hours"}
+{"text": "patient se milne kab aa sakte hai", "intent": "visiting_hours"}
+{"text": "ward visiting time enti", "intent": "visiting_hours"}
+{"text": "ward il paarkka time enna", "intent": "visiting_hours"}
+{"text": "what is the visiting time for the intensive care unit", "intent": "icu_visiting"}
+{"text": "when can i see my father in the icu", "intent": "icu_visiting"}
+{"text": "how many people can go inside the icu at a time", "intent": "icu_visiting"}
+{"text": "is icu visiting allowed in the evening too", "intent": "icu_visiting"}
+{"text": "what time does the icu let the family in", "intent": "icu_visiting"}
+{"text": "icu visiting time entha", "intent": "icu_visiting"}
+{"text": "icu il paarkka neram enna", "intent": "icu_visiting"}
+{"text": "can i come to see the patient outside the visiting time", "intent": "visiting_outside_hours"}
+{"text": "i reached late, will they let me into the ward now", "intent": "visiting_outside_hours"}
+{"text": "is the ward gate open after the visiting hour is over", "intent": "visiting_outside_hours"}
+{"text": "can an exception be made to visit at another time", "intent": "visiting_outside_hours"}
+{"text": "i am from out of station, can i visit at any time", "intent": "visiting_outside_hours"}
+{"text": "visiting time ke baad ward me ja sakte hai kya", "intent": "visiting_outside_hours"}
+{"text": "visiting time ayipoyindi ippudu vellocha", "intent": "visiting_outside_hours"}
+{"text": "can i bring my small child to see the patient", "intent": "children_visiting"}
+{"text": "are children allowed inside the ward", "intent": "children_visiting"}
+{"text": "my son is eight, can he come in to the ward", "intent": "children_visiting"}
+{"text": "where can the children wait while we visit", "intent": "children_visiting"}
+{"text": "is a baby allowed in the ward during visiting", "intent": "children_visiting"}
+{"text": "chhote bachche ward me ja sakte hai kya", "intent": "children_visiting"}
+{"text": "pillalni ward loki pampistara", "intent": "children_visiting"}
+{"text": "how do i get an attendant pass for the ward", "intent": "attendant_pass"}
+{"text": "is there a charge for the attendant pass", "intent": "attendant_pass"}
+{"text": "can two people stay at night with the patient", "intent": "attendant_pass"}
+{"text": "who is allowed to stay overnight in the ward", "intent": "attendant_pass"}
+{"text": "where is the attendant pass given", "intent": "attendant_pass"}
+{"text": "attendant pass kahan milta hai", "intent": "attendant_pass"}
+{"text": "attendant pass ekkada istaru", "intent": "attendant_pass"}
+{"text": "attendant pass ku kaasu aaguma", "intent": "attendant_pass"}
+{"text": "what are the outpatient department timings", "intent": "opd_timings"}
+{"text": "till what time does the opd work in the evening", "intent": "opd_timings"}
+{"text": "what time do the clinics open in the morning", "intent": "opd_timings"}
+{"text": "are the clinics open on saturday", "intent": "opd_timings"}
+{"text": "what are your sunday opd timings", "intent": "opd_timings"}
+{"text": "when does the outpatient close", "intent": "opd_timings"}
+{"text": "opd ka time kya hai", "intent": "opd_timings"}
+{"text": "opd timings enti", "intent": "opd_timings"}
+{"text": "opd neram enna", "intent": "opd_timings"}
+{"text": "clinic kitne baje tak chalti hai", "intent": "opd_timings"}
+{"text": "what are the timings of the skin clinic", "intent": "specialist_clinic_days"}
+{"text": "when does the dental clinic run", "intent": "specialist_clinic_days"}
+{"text": "on which days does the psychiatry clinic sit", "intent": "specialist_clinic_days"}
+{"text": "what time is the skin doctor available", "intent": "specialist_clinic_days"}
+{"text": "which days is the mental health doctor there", "intent": "specialist_clinic_days"}
+{"text": "skin clinic ka time kya hai", "intent": "specialist_clinic_days"}
+{"text": "dental clinic time entha", "intent": "specialist_clinic_days"}
+{"text": "psychiatry kis din baithti hai", "intent": "specialist_clinic_days"}
+{"text": "what are the children's clinic timings", "intent": "child_clinic_timing"}
+{"text": "can i bring my child to the clinic in the evening", "intent": "child_clinic_timing"}
+{"text": "is the child clinic open on sunday", "intent": "child_clinic_timing"}
+{"text": "where is the children's clinic and when does it run", "intent": "child_clinic_timing"}
+{"text": "bacchon ki opd ka time kya hai", "intent": "child_clinic_timing"}
+{"text": "pillala clinic time entha", "intent": "child_clinic_timing"}
+{"text": "kuzhandhai clinic neram enna", "intent": "child_clinic_timing"}
+{"text": "which days is the immunisation clinic held", "intent": "immunisation_clinic"}
+{"text": "when can i bring my baby for vaccination", "intent": "immunisation_clinic"}
+{"text": "what time does the vaccination clinic run", "intent": "immunisation_clinic"}
+{"text": "is the immunisation clinic open today", "intent": "immunisation_clinic"}
+{"text": "on what days are baby injections given", "intent": "immunisation_clinic"}
+{"text": "tika kis din lagta hai", "intent": "immunisation_clinic"}
+{"text": "immunisation clinic ye rojullo untundi", "intent": "immunisation_clinic"}
+{"text": "when does the pregnancy clinic run", "intent": "pregnancy_clinic"}
+{"text": "my wife is pregnant, what time is the clinic", "intent": "pregnancy_clinic"}
+{"text": "is the gynaecology clinic open on saturday", "intent": "pregnancy_clinic"}
+{"text": "what time can a pregnant woman come to the clinic", "intent": "pregnancy_clinic"}
+{"text": "pregnancy clinic ka time kya hai", "intent": "pregnancy_clinic"}
+{"text": "pregnancy clinic time entha", "intent": "pregnancy_clinic"}
+{"text": "what are the psychiatry clinic timings", "intent": "mental_health_clinic"}
+{"text": "which days does the mental health clinic sit", "intent": "mental_health_clinic"}
+{"text": "where is the psychiatry clinic in the hospital", "intent": "mental_health_clinic"}
+{"text": "what time does the psychiatrist come", "intent": "mental_health_clinic"}
+{"text": "do i need to register before the psychiatry clinic", "intent": "mental_health_clinic"}
+{"text": "psychiatry clinic ka time kya hai", "intent": "mental_health_clinic"}
+{"text": "mental health clinic ye rojullo untundi", "intent": "mental_health_clinic"}
+{"text": "where is the physiotherapy department", "intent": "physiotherapy"}
+{"text": "do i need a referral for physiotherapy", "intent": "physiotherapy"}
+{"text": "till what time does physiotherapy work", "intent": "physiotherapy"}
+{"text": "is physiotherapy open on saturday", "intent": "physiotherapy"}
+{"text": "physiotherapy ka time kya hai", "intent": "physiotherapy"}
+{"text": "physiotherapy ekkada untundi", "intent": "physiotherapy"}
+{"text": "what departments do you have in the hospital", "intent": "departments"}
+{"text": "which specialities are available here", "intent": "departments"}
+{"text": "do you have an orthopaedics department", "intent": "departments"}
+{"text": "is there a cardiology department in your hospital", "intent": "departments"}
+{"text": "do you have a paediatrics department", "intent": "departments"}
+{"text": "is general surgery available here", "intent": "departments"}
+{"text": "konsi konsi department hai aapke yahan", "intent": "departments"}
+{"text": "ye departments unnayi mee hospital lo", "intent": "departments"}
+{"text": "is there an eye department in the hospital", "intent": "departments_more"}
+{"text": "do you have a dental department", "intent": "departments_more"}
+{"text": "is there a laboratory in the hospital", "intent": "departments_more"}
+{"text": "do you have an x ray facility here", "intent": "departments_more"}
+{"text": "is there a pharmacy inside the hospital", "intent": "departments_more"}
+{"text": "dental vibhag hai kya aapke yahan", "intent": "departments_more"}
+{"text": "eye department unda mee hospital lo", "intent": "departments_more"}
+{"text": "do you treat cancer patients here", "intent": "not_available"}
+{"text": "is neurosurgery done in your hospital", "intent": "not_available"}
+{"text": "do you have dialysis in your hospital", "intent": "not_available"}
+{"text": "can a cancer patient be treated at your hospital", "intent": "not_available"}
+{"text": "is brain surgery done here", "intent": "not_available"}
+{"text": "kya aapke yahan cancer ka ilaj hota hai", "intent": "not_available"}
+{"text": "dialysis unda mee hospital lo", "intent": "not_available"}
+{"text": "what is the exact address of the hospital", "intent": "address"}
+{"text": "where is your hospital located", "intent": "address"}
+{"text": "can you give me your full address", "intent": "address"}
+{"text": "aapka address kya hai", "intent": "address"}
+{"text": "mee hospital address cheppandi", "intent": "address"}
+{"text": "ungal address enna", "intent": "address"}
+{"text": "how do i reach your hospital by bus", "intent": "how_to_reach"}
+{"text": "which is the nearest metro station to the hospital", "intent": "how_to_reach"}
+{"text": "how far is the hospital from the metro", "intent": "how_to_reach"}
+{"text": "how do i come there from the bus stop", "intent": "how_to_reach"}
+{"text": "is there a bus stop near your gate", "intent": "how_to_reach"}
+{"text": "hospital tak bus se kaise aaye", "intent": "how_to_reach"}
+{"text": "metro nunchi hospital entha dooram", "intent": "how_to_reach"}
+{"text": "is parking available at the hospital", "intent": "parking"}
+{"text": "where do i park my car", "intent": "parking"}
+{"text": "is two wheeler parking free", "intent": "parking"}
+{"text": "will i get parking at eleven in the morning", "intent": "parking"}
+{"text": "parking ka charge kitna hai", "intent": "parking"}
+{"text": "parking ekkada undi", "intent": "parking"}
+{"text": "parking kattanam evvalavu", "intent": "parking"}
+{"text": "which block is the laboratory in", "intent": "blocks"}
+{"text": "where is the casualty block", "intent": "blocks"}
+{"text": "which block has the wards", "intent": "blocks"}
+{"text": "where is the pharmacy, which block", "intent": "blocks"}
+{"text": "lab kis block me hai", "intent": "blocks"}
+{"text": "casualty ye block lo undi", "intent": "blocks"}
+{"text": "is a wheelchair available at the hospital", "intent": "wheelchair"}
+{"text": "where can i get a wheelchair at the gate", "intent": "wheelchair"}
+{"text": "do you charge for a wheelchair", "intent": "wheelchair"}
+{"text": "my mother cannot walk, is a wheelchair there", "intent": "wheelchair"}
+{"text": "who brings the wheelchair at the entrance", "intent": "wheelchair"}
+{"text": "wheelchair milti hai kya gate par", "intent": "wheelchair"}
+{"text": "wheelchair ekkada dorukutundi", "intent": "wheelchair"}
+{"text": "is food given to the admitted patient", "intent": "canteen"}
+{"text": "till what time is the canteen open", "intent": "canteen"}
+{"text": "canteen ka time kya hai", "intent": "canteen"}
+{"text": "what should i bring when i come to the clinic", "intent": "what_to_bring"}
+{"text": "what documents are needed for the visit", "intent": "what_to_bring"}
+{"text": "should i bring the old reports with me", "intent": "what_to_bring"}
+{"text": "do i need to bring an identity card", "intent": "what_to_bring"}
+{"text": "what papers should the patient carry", "intent": "what_to_bring"}
+{"text": "aate waqt kya kya laana hai", "intent": "what_to_bring"}
+{"text": "em theesukuni ravali", "intent": "what_to_bring"}
+{"text": "can you book an appointment for me with a doctor", "intent": "appointment"}
+{"text": "i want to take an appointment at the clinic", "intent": "appointment"}
+{"text": "how do i get an appointment in your hospital", "intent": "appointment"}
+{"text": "can an appointment be taken on the phone", "intent": "appointment"}
+{"text": "is there an online booking for appointments", "intent": "appointment"}
+{"text": "please fix an appointment for tomorrow morning", "intent": "appointment"}
+{"text": "appointment book kar dijiye", "intent": "appointment"}
+{"text": "appointment ela teesukovali", "intent": "appointment"}
+{"text": "appointment eppadi vaanguvathu", "intent": "appointment"}
+{"text": "is a direct visit allowed without booking", "intent": "walk_in"}
+{"text": "what if i just walk in to the clinic", "intent": "walk_in"}
+{"text": "can i see a doctor the same day without an appointment", "intent": "walk_in"}
+{"text": "do i have to book or can i come straight", "intent": "walk_in"}
+{"text": "appointment lekunda vellocha", "intent": "walk_in"}
+{"text": "how much is the hospital card", "intent": "registration_fee"}
+{"text": "how much to make a new card at the counter", "intent": "registration_fee"}
+{"text": "is the hospital number given on the card", "intent": "registration_fee"}
+{"text": "what does a first time registration cost", "intent": "registration_fee"}
+{"text": "naya card kitne ka banta hai", "intent": "registration_fee"}
+{"text": "kotha card entha", "intent": "registration_fee"}
+{"text": "how much is the doctor consultation fee", "intent": "consultation_price"}
+{"text": "what is the charge to see a general physician", "intent": "consultation_price"}
+{"text": "how much does a specialist consultation cost", "intent": "consultation_price"}
+{"text": "what is the opd consultation charge here", "intent": "consultation_price"}
+{"text": "how much will it cost to show the doctor once", "intent": "consultation_price"}
+{"text": "doctor ki fees kitni hai", "intent": "consultation_price"}
+{"text": "consultation fees entha", "intent": "consultation_price"}
+{"text": "consultation kattanam evvalavu", "intent": "consultation_price"}
+{"text": "is the review visit free", "intent": "review_visit"}
+{"text": "do i pay again when i go back to the same doctor", "intent": "review_visit"}
+{"text": "how many days is the follow up free for", "intent": "review_visit"}
+{"text": "i am going back after a week, is there a charge", "intent": "review_visit"}
+{"text": "what happens if i see the doctor again after two weeks", "intent": "review_visit"}
+{"text": "dobara dikhane par paise lagte hai kya", "intent": "review_visit"}
+{"text": "review ki malli paisalu kattala", "intent": "review_visit"}
+{"text": "what does it cost to be seen at the emergency room", "intent": "casualty_price"}
+{"text": "how much do you charge at the casualty counter", "intent": "casualty_price"}
+{"text": "is the casualty fee separate from the treatment", "intent": "casualty_price"}
+{"text": "casualty me kitna charge lagta hai", "intent": "casualty_price"}
+{"text": "casualty registration entha", "intent": "casualty_price"}
+{"text": "how much is the master health checkup", "intent": "health_checkup"}
+{"text": "what does the full body check cost", "intent": "health_checkup"}
+{"text": "how long does the health check take", "intent": "health_checkup"}
+{"text": "where do i book the master health check", "intent": "health_checkup"}
+{"text": "is a whole day needed for the health checkup", "intent": "health_checkup"}
+{"text": "full body checkup kitne ka hai", "intent": "health_checkup"}
+{"text": "master health check entha", "intent": "health_checkup"}
+{"text": "which doctors are sitting today", "intent": "doctor_availability"}
+{"text": "can you check if the physician has come in", "intent": "doctor_availability"}
+{"text": "is the cardiologist in the hospital today", "intent": "doctor_availability"}
+{"text": "who is on duty in the clinic now", "intent": "doctor_availability"}
+{"text": "doctor abhi hai kya", "intent": "doctor_availability"}
+{"text": "doctor ivala unnara", "intent": "doctor_availability"}
+{"text": "which department should i go to for my problem", "intent": "choose_department"}
+{"text": "can you tell me which doctor i should see", "intent": "choose_department"}
+{"text": "which speciality is right for this", "intent": "choose_department"}
+{"text": "who should i consult, a physician or a surgeon", "intent": "choose_department"}
+{"text": "can you decide the department for me", "intent": "choose_department"}
+{"text": "kaunsi department me jana chahiye", "intent": "choose_department"}
+{"text": "ye department ki vellali", "intent": "choose_department"}
+{"text": "how much is a complete blood count", "intent": "lab_price_common"}
+{"text": "what is the cbc test price", "intent": "lab_price_common"}
+{"text": "how much is a fasting blood sugar test", "intent": "lab_price_common"}
+{"text": "what do you charge for a urine routine test", "intent": "lab_price_common"}
+{"text": "what is the rate of a blood sugar test", "intent": "lab_price_common"}
+{"text": "cbc test kitne ka hai", "intent": "lab_price_common"}
+{"text": "sugar test entha", "intent": "lab_price_common"}
+{"text": "how much is the thyroid profile test", "intent": "lab_price_more"}
+{"text": "how much does a vitamin d test cost", "intent": "lab_price_more"}
+{"text": "what is the charge for a cholesterol profile", "intent": "lab_price_more"}
+{"text": "what is the thyroid test rate in your lab", "intent": "lab_price_more"}
+{"text": "thyroid test kitne ka hai", "intent": "lab_price_more"}
+{"text": "vitamin d test entha", "intent": "lab_price_more"}
+{"text": "how much is an mri scan here", "intent": "scan_prices"}
+{"text": "what is the ct scan charge", "intent": "scan_prices"}
+{"text": "how much does an ultrasound cost", "intent": "scan_prices"}
+{"text": "what is the x ray price", "intent": "scan_prices"}
+{"text": "what do you charge for a sonography", "intent": "scan_prices"}
+{"text": "mri kitne ka hai", "intent": "scan_prices"}
+{"text": "ct scan entha", "intent": "scan_prices"}
+{"text": "x ray kattanam evvalavu", "intent": "scan_prices"}
+{"text": "what are the laboratory timings", "intent": "lab_timings"}
+{"text": "from what time does the lab take samples", "intent": "lab_timings"}
+{"text": "is the lab open early in the morning", "intent": "lab_timings"}
+{"text": "when does the sample collection start", "intent": "lab_timings"}
+{"text": "lab ka time kya hai", "intent": "lab_timings"}
+{"text": "lab timings enti", "intent": "lab_timings"}
+{"text": "do i need a slot for an mri", "intent": "scan_slot"}
+{"text": "what are the ct scan timings", "intent": "scan_slot"}
+{"text": "where do i book the ultrasound slot", "intent": "scan_slot"}
+{"text": "till what time is the scan done", "intent": "scan_slot"}
+{"text": "can an x ray be done at midnight", "intent": "scan_slot"}
+{"text": "scan ke liye slot lena padta hai kya", "intent": "scan_slot"}
+{"text": "scan slot ekkada teesukovali", "intent": "scan_slot"}
+{"text": "how many hours of fasting are needed for the sugar test", "intent": "fasting_tests"}
+{"text": "do i need to come on an empty stomach for the lipid profile", "intent": "fasting_tests"}
+{"text": "is fasting needed before a blood sugar test", "intent": "fasting_tests"}
+{"text": "how long should i not eat before the test", "intent": "fasting_tests"}
+{"text": "what fasting is needed for a cholesterol test", "intent": "fasting_tests"}
+{"text": "sugar test ke liye kitne ghante khali pet", "intent": "fasting_tests"}
+{"text": "fasting enni gantalu kavali", "intent": "fasting_tests"}
+{"text": "is fasting needed for a complete blood count", "intent": "fasting_not_needed"}
+{"text": "do i have to fast for the thyroid test", "intent": "fasting_not_needed"}
+{"text": "can i eat before giving a urine sample", "intent": "fasting_not_needed"}
+{"text": "is an empty stomach needed for a cbc", "intent": "fasting_not_needed"}
+{"text": "do i need fasting for a routine urine test", "intent": "fasting_not_needed"}
+{"text": "cbc ke liye khali pet aana hai kya", "intent": "fasting_not_needed"}
+{"text": "thyroid test ki fasting avasarama", "intent": "fasting_not_needed"}
+{"text": "when will the blood report be ready", "intent": "report_time"}
+{"text": "how long does a lab report take", "intent": "report_time"}
+{"text": "if i give the sample now when do i get the report", "intent": "report_time"}
+{"text": "how many days does a culture report take", "intent": "report_time"}
+{"text": "will the report come the same day", "intent": "report_time"}
+{"text": "report kab tak milegi", "intent": "report_time"}
+{"text": "report eppo kidaikkum", "intent": "report_time"}
+{"text": "where do i collect the lab report", "intent": "report_collect"}
+{"text": "what are the timings to take the report", "intent": "report_collect"}
+{"text": "can my father collect the report for me", "intent": "report_collect"}
+{"text": "what do i need to show to get the report", "intent": "report_collect"}
+{"text": "which counter gives the reports", "intent": "report_collect"}
+{"text": "report kahan se milegi", "intent": "report_collect"}
+{"text": "report ekkada teesukovali", "intent": "report_collect"}
+{"text": "can i see my report online", "intent": "report_online"}
+{"text": "is the report available on the website", "intent": "report_online"}
+{"text": "what do i need to open the report online", "intent": "report_online"}
+{"text": "can the report be downloaded from the internet", "intent": "report_online"}
+{"text": "do you put reports on your website", "intent": "report_online"}
+{"text": "report online dekh sakte hai kya", "intent": "report_online"}
+{"text": "report online chudavacha", "intent": "report_online"}
+{"text": "can you read out my blood test result on the phone", "intent": "no_result_on_phone"}
+{"text": "please tell me the sugar value from my report", "intent": "no_result_on_phone"}
+{"text": "just tell me the result, i cannot come today", "intent": "no_result_on_phone"}
+{"text": "can you check the report and tell me on the call", "intent": "no_result_on_phone"}
+{"text": "what does my haemoglobin show in the report", "intent": "no_result_on_phone"}
+{"text": "report ka result phone par bata dijiye", "intent": "no_result_on_phone"}
+{"text": "report result phone lo cheppandi", "intent": "no_result_on_phone"}
+{"text": "can you explain what my report means", "intent": "no_report_meaning"}
+{"text": "the report says something, is that bad", "intent": "no_report_meaning"}
+{"text": "please tell me what this value in the report means", "intent": "no_report_meaning"}
+{"text": "can someone there explain the scan report to me", "intent": "no_report_meaning"}
+{"text": "what should i understand from this report", "intent": "no_report_meaning"}
+{"text": "report ka matlab kya hai", "intent": "no_report_meaning"}
+{"text": "report lo enti artham", "intent": "no_report_meaning"}
+{"text": "can you check if a patient by this name is there", "intent": "no_patient_admitted"}
+{"text": "please confirm whether he was admitted yesterday", "intent": "no_patient_admitted"}
+{"text": "is a patient named suresh in your ward", "intent": "no_patient_admitted"}
+{"text": "can you tell me if my relative is in the hospital", "intent": "no_patient_admitted"}
+{"text": "mera rishtedaar wahan bharti hai kya", "intent": "no_patient_admitted"}
+{"text": "ma patient admit ayyara", "intent": "no_patient_admitted"}
+{"text": "how is my father doing in the ward", "intent": "no_patient_condition"}
+{"text": "can you tell me the patient's condition", "intent": "no_patient_condition"}
+{"text": "is he better today than yesterday", "intent": "no_patient_condition"}
+{"text": "please ask the nurse how the patient is", "intent": "no_patient_condition"}
+{"text": "what is the condition of the patient in bed", "intent": "no_patient_condition"}
+{"text": "papa ki tabiyat kaisi hai ab", "intent": "no_patient_condition"}
+{"text": "patient condition ela undi", "intent": "no_patient_condition"}
+{"text": "i have been having fever for three days", "intent": "symptoms"}
+{"text": "i have a bad cough and cold", "intent": "symptoms"}
+{"text": "there is a swelling on my leg", "intent": "symptoms"}
+{"text": "i am feeling weak and giddy", "intent": "symptoms"}
+{"text": "mujhe teen din se bukhar hai", "intent": "symptoms"}
+{"text": "naaku jwaram vastundi", "intent": "symptoms"}
+{"text": "enakku kaaichal irukku", "intent": "symptoms"}
+{"text": "is this something serious", "intent": "is_it_serious"}
+{"text": "what should i take for this", "intent": "is_it_serious"}
+{"text": "is it alright to wait till tomorrow", "intent": "is_it_serious"}
+{"text": "tell me if this is dangerous or not", "intent": "is_it_serious"}
+{"text": "ye serious baat hai kya", "intent": "is_it_serious"}
+{"text": "idi serious a", "intent": "is_it_serious"}
+{"text": "which tablet should i take for this", "intent": "no_medicine_advice"}
+{"text": "can you suggest a medicine for the pain", "intent": "no_medicine_advice"}
+{"text": "what syrup is good for a child's cough", "intent": "no_medicine_advice"}
+{"text": "name a tablet for acidity please", "intent": "no_medicine_advice"}
+{"text": "should i take an antibiotic for this", "intent": "no_medicine_advice"}
+{"text": "kaunsi dawai leni chahiye", "intent": "no_medicine_advice"}
+{"text": "ye medicine veskovali", "intent": "no_medicine_advice"}
+{"text": "can a doctor speak to me on the phone", "intent": "no_phone_consultation"}
+{"text": "can you give a prescription over the call", "intent": "no_phone_consultation"}
+{"text": "is a phone consultation possible", "intent": "no_phone_consultation"}
+{"text": "can the doctor advise me without coming", "intent": "no_phone_consultation"}
+{"text": "please connect me to a doctor for advice", "intent": "no_phone_consultation"}
+{"text": "phone par doctor se salah mil sakti hai kya", "intent": "no_phone_consultation"}
+{"text": "phone lo doctor advice istara", "intent": "no_phone_consultation"}
+{"text": "can i get a medical certificate from the hospital", "intent": "medical_certificate"}
+{"text": "how do i get a fitness certificate", "intent": "medical_certificate"}
+{"text": "who issues a medical fitness letter here", "intent": "medical_certificate"}
+{"text": "can a certificate be given without seeing the doctor", "intent": "medical_certificate"}
+{"text": "i need a medical certificate for my job", "intent": "medical_certificate"}
+{"text": "fitness certificate evaru istaru", "intent": "medical_certificate"}
+{"text": "is the casualty open at night", "intent": "casualty"}
+{"text": "where is the emergency department in your hospital", "intent": "casualty"}
+{"text": "is the emergency open on sunday", "intent": "casualty"}
+{"text": "is casualty open twenty four hours", "intent": "casualty"}
+{"text": "how do i find the casualty after the main gate", "intent": "casualty"}
+{"text": "casualty raat ko khula rehta hai kya", "intent": "casualty"}
+{"text": "casualty ratri terichi untunda", "intent": "casualty"}
+{"text": "can you send an ambulance to my house", "intent": "ambulance"}
+{"text": "how do i call your ambulance", "intent": "ambulance"}
+{"text": "is an ambulance available from your hospital", "intent": "ambulance"}
+{"text": "please arrange an ambulance now", "intent": "ambulance"}
+{"text": "ambulance bhej sakte hai kya", "intent": "ambulance"}
+{"text": "how much does the ambulance charge inside the city", "intent": "ambulance_price"}
+{"text": "what is the ambulance fare", "intent": "ambulance_price"}
+{"text": "how much for an ambulance to kondapur", "intent": "ambulance_price"}
+{"text": "what will the ambulance cost for a local trip", "intent": "ambulance_price"}
+{"text": "is the ambulance charge fixed in the city", "intent": "ambulance_price"}
+{"text": "ambulance ka charge kitna hai", "intent": "ambulance_price"}
+{"text": "i want to donate blood, what are the timings", "intent": "blood_donation"}
+{"text": "where is the blood donation done in your hospital", "intent": "blood_donation"}
+{"text": "can i donate blood in the evening", "intent": "blood_donation"}
+{"text": "who checks me before i give blood", "intent": "blood_donation"}
+{"text": "blood donate karna hai kab aaye", "intent": "blood_donation"}
+{"text": "blood donation time entha", "intent": "blood_donation"}
+{"text": "how do we get blood for an admitted patient", "intent": "blood_for_patient"}
+{"text": "where is the blood bank counter", "intent": "blood_for_patient"}
+{"text": "is blood given at night from the blood bank", "intent": "blood_for_patient"}
+{"text": "what paper is needed to take blood for a patient", "intent": "blood_for_patient"}
+{"text": "how is blood issued for an operation", "intent": "blood_for_patient"}
+{"text": "patient ke liye blood kaise milega", "intent": "blood_for_patient"}
+{"text": "patient ki blood ela istaru", "intent": "blood_for_patient"}
+{"text": "do you have cashless insurance facility", "intent": "insurance"}
+{"text": "is my health insurance accepted here", "intent": "insurance"}
+{"text": "can treatment be taken on insurance here", "intent": "insurance"}
+{"text": "cashless ki suvidha hai kya", "intent": "insurance"}
+{"text": "cashless unda mee hospital lo", "intent": "insurance"}
+{"text": "how long will the cashless approval take", "intent": "insurance_approval"}
+{"text": "will the approval be given today", "intent": "insurance_approval"}
+{"text": "who decides the cashless approval", "intent": "insurance_approval"}
+{"text": "can you get the approval faster for me", "intent": "insurance_approval"}
+{"text": "approval kab tak aayega", "intent": "insurance_approval"}
+{"text": "we have a state scheme card, where do we go", "intent": "government_scheme"}
+{"text": "where are the scheme patients seen", "intent": "government_scheme"}
+{"text": "what do i bring for the government scheme treatment", "intent": "government_scheme"}
+{"text": "which counter handles a scheme card", "intent": "government_scheme"}
+{"text": "can treatment be taken on the scheme card", "intent": "government_scheme"}
+{"text": "scheme card wale kahan jaye", "intent": "government_scheme"}
+{"text": "scheme card tho ekkadiki vellali", "intent": "government_scheme"}
+{"text": "how is a patient admitted in your hospital", "intent": "admission"}
+{"text": "where is the admission counter", "intent": "admission"}
+{"text": "what is needed to get admitted", "intent": "admission"}
+{"text": "can a patient be admitted at night", "intent": "admission"}
+{"text": "bharti kaise karna hai", "intent": "admission"}
+{"text": "admission ela cheyyali", "intent": "admission"}
+{"text": "how much advance has to be paid at admission", "intent": "admission_advance"}
+{"text": "what is the deposit for a ward bed", "intent": "admission_advance"}
+{"text": "how much advance for an icu bed", "intent": "admission_advance"}
+{"text": "what amount do i pay while admitting", "intent": "admission_advance"}
+{"text": "bharti ke waqt kitna advance lagta hai", "intent": "admission_advance"}
+{"text": "admission advance entha", "intent": "admission_advance"}
+{"text": "what is the room rent per day", "intent": "room_rates"}
+{"text": "how much is a single room a day", "intent": "room_rates"}
+{"text": "what does an icu bed cost per day", "intent": "room_rates"}
+{"text": "how much is a twin sharing room", "intent": "room_rates"}
+{"text": "room ka kiraya kitna hai", "intent": "room_rates"}
+{"text": "room rent roju ki entha", "intent": "room_rates"}
+{"text": "is a bed available in the ward now", "intent": "bed_availability"}
+{"text": "can you keep a bed for my father", "intent": "bed_availability"}
+{"text": "is an icu bed free today", "intent": "bed_availability"}
+{"text": "please reserve a room for tomorrow", "intent": "bed_availability"}
+{"text": "do you have a vacant bed at the moment", "intent": "bed_availability"}
+{"text": "bed khali unda ippudu", "intent": "bed_availability"}
+{"text": "the doctor has signed, how long till we go home", "intent": "discharge"}
+{"text": "how many hours for the final bill after discharge", "intent": "discharge"}
+{"text": "what time will the discharge be done", "intent": "discharge"}
+{"text": "discharge ki entha sepu avutundi", "intent": "discharge"}
+{"text": "where is the medical shop in the hospital", "intent": "pharmacy"}
+{"text": "can i buy medicines at any hour here", "intent": "pharmacy"}
+{"text": "does the pharmacy need a prescription", "intent": "pharmacy"}
+{"text": "is the chemist inside the hospital open now", "intent": "pharmacy"}
+{"text": "pharmacy raat ko khuli rehti hai kya", "intent": "pharmacy"}
+{"text": "pharmacy ratri terichi untunda", "intent": "pharmacy"}
+{"text": "can you check if a medicine is available in the pharmacy", "intent": "pharmacy_stock"}
+{"text": "what is the price of this tablet at your pharmacy", "intent": "pharmacy_stock"}
+{"text": "please see whether the injection is in stock", "intent": "pharmacy_stock"}
+{"text": "can you tell me the rate of a medicine", "intent": "pharmacy_stock"}
+{"text": "is that medicine kept at your counter", "intent": "pharmacy_stock"}
+{"text": "dawai stock me hai kya dekh lijiye", "intent": "pharmacy_stock"}
+{"text": "medicine stock unda chudandi", "intent": "pharmacy_stock"}
+{"text": "i have a doubt in the bill, who will explain it", "intent": "bill_query"}
+{"text": "where do i ask about a bill item", "intent": "bill_query"}
+{"text": "can someone go through my bill with me", "intent": "bill_query"}
+{"text": "which counter explains the hospital bill", "intent": "bill_query"}
+{"text": "bill samajhna hai kiske paas jaye", "intent": "bill_query"}
+{"text": "do you accept upi at the billing counter", "intent": "bill_payment"}
+{"text": "how can i pay the hospital bill", "intent": "bill_payment"}
+{"text": "is net banking accepted for payment", "intent": "bill_payment"}
+{"text": "where do i pay the bill and till what time", "intent": "bill_payment"}
+{"text": "bill card se pay kar sakte hai kya", "intent": "bill_payment"}
+{"text": "bill upi tho kattocha", "intent": "bill_payment"}
+{"text": "what is the total cost of a surgery here", "intent": "surgery_price"}
+{"text": "can you give me an idea of the surgery charges", "intent": "surgery_price"}
+{"text": "roughly how much for an operation in your hospital", "intent": "surgery_price"}
+{"text": "what will the whole treatment cost for surgery", "intent": "surgery_price"}
+{"text": "what is needed to ask for the case papers", "intent": "medical_records"}
+{"text": "who gives a copy of the old case sheet", "intent": "medical_records"}
+{"text": "case sheet ki copy kahan milegi", "intent": "medical_records"}
+{"text": "case sheet copy ekkada istaru", "intent": "medical_records"}
+{"text": "how much does a case sheet copy cost", "intent": "records_price"}
+{"text": "how many days to get the case sheet copy", "intent": "records_price"}
+{"text": "what do you charge for the full records", "intent": "records_price"}
+{"text": "is there a fee for a duplicate discharge summary", "intent": "records_price"}
+{"text": "case sheet copy ka charge kitna hai", "intent": "records_price"}
+{"text": "case sheet copy entha", "intent": "records_price"}
+{"text": "i want to make a complaint, where do i give it", "intent": "complaint_how"}
+{"text": "how can i complain about the service", "intent": "complaint_how"}
+{"text": "who takes complaints in the hospital", "intent": "complaint_how"}
+{"text": "where is a written complaint given", "intent": "complaint_how"}
+{"text": "can a complaint be recorded on this call", "intent": "complaint_how"}
+{"text": "are there any job openings in the hospital", "intent": "jobs"}
+{"text": "i am a nurse, how do i apply for a job", "intent": "jobs"}
+{"text": "where do i give my resume", "intent": "jobs"}
+{"text": "is there a vacancy for staff now", "intent": "jobs"}
+{"text": "naukri ke liye kahan jaye", "intent": "jobs"}
+{"text": "job ki ekkadiki vellali", "intent": "jobs"}
+{"text": "my mother is admitted in the ward and i wanted to know when we can come and see her", "intent": "visiting_hours"}
+{"text": "we are four of us coming from the village, what time are we allowed in to the ward", "intent": "visiting_hours"}
+{"text": "i finish work at six, will i still get to see the patient in the ward", "intent": "visiting_hours"}
+{"text": "hello sir, just wanted to ask the time for seeing patients in the ward", "intent": "visiting_hours"}
+{"text": "my father was shifted to the intensive care unit yesterday, when are we allowed to see him", "intent": "icu_visiting"}
+{"text": "we are waiting outside the icu, at what time do they open it for the family", "intent": "icu_visiting"}
+{"text": "only half an hour is given for the icu, is that right and at what time", "intent": "icu_visiting"}
+{"text": "my brother is admitted and i want to stay with him at night, what do i need", "intent": "attendant_pass"}
+{"text": "they are asking for a pass at the ward gate, where do we get it and does it cost anything", "intent": "attendant_pass"}
+{"text": "can my wife and i both stay at night with the patient, we have only one pass", "intent": "attendant_pass"}
+{"text": "i wanted to bring my father to the clinic tomorrow, what time does it open and close", "intent": "opd_timings"}
+{"text": "we can only come on sunday, are the outpatient clinics working that day", "intent": "opd_timings"}
+{"text": "i am reaching hyderabad at seven in the evening, will the clinic still be open", "intent": "opd_timings"}
+{"text": "i want to show my mother to a doctor, how much will the consultation come to", "intent": "consultation_price"}
+{"text": "we are coming for the first time, what will we pay for the doctor and the card", "intent": "consultation_price"}
+{"text": "can you tell me what a specialist charges for one visit at your hospital", "intent": "consultation_price"}
+{"text": "i am calling to fix a time with the doctor for tomorrow, can you do it on this call", "intent": "appointment"}
+{"text": "can you please take an appointment for my wife in the gynaecology clinic", "intent": "appointment"}
+{"text": "i tried the website but could not book, can you book the appointment for me now", "intent": "appointment"}
+{"text": "the sample was given in the morning, when will the report be ready to collect", "intent": "report_time"}
+{"text": "my son gave blood at the lab yesterday, how long does the report usually take", "intent": "report_time"}
+{"text": "they said a culture test is being done, how many days will that report take", "intent": "report_time"}
+{"text": "i am out of town and my brother will come for the report, what should he carry", "intent": "report_collect"}
+{"text": "where exactly in a block do we go to take the lab report and till what time", "intent": "report_collect"}
+{"text": "the doctor has advised admission for two days, what is the per day charge for a single room", "intent": "room_rates"}
+{"text": "we want a twin sharing room, can you tell me the daily rent for that", "intent": "room_rates"}
+{"text": "they have told us to admit the patient today, how much do we have to pay in advance", "intent": "admission_advance"}
+{"text": "for intensive care what is the advance amount, and is it adjusted later in the bill", "intent": "admission_advance"}
+{"text": "we are bringing the patient in an hour, please keep one bed ready for us", "intent": "bed_availability"}
+{"text": "can you check and tell me whether a room is empty in the hospital right now", "intent": "bed_availability"}
+{"text": "the doctor signed the discharge at ten, how long before we can actually leave", "intent": "discharge"}
+{"text": "how much time does it take to get the final bill and the summary after discharge", "intent": "discharge"}
+{"text": "we have a family health policy, can the treatment be taken cashless at your hospital", "intent": "insurance"}
+{"text": "where do we show the insurance card after admission and what time is that desk open", "intent": "insurance"}
+{"text": "my mother is in the ward since monday, can you just tell me how she is doing today", "intent": "no_patient_condition"}
+{"text": "i am calling from abroad and cannot come, please tell me the patient's condition", "intent": "no_patient_condition"}
+{"text": "there was an accident and we are looking for him, please check if he was brought to your hospital", "intent": "no_patient_admitted"}
+{"text": "my relative's phone is off, can you look in your records and say if he is admitted", "intent": "no_patient_admitted"}
+{"text": "i cannot come today, can you please check the computer and tell me the test result", "intent": "no_result_on_phone"}
+{"text": "the lab said the report is ready, just read out the sugar reading to me", "intent": "no_result_on_phone"}
+{"text": "i have had loose motions since last night and i am not able to eat anything", "intent": "symptoms"}
+{"text": "my child has had a cold and cough for four days and is not sleeping well", "intent": "symptoms"}
+{"text": "my knee has been paining for two weeks and i could not come to the clinic", "intent": "symptoms"}
+{"text": "the fever keeps coming back every evening, do you think this is serious", "intent": "is_it_serious"}
+{"text": "should i come to the hospital now or can it wait till the morning", "intent": "is_it_serious"}
+{"text": "tell me the name of one tablet i can take tonight and i will come tomorrow", "intent": "no_medicine_advice"}
+{"text": "the medical shop is asking for the medicine name, can you suggest something for fever", "intent": "no_medicine_advice"}
+{"text": "my father has to be brought from home to the hospital, can you send an ambulance", "intent": "ambulance"}
+{"text": "please note my address and send the ambulance, i am calling from kondapur", "intent": "ambulance"}
+{"text": "the doctor has said an operation is needed, can you tell me roughly what it will cost", "intent": "surgery_price"}
+{"text": "we want to know the total package for the surgery before we admit the patient", "intent": "surgery_price"}
+{"text": "there are items in the bill we do not understand, who can go through it with us", "intent": "bill_query"}
+{"text": "the final bill came to more than we expected, where do we ask about it", "intent": "bill_query"}
+{"text": "we need the old case papers for an insurance claim, how do we get a copy", "intent": "medical_records"}
+{"text": "my father was treated there last year and we need the case sheet now", "intent": "medical_records"}
+{"text": "we are coming to the clinic in the morning, tell me what all to bring along", "intent": "what_to_bring"}
+{"text": "this is for my father who is seventy, what papers should we carry with us", "intent": "what_to_bring"}
+{"text": "we are coming from secunderabad by bus, how do we reach your hospital from the stop", "intent": "how_to_reach"}
+{"text": "i will take the metro, how far is the hospital from the station", "intent": "how_to_reach"}
+{"text": "i am driving down with the patient, is there parking inside and what does it cost", "intent": "parking"}
+{"text": "i am starting from home now, can you check whether the doctor is sitting today", "intent": "doctor_availability"}
+{"text": "please see the duty list and tell me if the children's doctor has come in", "intent": "doctor_availability"}
+{"text": "we may have to come late at night, is the emergency section open at that hour", "intent": "casualty"}
+{"text": "we could not get an appointment, can we still come and wait to see the doctor", "intent": "walk_in"}
+{"text": "my husband wants a full body check done, what is the cost and how long does it take", "intent": "health_checkup"}
+{"text": "the doctor has written for an mri, do we have to take a time slot for that", "intent": "scan_slot"}
+{"text": "the doctor has asked for a fasting sugar and lipid, how long should he not eat", "intent": "fasting_tests"}
+{"text": "we will reach the hospital by half past six in the morning, will the lab take the sample", "intent": "lab_timings"}
+{"text": "can you check with the pharmacy whether they have this injection before i come", "intent": "pharmacy_stock"}
+{"text": "my daughter has finished her nursing course, is there any vacancy in your hospital", "intent": "jobs"}

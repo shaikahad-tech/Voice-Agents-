@@ -208,3 +208,50 @@
 {"text": "sir, pehli baar aa rahe hai, kya karna hoga", "intent": "register_new"}
 {"text": "madam tell me the steps to get the hospital number", "intent": "register_new"}
 {"text": "hello, my father is coming first time, guide me through registration", "intent": "register_new"}
+{"text": "i have reached the gate, where do i go now", "intent": "find_block"}
+{"text": "i do not know which block my clinic is in", "intent": "find_block"}
+{"text": "please guide me step by step from the main gate", "intent": "find_block"}
+{"text": "i am new here, how do i find my way", "intent": "find_block"}
+{"text": "can you take me through where to go on arrival", "intent": "find_block"}
+{"text": "gate par aa gaya hoon ab kahan jaun", "intent": "find_block"}
+{"text": "gate daggara unnanu ippudu ekkadiki", "intent": "find_block"}
+{"text": "this is our first visit, what is the procedure", "intent": "register_new"}
+{"text": "tell me the steps to make a new hospital card", "intent": "register_new"}
+{"text": "how do we register as a new patient step by step", "intent": "register_new"}
+{"text": "what is the process for a first time patient", "intent": "register_new"}
+{"text": "guide me through making the card", "intent": "register_new"}
+{"text": "kotha patient registration ela", "intent": "register_new"}
+{"text": "what papers do we need to keep ready for admission", "intent": "admission_papers"}
+{"text": "the doctor has advised admission, what should we carry", "intent": "admission_papers"}
+{"text": "take me through the admission paperwork", "intent": "admission_papers"}
+{"text": "what all is needed before admitting the patient", "intent": "admission_papers"}
+{"text": "list out what to bring for getting admitted", "intent": "admission_papers"}
+{"text": "bharti ke liye kaunse kagaz chahiye", "intent": "admission_papers"}
+{"text": "admission ki ye papers kavali", "intent": "admission_papers"}
+{"text": "what are the steps for cashless treatment", "intent": "cashless_desk"}
+{"text": "we want cashless, what do we do first", "intent": "cashless_desk"}
+{"text": "walk me through starting a cashless claim", "intent": "cashless_desk"}
+{"text": "cashless kaise shuru karein", "intent": "cashless_desk"}
+{"text": "cashless ela start cheyyali", "intent": "cashless_desk"}
+{"text": "what is the procedure to get the case sheet copy", "intent": "records_copy"}
+{"text": "take me step by step through getting my records", "intent": "records_copy"}
+{"text": "how do i apply for a copy of the records", "intent": "records_copy"}
+{"text": "what is the process at the records office", "intent": "records_copy"}
+{"text": "guide me through the records request", "intent": "records_copy"}
+{"text": "records ki copy ka process kya hai", "intent": "records_copy"}
+{"text": "records copy process cheppandi", "intent": "records_copy"}
+{"text": "how do i open my report on the website", "intent": "online_report"}
+{"text": "guide me through seeing the report online", "intent": "online_report"}
+{"text": "what are the steps to download the report", "intent": "online_report"}
+{"text": "i am on the website, what do i click for reports", "intent": "online_report"}
+{"text": "take me through the online report page", "intent": "online_report"}
+{"text": "website par report kaise kholein", "intent": "online_report"}
+{"text": "website lo report ela chudali", "intent": "online_report"}
+{"text": "the bill looks wrong, what should i do step by step", "intent": "bill_question"}
+{"text": "guide me on getting the bill checked", "intent": "bill_question"}
+{"text": "what is the process to question a bill", "intent": "bill_question"}
+{"text": "how do i get an item wise print of my bill", "intent": "bill_question"}
+{"text": "take me through sorting out a bill problem", "intent": "bill_question"}
+{"text": "bill galat lag raha hai kya karein", "intent": "bill_question"}
+{"text": "bill tappu ga undi ela cheyyali", "intent": "bill_question"}
+{"text": "we have just come in at the gate and do not know where to go, can you guide us", "intent": "find_block"}
