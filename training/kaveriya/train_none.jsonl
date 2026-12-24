@@ -110,3 +110,215 @@
 {"text": "is there a trade in offer going on anywhere", "intent": "none"}
 {"text": "do you give a loan for buying a new machine", "intent": "none"}
 {"text": "which day is best to buy an appliance in chennai", "intent": "none"}
+{"text": "guarantee for ac cleaning is there or not", "intent": "none"}
+{"text": "any guarantee on a cleaning job", "intent": "none"}
+{"text": "wash and service ku guarantee irukkaa", "intent": "none"}
+{"text": "is cleaning covered by any guarantee of yours", "intent": "none"}
+{"text": "servicing has guarantee or only repair has", "intent": "none"}
+{"text": "guarantee is only for repair or for cleaning too", "intent": "none"}
+{"text": "when you only clean it, is there a guarantee", "intent": "none"}
+{"text": "ac wash pannina guarantee kodukkureengala", "intent": "none"}
+{"text": "safai ke kaam par guarantee hoti hai kya", "intent": "none"}
+{"text": "is there a guarantee if you just do a general service", "intent": "none"}
+{"text": "cleaning job guarantee ento", "intent": "none"}
+{"text": "do you guarantee the cooling after a service", "intent": "none"}
+{"text": "hotel cancellation charge is how much", "intent": "none"}
+{"text": "train ticket cancellation charge how much they cut", "intent": "none"}
+{"text": "bus ticket cancel karne pe kitna katta hai", "intent": "none"}
+{"text": "what is the cancellation charge for a movie ticket", "intent": "none"}
+{"text": "gym membership cancellation fee is how much", "intent": "none"}
+{"text": "insurance policy cancel karne ka charge kya hai", "intent": "none"}
+{"text": "how much do they cut if i cancel a flight one day before", "intent": "none"}
+{"text": "cancellation charge for my holiday package please", "intent": "none"}
+{"text": "if i cancel the broadband connection is there a charge", "intent": "none"}
+{"text": "what is the penalty for cancelling my mobile plan", "intent": "none"}
+{"text": "cancel charge for a cab booking is how much", "intent": "none"}
+{"text": "hotel room cancel pannina evvalavu pidippaanga", "intent": "none"}
+{"text": "swiggy order cancel karu to paise katte hai kya", "intent": "none"}
+{"text": "what is the cancellation rule for an online order", "intent": "none"}
+{"text": "our flat is on the fourth floor with a green door", "intent": "none"}
+{"text": "my house is the corner one with a red gate", "intent": "none"}
+{"text": "we live above the bakery on the first floor", "intent": "none"}
+{"text": "the house has a brown gate near the water tank", "intent": "none"}
+{"text": "it is the third house on the left with white pillars", "intent": "none"}
+{"text": "ours is the yellow building opposite the temple", "intent": "none"}
+{"text": "veedu moonu maadi, mottai maadi pakkathula", "intent": "none"}
+{"text": "hamara ghar neela darwaza wala hai gali ke ande", "intent": "none"}
+{"text": "i have two acs upstairs and one fridge downstairs", "intent": "none"}
+{"text": "there are four of us at home and one washing machine", "intent": "none"}
+{"text": "in my house there are two children and an old machine", "intent": "none"}
+{"text": "we are six people and we use the machine daily", "intent": "none"}
+{"text": "i have three machines in all, one for each floor", "intent": "none"}
+{"text": "rendu fridge irukku, oru washing machine irukku", "intent": "none"}
+{"text": "ghar me do bachche hain aur ek purana fridge", "intent": "none"}
+{"text": "my mother in law stays here with us on the ground floor", "intent": "none"}
+{"text": "there is a small shop below our house", "intent": "none"}
+{"text": "the ac is cooling very well now, nothing to do", "intent": "none"}
+{"text": "fridge is fully cold now, no complaint", "intent": "none"}
+{"text": "the machine is draining properly now, all good", "intent": "none"}
+{"text": "no smell is coming any more, it is fine", "intent": "none"}
+{"text": "the shaking has stopped completely, nothing needed now", "intent": "none"}
+{"text": "water is not dripping now, everything is alright", "intent": "none"}
+{"text": "it started working on its own, no visit needed i think", "intent": "none"}
+{"text": "ac nalla cool aagudhu ippo, problem illa", "intent": "none"}
+{"text": "machine ippo nalla velai seiyudhu, onnum venam", "intent": "none"}
+{"text": "sab theek chal raha hai ab, koi dikkat nahi", "intent": "none"}
+{"text": "fridge ippudu baaga challa isthondi, problem emi ledu", "intent": "none"}
+{"text": "ellam sari aayiduchu, call panna venam", "intent": "none"}
+{"text": "the ice has melted and it is cooling nicely", "intent": "none"}
+{"text": "no more noise from the fridge, it is quiet now", "intent": "none"}
+{"text": "your technician forgot his screwdriver at my place", "intent": "none"}
+{"text": "the boy left his cloth and spanner here, tell him", "intent": "none"}
+{"text": "a tool of yours is lying in my kitchen, who should take it", "intent": "none"}
+{"text": "your man left his bag here, shall i keep it safely", "intent": "none"}
+{"text": "unga payyan thannoda tool ah inga vittutu poitaaru", "intent": "none"}
+{"text": "he left a spare screw packet here, no problem for me", "intent": "none"}
+{"text": "what is the time now there", "intent": "none"}
+{"text": "what is today's date please", "intent": "none"}
+{"text": "which day of the week is it today", "intent": "none"}
+{"text": "how long have we been on this call", "intent": "none"}
+{"text": "is it raining in chennai right now", "intent": "none"}
+{"text": "what time is it in your office", "intent": "none"}
+{"text": "tell me the time, my watch has stopped", "intent": "none"}
+{"text": "please speak a little slowly", "intent": "none"}
+{"text": "can you speak louder, i cannot hear", "intent": "none"}
+{"text": "talk slowly, i am old", "intent": "none"}
+{"text": "please repeat that once more slowly", "intent": "none"}
+{"text": "your voice is breaking, say it again", "intent": "none"}
+{"text": "konjam metuva pesunga", "intent": "none"}
+{"text": "thoda dhire boliye na", "intent": "none"}
+{"text": "speak in a louder voice please", "intent": "none"}
+{"text": "i did not catch that, come again", "intent": "none"}
+{"text": "so what i was telling you yesterday is that", "intent": "none"}
+{"text": "the thing is that my machine, you know", "intent": "none"}
+{"text": "actually no, let me start again", "intent": "none"}
+{"text": "i mean to say that, hold on a minute", "intent": "none"}
+{"text": "as i told your man earlier about the", "intent": "none"}
+{"text": "about that matter we spoke of last week", "intent": "none"}
+{"text": "that one, the thing, what do you call it", "intent": "none"}
+{"text": "naan sonnen la, adhu dhaan", "intent": "none"}
+{"text": "wo jo baat thi na uske baare me", "intent": "none"}
+{"text": "okay then, that is it, nothing else", "intent": "none"}
+{"text": "right right, i understand, fine", "intent": "none"}
+{"text": "the amount got debited but no service came", "intent": "none"}
+{"text": "money deducted from my card for a different shop", "intent": "none"}
+{"text": "my balance was cut and nobody is answering there", "intent": "none"}
+{"text": "the upi shows success but the shop says not received", "intent": "none"}
+{"text": "two hundred rupees was deducted for a wrong bill payment", "intent": "none"}
+{"text": "paise kat gaye par koi seva nahi mili", "intent": "none"}
+{"text": "card lo amount debit ayindi kaani service raaledu", "intent": "none"}
+{"text": "my wallet balance went down without any purchase", "intent": "none"}
+{"text": "the ticket cancellation fee came to how much", "intent": "none"}
+{"text": "how much penalty for cancelling a hotel at the last minute", "intent": "none"}
+{"text": "refund rules for a cancelled train ticket please", "intent": "none"}
+{"text": "if i cancel the tour package what do they cut", "intent": "none"}
+{"text": "what is the charge to cancel a cylinder booking", "intent": "none"}
+{"text": "cancel fee for an online food order", "intent": "none"}
+{"text": "flight cancel charge evvalavu pidippaanga", "intent": "none"}
+{"text": "i have four acs and two fridges in the house", "intent": "none"}
+{"text": "there are two washing machines, one is very old", "intent": "none"}
+{"text": "we keep one fridge in the shop and one at home", "intent": "none"}
+{"text": "at home there are my parents, my wife and two kids", "intent": "none"}
+{"text": "i have five rooms and three of them have acs", "intent": "none"}
+{"text": "enga veetla rendu ac, oru fridge irukku", "intent": "none"}
+{"text": "ghar me char log aur ek washing machine hai", "intent": "none"}
+{"text": "everything is fine with the machine now, thank you", "intent": "none"}
+{"text": "cooling has come back fully, no need to send anyone", "intent": "none"}
+{"text": "the water problem is over, it is filling well", "intent": "none"}
+{"text": "it is quiet now, the sound has gone completely", "intent": "none"}
+{"text": "the leak stopped by itself, nothing needed", "intent": "none"}
+{"text": "ippo ellam nalla irukku, thanks", "intent": "none"}
+{"text": "ab sab badhiya hai, koi shikayat nahi", "intent": "none"}
+{"text": "problem solved, i just wanted to inform you", "intent": "none"}
+{"text": "this repair rate is burning a hole in my purse", "intent": "none"}
+{"text": "the bill you gave last time burnt my pocket", "intent": "none"}
+{"text": "your prices are burning hot these days", "intent": "none"}
+{"text": "the summer rates are burning my pocket badly", "intent": "none"}
+{"text": "electricity charges are eating up my salary", "intent": "none"}
+{"text": "the new fridge price nearly killed my budget", "intent": "none"}
+{"text": "ac bill jeb jala raha hai har mahine", "intent": "none"}
+{"text": "current bill ellam paiya kaali pannidudhu", "intent": "none"}
+{"text": "is the medical shop open on sunday or not", "intent": "none"}
+{"text": "is the bank open on saturday or not", "intent": "none"}
+{"text": "the post office works on sunday or not", "intent": "none"}
+{"text": "is that hardware shop open on sunday or not", "intent": "none"}
+{"text": "are the courier offices open on sunday or not", "intent": "none"}
+{"text": "sunday ku market open aaguma illaya", "intent": "none"}
+{"text": "cooling is super now, no problem at all", "intent": "none"}
+{"text": "machine is working super, nothing to complain", "intent": "none"}
+{"text": "the fridge is super cold now, no problem", "intent": "none"}
+{"text": "all super now, no issue at all after your work", "intent": "none"}
+{"text": "it is perfect now, absolutely no problem", "intent": "none"}
+{"text": "super ah velai seiyudhu, onnume problem illa", "intent": "none"}
+{"text": "bilkul sahi chal raha hai ab, koi problem nahi", "intent": "none"}
+{"text": "so like i told you the other day the", "intent": "none"}
+{"text": "as i mentioned the other day about the", "intent": "none"}
+{"text": "like i said earlier the whole thing is", "intent": "none"}
+{"text": "the other day your man had said the", "intent": "none"}
+{"text": "you know the other day when i called the", "intent": "none"}
+{"text": "what i said the other day, that same", "intent": "none"}
+{"text": "andha naal naan sonnen la, adhu", "intent": "none"}
+{"text": "your man left his tester here in my house", "intent": "none"}
+{"text": "the boy left his toolbox here in my house", "intent": "none"}
+{"text": "he has left a pipe here in my house, collect it", "intent": "none"}
+{"text": "somebody left a glove here in my house yesterday", "intent": "none"}
+{"text": "there is a screwdriver of yours lying here in my house", "intent": "none"}
+{"text": "how long does the gas usually last after a refill", "intent": "none"}
+{"text": "is a gas top up cheaper than a full refill", "intent": "none"}
+{"text": "do you fill r32 gas or the old r22", "intent": "none"}
+{"text": "how much gas does a two ton ac need", "intent": "none"}
+{"text": "do you check the gas pressure free of charge", "intent": "none"}
+{"text": "how many services should an ac get in a year", "intent": "none"}
+{"text": "is dry service different from wet service with you", "intent": "none"}
+{"text": "is the outdoor unit also cleaned in the six hundred service", "intent": "none"}
+{"text": "do you clean the drain pipe in the service", "intent": "none"}
+{"text": "how many litres of water do you use for an ac wash", "intent": "none"}
+{"text": "will the technician finish both my machines in one hour", "intent": "none"}
+{"text": "how long does a gas refill take at home", "intent": "none"}
+{"text": "can i get an exact hour instead of a three hour slot", "intent": "none"}
+{"text": "is there a slot on sunday evening after six", "intent": "none"}
+{"text": "can i get the first slot of the morning fixed every time", "intent": "none"}
+{"text": "if pongal falls on my visit day what happens", "intent": "none"}
+{"text": "do you work on the day after diwali", "intent": "none"}
+{"text": "if the technician is on leave who comes instead", "intent": "none"}
+{"text": "do you have a technician who speaks only tamil", "intent": "none"}
+{"text": "can the same boy who came last time be sent again", "intent": "none"}
+{"text": "how many visits do you do in a day per technician", "intent": "none"}
+{"text": "my daughter is crying because i stopped her tv time", "intent": "none"}
+{"text": "the little one is upset since i switched off the cartoon", "intent": "none"}
+{"text": "kids are shouting because there is no cold water", "intent": "none"}
+{"text": "my son is annoyed that the ac is off at night", "intent": "none"}
+{"text": "the baby is cranky in this heat, that is all", "intent": "none"}
+{"text": "my grandson is crying for ice cream from the fridge", "intent": "none"}
+{"text": "children are complaining about the warm milk", "intent": "none"}
+{"text": "pillalu cartoon off chesthe edusthunnaru", "intent": "none"}
+{"text": "flight cancellation charge how much they take", "intent": "none"}
+{"text": "bus cancellation charge how much is it", "intent": "none"}
+{"text": "ticket cancellation charge how much do they cut", "intent": "none"}
+{"text": "train cancellation charge how much for ac class", "intent": "none"}
+{"text": "tour cancellation charge how much they will keep", "intent": "none"}
+{"text": "hotel cancellation charge how much they charge", "intent": "none"}
+{"text": "movie ticket cancellation charge how much", "intent": "none"}
+{"text": "do you take old machines in exchange for a repair", "intent": "none"}
+{"text": "will you accept my old washing machine as scrap payment", "intent": "none"}
+{"text": "do you sell refurbished fridges at the workshop", "intent": "none"}
+{"text": "is there a canteen or waiting room at your workshop", "intent": "none"}
+{"text": "can i park my car at your workshop", "intent": "none"}
+{"text": "do you have a complaint register at the workshop", "intent": "none"}
+{"text": "what is written on your sign board at guindy", "intent": "none"}
+{"text": "is your workshop on the main road or inside a lane", "intent": "none"}
+{"text": "your boy did a very good job, please tell your manager", "intent": "none"}
+{"text": "the technician was very polite, i want to appreciate him", "intent": "none"}
+{"text": "i am very happy with the work, nothing to complain", "intent": "none"}
+{"text": "unga technician romba nalla pesunaaru, thanks solunga", "intent": "none"}
+{"text": "do you send a feedback form after the work", "intent": "none"}
+{"text": "how do you train your boys to be so quick", "intent": "none"}
+{"text": "which company makes the parts you use", "intent": "none"}
+{"text": "where do you buy your spare parts from", "intent": "none"}
+{"text": "do you have a godown for parts in chennai", "intent": "none"}
+{"text": "how many spare parts do you keep in stock", "intent": "none"}
+{"text": "is the part made in india or imported", "intent": "none"}
+{"text": "do you repair machines for any brand showroom", "intent": "none"}
+{"text": "are you an authorised service centre for any brand", "intent": "none"}
+{"text": "do you work for any company as a contractor", "intent": "none"}
+{"text": "do you handle warranty work on behalf of brands", "intent": "none"}
