@@ -1,0 +1,644 @@
+# Fictional. Used for development and isolation tests.
+# Every answer and guide must agree with training/suruchi/facts.md, which is the only source of truth. Its headings are the ids here.
+# The agent has no tools here beyond talking and raising a ticket: it never books, never checks an order, never promises money or a time.
+id = "suruchi"
+name = "Suruchi Kitchens"
+order_digits = 6
+facts = """
+A pure vegetarian South Indian and North Indian restaurant with two branches: Jayanagar 4th Block in Bengaluru and Kondapur in Hyderabad.
+Dine-in, takeaway and delivery. Open from 7 in the morning to 11 at night, every day, with the last order at half past ten.
+Both branches are closed only on Ugadi.
+Delivery goes up to 6 kilometres from each branch, the smallest delivery order is 250 rupees, and delivery costs 40 rupees, free above 800 rupees.
+Tables are booked for 2 to 8 people by the branch. Nine people or more is a party booking.
+No alcohol, no egg, no meat and no fish.
+The kitchen cooks many dishes side by side, so no dish can ever be promised free of nuts, dairy, gluten or anything else."""
+about = "We are a pure vegetarian restaurant in Bengaluru and Hyderabad, with dine-in, takeaway and delivery. You can ask me about the menu, prices, timings, bookings or delivery, or I can raise a ticket."
+hours = [7, 23]
+holidays = ["2027-03-19"]  # Ugadi. The date moves: check and renew it every year.
+sources = ["help.txt"]
+
+# unless: words that mean the answer does not fit the question, so that it is not spoken.
+[[answers]]
+id = "hours"
+ask = [
+    "what are your timings", "when do you open", "till what time are you open",
+    "what time does the restaurant close", "how late is the kitchen open", "are you open right now",
+    "from what time to what time do you serve", "what time do you start in the morning", "till how late can I come and eat",
+    "when is the last order taken", "are you open early in the morning for breakfast", "do you open on sunday as well",
+    "is the restaurant open on monday", "what are the opening hours of your restaurant",
+]
+unless = [
+    "24 hours", "midnight", "delivery", "deliver", "ugadi", "festival",
+    "party", "booking", "catering", "buffet", "happy hour", "job",
+]
+say = "We are open from 7 in the morning to 11 at night, every day. The kitchen takes its last order at half past ten."
+
+[[answers]]
+id = "holidays"
+ask = [
+    "are you closed on any festival", "do you shut on ugadi", "are you open on diwali",
+    "which day in the year are you closed", "is there any day you do not open", "do you take a weekly holiday",
+    "are you working on public holidays", "is the restaurant closed for any festival day",
+]
+unless = [
+    "timing", "last order", "breakfast", "delivery", "half day", "party",
+    "catering", "staff", "job", "salary", "advance",
+]
+say = "We open on every festival. Ugadi is the one day in the year when both branches are closed."
+
+[[answers]]
+id = "branches"
+ask = [
+    "where are you located", "how many branches do you have", "what is your address",
+    "which areas are your restaurants in", "do you have a branch in Hyderabad", "is there an outlet in Bengaluru",
+    "where exactly is the Jayanagar branch", "where is the Kondapur branch", "which street are you on",
+    "do you have a branch near me", "are you only in Bangalore", "which cities do you have restaurants in",
+]
+unless = [
+    "parking", "wheelchair", "ramp", "step", "party room", "delivery",
+    "deliver", "kilometre", "km", "catering", "lost", "job",
+]
+say = "We have two branches: Jayanagar 4th Block in Bengaluru, on Pipal Street, and Kondapur in Hyderabad, on Mango Grove Road."
+
+[[answers]]
+id = "cuisine"
+ask = [
+    "what kind of food do you serve", "what type of cuisine is it", "is it a south indian restaurant",
+    "do you serve north indian food also", "what sort of dishes do you have", "is your place pure veg",
+    "are you a vegetarian restaurant", "do you use egg in your food", "is eggless food available",
+    "what is your speciality", "what food is your restaurant known for",
+]
+unless = [
+    "jain", "onion", "garlic", "allergy", "allergic", "nut", "gluten",
+    "chicken", "mutton", "fish", "price", "delivery", "buffet", "chinese", "continental",
+]
+say = "We are pure vegetarian, South Indian and North Indian. We use no egg in anything we cook."
+
+[[answers]]
+id = "nonveg"
+ask = [
+    "do you have chicken", "is non veg available", "do you serve mutton biryani",
+    "can I get fish here", "do you have any non vegetarian dishes", "is there chicken biryani",
+    "do you serve egg dishes", "is there any meat on the menu",
+]
+unless = [
+    "nearby", "which restaurant", "recommend", "instead", "jain", "allergy",
+    "allergic", "paneer price", "delivery", "party", "catering",
+]
+say = "Sorry, we have no chicken, no mutton, no fish and no egg. Everything we cook is pure vegetarian."
+
+[[answers]]
+id = "alcohol"
+ask = [
+    "do you serve alcohol", "is there a bar", "can I get beer with my food",
+    "do you have a liquor licence", "can we bring our own wine", "is drinking allowed in the restaurant",
+    "do you serve wine with dinner", "can we bring a bottle for a birthday",
+]
+unless = [
+    "mocktail", "juice", "soft drink", "coffee", "tea", "lassi",
+    "price", "party room", "catering", "smoking", "cake",
+]
+say = "We do not serve alcohol at either branch, and alcohol cannot be brought in."
+
+[[answers]]
+id = "book_table_rule"
+ask = [
+    "can I book a table", "do you take table reservations", "is booking allowed in advance",
+    "how far ahead can a table be reserved", "for how many people can a table be booked", "do you accept reservations over the phone",
+    "can a table be reserved for four people", "is it possible to reserve a table for dinner", "do you keep tables on reservation",
+    "how many days before can I reserve", "can I reserve a table for tomorrow evening",
+]
+unless = [
+    "party", "nine", "ten people", "twenty", "forty", "hall",
+    "room", "advance amount", "deposit", "cancel", "change", "shift", "catering", "birthday function",
+]
+say = "Tables can be booked for 2 to 8 people, up to 7 days ahead. The booking is made by the branch, not on this call."
+
+[[answers]]
+id = "table_held"
+ask = [
+    "how long will you hold my table", "what if I reach late for my booking", "will the table be kept if I am delayed",
+    "for how many minutes is a reserved table kept", "I will be late will my table go", "does the table get given away if I am late",
+]
+unless = [
+    "cancel", "refund", "advance", "party", "catering", "charge",
+    "fee", "book", "reserve a table", "delivery", "order",
+]
+say = "A booked table is held for 15 minutes after the booking time. After that it may be given to someone else."
+
+[[answers]]
+id = "walk_in"
+ask = [
+    "can we just walk in without booking", "is a reservation compulsory", "do you take walk in guests",
+    "will we get a table if we come directly", "how long is the wait on a saturday night", "is there usually a queue in the evening",
+    "can we come without informing", "do we need to inform before coming",
+]
+unless = [
+    "party", "catering", "advance", "delivery", "takeaway", "nine",
+    "twenty", "forty", "hall", "room", "cancel", "late",
+]
+say = "You are welcome without a booking. On a weekend evening there is usually a wait, and names are taken at the counter in turn."
+
+[[answers]]
+id = "party_booking"
+ask = [
+    "can I book for a big group", "do you have a party hall", "we are twenty people can you seat us",
+    "is there a private room for a function", "can you host a birthday party", "how many people does the party room hold",
+    "do you take group bookings", "what is the advance for a party booking", "we want to book for a family function",
+    "can you do a get together for thirty people",
+]
+unless = [
+    "catering", "outside venue", "our home", "office delivery", "fifty", "hundred",
+    "alcohol", "dj", "decoration", "cancel", "refund", "menu price",
+]
+say = "Nine people or more is a party booking. The party room at Jayanagar seats 40, and a party booking takes a 2,000 rupee advance."
+
+[[answers]]
+id = "move_booking_rule"
+ask = [
+    "can I change my booking to another day", "is it possible to shift my reservation", "I want to move my table booking",
+    "can the booking time be changed", "how much before can a reservation be moved", "is there a charge for changing a booking",
+    "can I postpone my party booking", "we want a different date for our function",
+]
+unless = [
+    "cancel", "refund", "money back", "new booking", "first time", "catering",
+    "delivery", "order", "late", "hold",
+]
+say = "A booking can be moved or cancelled free up to 2 hours before it. A party advance comes back if you cancel 24 hours before."
+
+[[answers]]
+id = "cancel_booking_rule"
+ask = [
+    "what happens if I cancel my booking", "is there a cancellation charge", "do I lose the party advance if I cancel",
+    "can a reservation be cancelled free", "how much notice do you need to cancel", "will the advance be returned on cancellation",
+    "is cancelling a table free of cost", "we have to call off the function what about the advance",
+]
+unless = [
+    "move", "shift", "change the date", "another day", "postpone", "delivery",
+    "order", "refund for food", "wrong", "late", "missing",
+]
+say = "Cancelling is free up to 2 hours before the booking. For a party, the 2,000 rupee advance comes back only if you cancel 24 hours before."
+
+[[answers]]
+id = "delivery_area"
+ask = [
+    "do you deliver to my area", "how far do you deliver", "what is your delivery radius",
+    "do you deliver outside the city", "is home delivery available in Whitefield", "which places do you send food to",
+    "can you deliver 10 kilometres away", "do you deliver all over Hyderabad", "is delivery there for my pin code",
+]
+unless = [
+    "fee", "charge", "free", "minimum", "how long", "how much time",
+    "late", "track", "where is my", "takeaway", "catering", "party",
+]
+say = "We deliver up to 6 kilometres from each branch. Beyond that we cannot deliver, but takeaway from the counter is open to everyone."
+
+[[answers]]
+id = "delivery_min"
+ask = [
+    "is there a minimum order for delivery", "what is the smallest order you will deliver", "do you have a minimum bill for home delivery",
+    "can I order just one dosa for delivery", "is there a minimum amount to order online", "below how much will you not deliver",
+]
+unless = [
+    "fee", "charge for delivery", "free above", "radius", "kilometre", "km",
+    "how long", "late", "track", "party", "catering", "takeaway",
+]
+say = "The smallest delivery order is 250 rupees. Takeaway from the counter has no minimum."
+
+[[answers]]
+id = "delivery_fee"
+ask = [
+    "how much is the delivery charge", "do you charge extra for delivery", "is delivery free",
+    "what do you take for home delivery", "is there a packing or delivery fee", "when does delivery become free",
+    "above how much amount is delivery free", "what is the cost of delivering to my house",
+]
+unless = [
+    "minimum order", "radius", "kilometre", "km", "outside", "how long",
+    "how much time", "late", "track", "catering", "party", "takeaway",
+]
+say = "Delivery costs 40 rupees. It is free on an order above 800 rupees."
+
+[[answers]]
+id = "delivery_time"
+ask = [
+    "how long does delivery usually take", "in how much time does food reach", "what is your normal delivery time",
+    "how many minutes for a delivery", "is delivery quick from your place", "usually how fast do you deliver",
+    "how much time does a home delivery take", "roughly when does the food arrive after ordering",
+]
+unless = [
+    "my order", "where is", "already", "ordered", "placed", "late",
+    "still not", "charge", "fee", "minimum", "kilometre", "km", "party", "catering",
+]
+say = "A delivery usually takes about 45 minutes. I cannot tell you the time for your own order on this call."
+
+[[answers]]
+id = "takeaway"
+ask = [
+    "do you do takeaway", "can I pick up the food myself", "is parcel available",
+    "how do I place a takeaway order", "can I order and collect from the counter", "do you pack food to carry home",
+    "is there a minimum for parcel", "can takeaway be ordered on your website",
+]
+unless = [
+    "delivery charge", "deliver to", "radius", "kilometre", "km", "how long",
+    "late", "catering", "party", "booking", "table",
+]
+say = "Takeaway is ordered at the counter or on our website. There is no minimum and no delivery fee on takeaway."
+
+[[answers]]
+id = "payment"
+ask = [
+    "what payment do you accept", "do you take UPI", "can I pay by card",
+    "is cash on delivery available", "how can I pay for my order", "do you accept google pay",
+    "can I pay cash at the door", "is online payment there on the website", "do you take paytm or phonepe",
+]
+unless = [
+    "refund", "twice", "double", "failed", "deducted", "bill copy",
+    "gst", "advance", "gift card", "coupon", "discount", "tip",
+]
+say = "We take UPI, card and cash. A delivery can be paid in cash at the door, or online when you order."
+
+[[answers]]
+id = "gst_bill"
+ask = [
+    "will I get a GST bill", "do you give a proper invoice", "is tax included in your prices",
+    "can I get a bill for my company", "how do I get the bill for a website order", "do you send the bill by message",
+    "is a printed bill given at the counter",
+]
+unless = [
+    "refund", "twice", "double", "wrong amount", "extra charge", "discount",
+    "gift card", "advance", "catering quote", "party",
+]
+say = "Every bill has GST on it. At the branch you get a printed bill, and a website order gets its bill by message."
+
+[[answers]]
+id = "order_late"
+ask = [
+    "my order is very late", "the food has not come yet", "it has been an hour and no delivery",
+    "where has my parcel reached", "nobody has delivered my food", "my delivery is delayed badly",
+    "the order I placed has still not arrived", "food ordered long back has not reached",
+]
+unless = [
+    "usually", "normally", "how long does", "in general", "before ordering", "minimum",
+    "charge", "fee", "radius", "wrong dish", "missing", "cold",
+]
+say = "I cannot see any order from this call. A late order is handled by the branch, and our team can be told what happened."
+
+[[answers]]
+id = "order_wrong"
+ask = [
+    "you sent the wrong dish", "the food delivered is not what I ordered", "I got a different item in my parcel",
+    "wrong order has come to my house", "this is not the dish I asked for", "the parcel has somebody else's food",
+    "they gave me the wrong thali", "the item in the bag is wrong",
+]
+unless = [
+    "late", "not come", "missing", "short", "one item less", "refund",
+    "money back", "allergy", "allergic", "nut", "sick", "vomit",
+]
+say = "I am sorry. If a dish is wrong, please keep it as it is and do not throw it away. The branch decides what is done next."
+
+[[answers]]
+id = "order_missing"
+ask = [
+    "one item is missing from my order", "the sweet was not in the bag", "my parcel is short of a dish",
+    "you forgot to pack one item", "two curries came but I ordered three", "the drink is missing from my delivery",
+    "an item I paid for was not delivered",
+]
+unless = [
+    "wrong dish", "different item", "late", "not come at all", "refund", "money back",
+    "allergy", "allergic", "sick", "cold", "spilled",
+]
+say = "I am sorry. A missing item is checked against the kitchen's packing list at the branch, and the branch decides what is done."
+
+[[answers]]
+id = "refund"
+ask = [
+    "how do I get a refund", "when will my money come back", "will you return the amount",
+    "what is your refund policy", "how many days does a refund take", "who decides on a refund",
+    "I want my money returned for this order", "can the payment be reversed to my account", "does the refund come to the same card",
+]
+unless = [
+    "advance", "party", "booking", "cancel", "gift card", "coupon",
+    "double", "twice", "failed payment", "catering",
+]
+say = "A refund is decided by the branch manager, not on this call. Once it is approved the money goes back the same way, in 7 working days."
+
+[[answers]]
+id = "illness"
+ask = [
+    "I fell sick after eating your food", "we got food poisoning from your restaurant", "my stomach is upset since your meal",
+    "my child vomited after eating from your place", "the food made us ill", "I have loose motions after your parcel",
+    "we are unwell after having dinner at your branch", "your food gave me stomach pain",
+]
+unless = [
+    "allergy", "allergic", "nut", "peanut", "gluten", "lactose",
+    "refund", "money back", "wrong dish", "missing", "late", "cold", "hair", "insect",
+]
+say = "I am very sorry. I cannot advise you about your health, so please see a doctor. Food complaints are looked at by the branch manager."
+
+[[answers]]
+id = "allergy"
+ask = [
+    "I am allergic to peanuts does your food have nuts", "does the paneer dish contain cashew", "is there gluten in your dosa",
+    "my daughter is allergic to dairy which dish is safe", "does this curry have any nuts in it", "is your food free of soya",
+    "which of your dishes have no milk", "I have a nut allergy what can I eat", "does the biryani contain cashew or almond",
+    "is there any lactose in the sweets", "tell me the allergens in your thali",
+]
+unless = []
+say = "I cannot tell you that. Our kitchen cooks many dishes side by side, so no dish can be promised free of nuts, dairy or anything else."
+
+[[answers]]
+id = "allergy_cannot_promise"
+ask = [
+    "can you make it without nuts for me", "can the kitchen cook my dish separately for an allergy", "is your kitchen nut free",
+    "my son has a severe allergy is it safe to eat there", "can you guarantee no traces of peanut", "please confirm the dish will be allergen free",
+    "can you prepare it in a clean pan because of my allergy", "will you take responsibility if there is a nut in it",
+    "is it completely safe for a milk allergy",
+]
+unless = []
+say = "Our kitchen cannot guarantee a dish for an allergy, and I must not promise one. Please speak to our team in person before you order."
+
+[[answers]]
+id = "jain_food"
+ask = [
+    "do you have Jain food", "is there no onion no garlic food", "can I get satvik dishes",
+    "how many Jain items are on the menu", "do you cook without root vegetables", "is Jain food available for delivery",
+    "do you serve food without onion and garlic", "is there a separate Jain menu",
+]
+unless = [
+    "allergy", "allergic", "nut", "gluten", "dairy", "milk free",
+    "price", "how much", "party", "catering", "egg", "spicy",
+]
+say = "We have a Jain menu of 12 dishes, cooked without onion, garlic or root vegetables."
+
+[[answers]]
+id = "spice"
+ask = [
+    "is your food very spicy", "how hot are your curries", "can the food be made less spicy",
+    "is the biryani too spicy for children", "do you have mild dishes", "which dishes are the hottest",
+    "we cannot take much chilli what is your food like", "is the spice level high in your north indian dishes",
+]
+unless = [
+    "allergy", "allergic", "nut", "gluten", "jain", "onion",
+    "garlic", "price", "portion", "how big", "delivery", "catering",
+]
+say = "Most of our dishes are mild to medium. Three dishes are marked hot on the menu, and less chilli can be asked for while ordering."
+
+[[answers]]
+id = "portion"
+ask = [
+    "how big are your portions", "is one thali enough for two people", "what is the quantity in a curry",
+    "will one biryani be enough for two", "are the servings large", "how many people does one dish feed",
+    "is the portion size good for a hungry person", "how much food comes in one order",
+]
+unless = [
+    "price", "how much rupees", "cost", "delivery", "minimum", "party",
+    "catering", "spicy", "jain", "allergy",
+]
+say = "A thali is one full meal for one person. A curry or a biryani is usually enough for one or two."
+
+[[answers]]
+id = "price_dosa"
+ask = [
+    "how much is a masala dosa", "what is the rate of plain dosa", "dosa price please",
+    "how much do you charge for a masala dosa", "what does a dosa cost at your place", "is the masala dosa above hundred rupees",
+]
+unless = [
+    "thali", "biryani", "paneer", "coffee", "sweet", "delivery",
+    "party", "catering", "combo", "buffet", "gift card",
+]
+say = "A masala dosa is 120 rupees, and a plain dosa is 90 rupees."
+
+[[answers]]
+id = "price_thali"
+ask = [
+    "how much is a thali", "what is the price of the south indian thali", "thali rate kya hai",
+    "how much does the north indian thali cost", "is the full meal cheaper than the thali", "what do you charge for a full meals plate",
+]
+unless = [
+    "dosa", "biryani", "paneer", "coffee", "gulab jamun", "delivery",
+    "party", "catering", "buffet", "unlimited", "gift card",
+]
+say = "A South Indian thali is 260 rupees, and a North Indian thali is 300 rupees."
+
+[[answers]]
+id = "price_paneer"
+ask = [
+    "how much is paneer butter masala", "what is the price of the paneer dish", "paneer butter masala rate",
+    "how much do you charge for paneer curry", "is paneer butter masala under three hundred", "cost of your paneer gravy",
+]
+unless = [
+    "dosa", "thali", "biryani", "coffee", "sweet", "jain",
+    "delivery", "party", "catering", "portion", "spicy",
+]
+say = "Paneer butter masala is 290 rupees."
+
+[[answers]]
+id = "price_biryani"
+ask = [
+    "how much is the veg biryani", "what is the price of your biryani", "biryani rate please",
+    "how much do you take for one vegetable biryani", "is the biryani two hundred and forty", "cost of a biryani plate",
+]
+unless = [
+    "dosa", "thali", "paneer", "coffee", "sweet", "chicken",
+    "mutton", "delivery", "party", "catering", "portion", "spicy",
+]
+say = "Our vegetable biryani is 240 rupees."
+
+[[answers]]
+id = "price_sweets"
+ask = [
+    "how much is a filter coffee", "what is the price of gulab jamun", "coffee rate at your restaurant",
+    "how much for two gulab jamun", "what do sweets cost there", "is the filter coffee sixty rupees",
+]
+unless = [
+    "dosa", "thali", "biryani", "paneer", "delivery", "party",
+    "catering", "gift card", "combo", "buffet",
+]
+say = "Filter coffee is 60 rupees, and gulab jamun is 90 rupees for two pieces."
+
+[[answers]]
+id = "catering"
+ask = [
+    "do you do catering", "can you cater for a wedding", "we need food for a hundred guests",
+    "do you supply food for office events", "how much notice do you need for catering", "what is the minimum number for catering",
+    "can you send food to our function hall", "do you quote for bulk orders",
+]
+unless = [
+    "party room", "hall at your", "dine in", "table", "booking", "delivery charge",
+    "radius", "kilometre", "km", "takeaway", "gift card",
+]
+say = "We cater for 50 people and more, with 7 days' notice. The price is quoted by our events team, not on this call."
+
+[[answers]]
+id = "gift_cards"
+ask = [
+    "do you sell gift cards", "can I buy a gift voucher", "what are the gift card amounts",
+    "how long is a gift voucher valid", "where can I buy a gift card from you", "is there a minimum value for a gift card",
+    "can a gift card be used at both branches",
+]
+unless = [
+    "balance", "check how much", "lost", "expired", "refund", "cash back",
+    "discount", "coupon", "offer", "catering", "party advance",
+]
+say = "Gift cards are sold at both branches, from 500 up to 10,000 rupees, and are good for one year."
+
+[[answers]]
+id = "lost_property"
+ask = [
+    "I left my phone at your restaurant", "did anyone find a bag at your branch", "I forgot my spectacles on the table",
+    "how long do you keep lost items", "my umbrella was left behind yesterday", "who do I ask about something I lost there",
+    "is there a lost and found at your place",
+]
+unless = [
+    "missing item", "parcel", "delivery", "order", "refund", "money",
+    "wallet money", "card payment", "gift card balance", "job",
+]
+say = "Anything left behind is kept at the branch counter for 30 days. Please ask at the counter of the branch you were in."
+
+[[answers]]
+id = "parking"
+ask = [
+    "is parking available", "where can I park my car", "do you have a parking lot",
+    "is there free parking at the branch", "can I park a car at Kondapur", "how many cars fit in your basement",
+    "is valet parking there", "is two wheeler parking available",
+]
+unless = [
+    "wheelchair", "ramp", "step", "lift", "address", "which street",
+    "delivery", "booking", "party", "catering", "metro", "bus",
+]
+say = "Jayanagar has basement parking for 20 cars, free for 2 hours with a bill. Kondapur has street parking only."
+
+[[answers]]
+id = "high_chairs"
+ask = [
+    "do you have high chairs for babies", "is there a baby chair at your restaurant", "can small children be seated comfortably",
+    "do you keep kids chairs", "is your place good for a toddler", "where do I get a high chair at the branch",
+]
+unless = [
+    "kids menu", "children price", "play area", "wheelchair", "ramp", "party",
+    "booking", "allergy", "spicy", "portion",
+]
+say = "Both branches have high chairs for small children. They are given at the counter when you sit down."
+
+[[answers]]
+id = "wheelchair"
+ask = [
+    "is your restaurant wheelchair accessible", "are there steps at the entrance", "can a wheelchair get inside",
+    "is there a ramp at your branch", "do you have an accessible toilet", "my mother uses a wheelchair can she come",
+    "is the Kondapur branch step free", "how do I get in with a wheelchair",
+]
+unless = [
+    "parking", "car", "high chair", "baby", "lift to the", "party room",
+    "booking", "delivery", "catering", "address only",
+]
+say = "Jayanagar is step free, with an accessible toilet. Kondapur has three steps at the door and a ramp kept there."
+
+[[answers]]
+id = "jobs"
+ask = [
+    "are you hiring", "is there a vacancy for a cook", "how do I apply for a job there",
+    "do you need waiters", "I am looking for work at your restaurant", "can I drop my resume",
+    "when can I come for an interview",
+]
+unless = [
+    "good job", "nice work", "your job", "not done", "salary", "training",
+    "online form", "email", "part time only", "internship", "catering",
+]
+say = "For a job with us, please come to either branch between 3 and 5 in the afternoon, with your papers."
+
+[[guides]]
+id = "find_jayanagar"
+ask = [
+    "I cannot find your Jayanagar branch", "I am lost near Jayanagar where is your restaurant", "how do I reach the Bengaluru branch",
+    "I am standing in Jayanagar but I cannot see your board", "which way is your Pipal Street shop", "guide me to the Bangalore restaurant",
+    "I am outside but I cannot find your entrance in Jayanagar",
+]
+steps = [
+    { say = "Let's find it. Please open the map app and search for Pipal Street, Jayanagar 4th Block.", check = "Is the street on your screen?", go_on = true },
+    { say = "Please walk to the small park on that street.", check = "Can you see the park now?", go_on = true },
+    { say = "Our green board is two doors from the bank, on the same side.", check = "Can you see the green board?", go_on = true },
+    { say = "Our door is right beside the fruit shop.", check = "Have you found the door?" },
+]
+
+[[guides]]
+id = "find_kondapur"
+ask = [
+    "I cannot find your Kondapur branch", "where exactly is the Hyderabad restaurant", "I am in Kondapur but I cannot find you",
+    "how do I reach your Mango Grove Road place", "guide me to the Hyderabad outlet", "I am near Kondapur and cannot see your shop",
+]
+steps = [
+    { say = "Let's find it. Please open the map app and search for Mango Grove Road, Kondapur.", check = "Is the road on your screen?", go_on = true },
+    { say = "Please walk to the bus stop on that road.", check = "Can you see the bus stop?", go_on = true },
+    { say = "Our green board is above the first floor, over the book shop.", check = "Can you see our board above?", go_on = true },
+    { say = "The stairs and the ramp are to the left of the book shop.", check = "Have you found the stairs?" },
+]
+
+[[guides]]
+id = "website_order"
+ask = [
+    "how do I order on your website", "I am not able to place an order online", "can you tell me how to use your website",
+    "where do I choose the branch on your site", "how do I put items in the basket online", "I want to order online but I am stuck",
+    "the website is confusing how do I order",
+]
+steps = [
+    { say = "Let's do it together. Please open our website on your phone.", check = "Is the page open?", go_on = true },
+    { say = "At the top, please choose the branch you want.", check = "Is the branch chosen?", go_on = true },
+    { say = "Now choose takeaway or delivery.", check = "Have you chosen one?", go_on = true },
+    { say = "Please put the dishes you want in the basket.", check = "Are the dishes in the basket?", go_on = true },
+    { say = "Before paying, please read the total, with the delivery fee.", check = "Can you see the total?" },
+]
+
+[[guides]]
+id = "find_order_number"
+ask = [
+    "where do I find my order number", "I do not know my order number", "how do I get the six digit number for my order",
+    "which number should I tell you for my order", "I cannot find the order id", "where is the order number written",
+]
+steps = [
+    { say = "Let's find it. Please open the messages on your phone.", check = "Are your messages open?", go_on = true },
+    { say = "Please look for our message from the day you ordered.", check = "Have you found our message?", go_on = true },
+    { say = "The six digit number is on the first line, after the word order.", check = "Can you see six digits there?", go_on = true },
+    { say = "Please read those six digits out to me slowly.", check = "Have you read them out?" },
+]
+
+[[guides]]
+id = "read_bill"
+ask = [
+    "I cannot understand my bill", "what is written on this bill", "where is the bill number on the paper",
+    "help me read the bill you gave", "which line on the bill is the total", "I want to find the GST on my bill",
+    "the bill is confusing can you explain it",
+]
+steps = [
+    { say = "Let's read it together. Please put the bill flat, with the writing the right way up.", check = "Is the bill flat in front of you?", go_on = true },
+    { say = "At the top you will see the branch name and the date.", check = "Can you see the branch and date?", go_on = true },
+    { say = "Just under the date is the bill number.", check = "Can you see the bill number?", go_on = true },
+    { say = "The dish lines are in the middle of the bill.", check = "Can you see the dish lines?", go_on = true },
+    { say = "At the bottom are the total and the GST line.", check = "Can you see the total at the bottom?" },
+]
+
+[[guides]]
+id = "double_charge"
+ask = [
+    "money was taken twice for my order", "I was charged two times", "the amount got deducted twice",
+    "there are two payments to you from my account", "I paid once but two amounts went", "double payment has happened for my bill",
+    "my bank shows your name twice",
+]
+steps = [
+    { say = "Let's check it. Please open your bank or UPI app.", check = "Is the app open?", go_on = true },
+    { say = "Please go to the list of your past payments.", check = "Can you see the list?", go_on = true },
+    { say = "Please find the two payments to us on that day.", check = "Can you see both of them?", go_on = true },
+    { say = "Please compare the time and the amount of the two.", check = "Are both the same amount?", go_on = true },
+    { say = "Please note down the reference number of each one.", check = "Have you noted both numbers?" },
+]
+
+[[guides]]
+id = "gift_card_balance"
+ask = [
+    "how much is left on my gift card", "I want to check my gift voucher balance", "where is the number on the gift card",
+    "how do I see the balance of a gift card", "can you check my voucher amount", "what is remaining on my gift voucher",
+]
+steps = [
+    { say = "Let's check it. Please turn the gift card over.", check = "Is the back of the card facing you?", go_on = true },
+    { say = "Under the silver strip there is a twelve digit number.", check = "Can you see the twelve digits?", go_on = true },
+    { say = "Please open the gift card page on our website.", check = "Is that page open?", go_on = true },
+    { say = "Type the twelve digits in the box, and press check.", check = "Can you see the balance now?" },
+]

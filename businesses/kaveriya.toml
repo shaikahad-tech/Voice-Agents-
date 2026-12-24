@@ -3,6 +3,7 @@
 id = "kaveriya"
 name = "Kaveriya Appliance Care"
 order_digits = 7
+said_as = { Kaveriya = "Kahveri ya" }  # for the local voice, which otherwise says "cover you" or "career"
 facts = """
 Repairs washing machines, refrigerators and air conditioners of all major brands, at homes in Chennai, Coimbatore and Madurai.
 Open from 9 am to 8 pm, every day including Sunday. Closed only on Pongal and Diwali.

@@ -53,6 +53,12 @@ class Business:
     whatsapp: str = ""  # WhatsApp's phone number ID
     asks_area: bool = False  # it visits homes, so a ticket for a visit needs the area
     keep_days: dict = field(default_factory=dict)  # how long tickets and callbacks are kept, if not the usual time
+    said_as: tuple[tuple[str, str], ...] = ()  # words the local voice gets wrong, and how to write them for it
+
+    def said(self, text: str) -> str:
+        for word, sound in self.said_as:
+            text = text.replace(word, sound)
+        return text
 
     @property
     def approved(self) -> Approved:
@@ -81,7 +87,7 @@ class Settings:
     speech_key: str = field(default="", repr=False)
     speech_daily_rupees: float = 50.0  # Sarvam only: beyond this, new calls are told that the lines are busy
     prompt_version: str = "v5"
-    opening_version: str = "v16"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
+    opening_version: str = "v17"  # before v6: no lookups, tickets or guides. v1 has no number lines, which switches number capture off
     llm_limits: str = "10,100,8000,200000"  # Groq's free tier: requests a minute and a day, tokens a minute and a day. 0 means no limit
     safe_calls: int = 0  # for tests: overrides the measured capacity
     open_sessions: bool = False  # for tests: web calls beside a phone or WhatsApp channel
@@ -161,6 +167,9 @@ def _extras(file, data) -> dict:
         return v.strip()
 
     data.pop("sources", None)  # read by voice_agent.ingest
+    said_as = data.pop("said_as", {})
+    if not isinstance(said_as, dict) or not all(isinstance(v, str) and v.strip() for v in said_as.values()):
+        raise ConfigError(f"{file}: said_as must give words and how to write them for the voice, such as {{ Kaveriya = \"Kahveri ya\" }}")
     hours, closed = tuple(data.pop("hours", (10, 19))), tuple(data.pop("closed", ()))
     if len(hours) != 2 or not all(isinstance(h, int) for h in hours) or not 0 <= hours[0] <= hours[1] - 6 <= 18:
         raise ConfigError(f"{file}: hours must be two whole hours at least six apart, such as [10, 19]")
@@ -189,7 +198,7 @@ def _extras(file, data) -> dict:
     if not isinstance(keep, dict) or not set(keep) <= {"tickets", "callbacks"} or not all(
             isinstance(n, int) and 1 <= n <= 1100 for n in keep.values()):
         raise ConfigError(f"{file}: keep_days may set tickets and callbacks to whole numbers of days, such as {{ tickets = 90 }}")
-    return {"asks_area": data.pop("asks_area", False) is True, "keep_days": keep,
+    return {"said_as": tuple(said_as.items()), "asks_area": data.pop("asks_area", False) is True, "keep_days": keep,
             "about": about, "phone": phone, "whatsapp": whatsapp, "answers": answers, "guides": guides, "hours": hours, "closed": closed}
 
 
@@ -204,7 +213,7 @@ def load_businesses(folder: Path = ROOT / "businesses") -> dict[str, Business]:
         more = _extras(path.name, data)
         if set(data) != {"id", "name", "facts"} or not all(isinstance(v, str) and v.strip() for v in data.values()):
             raise ConfigError(f"{path.name} must have id, name and facts, all non-empty text, "
-                              "and may have order_digits, about, answers, guides, hours, closed, holidays, asks_area, keep_days and sources")
+                              "and may have order_digits, about, answers, guides, hours, closed, holidays, asks_area, said_as, keep_days and sources")
         if not re.fullmatch(r"[a-z0-9_-]{1,40}", data["id"]) or data["id"] in found:
             raise ConfigError(f"{path.name}: id must be unique and use only a-z, 0-9, - and _")
         if bad := planted(data["facts"]):
@@ -266,4 +275,8 @@ def load_script(business: Business, settings: Settings, folder: Path = ROOT / "p
     system = fill((folder / f"system.{settings.prompt_version}.md").read_text().strip(), business_name=business.name,
                   business_facts=business.facts, call_notice=fixed["call_notice"][disclosure])
     lines = {k: say(v, **CALL_FIELDS) for k, v in fixed["lines"].items()}
+    for k in lines:  # other words for a line are chosen by code, so they must be able to stand in for it
+        base = k.split("__")[0]
+        if base != k and (not re.fullmatch(r".+__[23]", k) or base not in lines or "{" in lines[k] + lines[base]):
+            raise ConfigError(f"opening.{settings.opening_version}.toml: {k} must be __2 or __3 of a line without fields filled during the call")
     return Script(system, disclosure, say(fixed["opening"][disclosure]), lines, fixed.get("topics", {}), fixed.get("statuses", {}))

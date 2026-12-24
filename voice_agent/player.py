@@ -25,6 +25,7 @@ class Player:
         self._spans: list[list] = []  # [first byte, last byte, text] of this utterance
         self._added = self._sent = 0  # bytes of this utterance
         self._due, self._wake, self.paused = 0.0, asyncio.Event(), False
+        self.utterance = 0  # counts them, so that sound made for an old one is not added to a new one
         self._task: asyncio.Task | None = None
 
     def start(self):
@@ -48,7 +49,7 @@ class Player:
     # --- queueing
     def begin(self):
         """A new utterance: words are counted from here."""
-        self._spans, self._added, self._sent = [], 0, 0
+        self._spans, self._added, self._sent, self.utterance = [], 0, 0, self.utterance + 1
 
     def add(self, pcm: bytes):
         if self._queue and isinstance(self._queue[-1], bytearray):

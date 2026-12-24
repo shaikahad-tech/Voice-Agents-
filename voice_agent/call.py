@@ -2,8 +2,10 @@
 
 import asyncio
 import logging
+import re
 import secrets
 import time
+from collections import Counter
 from dataclasses import dataclass
 from enum import Enum, auto
 
@@ -75,6 +77,7 @@ from voice_agent.record import Costs, Recorder, Turn
 from voice_agent.redact import REMOVED, SECRET, redact
 from voice_agent.speech.pool import OUT_RATE, SpeechLost, SpeechPool
 from voice_agent.speech.services import HEARD, Clauses, PoolSTT, PoolTTS
+from voice_agent.speech.sound import PAUSE, close_gaps, hear, level, sentences
 
 logger = logging.getLogger(__name__)
 now = time.monotonic
@@ -91,6 +94,7 @@ MISSING_PAUSE_S = 1.55  # the same, when digits are plainly still missing
 DIGITS_S = 20.0  # the longest wait for a number to be finished, if the line never goes quiet
 OVERTIME_S = 15.0  # past the time limit, a call that never pauses is cut off
 GROUP_PAUSE_S = 0.25  # between groups of digits, so a caller can follow them
+READ_OUT_S = 1.5  # to voice and check a number in groups. After that it is read from the recorded digits
 # Lines the LLM never sees.
 PRIVATE = {"order_status", "order_status_no_day", "ticket_done", "callback_phone", "callback_choice", "callback_confirm", "callback_done", "repeat",
            "keypad_open_phone", "keypad_wrong_phone", "number_check_order", "number_check_phone"}
@@ -271,16 +275,39 @@ class Mouth(FrameProcessor):
             await self.push_frame(frame, direction)
 
     def _play(self, name, groups):
-        pcm, text = self._call.line_audio(name, groups), self._call.line_starting(name, groups)
-        self.player.mark(self._call.playback_started)
+        call = self._call
+        text, (words, pcm), rest = call.line_sound(name, groups)
+        call.line_starting(name, text)
+        self.player.mark(call.playback_started)
+        self._add(words, pcm)
+        if rest:
+            call._spawn(self._add_rest(rest, self.player.utterance))
+        else:
+            self.player.mark(call.line_heard)
+
+    def _add(self, words, pcm):
         self._call.audio_out(len(pcm) / 2 / OUT_RATE)
         self.player.add(pcm)
-        self.player.words(text)
-        self.player.mark(self._call.line_heard)
+        self.player.words(words)
+
+    async def _add_rest(self, rest, utterance):
+        """The rest of a line is made while its beginning is heard."""
+        try:
+            async for words, pcm in rest:
+                if self.player.utterance != utterance:
+                    return
+                self._add(words, pcm)
+            self.player.mark(self._call.line_heard)
+        except SpeechLost as e:
+            if self.player.utterance == utterance:
+                self._call.line_broke(e)
+        finally:
+            await rest.aclose()
 
     def fill(self, name):
         """Says something short at once, ahead of a reply that is still being made."""
-        pcm, call = self._call.audio[name], self._call
+        call = self._call
+        pcm = call.audio[call.other_words(name)]
         call.play_until = now() + len(pcm) / 2 / OUT_RATE
         self.player.mark(lambda: call.mark("filler"))
         self.player.add(pcm)
@@ -339,12 +366,14 @@ class Call:
         self._show, self._capture, self.keypad = (lambda _: True) if keys else show, None, None
         self._finishing = False  # waiting for the rest of a number
         self._listening_since = 0.0  # when the agent last fell silent
-        self._desk, self._at_desk, self._made, self._hang_up_after = desk, False, {}, False  # _made: lines with fields, as (words, sound)
+        self._desk, self._at_desk, self._made, self._hang_up_after = desk, False, {}, False  # _made: (text, first words, sound, rest)
         if desk:
             desk._waiting = self._looking_up
         self._then = None  # what to do once the current line has been heard
         self._mouth = self._turn_end = None
         self._stt = None if busy else PoolSTT(self._stream, self._on_text)
+        self._natural = getattr(pool, "checks_itself", False)
+        self._said_before: Counter = Counter()
         self._begin()
 
     # --- what the current reply is made of
@@ -582,10 +611,10 @@ class Call:
         if act.do is Do.TEXT:
             text, sound = act.text, self.audio[act.name]
             if act.before:
-                text, sound = f"{self.script.lines[act.before]} {text}", self.audio[act.before] + sound
+                text, sound = f"{self.script.lines[act.before]} {text}", self.audio[act.before] + PAUSE + sound
             if act.after:
-                text, sound = f"{text} {self.script.lines[act.after]}", sound + self.audio[act.after]
-            self._made[act.name] = text, sound
+                text, sound = f"{text} {self.script.lines[act.after]}", sound + PAUSE + self.audio[act.after]
+            self._made[act.name] = text, text, sound, None
             self.say(act.name)
         elif act.fields:
             self.phase = Phase.REPLYING
@@ -598,16 +627,32 @@ class Call:
         await self._say_made(name, " ".join(filter(None, (fill(self.script.lines[name], **fields), self.script.lines.get(after), more))))
 
     async def _say_made(self, name, text):
+        first, *more = sentences(text)
         try:
-            pcm = b"".join([p async for p in self._pool.speak(text)])
+            pcm = await self._voice(first)
         except SpeechLost as e:
             self.errors.append(f"speech lost: {e}")
             if self.phase is Phase.REPLYING:
                 self.say("llm_failed")
             return
         if self.phase is Phase.REPLYING:
-            self._made[name] = text, pcm
+            self._made[name] = text, first, pcm, self._rest_of(more) if more else None
             self.say(name)
+
+    async def _voice(self, text) -> bytes:
+        pcm = b"".join([p async for p in self._pool.speak(self._spelled(text))])
+        return level(close_gaps(pcm))
+
+    def _spelled(self, text):
+        return self.business.said(text) if self._natural else text
+
+    async def _rest_of(self, more):
+        for text in more:
+            yield text, PAUSE + await self._voice(text)
+
+    def line_broke(self, why):
+        self.errors.append(f"speech lost: {why}")
+        self.say("llm_failed")
 
     async def _speakable(self, text, _type):
         """The last look at each piece of an LLM reply. A made-up figure or a false claim ends the reply, and code says something true."""
@@ -910,30 +955,64 @@ class Call:
         """Queue a fixed line. It plays after anything already being spoken."""
         self.phase, self._line, self._then = Phase.LINE, name, then
         self.marks["asked"] = now()
-        self._spawn(self._gate.push_frame(PlayLine(line=name, groups=digit_groups)))
+        self._spawn(self._gate.push_frame(PlayLine(line=self.other_words(name), groups=digit_groups)))
 
-    def line_audio(self, name, digit_groups) -> bytes:
+    def other_words(self, name):
+        """A line heard before in this call is said in its other words (name__2, name__3), if it has any."""
+        if name in self._made:
+            return name
+        n, self._said_before[name] = self._said_before[name], self._said_before[name] + 1
+        ways = [name, *(w for k in "23" if (w := f"{name}__{k}") in self.audio)]
+        return ways[n % len(ways)]
+
+    def line_sound(self, name, digit_groups):
+        """The whole text, the first words with their sound, and the rest of the line as pieces still to be made, or None."""
         if name == "opening" and self._busy:
-            return self.audio["busy"]
+            text = self.script.lines["busy"]
+            return text, (text, self.audio["busy"]), None
+        if name in self._made:
+            text, first, pcm, rest = self._made.pop(name)
+            return text, (first, pcm), rest
         if not name.startswith("number_check"):
-            return self._made[name][1] if name in self._made else self.audio[name]
-        pause = b"\0\0" * int(OUT_RATE * GROUP_PAUSE_S)
-        read = pause.join(b"".join(self.audio[f"digit_{d}"] for d in g) for g in digit_groups)
-        return self.audio[f"{name}_before"] + pause + read + pause + self.audio[f"{name}_after"]
+            text = self.script.opening if name == "opening" else self.script.lines[name]
+            return text, (text, self.audio[name]), None
+        read_out = ", ".join(" ".join(SAY[int(d)] for d in g) for g in digit_groups)
+        text = self.script.lines[name].replace("{digits}", read_out)
+        at = text.index(read_out) + len(read_out)
+        pause, begin, end = b"\0\0" * int(OUT_RATE * GROUP_PAUSE_S), self.audio[f"{name}_before"], self.audio[f"{name}_after"]
+        if self._natural:
+            return text, (text[:at], begin), self._number_read(digit_groups, pause, text[at:].strip(" ,"), end)
+        read = pause.join(self._digits(g) for g in digit_groups)
+        return text, (text, begin + pause + read + pause + end), None
 
-    def line_starting(self, name, digit_groups):
-        if name == "opening":
-            text = self.script.lines["busy"] if self._busy else self.script.opening
-        else:
-            text = self._made[name][0] if name in self._made else self.script.lines[name]
-        if digit_groups:
-            text = text.replace("{digits}", ", ".join(" ".join(SAY[int(d)] for d in g) for g in digit_groups))
+    def _digits(self, group) -> bytes:
+        return b"".join(self.audio[f"digit_{d}"] for d in group)
+
+    async def _number_read(self, digit_groups, pause, after, end):
+        """Each group in one breath, as a person reads it. A group that our own ear does not hear right is put together from single digits."""
+        made = [asyncio.create_task(self._group(g, g is digit_groups[-1])) for g in digit_groups]
+        try:
+            await asyncio.wait(made, timeout=READ_OUT_S)
+            read = [t.result() if t.done() and not t.exception() and t.result() else self._digits(g) for t, g in zip(made, digit_groups, strict=True)]
+        finally:
+            for t in made:
+                t.cancel()
+        yield after, pause.join([b"", *read, end])
+
+    async def _group(self, group, last) -> bytes:
+        try:
+            pcm = await self._voice(" ".join(SAY[int(d)] for d in group) + ("." if last else ","))
+        except SpeechLost:
+            return b""
+        heard = re.findall(rf"\d|{'|'.join(SAY)}", (await hear(self._pool, pcm)).lower())
+        return pcm if "".join(h if h.isdigit() else str(SAY.index(h)) for h in heard) == group else b""
+
+    def line_starting(self, name, text):
         if self.said and self._llm_started:  # the part of a reply that was spoken before code stopped it
             self._to_history(" ".join(self.said))
         self.said.append(text)
         if name not in NUMBER_LINES | PRIVATE or name == Say.GAVE_UP.value:  # the LLM never sees a number being checked
             self._context.add_message({"role": "assistant", "content": text})
-        return text
 
     def playback_started(self):
         self.mark("playing")
@@ -1146,7 +1225,7 @@ class Call:
                 transport.input(), FillGaps(), self._stt, pair.user(), self._gate,
                 make_llm(s, self.script.system), ReplyText(self),
                 LLMTextProcessor(text_aggregator=Clauses(), text_transforms=[("*", self._speakable)]),
-                PoolTTS(self._pool, self._on_wait), self._mouth, transport.output()]),
+                PoolTTS(self._pool, self._on_wait, self._spelled), self._mouth, transport.output()]),
             params=PipelineParams(audio_in_sample_rate=16000, audio_out_sample_rate=OUT_RATE, enable_metrics=True, enable_usage_metrics=True),
             enable_rtvi=False,  # it would let the browser put text into the conversation
             idle_timeout_secs=None)  # the time limit here ends quiet calls; Pipecat's would end every call on the runner

@@ -396,6 +396,8 @@ class _Reply:
 class SpeechPool:
     """Create with `await SpeechPool.start(cfg)`; always `await close()`."""
 
+    checks_itself = False  # its own ear checks its own voice, which only a free engine can afford
+
     def __init__(self):
         self._id = 0
         self._streams: dict[int, SttStream] = {}
@@ -405,6 +407,7 @@ class SpeechPool:
     @classmethod
     async def start(cls, cfg: SpeechConfig, wait=True):
         self = cls()
+        self.checks_itself = cfg.tts.startswith("pocket")
         self._stt = [_Worker(f"stt-{i}", _stt_main, cfg, self._stt_message, self._stt_dead) for i in range(cfg.stt_workers)]
         self._tts = [_Worker(f"tts-{i}", _tts_main, cfg, self._tts_message, self._tts_dead) for i in range(cfg.tts_workers)]
         self._watch = asyncio.create_task(self._watchdog(), name="speech-watchdog")

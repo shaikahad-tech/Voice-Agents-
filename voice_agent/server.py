@@ -18,7 +18,6 @@ from dataclasses import replace
 from importlib.metadata import version
 from urllib.parse import urlsplit
 
-import numpy as np
 import uvicorn
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
@@ -43,6 +42,7 @@ from voice_agent.numbers import SAY
 from voice_agent.record import Costs, Recorder
 from voice_agent.speech import sarvam
 from voice_agent.speech.pool import OUT_RATE, SpeechConfig, SpeechPool
+from voice_agent.speech.sound import best_take, close_gaps, level
 from voice_agent.store import Store, Unavailable
 
 logger = logging.getLogger(__name__)
@@ -112,32 +112,22 @@ class KeypadInput(BaseModel):
     digits: str | None = Field(default=None, max_length=20)
 
 
-GAP_S = 0.45  # the longest silence inside a line. The local voice leaves up to 1.9 s between sentences, and callers take that for their turn
-
-
-def close_gaps(pcm: bytes) -> bytes:
-    x = np.frombuffer(pcm, "int16")
-    loud, most = np.flatnonzero(np.abs(x.astype("int32")) > 327), int(GAP_S * OUT_RATE)
-    keep = np.ones(len(x), bool)
-    for i in np.flatnonzero(np.diff(loud) > most):
-        keep[loud[i] + 1 + most // 2 : loud[i + 1] - (most - most // 2)] = False  # from the middle, so no word is touched
-    return x[keep].tobytes()
-
-
 async def _spoken(pool, text, speech, folder) -> bytes:
     """A fixed line's sound, kept on disk. The name covers all that shapes it, so changed words or another voice never play old sound."""
     if speech.tts == "fake":
         return b"".join([pcm async for pcm in pool.speak(text)])
-    made_by = f"{speech.tts}|{speech.voice}|{version('pocket-tts')}|{sys.platform}|{OUT_RATE}|{SOUND_VERSION}"
+    checked = getattr(pool, "checks_itself", False)  # bought sound is kept as it came, so that a change here never buys it again
+    made_by = f"{speech.tts}|{speech.voice}|{version('pocket-tts')}|{sys.platform}|{OUT_RATE}|{SOUND_VERSION if checked else 1}"
+    even = (lambda pcm: pcm) if checked else (lambda pcm: level(close_gaps(pcm)))
     path = folder / f"{hashlib.sha256(f'{made_by}|{text}'.encode()).hexdigest()}.pcm"
     if path.exists():
-        return close_gaps(await asyncio.to_thread(path.read_bytes))
-    pcm = b"".join([pcm async for pcm in pool.speak(text)])
+        return even(await asyncio.to_thread(path.read_bytes))
+    pcm = await best_take(pool, text) if checked else b"".join([pcm async for pcm in pool.speak(text)])
     folder.mkdir(parents=True, exist_ok=True)
     part = path.with_suffix(f".{os.getpid()}")
     await asyncio.to_thread(part.write_bytes, pcm)
     os.replace(part, path)
-    return close_gaps(pcm)
+    return even(pcm)
 
 
 async def _render(pool, script, business, speech, folder) -> dict[str, bytes]:
@@ -155,10 +145,18 @@ async def _render(pool, script, business, speech, folder) -> dict[str, bytes]:
             texts |= {f"{name}_before": before.strip(), f"{name}_after": after.strip(" ,")}
         # Digits are spoken as part of a counting sentence would be, so each is recorded alone with a comma's intonation.
         texts |= {f"digit_{i}": f"{w}," for i, w in enumerate(SAY)}
-    return {name: await _spoken(pool, text, speech, folder) for name, text in texts.items()}
+    turn = asyncio.Semaphore(max(1, getattr(speech, "tts_workers", 1)))
+
+    async def one(text):
+        async with turn:
+            return await _spoken(pool, business.said(text) if getattr(pool, "checks_itself", False) else text, speech, folder)
+
+    different = list(dict.fromkeys(texts.values()))
+    sound = dict(zip(different, await asyncio.gather(*map(one, different)), strict=True))
+    return {name: sound[text] for name, text in texts.items()}
 
 
-SOUND_VERSION = 1  # raise it when the voice engine is set up differently
+SOUND_VERSION = 2  # raise it when the voice engine is set up differently
 MAX_VARIABLE = {"web": 0.10, "whatsapp": 0.10, "phone": 0.50}  # rupees a minute, SPEC 6
 
 

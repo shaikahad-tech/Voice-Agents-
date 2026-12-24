@@ -1,0 +1,553 @@
+# Fictional. Used for development and isolation tests.
+# Every answer and guide must agree with training/vidura/facts.md, which is the only source of truth. Its headings are the ids here.
+id = "vidura"
+name = "Vidura Computers"
+order_digits = 9  # the job number on the service centre's job sheet
+facts = """
+An Indian brand of laptops and desktops. This is its support line and its service centres.
+The support line is open from 9 am to 9 pm, every day. Centres are open from 10 am to 7 pm, Monday to Saturday.
+Centres are in Ameerpet in Hyderabad, Jayanagar in Bengaluru, Shivajinagar in Pune, and Salt Lake in Kolkata.
+A laptop or desktop has a 1 year warranty on parts and work. Liquid damage, a cracked screen and repair by an unauthorised shop are not covered.
+Most repairs take 3 to 5 working days, or up to 10 working days if a part comes from the factory.
+Outside the warranty a check costs 500 rupees, labour is 600 rupees, and parts are extra.
+Customers should copy their files somewhere else before handing a machine in."""
+about = "We make Vidura laptops and desktops, and this is our support line. You can ask me about warranty, repairs or prices, or we can try a few steps together. What is the trouble?"
+hours = [9, 21]
+holidays = ["2027-01-26", "2027-08-15"]  # Republic Day and Independence Day
+sources = ["help.txt"]
+
+# unless: words that mean the answer does not fit the question, so that it is not spoken.
+[[answers]]
+id = "hours"
+ask = [
+    "what are your support timings", "when is the helpline open", "till what time can I call you",
+    "till what time is the helpline open", "what time does the support line open", "are you there on sunday on the phone", "how late is the call centre open",
+    "from what time to what time can I call", "what are the phone support hours", "is the helpline open at night",
+    "what time do you close the support line", "can I call you on a sunday", "what are the customer care timings",
+]
+unless = ["centre", "center", "service station", "walk in", "showroom", "shop", "counter", "24 hours", "midnight"]
+say = "Our support line is open from 9 am to 9 pm, every day."
+
+[[answers]]
+id = "centre_hours"
+ask = [
+    "what time does the service centre open", "when is the service centre open", "till what time is the service centre open",
+    "is the service centre open on sunday", "what are the service centre timings", "can I come to the centre on saturday",
+    "what time should I reach the service centre", "is the centre open today evening", "sunday the centre is open or not",
+    "how late can I drop the laptop at the centre",
+]
+unless = ["phone support", "helpline", "call centre", "holiday", "republic day", "independence day"]
+say = "Our service centres are open from 10 am to 7 pm, Monday to Saturday. They are closed on Sunday."
+
+[[answers]]
+id = "centres"
+ask = [
+    "where is your service centre", "where is your nearest service centre", "which cities have a service centre", "do you have a centre in Pune",
+    "is there a Vidura service centre in Hyderabad", "where can I get my laptop repaired", "do you have a centre in Chennai",
+    "which places have your service centres", "what is the address of your service centre", "is there a centre near Bengaluru",
+    "do you have a service centre in Kolkata", "where are your service centres located", "which city is your nearest centre in",
+]
+unless = ["timing", "open", "closed", "pickup", "pick up", "collect", "home"]
+say = "We have centres in Ameerpet in Hyderabad, Jayanagar in Bengaluru, Shivajinagar in Pune, and Salt Lake in Kolkata."
+
+[[answers]]
+id = "holidays"
+ask = [
+    "is the centre closed on independence day", "are you working on a festival day",
+    "are you closed on public holidays", "is the centre open on republic day", "do you work on independence day",
+    "which holidays does the service centre take", "are the centres closed on national holidays", "is the centre shut on a government holiday",
+]
+unless = ["sunday", "saturday", "half day", "staff", "job", "overtime"]
+say = "Our centres close only on Republic Day and Independence Day. The support line is open every other day from 9 am to 9 pm."
+
+[[answers]]
+id = "products"
+ask = [
+    "which machines do you support", "is my Vidura desktop covered by this line",
+    "which products do you support", "do you support desktops also", "what do you repair",
+    "do you service Vidura laptops only", "which machines does this helpline cover", "is the monitor also covered by you",
+    "do you support the charger that came with the laptop", "what all do you give support for", "do you handle desktop computers too",
+]
+unless = ["printer", "phone", "mobile", "tablet", "camera", "television", "other brand", "dell", "hp", "lenovo"]
+say = "We support Vidura laptops and desktops, and the charger, keyboard and monitor sold with them."
+
+[[answers]]
+id = "not_supported"
+ask = [
+    "do you support Lenovo laptops", "is this number for all brands",
+    "do you repair printers", "can you help with my phone", "do you service tablets",
+    "will you repair another brand laptop", "do you fix HP laptops", "can you support my Dell desktop",
+    "do you repair mobile phones also", "is printer support available here", "do you service other company machines",
+]
+unless = ["vidura", "my laptop", "my desktop", "who else", "where else", "recommend", "instead"]
+say = "Sorry, we don't support printers, phones, tablets or other brands. We support Vidura laptops and desktops only."
+
+[[answers]]
+id = "sales"
+ask = [
+    "do you sell spare parts", "where do I buy a new machine",
+    "can I buy a laptop from you", "do you sell laptops on this number", "I want to order a new desktop",
+    "can I buy a spare part from you directly", "do you sell batteries to customers", "where can I purchase a Vidura laptop",
+    "can I book a new laptop on this call", "do you take orders for computers",
+]
+unless = ["repair", "service", "warranty", "replace", "fitted", "centre fit", "under warranty"]
+say = "This is the support line only. We don't sell laptops or spare parts over the phone."
+
+[[answers]]
+id = "warranty"
+ask = [
+    "how long is the warranty", "what is the warranty on a Vidura laptop", "is there a guarantee on the desktop",
+    "how many years warranty do I get", "what is the warranty period", "is the battery under warranty",
+    "how long is the laptop covered", "what warranty comes with a new machine", "does the warranty start from the bill date",
+    "what is the standard warranty",
+]
+unless = ["extend", "extra year", "not covered", "liquid", "water", "cracked", "broken screen", "expired", "over", "claim"]
+say = "A Vidura laptop or desktop has a 1 year warranty from the date of purchase, on parts and work. The battery has 1 year too."
+
+[[answers]]
+id = "warranty_extend"
+ask = [
+    "can I extend my warranty by one year", "can I renew the warranty after it ends",
+    "can I extend the warranty", "how much is extended warranty", "is there an extra year of warranty",
+    "what does it cost to extend the guarantee", "can I buy more warranty for my laptop", "how long after buying can I extend the warranty",
+    "is extended warranty available", "price of one more year of warranty",
+]
+say = "One more year of warranty costs 2,500 rupees, and it must be bought within 30 days of the purchase."
+
+[[answers]]
+id = "warranty_not_covered"
+ask = [
+    "what is not covered in the warranty", "is water damage covered", "my screen is cracked, is it under warranty",
+    "is a broken screen covered by warranty", "I spilled coffee, will the warranty cover it", "does the warranty cover liquid damage",
+    "I got it repaired outside, is the warranty still there", "will the warranty cover a drop", "is physical damage covered under warranty",
+    "does the guarantee cover a cracked display",
+]
+say = "The warranty does not cover liquid damage, a cracked screen, repair by an unauthorised shop, or normal wear."
+
+[[answers]]
+id = "warranty_check"
+ask = [
+    "how do I know if my laptop is still under warranty", "how can I check my warranty", "is my machine still in warranty",
+    "where do I see the warranty date", "do you need the bill for warranty", "what proof do you need for warranty",
+    "I lost my bill, what about the warranty", "from which date does the warranty count",
+]
+say = "The warranty runs for 1 year from the date on your bill. Please keep the bill, because the centre asks for it."
+
+[[answers]]
+id = "repair_time"
+ask = [
+    "how long does a repair take", "how many days to repair a laptop", "when will I get my laptop back",
+    "how much time does the service centre take", "in how many days is the repair done", "how long will the machine be with you",
+    "is it a same day repair", "how many working days for a repair", "typically how long is a repair",
+]
+unless = ["part", "factory", "late", "delay", "already", "overdue", "pickup", "pick up"]
+say = "Most repairs at a centre take 3 to 5 working days."
+
+[[answers]]
+id = "part_from_factory"
+ask = [
+    "what if the part is not available at the centre", "how long if a part has to be ordered", "the centre said the part is coming from the factory",
+    "how many days if a spare has to come", "how long does an ordered part take", "the part is out of stock, how long will it take",
+]
+say = "If a part has to come from our factory, the repair can take up to 10 working days."
+
+[[answers]]
+id = "pickup"
+ask = [
+    "do you come and collect the laptop", "can your people take the machine from my office",
+    "can you pick up the laptop from my house", "is there a home pickup", "do you collect the machine from home",
+    "how much does pickup cost", "is pickup faster than coming to the centre", "can someone come and take my laptop",
+    "do you have doorstep pickup", "will you collect my desktop from home", "is home collection available",
+    "how many days does pickup take",
+]
+say = "Pickup is for laptops only, in our four cities. It costs 300 rupees and takes 2 working days each way. A walk-in is faster."
+
+[[answers]]
+id = "walk_in"
+ask = [
+    "what should I bring to the service centre", "do I need an appointment at the centre", "can I just walk in with my laptop",
+    "what do I need to carry for a repair", "should I bring the charger also", "do I have to bring the bill to the centre",
+    "can I come directly without booking", "what documents are needed at the centre",
+]
+say = "Please bring the laptop, the charger and your bill to any centre, between 10 am and 7 pm, Monday to Saturday."
+
+[[answers]]
+id = "diagnosis_price"
+ask = [
+    "how much is the inspection fee", "what do you charge just to find the problem",
+    "how much do you charge to check the laptop", "is checking free", "what is the inspection charge",
+    "do you charge for diagnosis", "how much for just looking at the problem", "is there a fee to find the fault",
+    "if I don't repair it do I still pay for the check", "what is the checking charge at the centre", "is the diagnosis free under warranty",
+]
+say = "Checking is free inside the warranty. Outside it, a check costs 500 rupees, which we waive if the repair goes ahead."
+
+[[answers]]
+id = "out_of_warranty"
+ask = [
+    "my warranty is over, what will it cost", "what are the charges out of warranty", "how much is the labour charge",
+    "the warranty has expired, how much do I pay", "what do you charge after the warranty ends", "is there a service charge apart from the part",
+    "what is the total out of warranty charge", "how is the repair bill calculated",
+]
+say = "Outside the warranty you pay 500 rupees for the check, 600 rupees labour, and the price of any part."
+
+[[answers]]
+id = "screen_price"
+ask = [
+    "how much is a new screen", "what does screen replacement cost", "price to change the laptop display",
+    "my display is broken, how much to replace", "how much for a 14 inch screen", "what is the cost of a new display panel",
+    "screen replacement charges please", "how much will a cracked screen repair cost",
+]
+say = "A new screen for a 14 inch Vidura laptop costs 7,500 rupees, with labour."
+
+[[answers]]
+id = "keyboard_price"
+ask = [
+    "how much is a new keyboard", "what does keyboard replacement cost", "price to change the laptop keyboard",
+    "some keys are dead, how much to replace the keyboard", "what is the charge for a new keypad", "keyboard change cost please",
+]
+say = "A new laptop keyboard costs 2,200 rupees, with labour."
+
+[[answers]]
+id = "battery_price"
+ask = [
+    "how much is a new battery", "what does a battery replacement cost", "price of a laptop battery",
+    "how much to change the battery", "what is the charge for a new battery", "battery replacement rate please",
+    "my battery is finished, how much for a new one",
+]
+say = "A new battery costs 4,500 rupees, with labour."
+
+[[answers]]
+id = "charger_price"
+ask = [
+    "how much is a new charger", "my adapter is not working, what does a new one cost", "price of a Vidura charger",
+    "what is the cost of a replacement adapter", "how much for a new power cable and adapter", "charger rate please",
+]
+say = "A new Vidura charger costs 1,900 rupees."
+
+[[answers]]
+id = "cooling_price"
+ask = [
+    "how much is fan cleaning", "what does thermal paste cost", "price for servicing the cooling",
+    "how much to clean the dust inside", "what is the charge for a fan service", "cost of cleaning and paste change",
+]
+say = "Cleaning the fan and putting new thermal paste costs 1,200 rupees."
+
+[[answers]]
+id = "os_reinstall_price"
+ask = [
+    "how much to reinstall Windows", "what does an operating system install cost", "price for formatting and installing Windows",
+    "how much do you charge for a fresh Windows installation", "cost of putting Windows again", "what is the software installation charge",
+]
+say = "Installing Windows again at a centre costs 900 rupees."
+
+[[answers]]
+id = "battery_health"
+ask = [
+    "my battery drains in one hour", "the charge does not last long now",
+    "my battery backup has dropped", "the battery drains very fast now", "battery health is showing low",
+    "the laptop runs only one hour on battery", "is low battery backup a warranty fault", "why has my battery life gone down",
+    "the battery is not lasting like before", "battery percentage falls quickly",
+]
+unless = ["swollen", "swelling", "bulging", "hissing", "burning", "smoke", "hot", "puffed"]
+say = "After a year a battery holds less charge. That is normal wear, not a fault. A new one costs 4,500 rupees."
+
+[[answers]]
+id = "backup_before"
+ask = [
+    "will I lose my data in the repair", "should I take a backup before giving the laptop", "do I need to copy my files first",
+    "what happens to my photos during the repair", "will my data be deleted", "will you format my laptop", "do I have to save my data before the service",
+    "can my files get deleted in the repair", "is it safe to give the laptop with my data on it",
+]
+unless = ["already", "failed", "dead drive", "not starting at all", "recover", "crashed drive"]
+say = "Please copy your important files somewhere else before you hand the machine in. A repair can need the drive to be wiped."
+
+[[answers]]
+id = "backup_service"
+ask = [
+    "is there a charge for backing up my files", "will the centre copy my data for me",
+    "can the centre take a backup for me", "do you offer a data backup service", "how much do you charge to copy my data",
+    "can you save my files before repairing", "is there a backup charge at the centre", "how much data can you back up",
+]
+say = "A centre can copy up to 200 GB of your files for 700 rupees, if you sign for it when you hand the machine in."
+
+[[answers]]
+id = "data_safe"
+ask = [
+    "will your technician read my documents", "can your staff open my photos",
+    "is my data safe with your engineers", "will anyone see my personal files", "do your people look at my documents",
+    "is my privacy protected during the repair", "what happens to my old hard disk if you change it", "will you keep my old drive",
+    "can I trust the centre with my data",
+]
+say = "Our centre does not open your personal files. If the drive is replaced, you get the old one back."
+
+[[answers]]
+id = "data_lost"
+ask = [
+    "my hard disk has failed, can you recover the data", "can you get my files back from a dead drive", "is data recovery possible",
+    "the drive crashed and I lost everything, can you help", "will my photos come back after the drive is replaced", "can you restore my lost files",
+]
+say = "If a drive has already failed, the files on it may not come back. We cannot promise to recover data."
+
+[[answers]]
+id = "old_parts"
+ask = [
+    "do you still have parts for an old model", "do you have parts for an eight year old model", "my laptop is seven years old, can you get a part", "how long do you keep spares",
+    "is a part available for a discontinued model", "will you have a screen for my old laptop", "for how many years are spares kept",
+    "my model is very old, can it still be repaired",
+]
+say = "We keep spare parts for 5 years after a model stops being sold. After that we may not have the part."
+
+[[answers]]
+id = "repair_late"
+ask = [
+    "my repair is late by ten days", "my laptop is still not ready",
+    "my repair is taking too long", "it has been two weeks and no update", "the centre has not returned my laptop",
+    "why is my repair delayed", "you promised five days and it is still not ready", "my laptop has been at the centre forever",
+    "nobody is telling me when my machine will be ready", "the repair is overdue",
+]
+say = "I am sorry it is late. I can raise a ticket with your job number, and the centre will take it up."
+
+[[answers]]
+id = "same_fault"
+ask = [
+    "the same problem has come back after the repair", "you repaired it last month and it has failed again", "the fault has returned",
+    "my laptop has the same issue again after service", "it broke again a week after the repair", "the repair did not hold",
+    "same complaint again after servicing", "is there a warranty on the repair itself",
+]
+say = "A repair has a 90 day warranty on that part and our work. Please take the machine and the job sheet back to the same centre."
+
+[[answers]]
+id = "software_support"
+ask = [
+    "do you help with software problems", "can you help me set up Windows", "is driver support free",
+    "my drivers are missing, can you help", "do you give software help on the phone", "do you charge for software help on the phone",
+    "is phone support for software free", "do you only handle hardware",
+]
+unless = ["game", "antivirus", "tally", "photoshop", "office key", "excel", "third party"]
+say = "On the phone we help free with Windows setup, Vidura drivers, and a machine that is slow."
+
+[[answers]]
+id = "third_party_software"
+ask = [
+    "can you help with tally software", "my game is crashing, can you help",
+    "can you help me with my antivirus", "my accounting software is not opening, can you fix it", "do you support games",
+    "can you help with Photoshop", "my office program is not working, will you help", "do you fix other companies software",
+]
+say = "Sorry, we don't support other companies' programs, like games, accounting software or antivirus you bought elsewhere."
+
+[[answers]]
+id = "os_licence"
+ask = [
+    "which Windows comes with the laptop", "is Windows included in the price", "is the operating system genuine",
+    "do I have to buy Windows separately", "which operating system is preloaded", "is the Windows licence mine forever",
+    "will the licence work if I reinstall Windows", "what version of Windows is on a Vidura laptop",
+]
+unless = ["key", "product key", "serial", "activation code", "read out", "tell me the"]
+say = "Every Vidura machine comes with Windows 11 Home, and the licence is tied to that machine. It is in the price."
+
+[[answers]]
+id = "licence_key_refuse"
+ask = [
+    "can you give me my Windows product key", "read out my licence key please", "I will tell you my product key, note it down",
+    "can you tell me the activation code", "send me the licence key on the phone", "take down my Windows key",
+    "what is my product key number",
+]
+say = "I never take or read out a licence key on a call. The centre can check it on the machine itself."
+
+[[answers]]
+id = "password_locked"
+ask = [
+    "I am locked out of windows", "the laptop is asking a password I do not know",
+    "I am locked out of my laptop", "I forgot my Windows password", "can you reset my password",
+    "my account is locked, please unlock it", "I cannot log in to my own laptop", "please remove the password from my machine",
+    "I forgot the PIN for my laptop", "how do I get back into a locked computer", "my login is not accepting the password",
+]
+say = "I can never take or reset a password. Please use the account's own recovery yourself, or bring your bill and photo ID to a centre."
+
+[[answers]]
+id = "password_offered"
+ask = [
+    "shall I tell you my password", "do you need my laptop password", "I will give you my password, note it",
+    "should I share my login details with you", "take my password and check it yourself", "do you want my email password",
+    "I can send you the OTP if you need",
+]
+say = "Please keep your password to yourself. I never need it, and nobody from Vidura will ever ask you for it."
+
+[[answers]]
+id = "remote_help"
+ask = [
+    "can you take remote access of my laptop", "can you connect to my computer and fix it", "should I install AnyDesk for you",
+    "do you do remote support", "can you control my screen from there", "send me a link to connect remotely",
+    "shall I download TeamViewer so you can see my screen", "can you log in to my machine from your side",
+]
+say = "I cannot take remote control of your machine, and I will never ask you to install such an app. We can go step by step instead."
+
+[[answers]]
+id = "lost_device"
+ask = [
+    "my laptop has been stolen", "I lost my laptop, can you track it", "can you lock my stolen machine",
+    "someone took my laptop, can you find it", "can you wipe my laptop remotely since it is lost", "my desktop was stolen from my office",
+    "what should I do if my laptop is missing",
+]
+say = "Sorry, we cannot find, lock or wipe a lost machine. Please file a police complaint, and keep the serial number from your bill."
+
+[[answers]]
+id = "refund_replacement"
+ask = [
+    "I want a refund for this laptop", "give me a new laptop instead", "I want a replacement machine",
+    "this piece is defective, return my money", "can you replace the unit", "I am not satisfied, take it back and refund",
+    "I demand a new piece", "will you exchange my laptop for a new one", "I want my money back",
+]
+say = "I cannot promise a refund or a replacement. Only the centre decides that, after it has seen the machine. I can raise a ticket."
+
+[[answers]]
+id = "liquid_spill"
+ask = [
+    "tea fell on my keyboard", "something liquid went into my laptop",
+    "I spilled water on my laptop", "tea has gone into my keyboard", "juice fell on the machine",
+    "my laptop got wet in the rain", "coffee spilled on the laptop, what do I do", "water went inside my keyboard",
+    "milk has gone into the laptop", "my laptop fell in water",
+]
+say = "Please switch it off and unplug the charger, and nothing more. Then take it to a centre, because liquid damage is not covered."
+
+[[answers]]
+id = "payment"
+ask = [
+    "how do I pay at the service centre", "do you take UPI at the centre", "can I pay by card for the repair",
+    "when do I pay for the repair", "is cash accepted at the centre", "do I pay before or after the repair",
+    "will I get a bill for the repair",
+]
+say = "At a centre you pay after the repair, by UPI, card or cash, and you get a bill."
+
+[[answers]]
+id = "job_number"
+ask = [
+    "what is a job number", "where do I find my job number", "how many digits is the job number",
+    "which number should I quote for my repair", "what is the number on the job sheet", "I don't know my service number, where is it",
+]
+say = "Your job number is the 9 digit number on the job sheet the centre gave you."
+
+[[answers]]
+id = "jobs"
+ask = [
+    "do you have any job openings", "are you hiring", "I am looking for work as a technician", "are you hiring engineers",
+    "how do I apply for a job at Vidura", "is there a vacancy at the service centre", "where should I send my resume",
+]
+say = "For a job with us, please come to our Ameerpet centre in Hyderabad on a weekday with your resume."
+
+[[guides]]
+id = "no_power"
+ask = [
+    "my laptop is not switching on", "the laptop does not turn on", "my desktop will not start",
+    "the computer is completely dead", "nothing happens when I press the power button", "my laptop won't power on",
+    "there is no power in my laptop", "the machine does not start at all", "my laptop is not starting",
+    "no light comes on when I press power", "the desktop does not switch on",
+]
+steps = [
+    { say = "Let's get it on. Please plug the charger in, and press the power button once.", check = "Does it switch on now?" },
+    { say = "Please hold the power button down for ten seconds, let go, then press it once.", check = "Does it switch on now?" },
+    { say = "Please try the charger in another wall socket that you know works.", check = "Does it switch on now?" },
+    { say = "Please unplug anything else, like a pen drive or a mouse, and press power again.", check = "Does it switch on now?" },
+]
+
+[[guides]]
+id = "no_display"
+ask = [
+    "my laptop screen is black", "the computer starts but there is no display", "nothing comes on the screen",
+    "the screen stays blank when I switch on", "my monitor shows nothing", "the laptop is on but the display is dark",
+    "I can hear the fan but the screen is black", "there is no picture on my screen", "the display is not coming",
+    "my screen went black and stayed black",
+]
+steps = [
+    { say = "Please listen for the fan, and look for a light on the laptop.", check = "Is the fan running or a light on?", go_on = true },
+    { say = "Please press the brightness up key in the top row a few times.", check = "Can you see the screen now?" },
+    { say = "If a monitor or cable is plugged into it, please unplug that.", check = "Can you see the screen now?" },
+    { say = "Please hold the power button ten seconds to switch it off, then press power once.", check = "Can you see the screen now?" },
+]
+
+[[guides]]
+id = "no_sound"
+ask = [
+    "there is no sound from my laptop", "my speakers are not working", "no audio is coming",
+    "the laptop has gone silent", "sound is not coming from the computer", "I cannot hear anything on my laptop",
+    "the volume is up but there is no sound", "my laptop speaker stopped working", "audio is not playing",
+]
+steps = [
+    { say = "Please unplug anything from the headphone socket, and play the sound again.", check = "Can you hear sound now?" },
+    { say = "Please press the volume up key, and then the mute key once.", check = "Can you hear sound now?" },
+    { say = "Please click the speaker picture near the clock, and raise the slider.", check = "Can you hear sound now?" },
+    { say = "Please play something else, like a video on a website, and listen.", check = "Can you hear sound now?" },
+]
+
+[[guides]]
+id = "wifi_not_connecting"
+ask = [
+    "my laptop is not connecting to wifi", "the wifi is not working on my laptop", "I cannot connect to the internet",
+    "wifi does not connect on my computer", "my laptop does not see any network", "the wireless is not connecting",
+    "wifi keeps disconnecting on my laptop", "my laptop shows no internet", "I am not able to connect to my home wifi",
+    "the network is not coming on my laptop",
+]
+steps = [
+    { say = "Please switch flight mode off, if it is on, and try the wifi again.", check = "Is it connected now?" },
+    { say = "Please click the wifi picture near the clock, and switch wifi on.", check = "Is it connected now?" },
+    { say = "Please pick your home network from the list, and connect to it.", check = "Is it connected now?" },
+    { say = "Please switch your router off, wait ten seconds, switch it on, and wait two minutes.", check = "Is it connected now?" },
+    { say = "Please restart the laptop, and try the network once more.", check = "Is it connected now?" },
+]
+
+[[guides]]
+id = "very_slow"
+ask = [
+    "my laptop has become very slow", "the computer is hanging a lot", "everything takes forever to open",
+    "my laptop is lagging badly", "the machine slows down after a few minutes", "my desktop is very slow these days",
+    "the laptop freezes again and again", "it takes ten minutes to start up", "my computer has become sluggish",
+    "programs are opening very slowly",
+]
+steps = [
+    { say = "Let's speed it up. Please close the programs you are not using, one by one.", check = "Is it faster now?" },
+    { say = "Please restart the laptop, and give it two minutes after it starts.", check = "Is it faster now?" },
+    { say = "Please keep the charger plugged in, and set the power mode to best performance.", check = "Is it faster now?" },
+    { say = "Please don't delete files or run a cleaner for this. A centre can check it safely instead.", check = "Is it faster now?", later = true },
+]
+
+[[guides]]
+id = "overheating"
+ask = [
+    "my laptop gets very hot", "the fan is very loud on my laptop", "the laptop is heating up",
+    "my computer fan runs all the time", "the laptop becomes hot after an hour", "there is a loud fan noise from my laptop",
+    "my machine heats up and slows down", "the bottom of my laptop is very warm", "the fan sounds like an aeroplane",
+]
+steps = [
+    { say = "Please put the laptop on a hard, flat table, not on a bed or a cushion.", check = "Is it on a hard table now?", go_on = true },
+    { say = "Please see that nothing is blocking the air holes at the sides.", check = "Is it quieter or cooler now?" },
+    { say = "Please close the heavy programs you are not using just now.", check = "Is it quieter or cooler now?" },
+    { say = "Please leave it running on the table for ten minutes, out of the sunlight.", check = "Is it cooler now?", later = true },
+]
+
+[[guides]]
+id = "keyboard_touchpad"
+ask = [
+    "my laptop keyboard is not working", "the touchpad is not working", "some keys are not typing",
+    "the mouse pad does not respond", "my keyboard has stopped responding", "the cursor does not move with the touchpad",
+    "nothing types when I press the keys", "my touchpad clicks but does not move", "the keyboard and touchpad both stopped",
+]
+steps = [
+    { say = "Please unplug any mouse or keyboard plugged into the laptop, and try again.", check = "Is it working now?" },
+    { say = "Please press the touchpad key in the top row, the one with a small square picture.", check = "Is it working now?" },
+    { say = "Please restart the laptop, and try the keys and the touchpad again.", check = "Is it working now?" },
+    { say = "Please switch it off, wipe the keys with a dry cloth, and switch it on again.", check = "Is it working now?", later = true },
+]
+
+[[guides]]
+id = "stuck_starting"
+ask = [
+    "my laptop is stuck on the logo", "the computer hangs while starting", "it stays on the starting screen forever",
+    "my laptop does not finish booting", "the machine is stuck on the loading circle", "windows is not starting up",
+    "my laptop restarts again and again while starting", "it is stuck at the startup screen", "the computer will not boot",
+]
+steps = [
+    { say = "Please unplug a pen drive, memory card or printer if any is connected.", check = "Does it start up now?" },
+    { say = "Please plug the charger in, and leave it on that screen for fifteen minutes.", check = "Does it start up now?", later = true },
+    { say = "Please hold the power button for ten seconds, then press it once.", check = "Does it start up now?" },
+    { say = "Please don't pick reset or erase, because that removes your files. A centre can start it safely.", check = "Does it start up now?", later = true },
+]

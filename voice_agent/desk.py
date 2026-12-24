@@ -1039,7 +1039,8 @@ class Desk:
         if not self._story and "ticket_about" in self._lines:
             self.need, self._unclear = Need.TICKET_ABOUT, False
             return line("ticket_about")
-        if self._asks_area and not self._area and self._topic in ("repair", "other") and "ticket_area" in self._lines:
+        wants_visit = self._topic == "visit" and not self._cancelling  # to cancel one, the team needs no address
+        if self._asks_area and not self._area and (wants_visit or self._topic in ("repair", "other")) and "ticket_area" in self._lines:
             if AREA.search(" ".join(self._story)):
                 self._area = "named above"
             else:
@@ -1065,6 +1066,9 @@ class Desk:
             return self._dropped()
         if self._vague_area(said):
             self._area = f"{self._area}, {place(said)}"[:200]
+            return self._ask_again(self.need)
+        if self._asks_area and not self._area and AREA.search(said):  # the address, given while a number was asked for: it belongs on the ticket
+            self._area = place(said)
             return self._ask_again(self.need)
         if NO_PHONE.search(said) and not re.search(r"\b(?:ticket|complaint)\b", said, re.I) and not re.search(r"\bmine\b", said, re.I):
             return await self._with_or_without_number()

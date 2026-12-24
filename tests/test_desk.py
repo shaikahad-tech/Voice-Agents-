@@ -861,3 +861,31 @@ def test_the_time_they_asked_for_is_on_the_ticket_as_they_were_told(broadband, t
 
 def test_a_day_in_the_story_is_no_wish_for_a_time(broadband):
     assert names(talk(broadband[1](), "raise a complaint, the router broke on Monday")) == ["ticket_confirm"]
+
+
+def repair_desk(tmp_path, call="c1"):
+    b = load_businesses()["kaveriya"]
+    s = Store(b.id, tmp_path)
+    s.setup()
+    ingest(s, ["help.txt"], ROOT / "knowledge/kaveriya")
+    script = load_script(b, Settings())
+    return s, Desk(call, s, b.approved, b.facts, script.lines, script.topics, script.statuses, b.hours, b.closed, b.about, b.asks_area,
+                   clock=lambda: MONDAY)
+
+
+def test_a_ticket_for_a_visit_asks_where_the_home_is(tmp_path):
+    store, d = repair_desk(tmp_path, "c7")
+    assert names(talk(d, "Please send someone to look at my washing machine", "yes please"))[-1] == "ticket_area"
+    assert names(talk(d, "I stay in Velachery, in Chennai")) == ["ticket_phone"]
+    talk(d, ("my number is", [(Kind.PHONE, P)]))
+    assert "Velachery" in json.dumps(store.open_requests()["tickets"])
+
+
+def test_an_address_given_while_a_number_is_asked_for_is_not_thrown_away(tmp_path):
+    store, d = repair_desk(tmp_path, "c8")
+    assert names(talk(d, "my fridge is not cooling at all", "no, please raise a ticket", "yes please"))[-1] == "ticket_area"
+    assert names(talk(d, "Velachery")) == ["ticket_phone"]
+    assert names(talk(d, "my landmark is near the big temple in Chennai")) == ["ticket_phone"]  # still no number
+    talk(d, ("my number is", [(Kind.PHONE, P)]))
+    saved = json.dumps(store.open_requests()["tickets"])
+    assert "Velachery" in saved and "temple" in saved

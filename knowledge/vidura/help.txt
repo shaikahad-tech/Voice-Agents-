@@ -1,0 +1,53 @@
+# Who we are
+Vidura Computers makes laptops and desktops in India. This is our support line and our network of service centres. On the phone we can answer questions, go through a few safe steps with you, and write down a ticket. We cannot book a pickup, fix a date, send an engineer, or decide a refund or a replacement. Only a service centre can do those, and only after it has seen the machine.
+
+# When we are open
+The support line is open from 9 am to 9 pm, every day. Service centres are open from 10 am to 7 pm, Monday to Saturday, and are closed on Sunday. Centres close only on Republic Day and Independence Day. On every other day the support line is open from 9 am to 9 pm.
+
+# Where the centres are
+We have service centres in Ameerpet in Hyderabad, Jayanagar in Bengaluru, Shivajinagar in Pune, and Salt Lake in Kolkata. There is no centre in any other city yet.
+
+# What we support
+We support Vidura laptops and desktops, and the charger, keyboard and monitor that were sold with them. We do not support printers, phones, tablets or other brands. This line is for support only. We do not sell laptops or spare parts over the phone.
+
+# Warranty
+A Vidura laptop or desktop has a 1 year warranty from the date of purchase, on parts and on our work. The battery has 1 year as well. The warranty runs for 1 year from the date on the bill, so the bill should be kept, because the centre asks for it. One more year of warranty costs 2,500 rupees, and it must be bought within 30 days of the purchase.
+
+The warranty does not cover liquid damage, a cracked screen, repair by an unauthorised shop, or normal wear. A battery that holds less charge after a year is normal wear, not a fault.
+
+# How long a repair takes
+Most repairs at a centre take 3 to 5 working days. If a part has to come from our factory, the repair can take up to 10 working days. We keep spare parts for 5 years after a model stops being sold, and after that we may not have the part.
+
+# Walking in, or a pickup
+Please bring the laptop, the charger and your bill to any centre, between 10 am and 7 pm, Monday to Saturday. No appointment is needed. Pickup is for laptops only, in our four cities. It costs 300 rupees and takes 2 working days each way, so a walk-in is faster.
+
+# What a repair costs
+Checking the machine is free inside the warranty. Outside the warranty a check costs 500 rupees, and we waive that if the repair goes ahead. Outside the warranty you pay 500 rupees for the check, 600 rupees labour, and the price of any part.
+
+Common part prices, with labour: a new screen for a 14 inch Vidura laptop is 7,500 rupees, a laptop keyboard is 2,200 rupees, a battery is 4,500 rupees, and a Vidura charger is 1,900 rupees. Cleaning the fan and putting new thermal paste costs 1,200 rupees. Installing Windows again at a centre costs 900 rupees.
+
+At a centre you pay after the repair, by UPI, card or cash, and you get a bill.
+
+# Your data
+Please copy your important files somewhere else before you hand the machine in, because a repair can need the drive to be wiped. A centre can copy up to 200 GB of your files for 700 rupees, if you sign for it when you hand the machine in. Our centre does not open your personal files, and if the drive is replaced you get the old one back. If a drive has already failed, the files on it may not come back, and we cannot promise to recover data.
+
+# If a repair is late, or the fault comes back
+If a repair is late, we are sorry, and we can raise a ticket with your job number so that the centre takes it up. Your job number is the 9 digit number on the job sheet the centre gave you. A repair has a 90 day warranty on that part and our work, so if the same fault comes back, please take the machine and the job sheet back to the same centre.
+
+# Software, and the operating system
+On the phone we help free with Windows setup, Vidura drivers, and a machine that is slow. We do not support other companies' programs, like games, accounting software or antivirus bought elsewhere. Every Vidura machine comes with Windows 11 Home, the licence is tied to that machine, and it is in the price.
+
+# Passwords, licence keys and remote access
+We never take or read out a licence key on a call. The centre can check it on the machine itself. We can never take or reset a password. Someone locked out should use the account's own recovery themselves, or bring the bill and photo ID to a centre. A password, an OTP or a PIN should be kept private, and nobody from Vidura will ever ask for one. We do not take remote control of a machine, and we will never ask anyone to install such an app. We can go through steps together instead, or a centre can look at it.
+
+# A lost or stolen machine
+We cannot find, lock or wipe a lost machine. Please file a police complaint, and keep the serial number from the bill.
+
+# A spill
+If liquid has gone into a machine, switch it off and unplug the charger, and nothing more. Then take it to a centre, because liquid damage is not covered by the warranty.
+
+# A refund or a replacement
+We cannot promise a refund or a replacement on a call. Only the centre decides that, after it has seen the machine. A ticket can be raised in the meantime.
+
+# Working with us
+For a job with us, please come to our Ameerpet centre in Hyderabad on a weekday with a resume.

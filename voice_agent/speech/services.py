@@ -22,6 +22,7 @@ from pipecat.utils.text.base_text_aggregator import Aggregation, BaseTextAggrega
 from pipecat.utils.time import time_now_iso8601
 
 from voice_agent.speech.pool import FINISH_S, OUT_RATE, SpeechLost, SpeechPool, SttStream, TurnText
+from voice_agent.speech.sound import Level
 
 # What the transcript frame carries. Pipecat ends a turn only once it has text, so every pause must send some; the words
 # themselves go to on_text, because each pause gives the whole turn so far and Pipecat would join the versions together.
@@ -89,16 +90,17 @@ class PoolSTT(STTService):
 
 
 class PoolTTS(TTSService):
-    def __init__(self, pool: SpeechPool, on_wait):
+    def __init__(self, pool: SpeechPool, on_wait, said=str):
+        """said(text): the text as the voice must read it."""
         super().__init__(push_start_frame=True, push_stop_frames=True, sample_rate=OUT_RATE,
                          settings=TTSSettings(model="pool", voice="pool", language=None))
-        self._pool, self._on_wait = pool, on_wait
+        self._pool, self._on_wait, self._said, self._level = pool, on_wait, said, Level()
 
     async def run_tts(self, text: str, context_id: str) -> AsyncGenerator[Frame | None, None]:
         timing = {}
         try:
-            async for pcm in self._pool.speak(text, timing):
-                yield TTSAudioRawFrame(pcm, OUT_RATE, 1, context_id=context_id)
+            async for pcm in self._pool.speak(self._said(text), timing):
+                yield TTSAudioRawFrame(self._level.add(pcm), OUT_RATE, 1, context_id=context_id)
         except SpeechLost as e:
             yield ErrorFrame(error=f"speech lost: {e}")
         finally:
@@ -111,12 +113,14 @@ IN_NUMBER = re.compile(rf"\b{NUMBER}$", re.I), re.compile(rf"^\s*{NUMBER}\b", re
 
 
 class Clauses(BaseTextAggregator):
-    """Releases text at punctuation once there are 20 characters, so speech starts before the reply is finished.
+    """Releases text sentence by sentence, once there are 20 characters, so speech starts before the reply is finished.
 
+    It splits at the end of a sentence, and at a comma only in a very long one: each piece is voiced with the melody of a whole
+    sentence, so a cut in the middle is heard. The LLM writes a sentence in a few hundredths of a second, so waiting costs little.
     It never splits inside a number: redaction must see all of it, and a split would change how it is read out.
     """
 
-    LEAST = 20
+    LEAST, LONG = 20, 110
 
     def __init__(self):
         super().__init__()
@@ -131,7 +135,7 @@ class Clauses(BaseTextAggregator):
         start = 0
         while m := BREAK.search(self._text, start):
             head, tail = self._text[: m.end()], self._text[m.end():]
-            if len(head.strip()) < self.LEAST:
+            if len(head.strip()) < (self.LEAST if head[-1] in ".!?" else self.LONG):
                 start = m.end()
                 continue
             if IN_NUMBER[0].search(self._text[: m.start()]):

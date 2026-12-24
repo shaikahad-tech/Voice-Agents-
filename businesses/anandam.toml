@@ -1,0 +1,1082 @@
+# Fictional. Used for development and isolation tests. No real hospital, doctor, price or number is named here.
+# Every answer and guide must agree with training/anandam/facts.md, which is the only source of truth. Its headings are the ids here.
+# Safety: nothing in this file gives medical advice, reads out a result, names a medicine, or promises a doctor, a bed, an ambulance or a call back.
+# Emergencies are not here. voice_agent/emergency.py owns every danger sentence, and no ask line below may look like one.
+id = "anandam"
+name = "Anandam Multi-Speciality Hospital"
+order_digits = 8  # the hospital number (UHID) on the card
+said_as = { Anandam = "Aa nun dum", Kondapur = "Konda poor", UHID = "U H I D" }
+facts = """
+Anandam Multi-Speciality Hospital, 12 Lake Garden Road, Kondapur, Hyderabad. Outpatient clinics, casualty, laboratory, pharmacy and wards.
+Outpatient clinics run 8 am to 8 pm Monday to Saturday, and 8 am to 1 pm on Sunday. Casualty in C block is open all day and night.
+A general consultation costs 600 rupees, a specialist consultation 900 rupees, and a new hospital card 100 rupees.
+This line gives no medical advice, no opinion on a symptom, no medicine name and no diagnosis.
+No result, report, condition, or word on whether a named patient is admitted, is given on the phone. Those are given in person, with identity proof.
+This line cannot book an appointment, hold a bed, send an ambulance, arrange a doctor or arrange a call back. It can answer questions and raise a ticket.
+For anything urgent, 112 is the fastest help."""
+about = "This is Anandam Hospital. I can tell you our timings, departments, test prices and where to come, or raise a ticket. I can't give medical advice or read out a report. What do you need?"
+hours = [9, 18]  # when a ticket may be followed up by the team. Casualty itself never closes
+holidays = ["2027-01-14", "2027-11-05"]  # Sankranti and Diwali: outpatient clinics only. The dates move: check and renew them every year
+sources = ["help.txt"]
+
+# unless: words that mean the answer does not fit the question, so that it is not spoken.
+
+# ---------------------------------------------------------------- visiting
+
+[[answers]]
+id = "visiting_hours"
+ask = [
+    "what are the visiting hours", "when can i visit a patient", "what time can i see my patient",
+    "when are visitors allowed", "visiting time is what", "what is the visiting timing in the ward",
+    "can i come and see my mother in the ward", "how many people can visit at a time",
+    "till what time can we visit in the evening", "what are the ward visiting hours",
+    "when is visiting allowed in the hospital", "what time does visiting start in the morning",
+]
+unless = [
+    "icu", "intensive care", "critical", "newborn", "nursery", "night",
+    "stay", "sleep", "outside", "exception", "child", "children",
+    "under 12", "pass", "attendant", "operation theatre",
+]
+say = "Ward visiting is from 11 am to 12 noon, and again from 5 pm to 7 pm, every day. One visitor at a time, with the attendant pass."
+
+[[answers]]
+id = "icu_visiting"
+ask = [
+    "what are the icu visiting hours", "when can i see a patient in intensive care", "can i visit the icu",
+    "how many people are allowed in the icu", "what time is icu visiting", "when are we allowed into intensive care",
+    "is visiting allowed in the critical ward",
+]
+unless = [
+    "general ward", "room", "stay", "night", "cost", "price",
+    "charge", "bed", "available", "condition", "how is", "report",
+    "doctor name", "phone",
+]
+say = "The intensive care unit lets one person in from 12 noon to 12.30 pm. The ward counter in B block tells you more."
+
+[[answers]]
+id = "visiting_outside_hours"
+ask = [
+    "can i come outside visiting hours", "i am coming from far can i visit at another time", "can i see the patient at 9 in the night",
+    "is late visiting allowed", "can you allow me in outside the visiting time", "i reach only after 8 pm can i still visit",
+    "what if i miss the visiting time",
+]
+unless = [
+    "icu", "intensive care", "newborn", "child", "children", "pass",
+    "how many", "cost", "price", "operation", "discharge", "admission",
+]
+say = "Outside the visiting times the ward gate stays closed, except for the attendant with the pass. The ward counter decides any exception."
+
+[[answers]]
+id = "children_visiting"
+ask = [
+    "can i bring my child to visit", "are children allowed in the ward", "can kids come to see the patient",
+    "is my small daughter allowed inside the ward", "can i take my son into the ward", "what is the age limit for visitors",
+]
+unless = [
+    "clinic", "doctor", "treatment", "admit", "admitted", "patient is a child",
+    "paediatric", "pediatric", "immunisation", "immunization", "vaccin", "icu",
+]
+say = "Children under 12 are not allowed inside the wards. They can sit with an adult in the A block waiting hall."
+
+[[answers]]
+id = "attendant_pass"
+ask = [
+    "how do i get an attendant pass", "what is the attendant pass", "can one person stay with the patient at night",
+    "is there a charge for the attendant pass", "where do i get the pass for staying with the patient",
+    "how many attendant passes are given", "can two of us stay with the patient",
+]
+unless = [
+    "visitor", "visiting hour", "icu", "intensive care", "food", "canteen",
+    "bed for me", "room for me", "lost", "duplicate", "parking",
+]
+say = "One attendant pass is given free at the ward counter. Only the pass holder may stay at night, and the gate asks for it."
+
+# ---------------------------------------------------------------- clinics and timings
+
+[[answers]]
+id = "opd_timings"
+ask = [
+    "what are your opd timings", "when is the outpatient clinic open", "what time does the opd start",
+    "till what time is the opd", "are you open on sunday", "what are the hospital timings",
+    "what time do the clinics open in the morning", "is the opd open in the evening",
+    "from what time to what time is the outpatient", "what are your working hours",
+    "is the opd open on saturday", "sunday opd is there or not",
+]
+unless = [
+    "lab", "laboratory", "pharmacy", "scan", "x-ray", "xray",
+    "billing", "records", "insurance", "blood bank", "canteen", "visiting",
+    "skin", "dental", "psychiatry", "children", "casualty", "emergency",
+]
+say = "Outpatient clinics run from 8 am to 8 pm, Monday to Saturday, and from 8 am to 1 pm on Sunday. Casualty is open all day and night."
+
+[[answers]]
+id = "specialist_clinic_days"
+ask = [
+    "what are the skin clinic timings", "when is the dental clinic open", "which days is psychiatry available",
+    "what time is the skin doctor there", "is the dental clinic open in the evening", "on which days does the psychiatry clinic sit",
+    "what are the timings for skin and dental",
+]
+unless = [
+    "cardiology", "heart", "orthopaed", "orthoped", "bone", "children",
+    "paediatric", "pediatric", "eye", "ent", "obstetric", "gynaec",
+    "physiotherapy", "price", "cost", "appointment",
+]
+say = "The skin and dental clinics run from 9 am to 1 pm only. Psychiatry sits on Monday, Wednesday and Friday, 10 am to 1 pm."
+
+[[answers]]
+id = "child_clinic_timing"
+ask = [
+    "what are the children's clinic timings", "when is the child specialist available", "what time is the paediatric opd",
+    "is the children's doctor there on sunday", "till what time is the child clinic open", "when can i bring my baby to the clinic",
+    "what are the timings for the kids department",
+]
+unless = [
+    "immunisation", "immunization", "vaccin", "injection", "newborn", "nursery",
+    "admit", "ward", "visiting", "price", "cost", "fever",
+    "appointment", "name of the doctor",
+]
+say = "The children's clinic in A block runs from 9 am to 6 pm, every day. Casualty in C block takes children at any hour."
+
+[[answers]]
+id = "immunisation_clinic"
+ask = [
+    "when is the immunisation clinic", "what days do you give vaccinations for children", "what time is the vaccination clinic",
+    "is the immunisation clinic open on saturday", "when can i bring my child for immunisation", "what are the vaccination timings",
+]
+unless = [
+    "which vaccine", "price", "cost", "charge", "schedule", "due",
+    "age", "missed", "adult", "travel", "rabies", "tetanus",
+    "side effect",
+]
+say = "The children's immunisation clinic runs on Tuesday and Friday, 9 am to 12 noon. The doctor there decides what is given."
+
+[[answers]]
+id = "pregnancy_clinic"
+ask = [
+    "what are the timings for the pregnancy clinic", "when is the gynaecologist available", "what time is the obstetrics opd",
+    "my wife is pregnant when can we come", "is the maternity clinic open on sunday", "when can i see a doctor for my pregnancy",
+    "what are the antenatal clinic timings",
+]
+unless = [
+    "delivery charge", "price", "cost", "package", "normal or", "caesarean", "pain",
+    "scan price", "admit", "room", "due date", "which doctor", "month",
+]
+say = "The obstetrics clinic in A block runs 9 am to 5 pm, Monday to Saturday. For anything urgent, casualty in C block is open all hours."
+
+[[answers]]
+id = "mental_health_clinic"
+ask = [
+    "do you have a psychiatrist", "when is the psychiatry clinic", "is there a counsellor at the hospital",
+    "what time can i meet a mental health doctor", "my brother needs to see a psychiatrist when can we come",
+    "do you have mental health treatment",
+]
+unless = [
+    "price", "cost", "charge", "admit", "ward", "medicine",
+    "tablet", "counselling free", "skin", "dental", "which doctor", "emergency",
+]
+say = "The psychiatry clinic sits on Monday, Wednesday and Friday, 10 am to 1 pm, in A block. Please register at the counter first."
+
+[[answers]]
+id = "physiotherapy"
+ask = [
+    "do you have physiotherapy", "what are the physiotherapy timings", "is there a physiotherapist in the hospital",
+    "when is physiotherapy done", "can i come for physiotherapy without a doctor", "what time is the physio department open",
+]
+unless = [
+    "price", "cost", "charge", "per session", "home", "at home",
+    "exercise", "which exercise", "how many sitting", "machine", "admit",
+]
+say = "Physiotherapy in A block runs from 9 am to 6 pm, Monday to Saturday, on a doctor's referral."
+
+[[answers]]
+id = "departments"
+ask = [
+    "what departments do you have", "which specialities are available", "do you have a cardiology department",
+    "is there an orthopaedic department", "what all treatments do you have", "do you have a general medicine department",
+    "which doctors do you have in the hospital", "is surgery available there",
+]
+unless = [
+    "cancer", "oncology", "neurosurgery", "dialysis", "transplant", "ivf",
+    "timing", "time", "price", "cost", "appointment", "which doctor",
+    "best", "ent", "eye", "skin", "dental",
+]
+say = "We have general medicine, surgery, orthopaedics, cardiology, paediatrics, and obstetrics and gynaecology."
+
+[[answers]]
+id = "departments_more"
+ask = [
+    "do you have an ent department", "is there an eye department", "do you have a dental clinic",
+    "is there a skin department", "do you have a laboratory and pharmacy inside", "is there an x-ray facility in the hospital",
+    "do you have a scan centre inside",
+]
+unless = [
+    "timing", "time", "open", "price", "cost", "charge",
+    "appointment", "which doctor", "cancer", "neurosurgery", "dialysis", "report",
+]
+say = "We also have ENT, eye, skin, dental, psychiatry and physiotherapy, with a laboratory, a pharmacy and an X-ray and scan room."
+
+[[answers]]
+id = "not_available"
+ask = [
+    "do you have cancer treatment", "is dialysis available there", "do you do neurosurgery",
+    "is there an oncology department", "can you do a kidney transplant", "do you have chemotherapy",
+    "is there a dialysis unit in your hospital",
+]
+unless = [
+    "where else", "which hospital", "recommend", "refer", "nearest", "suggest",
+    "price", "cost", "second opinion", "doctor name",
+]
+say = "Sorry, we don't have cancer treatment, neurosurgery or dialysis here. The help desk in A block can tell you what we do have."
+
+# ---------------------------------------------------------------- coming here
+
+[[answers]]
+id = "address"
+ask = [
+    "what is your address", "where is the hospital", "where are you located",
+    "what is the location of anandam hospital", "in which area is the hospital", "tell me the hospital address",
+    "which road is the hospital on",
+]
+unless = [
+    "bus", "metro", "train", "auto", "how do i reach", "how to come",
+    "parking", "map", "branch", "another", "courier", "send",
+    "my address", "pin code",
+]
+say = "We are at 12 Lake Garden Road, Kondapur, Hyderabad, opposite the Kondapur bus depot."
+
+[[answers]]
+id = "how_to_reach"
+ask = [
+    "how do i reach the hospital", "which bus goes to the hospital", "is there a metro station nearby",
+    "how far is the hospital from the metro", "how do i come there by public transport", "what is the nearest bus stop",
+    "how to come to your hospital from the metro station",
+]
+unless = [
+    "parking", "car", "two wheeler", "ambulance", "cab charge", "auto fare",
+    "airport", "railway station", "from my house", "how many minutes by car", "address", "pick up",
+]
+say = "Buses stop at the Kondapur bus depot, two minutes from our gate. From Raidurg metro station it is about 4 kilometres by auto."
+
+[[answers]]
+id = "parking"
+ask = [
+    "is there parking at the hospital", "how much is the parking charge", "where do i park my car",
+    "is two wheeler parking free", "do you have a parking place", "is parking available in the basement",
+    "will i get parking in the morning",
+]
+unless = [
+    "ambulance", "bus", "metro", "valet", "overnight", "reserve",
+    "lost ticket", "damage", "monthly", "staff", "address",
+]
+say = "Parking is in the basement, 20 rupees for a car and free for a two wheeler. It usually fills up by 10 am on weekdays."
+
+[[answers]]
+id = "blocks"
+ask = [
+    "which block is the opd in", "where is b block", "what is in a block",
+    "how is the hospital divided", "which block do i go to", "where are the wards in the hospital",
+    "which block has the laboratory",
+]
+unless = [
+    "floor", "lift", "which doctor", "room number", "patient", "admitted",
+    "timing", "parking", "canteen", "records", "billing",
+]
+say = "A block is the outpatient clinics, the laboratory and the pharmacy. B block is wards and admission. C block is casualty."
+
+[[answers]]
+id = "wheelchair"
+ask = [
+    "is a wheelchair available", "do you have wheelchairs at the gate", "my father cannot walk is there a wheelchair",
+    "is there a charge for a wheelchair", "can i get a wheelchair when i come", "do you have a stretcher at the entrance",
+]
+unless = [
+    "rent", "take home", "buy", "sell", "ambulance", "lift",
+    "carry", "shift the patient", "icu", "ward", "book",
+]
+say = "Wheelchairs are at the main gate and the casualty gate, free of charge. The gate staff bring one if you ask."
+
+[[answers]]
+id = "canteen"
+ask = [
+    "is there a canteen in the hospital", "what are the canteen timings", "where can we eat in the hospital",
+    "is food available for attendants", "do you give food to the patient", "is there a cafeteria inside",
+]
+unless = [
+    "diet", "what food", "allowed to eat", "can the patient eat", "outside food", "price",
+    "menu", "milk", "sugar", "fasting", "bring food",
+]
+say = "The canteen on the ground floor of B block is open from 7 am to 9 pm. The hospital gives the admitted patient's food."
+
+[[answers]]
+id = "what_to_bring"
+ask = [
+    "what should i bring when i come", "what documents do i need for the opd", "do i need to bring old reports",
+    "what do i carry for a doctor visit", "is an id proof needed to see a doctor", "what papers should i bring to the clinic",
+]
+unless = [
+    "admission", "admit", "insurance", "surgery", "operation", "delivery",
+    "blood test", "fasting", "scan", "records", "job", "donation",
+]
+say = "Please bring the hospital card, a photo identity card, and any old reports the patient already has."
+
+# ---------------------------------------------------------------- appointments and consultation
+
+[[answers]]
+id = "appointment"
+ask = [
+    "how do i book an appointment", "can you book an appointment for me", "i want an appointment with a doctor",
+    "please fix an appointment", "can i get an appointment for tomorrow", "how is an appointment taken in your hospital",
+    "book me a slot with the doctor", "can you give me an appointment time", "i need to make an appointment",
+    "how do i take an appointment online", "can you book an appointment with the heart doctor for tomorrow",
+]
+unless = [
+    "cancel", "change", "move", "postpone", "already", "scan",
+    "master health", "operation", "surgery", "physiotherapy", "immunisation", "blood",
+    "price", "cost",
+]
+say = "I can't book an appointment from here. The registration counter in A block takes them in person, or you can book on our website."
+
+[[answers]]
+id = "walk_in"
+ask = [
+    "can i come without an appointment", "do i need an appointment or can i walk in", "is walk in allowed",
+    "can i just come directly to the opd", "is an appointment compulsory", "what if i come without booking",
+]
+unless = [
+    "scan", "mri", "ct", "ultrasound", "surgery", "operation",
+    "master health", "physiotherapy", "immunisation", "psychiatry", "specialist only", "waiting time",
+]
+say = "You can also come without an appointment. Register at the counter in A block, and the clinic sees you in its turn."
+
+[[answers]]
+id = "registration_fee"
+ask = [
+    "how much is the hospital card", "what is the registration charge", "do i have to pay for a new card",
+    "is there a registration fee for a new patient", "how much for making the hospital card", "what is the uhid number",
+    "does the card have to be renewed every year",
+]
+unless = [
+    "consultation", "doctor fee", "lab", "scan", "admission", "insurance",
+    "lost", "duplicate", "online", "discount", "free",
+]
+say = "A new hospital card costs 100 rupees at the registration counter. It carries an eight digit hospital number you keep for life."
+
+[[answers]]
+id = "consultation_price"
+ask = [
+    "how much is the doctor's consultation", "what is the consultation charge", "how much do you charge for an opd visit",
+    "what is the fee to see a specialist", "how much will it cost to see a doctor", "what are the doctor charges here",
+    "consultation fee is how much", "how much for a general physician", "what is the opd charge",
+    "how much money should i bring to see the doctor",
+]
+unless = [
+    "review", "second visit", "follow up", "casualty", "emergency", "night",
+    "insurance", "cashless", "free", "scan", "lab", "test",
+    "surgery", "admission", "master health", "home visit",
+]
+say = "A general physician consultation costs 600 rupees. A specialist consultation costs 900 rupees. The hospital card is 100 rupees, once."
+
+[[answers]]
+id = "review_visit"
+ask = [
+    "do i have to pay again for a review", "is the follow up visit free", "how much for a second visit to the same doctor",
+    "i came last week do i pay the full fee again", "is there a charge for a review within ten days",
+    "what is the follow up consultation charge",
+]
+unless = [
+    "another doctor", "different department", "specialist change", "casualty", "scan", "lab",
+    "report", "admission", "insurance", "new card",
+]
+say = "A review with the same doctor within 10 days costs nothing. After 10 days it is charged as a fresh consultation."
+
+[[answers]]
+id = "casualty_price"
+ask = [
+    "how much does casualty cost", "what is the emergency department charge", "how much is the casualty registration fee",
+    "what will i be charged at the casualty counter", "is casualty more expensive at night", "what is the fee in the emergency room",
+]
+unless = [
+    "opd", "consultation", "insurance", "cashless", "ambulance", "admission",
+    "ward", "icu", "free", "scheme", "scan", "surgery",
+]
+say = "Casualty registration costs 800 rupees. Anything done after that is billed separately at the billing counter."
+
+[[answers]]
+id = "health_checkup"
+ask = [
+    "do you have a health checkup package", "how much is the master health check", "what does the full body checkup cost",
+    "how long does the master health check take", "can i book a health checkup", "is there a whole body check up there",
+    "what is included in the health check",
+]
+unless = [
+    "company", "corporate", "group", "discount", "insurance", "free",
+    "which test", "report", "fasting", "result", "normal", "pre employment",
+]
+say = "The master health check costs 2,500 rupees and takes about half a day. It is booked at the registration counter in A block."
+
+[[answers]]
+id = "doctor_availability"
+ask = [
+    "is the doctor sitting in the opd right now", "which doctor is on duty today", "is doctor available in the evening",
+    "has the cardiologist come today", "can you check if the doctor is sitting", "is the skin doctor in the hospital right now",
+    "which doctors are available today",
+]
+unless = [
+    "timing", "opd hour", "appointment", "price", "fee", "qualification",
+    "experience", "best", "name of my patient", "ward", "surgery", "admitted",
+]
+say = "I can't check which doctor is in right now. The help desk in A block, on 040 4455 7000, has the day's clinic list."
+
+[[answers]]
+id = "choose_department"
+ask = [
+    "which doctor should i see", "which department do i need to go to", "who is the best doctor for this",
+    "can you tell me which specialist to meet", "i don't know which department to register in", "which doctor is good for my problem",
+    "please decide which doctor i should take my father to",
+]
+unless = [
+    "timing", "open", "price", "fee", "appointment", "available",
+    "phone number", "address", "floor", "block",
+]
+say = "I can't choose a doctor or a department for you. The help desk at the main entrance guides patients when they come."
+
+# ---------------------------------------------------------------- laboratory and scans
+
+[[answers]]
+id = "lab_price_common"
+ask = [
+    "how much is a complete blood count", "what is the price of a cbc test", "how much does a sugar test cost",
+    "what is the charge for a fasting blood sugar", "how much is a urine test", "what does a urine routine test cost",
+    "cbc rate is how much", "how much for a blood sugar check",
+]
+unless = [
+    "thyroid", "lipid", "vitamin", "package", "master health", "scan",
+    "x-ray", "xray", "insurance", "home collection", "discount", "report time",
+    "fast", "empty stomach", "result",
+]
+say = "A complete blood count costs 350 rupees, a fasting blood sugar 120 rupees, and a urine routine test 200 rupees."
+
+[[answers]]
+id = "lab_price_more"
+ask = [
+    "how much is a thyroid test", "what is the price of a lipid profile", "how much does a vitamin d test cost",
+    "what is the charge for a thyroid profile", "cholesterol test price is how much", "how much for a vitamin d check",
+]
+unless = [
+    "blood count", "cbc", "sugar", "urine", "package", "master health",
+    "scan", "insurance", "home collection", "discount", "report time", "result",
+    "fast", "empty stomach",
+]
+say = "A thyroid profile costs 650 rupees, a lipid profile 800 rupees, and a vitamin D test 1,200 rupees."
+
+[[answers]]
+id = "scan_prices"
+ask = [
+    "how much is an x-ray", "what is the price of an ultrasound", "how much does a ct scan cost",
+    "what is the mri charge", "how much for a scan here", "what is the rate for an ultrasound scan",
+    "ct scan price is how much", "how much will an mri of the knee cost",
+]
+unless = [
+    "slot", "timing", "appointment", "report", "result", "insurance",
+    "package", "contrast", "which scan", "needed", "fasting", "pregnancy",
+]
+say = "An X-ray costs 400 rupees, an ultrasound 900 rupees, a CT scan 3,500 rupees and an MRI 7,500 rupees."
+
+[[answers]]
+id = "lab_timings"
+ask = [
+    "what are the lab timings", "till what time can i give a blood sample", "when does sample collection start",
+    "is the laboratory open on sunday", "what time does the lab open in the morning", "can i give a sample in the evening",
+    "is the lab open at night",
+]
+unless = [
+    "price", "cost", "charge", "report", "result", "home collection",
+    "fasting", "scan", "x-ray", "pharmacy", "which test", "appointment",
+]
+say = "Samples are taken at the laboratory in A block from 7 am to 7 pm. For casualty patients the lab works all day and night."
+
+[[answers]]
+id = "scan_slot"
+ask = [
+    "do i need a slot for an mri", "what are the scan timings", "when is the ct scan done",
+    "can i come for an ultrasound directly", "till what time is the scan centre open", "is x-ray available at night",
+    "how do i take a scan appointment",
+]
+unless = [
+    "price", "cost", "charge", "report", "result", "insurance",
+    "which scan", "needed", "contrast", "fasting", "pregnancy", "doctor",
+]
+say = "Ultrasound, CT and MRI run from 8 am to 8 pm and need a slot from the scan counter in A block. X-ray is done all day and night."
+
+[[answers]]
+id = "fasting_tests"
+ask = [
+    "is fasting needed for the sugar test", "do i have to come empty stomach for a lipid profile", "how many hours of fasting for a blood test",
+    "should i eat before a fasting sugar test", "is the cholesterol test done empty stomach", "how long should i fast before the test",
+    "do i need to fast for a lipid profile", "do i have to fast before a sugar test",
+]
+unless = [
+    "blood count", "cbc", "thyroid", "urine", "scan", "mri",
+    "ultrasound", "price", "cost", "report", "result", "medicine",
+    "tablet", "water", "diabetic", "child",
+]
+say = "The lab asks for 10 to 12 hours without food before a fasting sugar or lipid profile. Please check with your doctor or the lab counter first."
+
+[[answers]]
+id = "fasting_not_needed"
+ask = [
+    "does a cbc need fasting", "is fasting required for a thyroid test", "can i eat before a complete blood count",
+    "do i need to be empty stomach for a urine test", "is the thyroid test done after food", "which tests do not need fasting",
+]
+unless = [
+    "sugar", "lipid", "cholesterol", "vitamin", "master health", "package",
+    "price", "cost", "report", "result", "medicine", "tablet",
+    "child", "pregnan",
+]
+say = "A complete blood count, a thyroid profile and a urine routine need no fasting. The lab counter confirms it before your test."
+
+[[answers]]
+id = "report_time"
+ask = [
+    "when will the report be ready", "how long does a blood report take", "will i get the report today",
+    "what time will the lab report come", "how many days for a culture report", "when can i collect my test report",
+    "is the report given the same day", "how soon will the result be available",
+]
+unless = [
+    "read", "tell me", "value", "normal", "what does it say", "whatsapp",
+    "email", "courier", "scan report", "biopsy", "price", "online",
+    "collect", "who can",
+]
+say = "Most lab reports are ready the same evening if the sample is given before 11 am. A culture report takes about three days."
+
+[[answers]]
+id = "report_collect"
+ask = [
+    "where do i collect the report", "how do i get my lab report", "can my son collect the report for me",
+    "which counter gives the reports", "till what time can i collect a report", "do i need the receipt to take the report",
+    "can someone else take the report",
+]
+unless = [
+    "read", "tell me", "value", "normal", "what does it say", "online",
+    "website", "whatsapp", "email", "courier", "lost receipt", "scan report",
+    "when will", "how many days",
+]
+say = "Reports are given at the lab counter in A block, 8 am to 8 pm, against the receipt, to the patient or the attendant."
+
+[[answers]]
+id = "report_online"
+ask = [
+    "can i see the report online", "is there a website for reports", "how do i download my lab report",
+    "can you send the report on whatsapp", "is the report available on the internet", "how do i check the report on your site",
+]
+unless = [
+    "read", "tell me", "value", "normal", "what does it say", "counter",
+    "collect in person", "scan report", "biopsy", "price", "login problem", "password",
+]
+say = "Reports are also on our website under Reports, with the eight digit hospital number and the lab receipt number."
+
+# ---------------------------------------------------------------- what is never given on the phone
+# These nine answers exist to refuse, warmly and plainly. None of them judges a symptom, names a medicine, or hints at a result.
+
+[[answers]]
+id = "no_result_on_phone"
+ask = [
+    "can you tell me my test result", "please read out my report", "what is my blood sugar value", "what is my haemoglobin value",
+    "has my report come and what does it show", "can you give the result on the phone", "just tell me the numbers in the report",
+    "is my thyroid report normal", "read the report to me please", "can you check my result and tell me",
+    "please tell me what is written in my report", "is my sugar report normal", "can you tell me the value in my report",
+]
+unless = [
+    "when will", "how many days", "where do i collect", "which counter", "website", "online",
+    "receipt", "whatsapp", "courier", "price", "cost", "fasting",
+]
+say = "I can't read out any result or report on the phone. Reports are given only at the lab counter, against the receipt."
+
+[[answers]]
+id = "no_report_meaning"
+ask = [
+    "what does my report mean", "is this value normal or not", "can you explain the report to me",
+    "the report has something i do not understand", "my haemoglobin is low what does that mean", "is my scan report okay",
+    "what is written in the report means what", "does this report show any problem",
+]
+unless = [
+    "when will", "collect", "counter", "online", "website", "price",
+    "cost", "receipt", "copy", "records", "lost",
+]
+say = "I can't tell you what a report means. Please show it to the doctor in the outpatient clinic, or at casualty in C block."
+
+[[answers]]
+id = "no_patient_admitted"
+ask = [
+    "is my uncle admitted in your hospital", "can you check whether a patient is admitted there", "is there a patient by this name with you",
+    "my relative was brought to your hospital can you confirm", "which ward is my patient in", "can you tell me the room number of a patient",
+    "was my friend admitted there yesterday", "please check the admitted patient list",
+    "is my wife admitted there", "is my father admitted in your hospital",
+]
+unless = [
+    "how do i admit", "admission process", "advance", "room rate", "bed available", "visiting",
+    "attendant", "discharge", "insurance", "bill", "documents",
+]
+say = "I can't say over the phone whether anyone is admitted here. Please come to the help desk in A block with your identity proof."
+
+[[answers]]
+id = "no_patient_condition"
+ask = [
+    "how is my mother doing now", "can you tell me the condition of the patient", "is my father improving",
+    "what did the doctor say about my wife", "please tell me how the patient is", "is the patient recovering well",
+    "can you ask the nurse how my patient is", "tell me the patient's status please",
+    "my father was admitted yesterday how is he now",
+]
+unless = [
+    "visiting", "attendant pass", "room rate", "bill", "discharge", "admission",
+    "icu timing", "canteen", "records", "insurance",
+]
+say = "I can't give a patient's condition on the phone. The doctor speaks to the attendant holding the pass, at the ward in B block."
+
+[[answers]]
+id = "symptoms"
+ask = [
+    "i have a bad headache", "my mother has had fever for three days", "i am having stomach pain",
+    "my throat is paining a lot", "i have body pain and weakness", "my child has been vomiting since morning",
+    "i have loose motions since yesterday", "my back is paining badly", "there is a rash on my hand",
+    "i am feeling weak and dizzy", "my knee is swollen", "i have had a cough for two weeks",
+    "my ear is paining since last night", "i am not able to sleep at all",
+    "my son has high fever since morning", "i am pregnant and having pain", "should i come to the hospital for this",
+]
+unless = [
+    "appointment", "timing", "which doctor", "price", "cost", "report",
+    "test", "scan", "admitted", "medicine", "tablet", "serious",
+    "ambulance", "insurance",
+]
+say = "I'm sorry you're unwell. I can't advise on the phone. Casualty in C block is open all day and night, and for anything urgent please call 112."
+
+[[answers]]
+id = "is_it_serious"
+ask = [
+    "is this serious", "do you think it is serious", "should i be worried about this",
+    "is it something to worry about", "do i need to come now or can it wait", "is this dangerous or not",
+    "how bad does this sound to you", "is it normal at this age", "can this wait till tomorrow",
+]
+unless = [
+    "appointment", "timing", "opd", "price", "cost", "report",
+    "result", "scan", "medicine", "tablet", "ambulance", "insurance",
+    "admitted", "visiting",
+]
+say = "I can't say how serious anything is, or what to take. Only a doctor who sees the patient can. Casualty in C block is always open."
+
+[[answers]]
+id = "no_medicine_advice"
+ask = [
+    "which medicine should i take for this", "can you suggest a tablet", "what medicine do you give for this problem",
+    "please tell me the name of a medicine", "can i take the same tablet again", "what should i take for the pain",
+    "how many days should i take the tablets", "can you tell me a syrup for my child",
+    "which tablet is good for this", "what tablet should i give for loose motions",
+    "what should i give my child for fever",
+]
+unless = [
+    "stock", "available", "price", "cost", "pharmacy timing", "open",
+    "bill", "insurance", "prescription copy", "records", "refund",
+]
+say = "I can't name or suggest any medicine. Our pharmacy in A block is open all day and night, on a doctor's prescription only."
+
+[[answers]]
+id = "no_phone_consultation"
+ask = [
+    "can i talk to a doctor on the phone", "can the doctor advise me over the call", "do you do teleconsultation",
+    "can you connect me to a doctor for advice", "can you send a prescription on whatsapp", "is a phone consultation possible",
+    "can a doctor speak to me now on this call",
+]
+unless = [
+    "appointment", "timing", "available", "which doctor", "price", "cost",
+    "report", "admitted", "complaint", "manager", "ambulance", "records",
+]
+say = "We don't give advice or a prescription over the phone. A doctor has to see the patient in the clinic or in casualty."
+
+[[answers]]
+id = "medical_certificate"
+ask = [
+    "can i get a medical certificate", "do you give a fitness certificate", "how do i get a sick leave certificate",
+    "can you give a medical certificate for my office", "where is a fitness certificate issued", "i need a certificate for my school",
+]
+unless = [
+    "records", "case sheet", "discharge summary", "copy", "insurance claim", "price",
+    "cost", "birth", "death", "duplicate", "lost",
+]
+say = "A fitness or a medical certificate comes only from the doctor who sees the patient, in the clinic. It can't be issued from here."
+
+# ---------------------------------------------------------------- casualty, ambulance, blood
+
+[[answers]]
+id = "casualty"
+ask = [
+    "do you have a casualty department", "is the emergency department open at night", "is casualty open 24 hours",
+    "where is the emergency department in your hospital", "can we come to casualty at 2 in the night", "is a doctor there in casualty at night",
+    "is the casualty open on sunday",
+]
+unless = [
+    "price", "cost", "charge", "fee", "ambulance", "insurance",
+    "admitted", "report", "appointment", "opd", "waiting time", "which doctor",
+]
+say = "Our casualty in C block is open all day and night, every day of the year. It is the first gate on the right after the main gate."
+
+[[answers]]
+id = "ambulance"
+ask = [
+    "what is your ambulance number", "do you have an ambulance service", "can you send an ambulance",
+    "how do i call your ambulance", "is an ambulance available now", "please arrange an ambulance for us",
+    "which number do i call for the ambulance",
+]
+unless = [
+    "price", "cost", "charge", "how much", "outstation", "another city",
+    "insurance", "free", "driver", "complaint", "late", "did not come",
+]
+say = "In an emergency call 112 first, it is faster. Our ambulance desk is on 040 4455 7222, and I can't send an ambulance from this line."
+
+[[answers]]
+id = "ambulance_price"
+ask = [
+    "how much does the ambulance cost", "what is the ambulance charge", "how much for an ambulance in the city",
+    "what will the ambulance charge be to another town", "is the ambulance free", "ambulance rate is how much",
+]
+unless = [
+    "number", "send", "available", "now", "insurance", "complaint",
+    "late", "did not come", "driver", "dead body", "bed", "oxygen",
+]
+say = "An ambulance inside the city costs 1,200 rupees. For anywhere further, the ambulance desk on 040 4455 7222 tells you the amount."
+
+[[answers]]
+id = "blood_donation"
+ask = [
+    "i want to donate blood", "how can i donate blood", "is there a blood bank in the hospital",
+    "what are the blood donation timings", "can i come and give blood", "what should i bring for blood donation",
+    "is blood donation done on sunday", "i would like to be a blood donor",
+]
+unless = [
+    "need blood", "require blood", "patient needs", "units for", "price", "cost",
+    "charge", "group available", "camp", "certificate", "payment", "sell",
+]
+say = "You can donate at the blood bank in C block, between 9 am and 5 pm. Please bring a photo identity card. The doctor there checks first."
+
+[[answers]]
+id = "blood_for_patient"
+ask = [
+    "we need blood for a patient", "how do we get blood from the blood bank", "my patient needs two units",
+    "is the blood bank counter open at night", "what is needed to take blood from the blood bank", "how is blood issued for an admitted patient",
+]
+unless = [
+    "donate", "donor", "donation", "camp", "price", "cost",
+    "charge", "which group is available", "stock", "certificate", "replace",
+]
+say = "Blood for a patient is given by the blood bank counter in C block, open all day and night, on the doctor's requisition form."
+
+# ---------------------------------------------------------------- insurance, admission, discharge
+
+[[answers]]
+id = "insurance"
+ask = [
+    "do you accept insurance", "is cashless treatment available", "which insurance companies do you have tie ups with",
+    "can i use my health insurance there", "do you take tpa cards", "is my policy accepted at your hospital",
+    "where is the insurance desk", "what are the insurance desk timings",
+]
+unless = [
+    "approval", "how long", "rejected", "claim form", "reimburse", "government",
+    "scheme", "card lost", "policy number", "amount", "limit", "room rent limit",
+]
+say = "We do cashless treatment with most major insurers and TPAs. The insurance desk in A block, open 9 am to 6 pm, checks your card."
+
+[[answers]]
+id = "insurance_approval"
+ask = [
+    "how long does cashless approval take", "when will the insurance approval come", "will my cashless be approved",
+    "how many hours for the insurance clearance", "can you get the approval faster", "is the approval done the same day",
+]
+unless = [
+    "which company", "tie up", "desk timing", "where is the desk", "documents", "claim form",
+    "reimburse", "government", "scheme", "room rate", "advance",
+]
+say = "Your insurer decides a cashless approval, not us, so I can't say how long it takes. The insurance desk follows it up for you."
+
+[[answers]]
+id = "government_scheme"
+ask = [
+    "do you accept the government health scheme", "is treatment free under the state scheme", "can i use my scheme card here",
+    "is the employees scheme accepted", "where do i show my government scheme card", "do you treat scheme patients",
+]
+unless = [
+    "private insurance", "tpa", "policy number", "approval", "how long", "cashless company",
+    "room rate", "advance", "bill", "refund",
+]
+say = "State scheme patients are seen at the insurance desk in A block, with the scheme card and a photo identity card."
+
+[[answers]]
+id = "admission"
+ask = [
+    "how do i get admitted", "what is the admission procedure", "where is the admission counter",
+    "can we admit a patient at night", "what is needed for admission", "how does admission work in your hospital",
+    "is the admission counter open all the time",
+]
+unless = [
+    "advance", "how much", "room rate", "bed available", "insurance", "cashless",
+    "discharge", "visiting", "attendant", "icu", "which doctor", "my patient",
+]
+say = "Admission is at the counter in B block, open all day and night, with the doctor's admission note and a photo identity card."
+
+[[answers]]
+id = "admission_advance"
+ask = [
+    "how much advance is needed for admission", "what deposit do you take at admission", "how much do i pay at the time of admitting",
+    "is an advance needed for the icu", "what is the admission deposit amount", "is the advance adjusted in the final bill",
+]
+unless = [
+    "insurance", "cashless", "scheme", "room rate", "per day", "bed available",
+    "discharge", "refund", "how do i admit", "documents", "counter",
+]
+say = "The advance is 10,000 rupees for a ward bed and 25,000 rupees for intensive care. It is adjusted in the final bill."
+
+[[answers]]
+id = "room_rates"
+ask = [
+    "how much is a room per day", "what is the general ward charge", "what does a single room cost per day",
+    "how much is the icu per day", "what are your room rates", "what is the bed charge in the ward",
+    "how much for twin sharing", "room rent is how much a day",
+]
+unless = [
+    "available", "vacant", "book", "reserve", "advance", "insurance",
+    "limit", "discharge", "total", "surgery", "package", "food",
+]
+say = "A general ward bed is 2,000 rupees a day, twin sharing 3,500, a single room 5,500, and intensive care 9,000."
+
+[[answers]]
+id = "bed_availability"
+ask = [
+    "is a bed available", "do you have an icu bed free", "can you keep a room for us",
+    "is there a vacant bed in the general ward", "please reserve a bed for my patient", "how many beds are free right now",
+    "will we get a single room if we come now",
+]
+unless = [
+    "rate", "price", "cost", "charge", "per day", "advance",
+    "insurance", "visiting", "attendant", "discharge", "admitted", "documents",
+]
+say = "I can't hold or promise a bed. The admission counter in B block, open all day and night, knows what is free at that moment."
+
+[[answers]]
+id = "discharge"
+ask = [
+    "how long does discharge take", "what is the discharge process", "when will the discharge be done",
+    "how many hours after the doctor signs the discharge", "why does discharge take so long", "what time is discharge usually done",
+]
+unless = [
+    "summary copy", "records", "duplicate", "bill query", "refund", "insurance approval",
+    "against medical advice", "my patient", "when will my", "room rate", "advance",
+]
+say = "Once the doctor signs the discharge, the summary and the final bill usually take three to four hours."
+
+# ---------------------------------------------------------------- pharmacy, bills, records, jobs
+
+[[answers]]
+id = "pharmacy"
+ask = [
+    "is the pharmacy open at night", "what are the pharmacy timings", "where is the medical shop in the hospital",
+    "is the chemist inside the hospital open on sunday", "till what time is the pharmacy open", "do you have a pharmacy inside",
+]
+unless = [
+    "stock", "available", "price", "cost", "rate", "discount",
+    "which medicine", "name", "return", "bill", "refund", "home delivery",
+]
+say = "The pharmacy in A block is open all day and night. It gives medicines only against a doctor's prescription."
+
+[[answers]]
+id = "pharmacy_stock"
+ask = [
+    "do you have this medicine in stock", "can you check if a medicine is available", "how much does this medicine cost there",
+    "is the injection available in your pharmacy", "can you tell me the price of a medicine", "do you keep this brand in the pharmacy",
+]
+unless = [
+    "timing", "open", "night", "sunday", "where is", "prescription rules",
+    "return", "refund", "bill", "home delivery", "insurance",
+]
+say = "I can't check a medicine's stock or price from here. The pharmacy counter in A block answers that on 040 4455 7000."
+
+[[answers]]
+id = "bill_query"
+ask = [
+    "i have a question about my bill", "can you explain the bill to me", "where do i ask about a bill",
+    "the bill looks higher than i expected", "who will explain the charges in the bill", "can i get an item wise bill",
+    "what are the billing counter timings",
+]
+unless = [
+    "pay", "payment", "upi", "card", "net banking", "refund",
+    "insurance approval", "advance", "room rate", "estimate", "surgery", "records",
+]
+say = "The billing counter in B block, open 7 am to 9 pm, explains any bill item by item. Please keep the bill number with you."
+
+[[answers]]
+id = "bill_payment"
+ask = [
+    "how can i pay the bill", "do you accept upi", "can i pay by card",
+    "is net banking accepted", "where do i pay the hospital bill", "what are the payment options",
+    "can i pay in cash",
+]
+unless = [
+    "explain", "item wise", "wrong", "extra", "refund", "insurance",
+    "instalment", "emi", "loan", "advance", "estimate", "records",
+]
+say = "Payment is by cash, UPI, card or net banking at the billing counter in B block, which is open from 7 am to 9 pm."
+
+[[answers]]
+id = "surgery_price"
+ask = [
+    "how much will the operation cost", "what is the price of a surgery", "can you give me an estimate for the operation",
+    "how much does a knee operation cost there", "what will the total treatment cost be", "tell me the package price for surgery",
+    "how much money should we arrange for the operation",
+    "how much does a bypass operation cost", "what is the cost of a gall bladder operation",
+]
+unless = [
+    "room rate", "advance", "insurance", "cashless", "scheme", "bill query",
+    "consultation", "scan", "lab", "discharge", "which doctor", "date",
+]
+say = "I can't give a price for any surgery. It depends on what the doctor plans, so please ask at the billing counter in B block."
+
+[[answers]]
+id = "medical_records"
+ask = [
+    "how do i get a copy of the case sheet", "where is the medical records office", "can i get my hospital records",
+    "i need a copy of the discharge summary", "what are the medical records office timings", "how do i apply for a copy of the file",
+    "who gives a duplicate discharge summary",
+]
+unless = [
+    "price", "cost", "charge", "how much", "how many days", "online",
+    "website", "whatsapp", "email", "courier", "certificate", "insurance claim",
+]
+say = "A copy of the case sheet comes from the medical records office in B block, 10 am to 4 pm, on a written request with photo identity."
+
+[[answers]]
+id = "records_price"
+ask = [
+    "how much does a copy of the case sheet cost", "what is the charge for medical records", "how many days for a records copy",
+    "how much for a duplicate discharge summary", "is there a fee for the case sheet copy", "what does a full file copy cost",
+]
+unless = [
+    "where", "which office", "timing", "open", "form", "identity",
+    "online", "courier", "certificate", "insurance claim", "lost",
+]
+say = "A full case sheet copy costs 500 rupees and takes three working days. A discharge summary copy costs 100 rupees."
+
+[[answers]]
+id = "complaint_how"
+ask = [
+    "how do i make a complaint", "where can i give a complaint", "who do i complain to in the hospital",
+    "is there a complaint box or desk", "how do i report a problem with the service", "where do i give feedback about the hospital",
+]
+unless = [
+    "consumer", "court", "police", "legal", "compensation", "refund",
+    "doctor name", "bill", "insurance", "records", "job",
+]
+say = "A complaint can be given at the help desk in A block, or I can raise a ticket here so our team looks at it."
+
+[[answers]]
+id = "jobs"
+ask = [
+    "are there any job openings", "are you hiring nurses", "how do i apply for a job there",
+    "is there a vacancy in your hospital", "where do i send my resume", "do you have an hr office",
+    "can i apply for a job as a technician",
+]
+unless = [
+    "good job", "your job", "not done", "salary", "online", "email",
+    "internship", "training", "volunteer", "doctor post", "transfer",
+]
+say = "For a job, please come to the human resources office on the second floor of A block, 10 am to 4 pm on weekdays, with a resume."
+
+# ---------------------------------------------------------------- guides
+# Administrative only: a counter, a form, a direction. No step touches a body, names a medicine, judges a symptom, or asks anyone to wait at home.
+
+[[guides]]
+id = "find_block"
+ask = [
+    "where do i go when i come to the hospital", "which block should i go to", "i am at the gate where do i go",
+    "how do i find the right department", "where is the entrance for the opd", "i have come to the hospital and i am lost",
+    "which side is the outpatient block", "can you guide me inside the hospital",
+]
+steps = [
+    { say = "Please come in at the main gate on Lake Garden Road. The help desk is just inside, on your left.", check = "Are you at the help desk?", go_on = true },
+    { say = "Please name the clinic you want at the help desk, and they will point you to the block.", check = "Do you know your block now?" },
+    { say = "A block is outpatient, B block is wards and admission, and C block is casualty.", check = "Is that clear now?", later = true },
+]
+
+[[guides]]
+id = "register_new"
+ask = [
+    "how do i register as a new patient", "this is our first visit what do we do", "how is the hospital card made",
+    "what is the first step when we come for the opd", "where do i make a new patient card", "how do i get a hospital number",
+    "we have never come there before what is the process",
+]
+steps = [
+    { say = "Please go to the registration counter in A block, near the main entrance.", check = "Can you see the registration counter?", go_on = true },
+    { say = "Give the patient's name, age and phone number, and pay 100 rupees for the card.", check = "Is the card made now?", go_on = true },
+    { say = "The card carries an eight digit hospital number. Please keep it for every visit.", check = "Do you have the number with you?" },
+]
+
+[[guides]]
+id = "admission_papers"
+ask = [
+    "what papers do we need for admission", "what should we bring when the patient is admitted", "what documents are needed to admit someone",
+    "the doctor has asked us to get admitted what do we carry", "what is needed at the admission counter", "which papers should i keep ready for admission",
+]
+steps = [
+    { say = "Please keep a photo identity card for the patient ready.", check = "Do you have the photo identity card?", go_on = true },
+    { say = "Please keep the doctor's admission note with it.", check = "Do you have the admission note?", go_on = true },
+    { say = "If cashless is wanted, add the insurance card and the policy number.", check = "Is the insurance card with you?", go_on = true },
+    { say = "Please bring all of it to the admission counter in B block, which is open all hours.", check = "Can you reach the admission counter?" },
+]
+
+[[guides]]
+id = "cashless_desk"
+ask = [
+    "how do i start the cashless process", "what do i do to use my insurance here", "how does cashless work at your hospital",
+    "where do i give my insurance papers", "what is the procedure for a cashless admission", "how do i apply for cashless treatment",
+]
+steps = [
+    { say = "Please keep the insurance card and a photo identity card for the patient.", check = "Do you have both with you?", go_on = true },
+    { say = "Please go to the insurance desk in A block, between 9 am and 6 pm.", check = "Can you reach the insurance desk?", go_on = true },
+    { say = "The desk fills the request there and sends it to your insurer.", check = "Has the desk taken your papers?", go_on = true },
+    { say = "Your insurer decides it, so the desk cannot say how long it will take.", check = "Is that clear?", later = true },
+]
+
+[[guides]]
+id = "records_copy"
+ask = [
+    "how do i get a copy of the medical records", "what is the process for the case sheet copy", "how do i apply for my hospital file",
+    "what do i have to do to get the old records", "how can i take a copy of the patient file", "what is the procedure at the medical records office",
+]
+steps = [
+    { say = "Please go to the medical records office in B block, between 10 am and 4 pm.", check = "Can you come between 10 and 4?", go_on = true },
+    { say = "Fill the request form there, with the patient's name and the hospital number.", check = "Do you have the hospital number?", go_on = true },
+    { say = "Show the patient's photo identity card, and pay 500 rupees for a full copy.", check = "Is the form given in?", go_on = true },
+    { say = "Please collect the copy from the same office after three working days.", check = "Is that clear?", later = true },
+]
+
+[[guides]]
+id = "online_report"
+ask = [
+    "how do i see my report on the website", "how does the online report page work", "how do i download the lab report online",
+    "i cannot find my report on your site", "what do i type to open my report online", "how do i check a report on the internet",
+]
+steps = [
+    { say = "Please open our website and choose Reports at the top of the page.", check = "Is the reports page open?", go_on = true },
+    { say = "Type the patient's eight digit hospital number in the first box.", check = "Is the number typed in?", go_on = true },
+    { say = "Type the lab receipt number below it, and press View.", check = "Has the report opened?" },
+    { say = "If it does not open, the lab counter in A block prints it, 8 am to 8 pm.", check = "Is that clear?", later = true },
+]
+
+[[guides]]
+id = "bill_question"
+ask = [
+    "how do i get my bill explained", "what do i do if the bill seems wrong", "where do i take my bill for checking",
+    "how can i get an item wise bill", "who checks a bill in the hospital", "i want someone to go through my bill with me",
+]
+steps = [
+    { say = "Please keep the bill, or at least the bill number, with you.", check = "Do you have the bill number?", go_on = true },
+    { say = "Please go to the billing counter in B block, open 7 am to 9 pm.", check = "Can you reach the billing counter?", go_on = true },
+    { say = "Ask the counter for an item wise print of the bill.", check = "Did they print it for you?" },
+    { say = "If it still looks wrong, the billing manager sits at the same counter until 6 pm.", check = "Is that clear?", later = true },
+]
