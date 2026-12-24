@@ -58,9 +58,9 @@ name = "sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25"
 arc = W / "m.tar.bz2"
 urllib.request.urlretrieve(f"https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/{name}.tar.bz2", arc)
 assert sha(arc) == "78e2b79fcf7271553a74402a76b771b09ea40117a39566a79f52235b23db6358", "the speech model is not the one the Mac uses"
-(W / "voice_agent/speech/models").mkdir(parents=True, exist_ok=True)
+(W / "models").mkdir(parents=True, exist_ok=True)  # voice_agent/speech/engines.py looks for models beside the package, in models/
 with tarfile.open(arc) as t:
-    t.extractall(W / "voice_agent/speech/models", filter="data")
+    t.extractall(W / "models", filter="data")
 arc.unlink()
 env = {**os.environ, "PYTHONPATH": str(W), "PYTHONUNBUFFERED": "1", "HF_HOME": "/tmp/hf"}
 for job in JOBS:

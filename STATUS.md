@@ -27,7 +27,7 @@ Built ahead of phase 2 at the user's request not to wait. SIMULATED unless marke
 - LIVE, gpt-oss-20b: 10 of 11 document questions right, 7 requests; the miss was search, since improved and not rerun. Full 31-scenario suite with system.v4: NOT RUN. Live web calls: NOT RUN. Groq's 100 free requests for 2026-12-23 are used up.
 - NOT RUN: routing by code against LLM tool calls, real callers, how misheard words affect routing and search, and the Acceptor's and Red Team's checks.
 
-## Where things stand (2026-12-23)
+## Where things stand (2026-12-24)
 
 Everything is on `main`. **Not ready for real callers.**
 
@@ -40,10 +40,13 @@ Everything is on `main`. **Not ready for real callers.**
 - Phase 2: interruptions, silence, "hold on" and "say that again" work with stand-in speech. Preparing replies early is not built, so SPEC 8's latency is still missed.
 - Phone and WhatsApp have met only stand-ins. Live transfer is not built.
 - Full suite, 2026-12-23: all tests passed on the code of decisions 70 to 81 and the fixes after them.
-- Call quality (SIMULATED, a subagent plays and scores callers, LLM turns played): the need of the same 18 callers was met in 6 at first and in 13 after three rounds; none is left with nothing (3 before). The Acceptor accepts the new call flow. Still open for it: three LIVE runs of every safety scenario with system.v9 (v5 stays the default), and the number gate on the final code (seed 317905, running on Kaggle on a7a00be). LIVE, system.v9, first of three safety runs: 12 of 13, and 5 of 5 answered by code; the miss is now answered by code too. The three spoken calls with the Acceptor's values: numbers right, no OTP leak, nobody cut off, all answers within 1.9 s.
+- Call quality (SIMULATED, a subagent plays and scores callers, LLM turns played): the need of the same 18 callers was met in 6 at first and in 13 after three rounds; none is left with nothing (3 before). The Acceptor accepts the new call flow. Still open for it: three LIVE runs of every safety scenario with system.v9 (v5 stays the default), and the number gate on the final code (seed 317905 PASSED on Kaggle on a7a00be, 2026-12-24: 800 dialogues, 1,786 turns, every condition met; the read-back has changed since, see decision 88, so a new seed is owed on the current code). LIVE, system.v9, first of three safety runs: 12 of 13, and 5 of 5 answered by code; the miss is now answered by code too. The three spoken calls with the Acceptor's values: numbers right, no OTP leak, nobody cut off, all answers within 1.9 s.
 - Latency, default local engines, stand-in LLM at 0.3 s, commit 4f3d23f, 5 calls one at a time, 100 answers, timed from outside: p50 1.00 s, p95 1.20 s, longest 1.77 s, none over 2 s. Small tests ran on the same Mac during part of it.
 - With callers who miss 5% of wrong read-backs, seed 219403 failed in 3 of 4 cells and seed 268815 in 2 of 4 (order numbers only). These runs are a reported risk, not the gate.
 - NOT RUN: soak test, live web calls placed by the team, the 31 LLM scenarios with system.v4, real callers.
+- Six businesses now load: anandam (a hospital), kaveriya (appliance repair), mithila, suruchi (a restaurant), tarangini and vidura (computer repair). The three new ones have their own training data, trained models and test sentences by separate authors (decision 87). None has been heard in a spoken call.
+- A voice that sounds spoken: every line is now levelled to one loudness (measured at a spread of 0.6 dB in a played call, against 12 dB before), the free voice speaks a line up to four times and keeps the clearest, and names a local voice mangles can be respelled for it. Reading a number back group by group is REJECTED as the default until human listeners have written the digits down (decision 88); callers hear the recorded digits.
+- Heavy work runs on the user's Kaggle through tools/kaggle_job.py, with its GPU where a job is really faster.
 
 ## Work packages
 
