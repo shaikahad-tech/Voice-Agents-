@@ -51,6 +51,22 @@ def terms(text: str) -> list[str]:
     return [stem(w) for w in words if w not in STOP]
 
 
+ASKS_HERE = re.compile(  # this piece of a turn opens as a question of its own, once the fillers in front of it are passed
+    r"^\W*(?:(?:and|so|also|then|but|ok|okay|now|well|please|kindly|sir|madam|uh|um|hmm|hello|hi)\W+)*"
+    r"(?:what|when|where|which|who|whose|why|how|is|are|was|were|do|does|did|can|could|will|would|should|shall|may|tell me)\b", re.I)
+
+
+def asked(question: str) -> list[str]:
+    """The pieces of a turn that ask something of their own: a sentence, or one clause of a sentence that asks several things.
+
+    A caller says who they are before they ask. "I am a home nurse, my patient needs physiotherapy. What timing is the
+    physiotherapy department?" asks one thing, and the introduction is none of it. "What is the intensive care charge per
+    day, and how much advance has to be paid at admission?" asks two, and the sheet holds an answer to each.
+    """
+    parts = re.split(r"(?<=[a-z][.!?])\s+|,\s+", question)
+    return [p for p in parts if len(terms(p)) >= 2 and (p.rstrip().endswith("?") or ASKS_HERE.match(p))]
+
+
 class Weights:
     """Rare words say more about what is meant. A word the business never uses weighs most, so it counts against a match."""
 
@@ -150,6 +166,8 @@ class Approved:
         """It asks about something close to an approved answer that is known not to fit: the price of window AC fitting. Nobody may guess it."""
         if self._intents and HEALTH.search(said) and any(m.search(said) for m in MACHINES.values()):
             return True
+        if len(asked(said)) > 1:
+            return False  # they ask two things at once, and one answer's "unless" word is the other's own question, not a twist on it
         names = self._intents.likely(said) if self._intents else []
         by_words = self._best(said, self.answers) if self._intents else None
         return any(a.id == n and not a.fits(said) for n in names[:1] for a in self.answers) or self._intents is not None and any(
@@ -370,7 +388,10 @@ def figures(text: str) -> set[str]:
 
 
 KINDS = {w: k for k, ws in {"money": "rupee rupees rs", "percent": "percent", "minute": "minute minutes", "hour": "hour hours", "day": "day days", "week": "week weeks",
-                            "month": "month months", "year": "year years", "speed": "mbps", "degree": "degree degrees", "visit": "visit visits", "morning": "am", "evening": "pm"}.items() for w in ws.split()}
+                            "month": "month months", "year": "year years", "speed": "mbps", "degree": "degree degrees", "visit": "visit visits", "morning": "am", "evening": "pm",
+                            # the units a sheet measures its own things in. Without them a figure crosses units unseen: "a 14 inch screen" lent "a 14 month warranty"
+                            "size": "inch inches", "store": "gb tb", "weight": "kg kilo kilos", "length": "metre metres meter meters", "distance": "km kilometre kilometres kilometer kilometers",
+                            "volume": "litre litres ml", "head": "people person persons", "car": "car cars", "seat": "seats"}.items() for w in ws.split()}
 
 
 MONEY_FIRST = re.compile(r"(?:\b(?:rs|inr)\b\.?|₹)\s*(\d+(?:,\d+)*)(?:\.0+)?", re.I)
@@ -435,13 +456,16 @@ def invented(said: str, *sources: str, approved: tuple[str, ...] = ()) -> set[st
 
     "One" on its own is left out, because it is mostly just a word, as in "one moment". "One year" is not.
 
-    approved: every answer the business itself approved. A figure standing in one of them was never made up, wherever in the
-    sheet it stands, so it counts as held. It says nothing about the subject asked about, though: only the sources retrieved
-    for this question decide whether a figure belongs to something else, as the whole sheet gives nearly every subject a figure.
+    approved: every answer the business itself approved. One of them lends a figure only when the reply speaks about what that
+    answer speaks about. Any figure anywhere in the sheet would do it: a bare "4 percent off" borrowed the 4 of "four cities",
+    "6 months" the 6 of a three-to-six slot, and a 40 rupee session the digits of the hospital's own telephone number, so the
+    sheet handed out three discounts and two warranties nobody approved. An approved answer still only ever speaks for a figure,
+    never against one: only the sources retrieved for this question decide whether a figure belongs to something else.
     """
     if CALLS_HELP.search(said):  # the one number that must never be held back, as a number to call and not as a price or a count
         said = EMERGENCY.sub("them", said)
-    held = (*sources, *approved)
+    subject = _subject(said)
+    held = (*sources, *(a for a in approved if _subject(a) & subject))
     known, counted = set().union(*(figures(s) for s in held)), set().union(*(measures(s) for s in held))
     bad = figures(said) - {"1"} - known
     for n, kind in measures(said):
@@ -475,9 +499,18 @@ def echoed(said: str, bad: set[str], *heard: str) -> set[str]:
 UNKNOWN = 0.7  # in a search, how much a word that the business never uses counts against a match
 
 
-def covers(weights: Weights, question: str, passage: str) -> float:
-    """The share of the question's meaning that the passage holds."""
+def _covers(weights: Weights, question: str, passage: str) -> float:
     q = set(terms(question))
     hit = weights(q & set(terms(passage)))
     known = {w for w in q if weights.knows(w)}
     return hit / (weights(known) + UNKNOWN * weights(q - known)) if hit else 0.0
+
+
+def covers(weights: Weights, question: str, passage: str) -> float:
+    """The share of the question's meaning that the passage holds, judged on the piece that asks, and on the whole turn.
+
+    A caller says who they are before they ask, and every word of that counts against every passage when the whole turn
+    is weighed at once: "I am a home nurse, my patient needs physiotherapy. What timing is the physiotherapy department?"
+    buried its own answer at 0.34. The best piece is kept, never the worst, so a passage already found is still found.
+    """
+    return max(_covers(weights, p, passage) for p in (question, *asked(question)))

@@ -306,8 +306,8 @@ ask = [
 ]
 unless = [
     "wrong dish", "different item", "late", "not come at all", "refund", "money back",
-    "allergy", "allergic", "sick", "cold", "spilled",
-]
+    "allergy", "allergic", "sick", "came cold", "was cold", "gone cold", "cold food", "spilled",
+]  # "cold" alone refused "you forgot to pack the cold drink"; the other question is food that arrived cold
 say = "I am sorry. A missing item is checked against the kitchen's packing list at the branch, and the branch decides what is done."
 
 [[answers]]

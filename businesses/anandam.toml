@@ -159,8 +159,8 @@ ask = [
 ]
 unless = [
     "delivery charge", "price", "cost", "package", "normal or", "caesarean", "pain",
-    "scan price", "admit", "room", "due date", "which doctor", "month",
-]
+    "scan price", "admit", "room", "due date", "which doctor", "which month", "how many month", "from which month",
+]  # "month" alone refused "my wife is five months pregnant, when does that clinic sit"; the other question is which month to come in
 say = "The obstetrics clinic in A block runs 9 am to 5 pm, Monday to Saturday. For anything urgent, casualty in C block is open all hours."
 
 [[answers]]
@@ -183,9 +183,9 @@ ask = [
     "when is physiotherapy done", "can i come for physiotherapy without a doctor", "what time is the physio department open",
 ]
 unless = [
-    "price", "cost", "charge", "per session", "home", "at home",
-    "exercise", "which exercise", "how many sitting", "machine", "admit",
-]
+    "price", "cost", "charge", "per session", "at home", "home visit",
+    "house visit", "come to the house", "exercise", "which exercise", "how many sitting", "machine", "admit",
+]  # "home" alone refused a home nurse asking the department's timing; the other question is physiotherapy done at the caller's home
 say = "Physiotherapy in A block runs from 9 am to 6 pm, Monday to Saturday, on a doctor's referral."
 
 [[answers]]
@@ -197,9 +197,9 @@ ask = [
 ]
 unless = [
     "cancer", "oncology", "neurosurgery", "dialysis", "transplant", "ivf",
-    "timing", "time", "price", "cost", "appointment", "which doctor",
+    "timing", "time", "price", "cost", "appointment", "which doctor is", "which doctor should", "which doctor to", "name of the doctor",
     "best", "ent", "eye", "skin", "dental",
-]
+]  # "which doctor" refused this answer's own "which doctors do you have in the hospital"; the other question is which one doctor to see
 say = "We have general medicine, surgery, orthopaedics, cardiology, paediatrics, and obstetrics and gynaecology."
 
 [[answers]]
@@ -238,10 +238,10 @@ ask = [
     "which road is the hospital on",
 ]
 unless = [
-    "bus", "metro", "train", "auto", "how do i reach", "how to come",
+    "by bus", "bus from", "bus number", "which bus comes", "which bus to", "metro", "train", "auto", "how do i reach", "how to come",
     "parking", "map", "branch", "another", "courier", "send",
     "my address", "pin code",
-]
+]  # "bus" alone refused "the Kondapur bus depot opposite, is it?", which this answer's own say names; the other question is getting here by bus
 say = "We are at 12 Lake Garden Road, Kondapur, Hyderabad, opposite the Kondapur bus depot."
 
 [[answers]]
@@ -278,9 +278,9 @@ ask = [
     "which block has the laboratory",
 ]
 unless = [
-    "floor", "lift", "which doctor", "room number", "patient", "admitted",
+    "floor", "lift", "which doctor", "room number", "my patient", "patient is in", "where is the patient", "admitted",
     "timing", "parking", "canteen", "records", "billing",
-]
+]  # "patient" alone refused "can I come to see the patient"; the other question is where one named patient lies, which no_patient_admitted answers
 say = "A block is the outpatient clinics, the laboratory and the pharmacy. B block is wards and admission. C block is casualty."
 
 [[answers]]
@@ -545,8 +545,8 @@ ask = [
 unless = [
     "read", "tell me", "value", "normal", "what does it say", "whatsapp",
     "email", "courier", "scan report", "biopsy", "price", "online",
-    "collect", "who can",
-]
+    "collect the report", "where do i collect", "where to collect", "collect from", "lost receipt", "who can",
+]  # "collect" refused this answer's own "when can i collect my test report"; the other question is where and by whom a report is collected
 say = "Most lab reports are ready the same evening if the sample is given before 11 am. A culture report takes about three days."
 
 [[answers]]
@@ -753,8 +753,9 @@ ask = [
 ]
 unless = [
     "need blood", "require blood", "patient needs", "units for", "price", "cost",
-    "charge", "group available", "camp", "certificate", "payment", "sell",
-]
+    "charge", "group available", "our camp", "free camp", "camp in the village", "volunteer", "banner",
+    "certificate", "payment", "sell",
+]  # "camp" alone refused a camp organiser asking the blood bank's timing; the other question is a camp the hospital would have to come out for
 say = "You can donate at the blood bank in C block, between 9 am and 5 pm. Please bring a photo identity card. The doctor there checks first."
 
 [[answers]]

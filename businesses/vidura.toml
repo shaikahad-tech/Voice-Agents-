@@ -79,7 +79,8 @@ ask = [
     "will you repair another brand laptop", "do you fix HP laptops", "can you support my Dell desktop",
     "do you repair mobile phones also", "is printer support available here", "do you service other company machines",
 ]
-unless = ["vidura", "my laptop", "my desktop", "who else", "where else", "recommend", "instead"]
+# "vidura" alone refused "my phone screen is also broken, or only Vidura laptops?"; the brand's own name is in this answer's say, so it marks no other question. "my laptop" and "my desktop" already mark the one it meant
+unless = ["my laptop", "my desktop", "who else", "where else", "recommend", "instead"]
 say = "Sorry, we don't support printers, phones, tablets or other brands. We support Vidura laptops and desktops only."
 
 [[answers]]
@@ -90,7 +91,8 @@ ask = [
     "can I buy a spare part from you directly", "do you sell batteries to customers", "where can I purchase a Vidura laptop",
     "can I book a new laptop on this call", "do you take orders for computers",
 ]
-unless = ["repair", "service", "warranty", "replace", "fitted", "centre fit", "under warranty"]
+# "repair" alone refused "I repair laptops at home, can I buy spare parts directly"; the other question is a part fitted during the caller's own repair
+unless = ["my repair", "the repair", "in repair", "repair my", "being repaired", "service", "warranty", "replace", "fitted", "centre fit", "under warranty"]
 say = "This is the support line only. We don't sell laptops or spare parts over the phone."
 
 [[answers]]

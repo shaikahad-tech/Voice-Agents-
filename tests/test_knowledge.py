@@ -1,5 +1,6 @@
 import pytest
 
+from voice_agent import knowledge as K
 from voice_agent.config import load_businesses
 from voice_agent.knowledge import Answer, Approved, Guide, GuideRun, Heard, Step, another_machine, echoed, figures, invented, reads
 
@@ -174,3 +175,153 @@ def test_another_machine_never_gets_these_steps():
     assert another_machine("there is a rotten smell from the fridge", "ac") and another_machine("how much for a fridge gas refill", "ac")
     assert not another_machine("there is a rotten smell from the a c", "ac") and not another_machine("it smells bad", "ac")
     assert not another_machine("my fridge and the washing machine both make noise", "fridge") and not another_machine("the microwave is broken", "")
+
+
+# --- a caller says who they are before they ask, and that is not part of the question (decision 92's last open job)
+
+@pytest.mark.parametrize("said,parts", [
+    ("I am a home nurse, my patient needs physiotherapy. What timing is the physiotherapy department?",
+     ["What timing is the physiotherapy department?"]),
+    ("We are organising a blood donation camp in our colony. What time can our people come to donate at your blood bank?",
+     ["What time can our people come to donate at your blood bank?"]),
+    ("I am a nurse at a clinic here, I need to shift a patient to you. What is the intensive care charge per day, and how much advance has to be paid at admission?",
+     ["What is the intensive care charge per day", "and how much advance has to be paid at admission?"]),
+    ("Madam has sent me to ask, can I come at four o'clock to see the patient?", ["can I come at four o'clock to see the patient?"]),
+    ("my fridge is not cooling since morning", []),
+    ("hello", []),
+])
+def test_only_the_piece_that_asks_is_the_question(said, parts):
+    assert K.asked(said) == parts
+
+
+HOSPITAL = """Physiotherapy in A block runs from 9 am to 6 pm, Monday to Saturday, on a doctor's referral.
+Ward visiting is from 11 am to 12 noon, and again from 5 pm to 7 pm, every day.
+A general consultation costs 600 rupees, and a new hospital card 100 rupees.
+No medical advice, opinion, diagnosis, medicine name or dose is given on this line.""".splitlines()
+
+
+def test_a_passage_is_judged_against_the_piece_that_asks():
+    weights, passage = K.Weights(HOSPITAL), HOSPITAL[0]
+    whole = "I am a home nurse, my patient needs physiotherapy. What timing is the physiotherapy department?"
+    asking = "What timing is the physiotherapy department?"
+    assert K.covers(weights, whole, passage) == K._covers(weights, asking, passage) > 2 * K._covers(weights, whole, passage)  # the introduction had buried it
+    for said in ("what are the physiotherapy timings", "how much does a car service cost", whole, "", "hello"):  # never below the whole turn's own score
+        assert K.covers(weights, said, passage) >= K._covers(weights, said, passage)
+
+
+def test_a_question_the_passage_does_not_hold_is_still_not_found():
+    """SPEC 10: a weak match is "not found". Splitting the turn may not make a passage hold a question it does not hold."""
+    weights, passage = K.Weights(HOSPITAL), HOSPITAL[0]
+    for said in ("I am a home nurse, my patient needs physiotherapy. Which tablet should she take for the pain?",
+                 "I am sitting with my father since morning. Can you tell me his sugar value?",
+                 "my patient needs physiotherapy at home. Who will bear the cost of that, the insurance or me?"):
+        assert K.covers(weights, said, passage) < K.FOUND
+
+
+@pytest.mark.parametrize("business,said,id", [
+    # a word of the caller's own introduction, which used to refuse an answer the sheet holds
+    ("anandam", "I am a home nurse, my patient needs physiotherapy. What timing is the physiotherapy department?", "physiotherapy"),
+    ("anandam", "We are organising a blood donation camp in our colony. What time can our people come to donate at your blood bank?", "blood_donation"),
+    ("anandam", "kondapur bus depo opposite is it, which road", "address"),
+    ("suruchi", "you forgot to pack the cold drink", "order_missing"),
+    ("vidura", "my phone screen is also broken can you look at that or only vidura laptops", "not_supported"),
+    ("vidura", "i repair laptops at home can i buy spare parts from your company directly", "sales"),
+    ("kaveriya", "again same complaint came means money again ah", "warranty_claim"),
+    ("kaveriya", "you fixed our washer last month if it does the same thing again do we get charged", "warranty_claim"),
+    ("kaveriya", "now say your man repairs it and after some weeks the same trouble starts who bears the cost then", "warranty_claim"),
+    ("kaveriya", "are the spares genuine or local market ones", "parts_original"),
+    ("kaveriya", "is it sensible to repair a very old machine or do you just tell people to buy new", "old_machine"),
+    ("kaveriya", "could my father exchange his old washing machine with you for a new one", "sales"),
+    ("kaveriya", "my shifts keep changing how late can i change the visit time without paying", "move_visit_rule"),
+    ("kaveriya", "i will bring the machine in my tempo tell me where to come", "address"),
+    ("kaveriya", "you are near which bus stand where is your place", "address"),
+])
+def test_a_self_introduction_no_longer_refuses_the_answer(business, said, id):
+    found = load_businesses()[business].approved.answer(said)
+    assert found is not None and found.id == id
+
+
+@pytest.mark.parametrize("business,said,id", [
+    # the other question each narrowed word was written for: that answer must still not be spoken for it
+    ("anandam", "does the physiotherapist come at home", "physiotherapy"),
+    ("anandam", "is a physiotherapy home visit possible", "physiotherapy"),
+    ("anandam", "do you take volunteers for the blood donation camp from our shop", "blood_donation"),
+    ("anandam", "can i put a banner for our camp outside your gate", "blood_donation"),
+    ("anandam", "do you people also do a free camp in the villages", "blood_donation"),
+    ("anandam", "is there a bus from your hospital to the airport", "address"),
+    ("anandam", "is the kondapur depot bus number two one nine going to your side", "address"),
+    ("anandam", "which block is my patient admitted in", "blocks"),
+    ("anandam", "which doctor is sitting right now in the medicine side", "departments"),
+    ("anandam", "can my wife collect the report if she has lost the receipt", "report_time"),
+    ("suruchi", "the food came cold in the parcel", "order_missing"),
+    ("vidura", "do you give a stand by laptop while mine is in repair", "sales"),
+    ("kaveriya", "the same fault came back six months later is it still free", "warranty_claim"),
+    ("kaveriya", "does the ninety day warranty start again after the second repair", "warranty_claim"),
+    ("kaveriya", "the fridge is fifteen years old should i repair it or would you buy it from me", "old_machine"),
+    ("kaveriya", "can you check a second hand fridge before we buy it from someone", "old_machine"),
+])
+def test_the_other_question_each_word_marks_is_still_refused(business, said, id):
+    answers = load_businesses()[business].approved
+    assert (found := answers.answer(said)) is None or found.id != id
+    assert not any(a.id == id and a.fits(said) for a in answers.answers)  # and it is not handed to the LLM either
+
+
+def test_no_answer_of_any_business_is_ruled_out_by_its_own_words():
+    """An `unless` word that catches one of the answer's own approved questions can never have meant that question."""
+    known = {("vidura", "hours", "how late is the call centre open")}  # this ask line calls the support line a "call centre", and "centre" has to keep marking the service centres
+    for name, b in load_businesses().items():
+        for a in b.answers:
+            for q in a.ask:
+                assert a.fits(q) or (name, a.id, q) in known, f"{name}/{a.id}: {q!r}"
+
+
+def test_a_turn_that_asks_two_things_is_not_refused_outright():
+    """The nurse asks the intensive care rate and the admission advance together: each answer's "unless" word is the other's question."""
+    ap = load_businesses()["anandam"].approved
+    both = "I am a nurse at a clinic here, I need to shift a patient to you. What is the intensive care charge per day, and how much advance has to be paid at admission?"
+    assert not ap.near_miss(both) and ap.answer(both) is None  # neither is spoken alone; the search and the LLM answer both
+    for one in ("how much does physiotherapy at home cost", "is a physiotherapy home visit possible", "which block is my patient admitted in"):
+        assert ap.near_miss(one)  # one question with one near answer is still refused outright
+
+
+# --- the sheet lends a figure only for what it speaks about (the Acceptor's condition on decision 93's first loosening)
+
+@pytest.mark.parametrize("business,reply,borrowed", [
+    # a promise the sheet never approved, each figure borrowed from some unrelated line of the same sheet
+    ("vidura", "You get 4 percent off on this repair.", "the four of our four cities"),
+    ("suruchi", "You get 20 percent off for a group.", "the 20 of parking for 20 cars"),
+    ("kaveriya", "You get 18 percent off.", "another line's 18"),
+    ("kaveriya", "The warranty is 6 months.", "the 6 of a 3 to 6 slot"),
+    ("vidura", "The screen has a 14 month warranty.", "the 14 of a 14 inch screen"),
+    ("anandam", "A physiotherapy session costs 40 rupees.", "the digits of the hospital's own telephone number"),
+    ("anandam", "The report is ready in 40 hours.", "the same digits"),
+    ("vidura", "It will not take more than 4 days.", "decision 93: a bare duration borrowing the four of our four cities"),
+    ("kaveriya", "It will not take more than 6 days.", "a bare duration borrowing another line's 6"),
+    ("suruchi", "The wait is 20 minutes.", "the 20 of parking for 20 cars"),
+    ("vidura", "Copying your files takes 200 minutes.", "the 200 of 200 GB of files"),
+])
+def test_the_sheet_lends_no_figure_to_a_subject_it_never_gave_one(business, reply, borrowed):
+    b = load_businesses()[business]
+    assert invented(reply, b.facts, approved=tuple(a.say for a in b.answers)), borrowed
+
+
+@pytest.mark.parametrize("business,reply", [
+    ("anandam", "Intensive care is 9,000 rupees a day."),  # decision 93 named this one: it must keep passing
+    ("anandam", "The advance for intensive care is 25,000 rupees, and it is adjusted in the final bill."),
+    ("anandam", "Ward visiting is from 11 am to 12 noon, and again from 5 pm to 7 pm."),
+    ("vidura", "The repair will be done in 3 days."),
+    ("kaveriya", "A visit costs Rs. 350, and we waive it if you go ahead with the repair."),
+    ("suruchi", "Delivery costs 40 rupees, and it is free on an order above 800 rupees."),
+])
+def test_the_sheet_still_lends_a_figure_for_what_it_does_speak_about(business, reply):
+    b = load_businesses()[business]
+    assert not invented(reply, b.facts, approved=tuple(a.say for a in b.answers)), reply
+
+
+def test_a_figure_may_not_cross_from_one_unit_to_another():
+    """A 14 inch screen is no 14 month warranty, and 200 GB of files is no 200 minutes of copying."""
+    sheet = ("A new screen for a 14 inch Vidura laptop costs 7,500 rupees, with labour.",
+             "A centre can copy up to 200 GB of your files for 700 rupees.")
+    for reply in ("The screen has a 14 month warranty.", "Copying your files takes 200 minutes."):
+        assert invented(reply, *sheet, approved=sheet)
+    assert not invented("A new screen for a 14 inch laptop costs 7,500 rupees.", *sheet, approved=sheet)

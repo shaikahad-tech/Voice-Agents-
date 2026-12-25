@@ -92,7 +92,8 @@ ask = [
 unless = [
     "spare part", "part", "remote", "filter", "stabiliser", "stabilizer",
     "stand", "cover", "pipe", "rent", "lease", "scrap",
-    "exchange", "recommend", "which brand", "carry", "floor", "lift", "from showroom", "transport"]
+    "recommend", "which brand", "carry", "floor", "lift", "from showroom", "transport"]
+# "exchange" refused "could my father exchange his old washing machine for a new one", which this answer's own say answers: we neither sell nor buy
 say = "We only repair machines. We don't sell or buy new or used ones."
 
 [[answers]]
@@ -207,9 +208,13 @@ ask = [
     "do I pay if the same fault comes back", "the fault you repaired has come back",
 ]
 unless = [
-    "different", "another", "new fault", "other fault", "after 90", "month",
+    "different", "another", "new fault", "other fault", "after 90",
+    "three month", "four month", "five month", "six month", "seven month", "eight month", "nine month", "ten month",
+    "eleven month", "months ago", "months back", "months later",
     "last year", "lost", "without bill", "refund", "compensation", "money back",
-    "tenant", "dropped", "still not", "again", "afresh", "fresh", "restart", "begin", "start"]
+    "tenant", "dropped", "still not", "afresh", "fresh", "restart", "begin", "start again", "start afresh", "start fresh"]
+# "again" and "start" refused the fault coming back again, which is this answer's own subject and stands in its say.
+# "month" refused "you fixed it last month" and "it came back after one month", both inside the 90 days. Only a figure past three months marks the other question.
 say = "If the same fault comes back within 90 days, we repair it again without a charge. Please keep your bill."
 
 [[answers]]
@@ -231,9 +236,10 @@ ask = [
     "will you show me the old part", "are your parts original",
 ]
 unless = [
-    "price", "cost", "how much", "cheaper", "cheap", "local",
+    "price", "cost", "how much", "cheaper", "cheap",
     "second hand", "compatible", "my own part", "bring my", "buy", "keep",
     "warranty", "instead", "my own", "bought", "outside"]
+# "local" refused "are the spares genuine or local market ones", which is exactly the question this answer is for. A caller who wants a cheap part is still caught by "cheaper", "cheap", "second hand" and "my own part"
 say = "We use original spare parts, and we show you the old part."
 
 [[answers]]
@@ -334,10 +340,10 @@ ask = [
     "can a visit be postponed", "till when can I move the visit",
 ]
 unless = [
-    "late", "one hour", "already", "on the way", "refund", "paid",
+    "running late", "is late", "came late", "too late", "very late", "one hour", "already", "on the way", "refund", "paid",
     "twice", "other address", "new address", "another address", "someone else", "same technician",
     "did not come",
-]
+]  # "late" refused "how late can I change the visit time"; the other question is a technician who is running late
 say = "You can move a visit to another day without a charge, up to 2 hours before it."
 
 [[answers]]
@@ -400,9 +406,10 @@ ask = [
 ]
 unless = [
     "branch", "coimbatore", "madurai", "open", "time", "parking",
-    "bus", "metro", "map", "bring", "send", "courier",
+    "by bus", "bus from", "bus number", "which bus comes", "which bus to", "metro", "map", "send", "courier",
     "my address", "phone number",
-]
+]  # "bus" refused "you are near which bus stand, where is your place", a location question. "bring" refused a caller bringing the machine and asking where to come, which this answer's say gives
+
 say = "Our workshop is on Lake View Road in Guindy, Chennai. Repairs are at your home, so you don't need to come."
 
 [[answers]]
@@ -412,10 +419,10 @@ ask = [
     "is an old machine worth a repair", "machine is 12 years old is it worth it",
 ]
 unless = [
-    "sell", "buy", "exchange", "scrap", "new one", "price",
+    "sell", "you buy", "buy it from", "buy my", "buying", "exchange", "scrap", "new one", "price",
     "cost", "how much", "warranty", "part", "which brand", "recommend",
     "remove",
-]
+]  # "buy" refused "or do you just tell people to buy new", which is this answer's own subject; the other question is the shop buying or checking a machine
 say = "If the machine is more than 10 years old, the technician will tell you honestly whether a repair is worth it."
 
 [[answers]]

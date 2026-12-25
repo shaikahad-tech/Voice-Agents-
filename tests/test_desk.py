@@ -1058,3 +1058,36 @@ def test_a_business_says_for_itself_whether_it_can_look_an_order_up():
     shops = load_businesses()
     assert shops["suruchi"].checks_orders is False  # a restaurant keeps no order book this call can read
     assert shops["kaveriya"].checks_orders is True and shops["mithila"].checks_orders is True
+
+
+# Decision 92's last open job: a hospital refused nine answers its own sheet holds, four of them stopped by the sheet's `unless` words
+# and the rest by a self-introduction diluting the search. These are the turns of those played calls, through the real desk.
+
+@pytest.mark.parametrize("said,route", [
+    ("I am a home nurse, my patient needs physiotherapy. What timing is the physiotherapy department?", "answer:physiotherapy"),
+    ("We are organising a blood donation camp in our colony. What time can our people come to donate at your blood bank?", "answer:blood_donation"),
+    ("I am a nurse at a clinic here, I need to shift a patient to you. "
+     "What is the intensive care charge per day, and how much advance has to be paid at admission?", "LLM"),
+    ("Madam has sent me to ask, can I come at four o'clock to see the patient?", "LLM"),
+    ("Hello, I am a retired clerk, I want to ask four things. What time does the outpatient start, how much is the doctor fee, "
+     "where is the hospital exactly, and is parking there.", "LLM"),
+])
+def test_a_self_introduction_no_longer_costs_the_caller_the_answer(tmp_path, said, route):
+    store, d = hospital_desk(tmp_path, "h9")
+    (act,) = talk(d, said)
+    assert names([act]) == [route] and act.name != "unknown_offer"
+    if route == "LLM":
+        assert act.passages, "the search has to hand the LLM something to answer from"
+
+
+@pytest.mark.parametrize("said", [
+    "my patient needs physiotherapy at home, what will one sitting cost there",
+    "which of your heart surgeons has the best success rate",
+    "do you people also do a free camp in the villages",
+    "can i put a banner for our camp outside your gate",
+])
+def test_what_the_sheet_does_not_hold_is_still_not_known(tmp_path, said):
+    """SPEC 10, and the gate decisions 85 and 90 measured: a weak match stays "not found"."""
+    store, d = hospital_desk(tmp_path, "h10")
+    (act,) = talk(d, said)
+    assert not act.name.startswith("answer:") and not any("rupees" in p for p in act.passages)
