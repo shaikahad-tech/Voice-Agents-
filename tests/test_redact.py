@@ -1,6 +1,8 @@
+import re
+
 import pytest
 
-from voice_agent.redact import redact
+from voice_agent.redact import REMOVED, redact
 
 GONE = [
     "My card number is 4532 0151 1283 0366",
@@ -228,3 +230,63 @@ def test_a_time_or_a_price_never_hides_a_secret(text):
 ])
 def test_the_emergency_numbers_are_never_secrets(text):
     assert redact(text) == text and redact(text, agent=True) == text
+
+
+# Decision 93 named one shape it had let through, "it is eleven twelve at night": four digits handed over as two hour words, with no join
+# word and no secret word anywhere. The Acceptor enumerated 93,312 hour-shaped sentences and found the shape let through everywhere, not
+# once; neither direction of it had a test, and 1,493 green tests were green beside it (decision 94). Both directions are pinned here.
+@pytest.mark.parametrize("text", [
+    "it is eleven twelve at night", "eleven twelve at night", "ten twelve at night", "it is twelve eleven tonight",
+    "he said ten eleven p m", "ten eleven in the morning", "twelve ten o clock", "eleven ten at noon",
+    "it is 11 12 at night", "ten twelve at night, is that right",
+])
+def test_two_hours_run_together_are_not_a_time(text):
+    for asked in (False, True):
+        assert "[removed]" in redact(text, asked=asked), (text, asked)
+
+
+@pytest.mark.parametrize("text", [  # the same digits, said the way a business and a caller really say a time, stay
+    "it is eleven to twelve at night", "eleven to twelve at night", "that is ten to one", "he said ten to one",
+    "that is ten and eleven", "it is ten thirty tonight", "eleven forty five at night", "twelve fifteen in the morning",
+    "eleven ... eleven at night", "we close at eleven at night", "we are open eleven twelve at night",
+    "our timings are eleven twelve at night", "the visiting slots are 9 to 12, 12 to 3, and 3 to 6",
+    "visits are in slots 9 to 12, 12 to 3, and 3 to 6",
+])
+def test_the_times_a_business_says_are_kept(text):
+    assert redact(text) == text
+    assert redact(text, asked=True) == text
+    assert redact(text, agent=True) == text
+
+
+# The hospital's own bed rates, as the agent speaks them: four four-digit figures inside five words reached the twelve-digits-together
+# rule, which agent=True does not gate, so three of the four were spoken as "[removed]" to the caller (decision 94). call.py redacts
+# every LLM reply with agent=True and speaks what comes back.
+@pytest.mark.parametrize("text", [
+    "A general ward bed is 2,000 rupees a day, twin sharing 3,500, a single room 5,500, and intensive care 9,000.",
+    "Ward visiting is from 11 am to 12 noon, and again from 5 pm to 7 pm, every day.",
+    "A general consultation costs 600 rupees, a specialist consultation 900 rupees, and a new hospital card 100 rupees.",
+])
+def test_the_businesss_own_figures_survive_on_the_agent_path(text):
+    assert redact(text, agent=True) == text
+
+
+NUMBER = re.compile(r"\d[\d, ]*\d|\d")
+
+
+# Figures judged harmless are set aside and put back at the end. They were put back by popping a list, so a later removal that swallowed
+# some of the places they came from left a survivor holding somebody else's figure: the caller's "6" came back as "12, 12", in the text
+# that reaches the LLM, the ticket and the log (decision 94).
+@pytest.mark.parametrize("text", [
+    "visits are in slots 9 to 12, 12 to 3, and 3 to 6",
+    "visits are in slots 9 to 12, 12 to 3, 3 to 6, and 6 to 9",
+    "the slots are 9 to 12, 12 to 3, and 3 to 6",
+    "slots 9 to 12, 12 to 3, and 3 to 6 and my otp is 482913",
+    "my order number is 45771, the otp is 482913, my phone is 98450 12345",
+    "the thali is 250 rupees, my phone is 98450 12345, my pin is 4521",
+    "pin code 560034, my phone is 98450 12345, the code is 482913",
+])
+def test_no_figure_is_put_back_that_nobody_said(text):
+    for kw in ({}, {"asked": True}, {"agent": True}):
+        out = redact(text, **kw)
+        for m in NUMBER.finditer(out.replace(REMOVED, " ")):
+            assert m.group().strip(" ,") in text, (kw, out)

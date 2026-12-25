@@ -6,13 +6,14 @@ It works on a whole turn, in this order:
 2. If the turn mentions an OTP, PIN or CVV, remove every other number in it. If it mentions a card or Aadhaar, do so from 8 digits in all.
 3. Remove numbers said digit by digit unless the caller plainly said what they are, or the agent had just asked for one. The speech engine
    turns "OTP" and "PIN" into almost any word, so a list of what to remove can never be complete (decision 59).
-4. Otherwise remove numbers said close together that come to 12 digits or more.
+4. Otherwise remove numbers said close together that come to 12 digits or more, counting a written amount on its own.
 
 Length decides, never a checksum, because one misheard digit breaks a checksum. When in doubt it removes: a caller can repeat an order number,
 but nobody can take back a leaked OTP.
 """
 
 import re
+from dataclasses import replace
 
 from voice_agent.numbers import (
     DATE,
@@ -33,6 +34,11 @@ from voice_agent.numbers import (
 )
 
 REMOVED = "[removed]"
+# Each figure set aside as harmless stands in the text as its own private-use character while the rest of the turn is judged, so that the
+# one put back at the end is the one that was taken out. A single shared mark made the last value fill the first gap when a later removal
+# ate some of the marks: a caller's "6" came back as "12, 12" (decision 94).
+HELD_FIRST = 0xE200
+HELD = re.compile(f"[{chr(HELD_FIRST)}-{chr(HELD_FIRST + 0xFF)}]")
 SECRET = re.compile(
     r"\b(?:o\W?t\W?p|one[\s-]time (?:password|code|pin)|m\W?pin|t\W?pin|pin(?! ?code)|pass ?code|pass ?word|c\W?v\W?v"
     r"|(?:upi|atm|card|debit|credit|bank|secret)[\s-]*pin(?: ?code)?|(?:verification|security|secret|three[\s-]digit|3[\s-]digit) number|back of (?:my|the) card)\b"
@@ -76,12 +82,17 @@ BESIDE = WITH_NUMBER | set("no not actually sorry correct right wrong its it's f
 _TENS = r"(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[ -](?:one|two|three|four|five|six|seven|eight|nine))?"
 PAIRS = re.compile(rf"\b{_TENS}(?:\W+(?:{_TENS}|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen))+\b", re.I)  # 48 29
 NEAR = 5  # words between two pieces that may still be one number
+# A figure written with its thousands separators is an amount, and no group of a card or Aadhaar number is ever written that way. Four of
+# them inside five words -- the hospital's own "twin sharing 3,500, a single room 5,500, and intensive care 9,000" -- came to twelve digits
+# together and lost three of the four figures, on the agent's own path, which call.py speaks to the caller (decision 94).
+AMOUNT = re.compile(r"\d{1,3}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+")
 # A time of day, and a range of them. Every closing time and every visiting hour is spoken like this: "eleven at night", "eleven to twelve",
 # "open seven to eleven", "five to seven". An hour is one to twelve, so a run of them holds too few digits to be a card or an Aadhaar number,
 # and a turn that mentions a secret is never let through here (see _harmless).
 _HOUR = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|0?[1-9]|1[0-2])"
 _JOIN = r"(?:to|till|until|and|or|past|through)"
 _DAY_PART = r"(?:o'? ?clock|a\.? ?m\.?|p\.? ?m\.?|in the (?:morning|afternoon|evening|night)|at (?:night|noon|midday)|tonight|noon|midnight|hours)"
+MINUTE = re.compile(r"\b(?:thirty|fifteen|forty[ -]?five)\b", re.I)  # the minutes of a clock reading, which only ever follow the hour
 CLOCK = re.compile(rf"^\W*{_HOUR}\b(?:\W*(?:{_JOIN}\b)?\W*(?:{_HOUR}|thirty|fifteen|forty five)\b)?\W*$", re.I)  # the digits themselves are hours
 CLOCK_AFTER = re.compile(rf"^\W*(?:{_DAY_PART}\b|{_JOIN}\b\W*{_HOUR}\b(?!\W*(?:{_HOUR}|zero|oh|double|triple)\b))", re.I)
 CLOCK_BEFORE = re.compile(
@@ -115,10 +126,35 @@ def _clock(before, piece, after) -> bool:
         after_time = None  # the digits run on past the time
     if rest and _digit_word(rest[0]) and not after_time:
         return False
-    if CLOCK_BEFORE.search(before):
-        return True
     head = re.sub(rf"(?:\W+|\b{_HOUR}\b|\b{_JOIN}\b)+$", "", before, flags=re.I)  # the words before the time itself
-    return bool((after_time or pair) and not NAMED_BY_UNKNOWN.search(head + " "))
+    # The business's own opening words: "we are open", "visiting hours are", "between". They count against the head as well, because the
+    # four-word window is measured to the end of what was said, and a list of times fills it with its own digits: "the visiting slots are
+    # 9 to 12, 12 to 3, and 3 to 6" lost two of its slots that way (decision 94).
+    if CLOCK_BEFORE.search(before) or CLOCK_BEFORE.search(head + " "):
+        return True
+    if not (after_time or pair) or NAMED_BY_UNKNOWN.search(head + " "):
+        return False
+    return _said_as_a_time(piece)
+
+
+def _said_as_a_time(piece: str) -> bool:
+    """Two hours run together with nothing joining them -- "it is eleven twelve at night" -- is how four digits are handed over as hour
+    words (decision 93), and away from a business's own opening words no business needs that shape: a business says "eleven to twelve",
+    or an hour and its minutes, or one hour with the part of day, or stammers the same hour twice.
+
+    Measured over 93,312 hour-shaped sentences: the run-together shape carried 9 distinct four-digit values before and carries 3 after,
+    all three a repeated hour ("eleven eleven at night"), which is kept because a stammer reads the same way. It costs nothing -- the 52
+    caller sentences the change of decision 92 recovered all still keep, none of the project's 39,774 is newly hidden, and no assertion
+    in the suite breaks. The nine readings of a quarter or half hour ("it is ten thirty tonight") are what MINUTE keeps: the Acceptor's
+    own narrowing closed those nine and nothing else, since every two-hour value is reachable through a range as well (decision 94)."""
+    if len("".join(h.digits for h in find(piece, loose=True))) < 4:
+        return True  # one hour: too few digits to be a secret
+    if MINUTE.search(piece):
+        return True  # a clock reading: "it is ten thirty tonight", "eleven forty five at night"
+    if re.search(rf"\b{_JOIN}\b", piece, re.I):
+        return True  # a range: "eleven to twelve at night"
+    words = words_in(piece)
+    return len(words) == 2 and words[0] == words[1]  # a stammered hour: "eleven ... eleven at night"
 
 
 def _core(piece: str, n: int) -> tuple[str, int]:
@@ -162,13 +198,28 @@ def _harmless(text, h, risky) -> bool:
 
 
 def _together(text, runs) -> list[list[Heard]]:
-    """Runs with only a few words between them."""
-    out = []
+    """Runs with only a few words between them: one long number read out in groups. A written amount stands alone, whatever is said
+    beside it."""
+    out, amount = [], False
     for h in runs:
-        if out and len(text[out[-1][-1].end : h.start].split()) <= NEAR and "\ue200" not in text[out[-1][-1].end : h.start]:
+        written = AMOUNT.fullmatch(text[h.start : h.end].strip()) is not None
+        gap = text[out[-1][-1].end : h.start] if out else ""
+        if out and not written and not amount and len(gap.split()) <= NEAR and not HELD.search(gap):
             out[-1].append(h)
         else:
             out.append([h])
+        amount = written
+    return out
+
+
+def _loose_runs(text: str) -> list[Heard]:
+    """Every run that must be judged, none of them crossing a figure already set aside. What stands on either side of a kept figure belongs
+    to it: in "9 to [12, 12] to 3, and [3] to [6]" the lone 9 and 3 are the ends of the slots, not one number (decision 94)."""
+    out, start = [], 0
+    for m in [*HELD.finditer(text), None]:
+        stop = m.start() if m else len(text)
+        out += [replace(h, start=h.start + start, end=h.end + start) for h in find(text[start:stop], loose=True)]
+        start = m.end() if m else stop
     return out
 
 
@@ -194,18 +245,20 @@ def _unnamed(text, start, end, digits, beside=WITH_NUMBER) -> bool:
 
 def redact(text: str, asked=False, agent=False) -> str:
     """agent: these are the agent's own words, where "one one two" and a number being read back are meant. asked: the agent has just asked for an order or phone number, so bare digits are the answer."""
+    text = HELD.sub("", text)  # one of our own marks, arriving in the text, would be handed back as somebody else's figure
     secret = _mentions_secret(text)
     risky = secret or LONG_SECRET.search(text) is not None
     for pattern in (PASSWORD, BARE_PASSWORD):
         text = pattern.sub(lambda m: m.group()[: m.start("value") - m.start()] + REMOVED, text)
     if re.search(r"\bpass ?word\b", text, re.I):
         text = MIXED.sub(REMOVED, text)
-    kept = []
+    kept = {}
     for h in reversed(find(text, soft=False)):  # sound-alikes would join two harmless numbers into one odd one
-        if _harmless(text, h, risky):
-            kept.append(text[h.start : h.end])
-            text = text[: h.start] + "\ue200" + text[h.end :]
-    runs = find(text, loose=True)
+        if _harmless(text, h, risky) and len(kept) <= 0xFF:
+            mark = chr(HELD_FIRST + len(kept))
+            kept[mark] = text[h.start : h.end]
+            text = text[: h.start] + mark + text[h.end :]
+    runs = _loose_runs(text)
     total = sum(len(h.digits) for h in runs)
     if secret and total >= 3 or LONG_SECRET.search(text) and total >= 8:
         gone = runs
@@ -218,4 +271,4 @@ def redact(text: str, asked=False, agent=False) -> str:
     if not asked and not agent:
         text = PAIRS.sub(lambda m: REMOVED if _unnamed(text, m.start(), m.end(), "0" * 2 * len(re.findall(r"(?:^|\W)(?:\w+(?:ty|teen)|ten|eleven|twelve)", m[0]))) else m[0], text)
     text = re.sub(r"\[removed\](?:\W+\[removed\])+", REMOVED, text)
-    return re.sub("\ue200", lambda _: kept.pop(), text)
+    return HELD.sub(lambda m: kept[m.group()], text)
