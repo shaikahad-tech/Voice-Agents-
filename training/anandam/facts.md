@@ -73,7 +73,7 @@ Everything below is repeated in `businesses/anandam.toml` and `knowledge/anandam
 - **consultation_price**: A general physician consultation costs 600 rupees. A specialist consultation costs 900 rupees. The hospital card is 100 rupees, once.
 - **review_visit**: A review with the same doctor within 10 days costs nothing. After 10 days it is charged as a fresh consultation.
 - **casualty_price**: Casualty registration costs 800 rupees. Anything done after that is billed separately at the billing counter.
-- **health_checkup**: The master health check costs 2,500 rupees and takes about half a day. It is booked at the registration counter in A block.
+- **health_checkup**: The master health check costs 2,500 rupees and takes about half a day. You book it at the registration counter in A block.
 - **doctor_availability**: I can't check which doctor is in right now. The help desk in A block, on 040 4455 7000, has the day's clinic list.
 - **choose_department**: I can't choose a doctor or a department for you. The help desk at the main entrance guides patients when they come.
 

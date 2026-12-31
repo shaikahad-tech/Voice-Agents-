@@ -99,3 +99,12 @@ def test_attempts_are_counted_by_call_order_and_business(store):
     for number, call in (("1", "a"), ("1", "b"), ("2", "a")):
         store.add_attempt(number, call)
     assert store.attempts("1", "a", 0) == (2, 2, 3) and store.attempts("1", "a", time.time() + 1) == (0, 0, 0)
+
+
+def test_a_ticket_number_is_never_given_out_twice_after_old_ones_expire(store):
+    import time
+
+    s = store
+    first = s.add_ticket("k1", "t", "w", None, False)
+    s.delete_expired(at=time.time() + 181 * 86400)
+    assert s.add_ticket("k2", "t", "w", None, False) != first

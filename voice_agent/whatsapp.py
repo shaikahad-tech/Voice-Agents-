@@ -44,6 +44,8 @@ class Account:
         names = ("WHATSAPP_APP_SECRET", "WHATSAPP_VERIFY_TOKEN", "WHATSAPP_ACCESS_TOKEN", "WHATSAPP_GRAPH_URL")
         if missing := [n for n in names if not env.get(n)]:
             raise ConfigError(f"the WhatsApp channel is on, but {', '.join(missing)} is empty")
+        if not env.get("VOICE_PUBLIC_URL"):  # the server refuses any Host it was not told, so Meta's calls would all be turned away
+            raise ConfigError("the WhatsApp channel is on, but VOICE_PUBLIC_URL is empty")
         if env.get(CHECKED, "") != "yes":
             raise ConfigError(f"the WhatsApp channel has never met a real account. Still unknown: {'; '.join(UNKNOWN)}. Follow docs/channels.md, then set {CHECKED}=yes")
         numbers = {b.whatsapp: b.id for b in businesses.values() if b.whatsapp}

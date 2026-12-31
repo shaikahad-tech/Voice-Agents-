@@ -22,7 +22,7 @@ KAGGLE = Path.home() / ".local/bin/kaggle"
 USER = os.environ.get("KAGGLE_USER", "shaikahad4")
 DATASET = "voice-agent-bundle"
 SEND = ("voice_agent", "tools", "bench", "businesses", "knowledge", "prompts", "cost", "training")
-SKIP = ("bench/audio", "bench/out", "bench/export")  # recordings and results, gigabytes of them, which no job needs sent back up
+SKIP = ("bench/audio/", "bench/out/", "bench/export/")  # recordings and results, gigabytes of them, which no job needs sent back up
 TEMPLATE = '''"""Made by tools/kaggle_job.py. Everything here is SIMULATED: a Kaggle machine is not the product's server."""
 import hashlib, os, platform, subprocess, sys, tarfile, time, urllib.request
 from pathlib import Path
@@ -80,7 +80,7 @@ print("done", flush=True)
 
 def keep(item):
     """Code, text and the business sheets. Not recordings, results or caches: they are large and no job reads them."""
-    if "__pycache__" in item.name or item.name.endswith((".pcm", ".wav", ".parquet")) or item.name.startswith(SKIP):
+    if "__pycache__" in item.name or item.name.endswith((".pcm", ".wav", ".parquet")) or (item.name + "/").startswith(SKIP):
         return None
     return item
 

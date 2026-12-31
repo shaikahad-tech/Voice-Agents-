@@ -126,7 +126,8 @@ def test_a_call_that_cannot_be_set_up_is_ended_and_its_place_returned(tmp_path, 
 
 def test_it_does_not_start_unchecked():
     b, env = load_businesses(), dict.fromkeys(("WHATSAPP_APP_SECRET", "WHATSAPP_VERIFY_TOKEN", "WHATSAPP_ACCESS_TOKEN", "WHATSAPP_GRAPH_URL"), "x")
-    for given, why in (({}, "is empty"), (env, "Still unknown"), ({**env, "VOICE_CHANNELS_CHECKED": "yes"}, "no business file")):
+    no_url, env = env, {**env, "VOICE_PUBLIC_URL": "https://calls.example.com"}
+    for given, why in (({}, "is empty"), (no_url, "VOICE_PUBLIC_URL is empty"), (env, "Still unknown"), ({**env, "VOICE_CHANNELS_CHECKED": "yes"}, "no business file")):
         with pytest.raises(ConfigError, match=why):
             whatsapp.Account.from_env(b, given)
     assert "secret" not in repr(whatsapp.Account("secret", "secret", "secret", "g", {}))

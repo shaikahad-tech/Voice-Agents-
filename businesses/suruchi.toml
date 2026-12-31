@@ -114,7 +114,7 @@ unless = [
     "party", "nine", "ten people", "twenty", "forty", "hall",
     "room", "advance amount", "deposit", "cancel", "change", "shift", "catering", "birthday function",
 ]
-say = "Tables can be booked for 2 to 8 people, up to 7 days ahead. The booking is made by the branch, not on this call."
+say = "Tables can be booked for 2 to 8 people, up to 7 days ahead. The branch makes the booking, not this call."
 
 [[answers]]
 id = "table_held"

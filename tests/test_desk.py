@@ -1091,3 +1091,17 @@ def test_what_the_sheet_does_not_hold_is_still_not_known(tmp_path, said):
     store, d = hospital_desk(tmp_path, "h10")
     (act,) = talk(d, said)
     assert not act.name.startswith("answer:") and not any("rupees" in p for p in act.passages)
+
+
+def test_a_request_the_caller_says_they_do_not_want_is_not_routed_as_one():
+    from voice_agent.desk import CALLBACK, NOT_WANTED, PERSON, SEND, TICKET
+
+    def asks(s):
+        a = NOT_WANTED.sub(" ", s)
+        return bool(CALLBACK.search(a)), bool(PERSON.search(a)), bool(SEND.search(a) or TICKET.search(a))
+
+    for s in ("No need to call me back. What is the consultation fee?", "Do not send a technician, I will bring the laptop myself.",
+              "I don't want to talk to any person, just tell me the visiting hours.", "I am not angry, I only want to know if you have parking."):
+        assert asks(s) == (False, False, False), s
+    assert asks("Please call me back tomorrow")[0] and asks("I want to talk to a person")[1]
+    assert asks("don't call me, just send a technician")[2] and asks("don't send the same technician again, send someone else")[2]

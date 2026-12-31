@@ -41,7 +41,7 @@ from voice_agent.metrics import page as metrics_html
 from voice_agent.numbers import SAY
 from voice_agent.record import Costs, Recorder
 from voice_agent.speech import sarvam
-from voice_agent.speech.pool import OUT_RATE, SpeechConfig, SpeechPool
+from voice_agent.speech.pool import OUT_RATE, SpeechConfig, SpeechLost, SpeechPool
 from voice_agent.speech.sound import best_take, close_gaps, level
 from voice_agent.store import Store, Unavailable
 
@@ -148,8 +148,14 @@ async def _render(pool, script, business, speech, folder) -> dict[str, bytes]:
     turn = asyncio.Semaphore(max(1, getattr(speech, "tts_workers", 1)))
 
     async def one(text):
-        async with turn:
-            return await _spoken(pool, business.said(text) if getattr(pool, "checks_itself", False) else text, speech, folder)
+        for tries in (1, 2, 3):  # a busy machine can stall one long line at start; a call is not live yet, so try again
+            async with turn:
+                try:
+                    return await _spoken(pool, business.said(text) if getattr(pool, "checks_itself", False) else text, speech, folder)
+                except SpeechLost:
+                    if tries == 3:
+                        raise
+                    logger.warning("a fixed line was slow to speak at start, trying again")
 
     different = list(dict.fromkeys(texts.values()))
     sound = dict(zip(different, await asyncio.gather(*map(one, different)), strict=True))

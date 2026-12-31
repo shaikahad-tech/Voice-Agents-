@@ -149,8 +149,11 @@ class Store:
         with self._write() as db:
             if row := db.execute("SELECT number FROM tickets WHERE key = ?", (key,)).fetchone():
                 return row[0]
-            last = db.execute("SELECT COALESCE(MAX(id), 0) FROM tickets").fetchone()[0]
-            number = str(1000 + last + 1)
+            # counted from a kept figure, not the table, so a number is never handed out again after old tickets expire
+            kept = db.execute("SELECT value FROM settings WHERE name = 'last_ticket'").fetchone()
+            last = max(int(kept[0]) if kept else 1000, db.execute("SELECT COALESCE(MAX(CAST(number AS INTEGER)), 1000) FROM tickets").fetchone()[0])
+            number = str(last + 1)
+            db.execute("INSERT OR REPLACE INTO settings VALUES ('last_ticket', ?)", (number,))
             db.execute("INSERT INTO tickets (key, number, topic, words, order_number, verified, at, phone) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                        (key, number, topic, words, order_number, bool(verified), time.time(), phone))
             return number

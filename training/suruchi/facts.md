@@ -14,7 +14,7 @@ give this caller a delivery time, approve a refund, or arrange a call. Every lin
 - **cuisine**: We are pure vegetarian, South Indian and North Indian. We use no egg in anything we cook.
 - **nonveg**: Sorry, we have no chicken, no mutton, no fish and no egg. Everything we cook is pure vegetarian.
 - **alcohol**: We do not serve alcohol at either branch, and alcohol cannot be brought in.
-- **book_table_rule**: Tables can be booked for 2 to 8 people, up to 7 days ahead. The booking is made by the branch, not on this call.
+- **book_table_rule**: Tables can be booked for 2 to 8 people, up to 7 days ahead. The branch makes the booking, not this call.
 - **table_held**: A booked table is held for 15 minutes after the booking time. After that it may be given to someone else.
 - **walk_in**: You are welcome without a booking. On a weekend evening there is usually a wait, and names are taken at the counter in turn.
 - **party_booking**: Nine people or more is a party booking. The party room at Jayanagar seats 40, and a party booking takes a 2,000 rupee advance.

@@ -124,3 +124,12 @@ def test_ingest_switches_all_or_nothing_and_holds_orders(store, tmp_path):
     (tmp_path / "outside.txt").write_text("private")
     with pytest.raises(IngestError, match="outside"):
         read("../outside.txt", folder)
+
+
+def test_a_background_colour_or_margin_does_not_hide_text():
+    from voice_agent.ingest import html_text
+
+    for page in ('<div style="background-color: #fff"><p>Visit fee is 300 rupees.</p></div>',
+                 '<div style="margin-left:-100px">Visit fee is 300 rupees.</div>'):
+        assert "300 rupees" in html_text(page)
+    assert "secret" not in html_text('<div style="color:#fff">secret</div>')

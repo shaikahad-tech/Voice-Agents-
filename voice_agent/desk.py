@@ -113,6 +113,10 @@ WHAT_TO_DO = re.compile(r"\b(?:what (?:to|should i|do i|i have to) do|tell me wh
 NO_PLACE = re.compile(r"\b(?:wait|one (?:second|minute|moment|sec)|hold on|smell|smoke|sorry|hello)\b", re.I)
 AREA = re.compile(r"\b(?:chennai|coimbatore|madurai|\w+ ?(?:nagar|puram|pakkam|colony|street|road|layout))\b", re.I)
 DO_IT = re.compile(r"\b(?:raise|register|file|make|create|save|put|do|send|book|note|close|cancel|disconnect)(?: me)? (?:it|that|one|so|the ticket|a ticket|ticket|the complaint|a complaint|complaint|some ?one|some ?body|him)\b", re.I)
+# "no need to call me back, what is the fee?" asks for the fee, not a callback. Used only to route, never for danger, secrets or a yes
+NOT_WANTED = re.compile(
+    r"\b(?:no need (?:to|for)|(?:please )?(?:do not|don't|dont)(?: want(?: to)?| need(?: to)?)?|i (?:do not|don't) (?:want|need)(?: to)?|i am not|i'm not)\s+"
+    r"(?:call(?:ing)?(?: me)?(?: back)?|ring(?: me)?|send(?:ing)? (?:a|any|anyone|anybody|someone)\b|talk(?:ing)? to|speak(?:ing)? to|angry|upset|a call ?back)[^,.?!]*", re.I)
 CALLBACK = re.compile(r"\b(?:call ?back|call me (?:back|later|tomorrow|today|now)|(?:please|just|then|you|to|should|can) call me(?! (?:on|at|by|before)\b)|(?:ask|tell|have|get) (?:someone|somebody|them|a person) (?:to )?call)\b", re.I)
 STATUS = re.compile(
     r"\b(?:(?:where|when|status|track\w*|update)\b(?: \w+'?\w*){0,6} (?:order|parcel|package|delivery|shipment)|(?:order|parcel|package|delivery|shipment)(?: \w+'?\w*){0,5} (?:status|come|coming|arrive|arriving|reach|reached|delivered|shipped|late|delayed|track\w*)"
@@ -512,7 +516,8 @@ class Desk:
                 return self._resume(line(name))
         if IS_HUMAN.search(said):
             return Act(Do.LLM)
-        wants_visit = (TICKET.search(said) or SEND.search(said)) and not ALREADY.match(said)
+        asks = NOT_WANTED.sub(" ", said)
+        wants_visit = (TICKET.search(asks) or SEND.search(asks)) and not ALREADY.match(said)
         if self._saved and "ticket_unwanted" in self._lines and (DECLINES.search(said) or REFUSAL.search(said) or re.search(r"\bno ticket\b", said, re.I)) \
                 and not THANKS.match(said) and len(said.split()) <= 12:
             try:
@@ -528,9 +533,9 @@ class Desk:
         if wants_visit and "?" in said and not re.search(r"\bbook\b|\bcancel\b", said, re.I) and (found := self._approved.answer(said)):  # "I want a new connection, what is the price?"
             self._hinted = "person"  # "yes, send him" may follow
             return self._resume(Act(Do.TEXT, f"answer:{found.id}", text=found.say))
-        if CALLBACK.search(said):
+        if CALLBACK.search(asks):
             return self._ask_callback(said)
-        if PERSON.search(said) or LEGAL.search(said) or PAYMENT.search(said):
+        if PERSON.search(asks) or LEGAL.search(said) or PAYMENT.search(said):
             return self._offer_person(said)
         if (STATUS.search(said) and MINE.search(said) or ONLY_ORDER.match(said)) and self._orders:
             return await self._status()  # with no order to look up the turn goes on: an approved answer, then the LLM and a ticket

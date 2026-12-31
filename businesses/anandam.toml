@@ -412,7 +412,7 @@ unless = [
     "company", "corporate", "group", "discount", "insurance", "free",
     "which test", "report", "fasting", "result", "normal", "pre employment",
 ]
-say = "The master health check costs 2,500 rupees and takes about half a day. It is booked at the registration counter in A block."
+say = "The master health check costs 2,500 rupees and takes about half a day. You book it at the registration counter in A block."
 
 [[answers]]
 id = "doctor_availability"

@@ -86,7 +86,11 @@ class Recorder:
 
     async def _write(self):
         while True:
-            batch = [await self._queue.get()]
+            try:
+                batch = [await asyncio.wait_for(self._queue.get(), 3600)]
+            except TimeoutError:  # a quiet server must still forget old turns on time
+                await asyncio.to_thread(self._tidy)
+                continue
             while not self._queue.empty():
                 batch.append(self._queue.get_nowait())
             try:
@@ -104,7 +108,10 @@ class Recorder:
         with open(self.path, "a", encoding="utf-8", errors="replace", opener=lambda p, flags: os.open(p, flags, 0o600)) as f:
             os.fchmod(f.fileno(), 0o600)  # the file may be older than this rule
             f.write(text)
-        if time.time() - self._tidied > 86400:  # here, because only this task writes the file
+        self._tidy()
+
+    def _tidy(self):
+        if time.time() - self._tidied > 86400 and self.path.exists():  # here, because only this task writes the file
             self._tidied = time.time()
             forget(self.path, self._keep)
 

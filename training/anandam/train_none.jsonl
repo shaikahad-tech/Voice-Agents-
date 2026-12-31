@@ -742,3 +742,11 @@
 {"text": "somebody told me you are cheaper", "intent": "none"}
 {"text": "a friend was treated there last year", "intent": "none"}
 {"text": "i came there ten years ago", "intent": "none"}
+{"text": "i have been sitting with my mother since the morning, is there a canteen nearby", "intent": "none"}
+{"text": "we are waiting here with my father for hours, where can we get some food", "intent": "none"}
+{"text": "i am sitting in the waiting area with my wife since morning, where is the cafeteria", "intent": "none"}
+{"text": "my uncle is admitted and i have been here all day, where can i sit and rest", "intent": "none"}
+{"text": "staying with my grandfather since last night, is there tea or coffee on the ground floor", "intent": "none"}
+{"text": "i am here with my sister since eight, can i get breakfast somewhere inside", "intent": "none"}
+{"text": "attending my father in the ward since morning, where is a place to eat", "intent": "none"}
+{"text": "waiting with my son since afternoon, are there chairs or a lounge for family", "intent": "none"}
