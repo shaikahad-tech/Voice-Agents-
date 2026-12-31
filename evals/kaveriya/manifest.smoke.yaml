@@ -1,0 +1,11 @@
+# evals/run.sh --smoke: spawns evals/bot.py with no model and checks only the greeting. Spends nothing.
+concurrency: 1
+repeat: 1
+scenarios_dir: .
+runs_dir: ../runs
+bots_dir: ..
+spawn: "{python} {bot} --port {port}"
+suite:
+  - bot: bot.py
+    name: kaveriya-smoke
+    scenarios: [smoke]

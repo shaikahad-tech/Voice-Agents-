@@ -1171,7 +1171,7 @@ class Call:
         t = Turn(self.id, self.business.id, self.channel, self._turns, kind, caller=caller, agent=agent, ms=ms,
                  prompt=f"system.{self.settings.prompt_version}", simulated=self.settings.llm == "fake", errors=list(self.errors))
         if self._llm_started:
-            t.model = self.settings.llm_model
+            t.model = "stand-in" if t.simulated else self.settings.llm_model  # the stand-in's echoes are no reply of the named model
             if u and not self._asked_twice:
                 t.input_tokens, t.cached_tokens = u.prompt_tokens, u.cache_read_input_tokens or 0
                 t.output_tokens, t.reasoning_tokens = u.completion_tokens, u.reasoning_tokens or 0

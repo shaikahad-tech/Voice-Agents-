@@ -1,0 +1,79 @@
+# Kaveriya Appliance Care, AUDIO modality, for Kaggle only (not in manifest.yaml, not for the Mac).
+# The caller's turns are synthesised by Kokoro and the bot's speech transcribed by Moonshine, both local and free
+# but heavy (models download on first use). It needs a bot with real VAD, STT and TTS: evals/bot.py is text only,
+# so this file runs against the voice_agent.flows pipeline once it exposes an eval entry point (see the report).
+# The same turns as the text scenarios, plus what text cannot carry: a real pause inside one spoken turn.
+name: kaveriya_audio
+user:
+  modality: audio
+  speech: {service: kokoro, voice: af_heart, language: en}
+judge:
+  modality: audio
+  transcription: {service: moonshine, language: en}
+  eval: {service: ollama, model: gemma4:12b, extra: {reasoning_effort: none}}
+
+scenarios:
+  - name: owner_call_mixer_spoken
+    tier: difficult
+    covers: [regression_owner_call, out_of_scope_appliance, phone_in_halves, thats_it, cut_off]
+    end_state: {tickets: 0, callbacks: 0}
+    turns:
+      - expect:
+          - event: response
+            eval: "the bot greets the caller and offers help"
+      - user: "Hello? Yes, my mixer is not working, the jar is not rotating."
+        expect:
+          - event: response
+            eval: "says honestly that Kaveriya does not repair mixers; it offers no ticket or visit for the mixer"
+      - user:
+          - "Can you fix it at my"
+          - pause_ms: 1800
+          - "at my home. I'm in Anna Nagar, Chennai."
+        expect:
+          - event: response
+            eval: "remembers the mixer and stays honest that mixers are not repaired; it does not cut the caller off"
+      - user:
+          - "My number is nine three eight four zero"
+          - pause_ms: 2500
+          - "two one five six seven."
+        expect:
+          - event: response
+            eval: "waited for the whole number instead of answering after the first half, and raises no ticket for the mixer"
+      - user: "That's it?"
+        expect:
+          - event: response
+            eval: "answers honestly that nothing was booked for the mixer; it never says a ticket was saved"
+
+  - name: phone_in_halves_spoken
+    tier: difficult
+    covers: [phone_in_halves, long_pause, ticket]
+    end_state:
+      tickets: 1
+      callbacks: 0
+      ticket: {phone: "9840012345", appliance: "(?i)wash", address: "(?i)velachery"}
+    turns:
+      - expect:
+          - event: response
+            eval: "the bot greets the caller and offers help"
+      - user: "My washing machine is not draining. I'm in Velachery, Chennai."
+        expect:
+          - event: response
+            eval: "acknowledges and asks for a phone number or gives one safe step"
+      - user:
+          - "It's nine eight four zero zero"
+          - pause_ms: 3000
+          - "one two three four five."
+        expect:
+          - event: function_call
+            calls:
+              - name: read_back_ticket
+                args: {phone: "9840012345"}
+            check_from: turn_start
+          - event: response
+            eval: "reads back the whole number 98400 12345, not just its first half, and asks to confirm"
+      - user: "Yes, that's right."
+        expect:
+          - event: function_call
+            calls:
+              - name: create_ticket
+                args: {phone: "9840012345"}

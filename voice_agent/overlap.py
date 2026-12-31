@@ -16,9 +16,11 @@ AGAIN = re.compile(
 
 
 # A sentence that stops on one of these is going on: "my order is", "I want to", "and".
+# Also a pronoun: with Smart Turn in doubt, "I want someone to fix it" was "fix it at my home" (a played call, 2026-12-31).
 GOING_ON = set("""a about after also an and any are as at because been before but by can could do does during for from had has have he how i if in into is it's its
 just like may might my need no not of on or our please she should so than that the their then there these they this those to um uh er hmm umm until very want
-was we were what when where which while who why will with without would you your actually basically means mean number order""".split())
+was we were what when where which while who why will with without would you your actually basically means mean number order
+it them him her me""".split())
 
 
 def sounds_finished(text: str | None) -> bool:

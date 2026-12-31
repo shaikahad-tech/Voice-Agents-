@@ -1,0 +1,19 @@
+# Pipecat Evals suite manifest for Kaveriya Appliance Care, text modality (the agent path, VOICE_FLOW=agent).
+# Run it only through evals/run.sh: its default is a dry run that calls no model, and only `--live` spends money.
+# Paths resolve relative to this file (pipecat/evals/suite.py).
+concurrency: 2            # Anthropic/Groq rate limits and the Kaggle GPU judge; raise with --concurrency
+repeat: 3                 # every scenario 3 times: pass^3 is reported by evals/check.py
+runs_dir: ../runs         # evals/runs/<timestamp>/, kept out of git by evals/.gitignore
+scenarios_dir: .
+bots_dir: ..
+spawn: "{python} {bot} --port {port}"
+suite:
+  - bot: bot.py
+    name: kaveriya
+    scenarios:
+      - scripted_easy
+      - scripted_tickets
+      - scripted_routing
+      - scripted_adversarial
+      - simulated_easy
+      - simulated_difficult

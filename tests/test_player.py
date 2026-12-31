@@ -123,6 +123,6 @@ def test_whole_sentences_wait_less(said):
     assert sounds_finished(said)
 
 
-@pytest.mark.parametrize("said", ["I want to", "my order number is", "hello", "it is not working and", "I bought it from,", "call me on nine 8", "", None, "so I was um"])
+@pytest.mark.parametrize("said", ["I want to", "my order number is", "hello", "it is not working and", "I bought it from,", "call me on nine 8", "", None, "so I was um", "And I want someone to fix it"])
 def test_unfinished_ones_wait_the_full_time(said):
     assert not sounds_finished(said)

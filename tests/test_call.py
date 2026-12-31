@@ -90,7 +90,7 @@ def test_a_call_is_heard_answered_and_recorded(tmp_path):
         assert one["agent"].startswith("I heard you say, my router is not working.")
         assert {"end_of_turn", "speech_to_text", "llm", "speech", "playout", "total"} <= set(one["ms"])
         assert one["ms"]["total"] == pytest.approx(sum(one["ms"][k] for k in ("end_of_turn", "llm", "speech", "playout")), abs=1)
-        assert two["cached_tokens"] > 0 and one["simulated"] and one["prompt"] == "system.v3" and one["model"] == "openai/gpt-oss-20b"
+        assert two["cached_tokens"] > 0 and one["simulated"] and one["prompt"] == "system.v3" and one["model"] == "stand-in"
         fresh = two["input_tokens"] - two["cached_tokens"]
         assert two["rupees"] == pytest.approx((fresh * 0.17 + two["cached_tokens"] * 0.09 + two["output_tokens"] * 0.36) / 1e6 * 92.496665)
         assert end["kind"] == "call_end"

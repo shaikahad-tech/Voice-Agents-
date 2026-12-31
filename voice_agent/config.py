@@ -106,6 +106,8 @@ class Settings:
     drain_s: int = 60  # how long SIGTERM waits for active calls
     records: Path = ROOT / "data/turns.jsonl"
     data: Path = ROOT / "data/business"  # one database per business
+    flow: str = "desk"  # "desk": the call path in voice_agent/call.py. "agent": the Pipecat Flows path in voice_agent/flows/pipeline.py
+    agent_model: str = "claude-haiku-5-5"  # the Anthropic model the agent flow uses
 
     @classmethod
     def from_env(cls, env=None):
@@ -117,7 +119,7 @@ class Settings:
                            ("TOKENS_PER_MINUTE", int), ("RECORDS", Path), ("DATA", Path),
                            ("LLM_LIMITS", str), ("SAFE_CALLS", int),
                            ("SPEECH_DAILY_RUPEES", float), ("PHONE", _on), ("WHATSAPP", _on), ("INTERRUPTIONS", _on),
-                           ("KEEP_REJECTED_NUMBERS", _on)):
+                           ("KEEP_REJECTED_NUMBERS", _on), ("FLOW", str), ("AGENT_MODEL", str)):
             if raw := env.get(f"VOICE_{name}"):
                 try:
                     kw[name.lower()] = cast(raw)
@@ -142,6 +144,10 @@ class Settings:
             raise ConfigError(f"VOICE_SPEECH must be measured, sarvam or fake, not {s.speech!r}")
         if s.speech == "sarvam" and not s.speech_key:
             raise ConfigError("VOICE_SPEECH is sarvam but SARVAM_API_KEY is empty")
+        if s.flow not in ("desk", "agent"):
+            raise ConfigError(f"VOICE_FLOW must be desk or agent, not {s.flow!r}")
+        if s.flow == "agent" and not anthropic_credential(env):  # never a silent fallback to the desk
+            raise ConfigError("VOICE_FLOW is agent but no Anthropic credential was found: set ANTHROPIC_API_KEY, or sign in with `ant auth login`")
         if s.keep_days < 1:
             raise ConfigError("VOICE_KEEP_DAYS must be at least 1")
         if s.keep_rejected_numbers and (s.phone or s.whatsapp or not s.loopback):
@@ -153,6 +159,19 @@ class Settings:
     @property
     def loopback(self) -> bool:
         return self.host in ("127.0.0.1", "::1", "localhost")
+
+
+def anthropic_credential(env) -> bool:
+    """Whether the Anthropic client could find a credential: a key or token in the environment, workload identity, or an
+    `ant auth login` profile on disk. Only names and file existence are checked; no secret is read."""
+    if env.get("ANTHROPIC_API_KEY") or env.get("ANTHROPIC_AUTH_TOKEN"):
+        return True
+    if env.get("ANTHROPIC_FEDERATION_RULE_ID") and env.get("ANTHROPIC_ORGANIZATION_ID") and (
+            env.get("ANTHROPIC_IDENTITY_TOKEN") or env.get("ANTHROPIC_IDENTITY_TOKEN_FILE")):
+        return True
+    folder = Path(env["ANTHROPIC_CONFIG_DIR"]) if env.get("ANTHROPIC_CONFIG_DIR") else Path.home() / ".config" / "anthropic"
+    profile = env.get("ANTHROPIC_PROFILE") or "default"
+    return (folder / "active_config").is_file() or (folder / "configs" / f"{profile}.json").is_file()
 
 
 def _machine(file, entry) -> str:
@@ -265,7 +284,7 @@ class Script:
 NUMBER_LINES = {"number_check", "number_yes_no", "number_retry", "number_wrong_length", "keypad_open", "keypad_thanks", "number_given_up"}
 
 
-CALL_FIELDS = {f: "{" + f + "}" for f in ("digits", "status", "day", "topic", "first", "second", "window")}  # filled during the call
+CALL_FIELDS = {f: "{" + f + "}" for f in ("digits", "status", "day", "topic", "first", "second", "window", "about")}  # filled during the call
 KEYS_LINES = set("""busy speech_failed callback_keys_phone callback_keys_screen callback_no_keys callback_keys_wrong callback_keys_saved
 callback_keys_failed callback_keys_none""".split())
 DESK_LINES = set("""danger not_known info_unavailable person_offer guide_unclear guide_waiting guide_fixed guide_two_failed lookup_wait verify_order

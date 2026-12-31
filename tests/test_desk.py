@@ -829,7 +829,7 @@ def test_the_offer_is_about_what_was_said_last(broadband):
         return [a.fields.get("topic") for a in talk(broadband[1](), *turns) if a.name.startswith("ticket_confirm")]
 
     assert topics("The product I received is damaged and I want a replacement", "Please send the repair person in the morning")[-1] == "a repair"
-    assert topics("I want to return a product, please raise a ticket", "My fridge is not cooling since yesterday")[-1] == "a repair"
+    assert topics("I want to return a product, please raise a ticket", "My fridge is not cooling since yesterday")[-1] == "your fridge"  # the appliance they named
     assert topics("my internet is not working", "please send a technician")[-1] == "your connection"
     assert flow(broadband, "I am calling about the complaint I raised last week")[0] == ["ticket_lookup"]
 
@@ -1105,3 +1105,44 @@ def test_a_request_the_caller_says_they_do_not_want_is_not_routed_as_one():
         assert asks(s) == (False, False, False), s
     assert asks("Please call me back tomorrow")[0] and asks("I want to talk to a person")[1]
     assert asks("don't call me, just send a technician")[2] and asks("don't send the same technician again, send someone else")[2]
+
+
+# The owner's Kaveriya call on 2026-12-31, its words as heard
+@pytest.fixture
+def kaveriya(tmp_path):
+    b = load_businesses()["kaveriya"]
+    s = Store(b.id, tmp_path)
+    s.setup()
+    script = load_script(b, Settings())
+    calls = iter(range(10**6))
+    return s, lambda: Desk(f"k{next(calls)}", s, b.approved, b.facts, script.lines, script.topics, script.statuses, b.hours, b.closed, b.about, b.asks_area, clock=lambda: MONDAY)
+
+
+def test_the_ticket_names_the_appliance_and_area_and_the_call_then_ends(kaveriya):
+    store, new = kaveriya
+    for end, last in (("That's it?", "ticket_wrap"), ("That's it.", "goodbye"), ("no thank you", "goodbye")):
+        d = new()
+        acts = talk(d, "I'm facing an issue with one of my appliances named, uh, mixer", "And I want someone to fix it", "Yeah, please",
+                    "I'm in Kondapur, Hyderabad", PHONE, end)
+        offer = next(a for a in acts if a.name == "ticket_confirm")
+        assert offer.fields["topic"] == "your mixer"
+        done = next(a for a in acts if a.name == "ticket_done")
+        assert done.text.startswith("It's noted for your mixer, in Kondapur, Hyderabad."), done.text
+        assert acts[-1].name == last and acts[-1].hang_up, end
+    assert all(t["topic"] == "repair" for t in store.open_requests()["tickets"])
+
+
+def test_no_or_thats_it_ends_nothing_but_right_after_a_saved_ticket(kaveriya):
+    _, new = kaveriya
+    for said in ("That's it?", "no", "nothing"):
+        assert not talk(new(), said)[-1].hang_up, said
+    d = new()
+    talk(d, "my mixer is not working, please raise a ticket", "yes", PHONE)
+    assert not talk(d, "what is the visit fee?", "no")[-1].hang_up  # after another answer, "no" may answer it
+
+
+def test_a_long_area_is_not_read_back(kaveriya):
+    _, new = kaveriya
+    acts = talk(new(), "my geyser is leaking, please raise a ticket", "yes", "it's the third house after the temple on the left side of the main road", PHONE)
+    done = next(a for a in acts if a.name == "ticket_done")
+    assert done.text.startswith("It's noted for your geyser.") and "temple" not in done.text

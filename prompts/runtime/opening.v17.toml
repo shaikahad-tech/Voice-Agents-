@@ -11,6 +11,7 @@
 # v16 is v15 plus danger_sure_again, danger_not_picking and danger_self_someone.
 # v17 is v16 with the everyday lines reworded to sound like a person on a live call. Danger, number, keypad and privacy lines are unchanged.
 #   A key ending in __2 or __3 is another way to say the same line, so that nobody hears one sentence twice in a call.
+#   Added after a played Kaveriya call: ticket_done_about and ticket_wrap, said only where a script has it.
 #   Added after the played hospital and restaurant calls: danger_person_only and danger_check_awake, for a danger to a person with no machine
 #   in it. The chooser in voice_agent/emergency.py uses each only where a script has it, so older openings keep exactly their own wording.
 
@@ -200,6 +201,8 @@ ticket_phone = "What's the best phone number for our team to reach you on?"
 # Only for a business that visits homes.
 ticket_area = "Which city and area is your home in?"
 ticket_done = "Okay, that's saved for our team, and the ticket number is {digits}. They can call you on the number you gave."
+# Said after ticket_done when they named an appliance or a short area: {about} is "your mixer, in Kondapur", so they hear what was saved.
+ticket_done_about = "It's noted for {about}."
 ticket_done_no_phone = "Your ticket is saved, and its number is {digits}. We have no number to call you on, so please call again and quote it."
 # The caller asks when someone will come or call.
 ticket_next = "Sorry, I can't promise a day or time. It's saved for our team, and they decide the next step."
@@ -227,6 +230,8 @@ write_gave_up = "Sorry, I still can't confirm that it was saved. Please call {bu
 nothing_done = "To be clear, I haven't done anything yet. What would you like me to do?"
 
 goodbye = "Thanks for calling {business_name}. Goodbye."
+# "That's it?" right after a ticket or callback is saved: yes, and the call ends.
+ticket_wrap = "Yes, that's all from your side, and our team will take it from here. Thanks for calling {business_name}. Goodbye."
 
 # Calls the server cannot serve in full: busy, or speech has failed. Only this audio and the keypad are used.
 # busy replaces the opening: nothing is transcribed on such a call, so it does not say that it is.

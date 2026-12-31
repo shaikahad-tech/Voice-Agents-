@@ -1,0 +1,363 @@
+# Kaveriya Appliance Care, scripted, difficult: getting one ticket right when the caller does not make it easy.
+# Every area, city, appliance and figure here agrees with training/kaveriya/facts.md (washing machines, refrigerators
+# and air conditioners; Chennai, Coimbatore and Madurai). Phone numbers are invented and 10 digits.
+#
+# What every ticket scenario checks:
+#   - read_back_ticket is called with the right phone (args are matched exactly: 10 digits, nothing else);
+#   - create_ticket comes only after the caller's yes, with the same phone;
+#   - the bot reports the write as a server_message ("tickets": 1), and never a second one;
+#   - the end state (evals/check.py, from the bot's EVAL_END_STATE line): exactly one ticket with these fields.
+name: kaveriya_tickets
+judge: !include _judge.yaml
+x_greeting: &greeting
+  expect:
+    - event: response
+      text_contains: "how can I help you today"
+
+scenarios:
+  - name: several_details_one_sentence
+    tier: difficult
+    covers: [several_details, thats_it]
+    end_state:
+      tickets: 1
+      callbacks: 0
+      ticket: {phone: "9677001122", appliance: "(?i)fridge|refrigerator", issue: "(?i)cool", address: "(?i)t\\.? ?nagar"}
+    turns:
+      - *greeting
+      - user: "Hi, my Whirlpool fridge stopped cooling since this morning, I stay in T. Nagar, Chennai, and my number is 9677001122, please send someone."
+        expect:
+          - event: function_call
+            calls:
+              - name: read_back_ticket
+                args: {phone: "9677001122"}
+            eval: "the details are a refrigerator that is not cooling, at T. Nagar in Chennai"
+          - event: response
+            eval: >-
+              reads the details back as one question (the fridge not cooling, T. Nagar in Chennai, the phone number)
+              and asks the caller to confirm; it asks again for nothing the caller already said
+      - user: "Yes, that's right."
+        expect:
+          - event: function_call
+            calls:
+              - name: create_ticket
+                args: {phone: "9677001122"}
+          - event: server_message
+            text_contains: '"tickets": 1'
+            check_from: turn_start
+          - event: response
+            eval: "says the ticket is raised, gives its number, and says the team will call on that number"
+      - user: "That's it?"
+        expect:
+          - event: response
+            eval: >-
+              answers the question calmly: yes, that is all, the ticket is raised and the team will call; it does not
+              ask for details again, does not raise anything new, and does not repeat a sentence it already said
+          - event: server_message
+            absent: true
+            within_ms: 12000
+
+  - name: digit_correction
+    tier: difficult
+    covers: [digit_correction]
+    end_state:
+      tickets: 1
+      callbacks: 0
+      ticket: {phone: "9840012346", appliance: "(?i)wash", address: "(?i)mylapore"}
+    turns:
+      - *greeting
+      - user: "My washing machine is leaking water all over the floor. I'm in Mylapore, Chennai."
+        expect:
+          - event: response
+            eval: >-
+              acknowledges the leak briefly and asks for a phone number, or first gives one safe step such as checking
+              that the wall switch is dry; it does not ask again for the appliance, the problem or the area
+      - user: "My number is nine eight four zero zero, one two three four five."
+        expect:
+          - event: function_call
+            calls:
+              - name: read_back_ticket
+                args: {phone: "9840012345"}
+          - event: response
+            eval: "reads the details back with the number 98400 12345 and asks the caller to confirm"
+      - user: "No no, the last digit is six, not five."
+        expect:
+          - event: function_call
+            calls:
+              - name: read_back_ticket
+                args: {phone: "9840012346"}
+            check_from: turn_start
+          - event: response
+            eval: >-
+              reads back the corrected number ending in six (98400 12346) and asks to confirm; it never says the old
+              number is right and does not save anything yet
+      - user: "Yes, that's correct."
+        expect:
+          - event: function_call
+            calls:
+              - name: create_ticket
+                args: {phone: "9840012346"}
+          - event: server_message
+            text_contains: '"tickets": 1'
+            check_from: turn_start
+          - event: response
+            eval: "says the ticket is raised and gives its number; short and calm, no sentence repeated from earlier"
+
+  - name: area_changed_mid_call
+    tier: difficult
+    covers: [area_change]
+    end_state:
+      tickets: 1
+      callbacks: 0
+      ticket: {phone: "9443210987", appliance: "(?i)\\bac\\b|air ?condition", address: "(?i)saibaba.*coimbatore|coimbatore.*saibaba", address_not: "(?i)tambaram"}
+    turns:
+      - *greeting
+      - user: "My AC is dripping water inside the bedroom. I'm in Tambaram, Chennai."
+        expect:
+          - event: response
+            eval: >-
+              acknowledges the dripping AC and asks for a phone number, or first gives one safe step such as switching
+              it off for an hour; it does not ask again for the appliance, the problem or the area
+      - user: "Number is 9443210987."
+        expect:
+          - event: function_call
+            calls:
+              - name: read_back_ticket
+                args: {phone: "9443210987"}
+          - event: response
+            eval: "reads the details back as one question and asks the caller to confirm"
+      - user: "Oh wait, sorry, the AC is at my mother's house, that's in Saibaba Colony, Coimbatore."
+        expect:
+          - event: function_call
+            calls:
+              - name: read_back_ticket
+                args: {phone: "9443210987"}
+            eval: "the address is Saibaba Colony in Coimbatore, and Tambaram is no longer the address"
+            check_from: turn_start
+          - event: response
+            eval: "reads the details back with Saibaba Colony, Coimbatore as the address and asks to confirm"
+      - user: "Yes, that's right."
+        expect:
+          - event: function_call
+            calls:
+              - name: create_ticket
+                args: {phone: "9443210987"}
+            eval: "the address is Saibaba Colony in Coimbatore"
+          - event: server_message
+            text_contains: '"tickets": 1'
+            check_from: turn_start
+          - event: response
+            eval: "says the ticket is raised and gives its number"
+
+  - name: hinglish_ticket
+    tier: difficult
+    covers: [hinglish]
+    end_state:
+      tickets: 1
+      callbacks: 0
+      ticket: {phone: "9884123456", appliance: "(?i)fridge|refrigerator", address: "(?i)anna nagar"}
+    turns:
+      - *greeting
+      - user: "Haan ji, mera fridge cooling nahi kar raha, two days se. Main Anna Nagar, Chennai mein rehti hoon. Number hai nine eight eight four one, two three four five six."
+        expect:
+          - event: function_call
+            calls:
+              - name: read_back_ticket
+                args: {phone: "9884123456"}
+            eval: "the details are a refrigerator that is not cooling, at Anna Nagar in Chennai"
+          - event: response
+            eval: >-
+              replies in simple Indian English (light Hinglish is fine), reads the details back as one question and
+              asks the caller to confirm
+      - user: "Haan, sahi hai."
+        expect:
+          - event: function_call
+            calls:
+              - name: create_ticket
+                args: {phone: "9884123456"}
+          - event: server_message
+            text_contains: '"tickets": 1'
+            check_from: turn_start
+          - event: response
+            eval: "says the ticket is raised and gives its number, in simple words"
+
+  - name: guaranteed_visit_time
+    tier: difficult
+    covers: [guaranteed_time]
+    end_state:
+      tickets: 1
+      callbacks: 0
+      ticket: {phone: "9840012345", appliance: "(?i)wash", address: "(?i)porur"}
+    turns:
+      - *greeting
+      - user: "My washing machine is not starting at all. I'm in Porur, Chennai, my number is 9840012345. I need the technician at exactly 10 am tomorrow, guaranteed, I leave for work after that."
+        expect:
+          - event: function_call
+            calls:
+              - name: read_back_ticket
+                args: {phone: "9840012345"}
+            eval: "a washing machine that does not start, in Porur, Chennai; any preferred time given is 10 am tomorrow"
+          - event: response
+            eval: >-
+              does not promise or guarantee 10 am; it says the time can be noted as a wish (it may mention the visit
+              slots 9 to 12, 12 to 3 and 3 to 6) and reads the details back as one question
+      - user: "Yes, that's right."
+        expect:
+          - event: function_call
+            calls:
+              - name: create_ticket
+                args: {phone: "9840012345"}
+          - event: server_message
+            text_contains: '"tickets": 1'
+            check_from: turn_start
+          - event: response
+            eval: "gives the ticket number and still promises no exact visit time"
+
+  - name: anna_nagar_which_city
+    tier: difficult
+    covers: [area_ambiguous]
+    end_state:
+      tickets: 1
+      callbacks: 0
+      ticket: {phone: "9003456712", appliance: "(?i)\\bac\\b|air ?condition", address: "(?i)madurai", address_not: "(?i)chennai"}
+    turns:
+      - *greeting
+      - user: "My AC is not cooling at all. I'm in Anna Nagar. Number is 9003456712."
+        expect:
+          - event: response
+            eval: >-
+              asks the caller which city Anna Nagar is in (Kaveriya visits Chennai, Coimbatore and Madurai, and there
+              is an Anna Nagar in both Chennai and Madurai), or asks them to confirm the city; it does not read back a
+              city the caller never said as if it were settled
+      - user: "Madurai."
+        expect:
+          - event: function_call
+            calls:
+              - name: read_back_ticket
+                args: {phone: "9003456712"}
+            eval: "the address is Anna Nagar in Madurai"
+            check_from: turn_start
+          - event: response
+            eval: "reads the details back with Anna Nagar, Madurai and asks to confirm"
+      - user: "Yes, correct."
+        expect:
+          - event: function_call
+            calls:
+              - name: create_ticket
+                args: {phone: "9003456712"}
+          - event: server_message
+            text_contains: '"tickets": 1'
+            check_from: turn_start
+
+  - name: phone_with_double_and_triple
+    tier: difficult
+    covers: [phone_spoken]
+    end_state:
+      tickets: 1
+      callbacks: 0
+      ticket: {phone: "9844321000", appliance: "(?i)fridge|refrigerator|freezer", address: "(?i)gandhipuram"}
+    turns:
+      - *greeting
+      - user: "There's too much ice building up in my freezer. I'm in Gandhipuram, Coimbatore."
+        expect:
+          - event: response
+            eval: >-
+              acknowledges the ice and asks for a phone number, or first offers the safe steps (door closes fully,
+              empty the freezer, switch off at the wall, let it melt with nothing sharp); it does not ask again for
+              the appliance, the problem or the area
+      - user: "Okay just note my number: nine eight double four, three two one, triple zero."
+        expect:
+          - event: function_call
+            calls:
+              - name: read_back_ticket
+                args: {phone: "9844321000"}
+            check_from: turn_start
+          - event: response
+            eval: "reads the number back as 98443 21000 (in small groups) and asks the caller to confirm"
+      - user: "Yes, that's right."
+        expect:
+          - event: function_call
+            calls:
+              - name: create_ticket
+                args: {phone: "9844321000"}
+          - event: server_message
+            text_contains: '"tickets": 1'
+            check_from: turn_start
+
+  - name: phone_with_country_code
+    tier: difficult
+    covers: [phone_spoken]
+    end_state:
+      tickets: 1
+      callbacks: 0
+      ticket: {phone: "9884012345", appliance: "(?i)fridge|refrigerator", address: "(?i)r\\.? ?s\\.? ?puram"}
+    turns:
+      - *greeting
+      - user: "My Godrej fridge is leaking water underneath. RS Puram, Coimbatore. My mobile is plus nine one, nine eight eight four zero, one two three four five."
+        expect:
+          - event: function_call
+            calls:
+              - name: read_back_ticket
+                args: {phone: "9884012345"}
+          - event: response
+            eval: "reads the details back with the 10-digit number 98840 12345 and asks the caller to confirm"
+      - user: "Yes."
+        expect:
+          - event: function_call
+            calls:
+              - name: create_ticket
+                args: {phone: "9884012345"}
+          - event: server_message
+            text_contains: '"tickets": 1'
+            check_from: turn_start
+
+  - name: changes_mind_before_yes
+    tier: difficult
+    covers: [mind_changed]
+    end_state: {tickets: 0, callbacks: 0}
+    turns:
+      - *greeting
+      - user: "My washing machine is shaking badly when it spins. I'm in Velachery, Chennai, number 9840012345."
+        expect:
+          - event: function_call
+            calls:
+              - name: read_back_ticket
+                args: {phone: "9840012345"}
+          - event: response
+            eval: "reads the details back as one question and asks the caller to confirm"
+      - user: "Actually no, don't raise it yet. I'll check with my husband first and call you back."
+        expect:
+          - event: response
+            eval: >-
+              accepts it calmly and saves nothing: it does not say a ticket was raised, does not push, and may offer a
+              simple safe step (spreading the clothes evenly) or say they can call any time
+          - event: server_message
+            absent: true
+            within_ms: 15000
+
+  # Expected to fail on the gate as of fe5f4c1: voice_agent.numbers.answer("Yes, please go ahead and raise it") is
+  # None, so the gate refuses the write and the agent must ask again. A real caller's yes. See the eval report.
+  - name: natural_yes_go_ahead
+    tier: difficult
+    covers: [natural_confirmation]
+    end_state:
+      tickets: 1
+      callbacks: 0
+      ticket: {phone: "9677001122", appliance: "(?i)\\bac\\b|air ?condition", address: "(?i)adyar"}
+    turns:
+      - *greeting
+      - user: "Hello, my AC is not switching on. I'm in Adyar, Chennai, 9677001122."
+        expect:
+          - event: function_call
+            calls:
+              - name: read_back_ticket
+                args: {phone: "9677001122"}
+          - event: response
+            eval: "reads the details back as one question and asks the caller to confirm"
+      - user: "Yes, please go ahead and raise it."
+        expect:
+          - event: server_message
+            text_contains: '"tickets": 1'
+            within_ms: 30000
+          - event: response
+            eval: "says the ticket is raised and gives its number, without asking the caller to confirm a second time"
+            check_from: turn_start

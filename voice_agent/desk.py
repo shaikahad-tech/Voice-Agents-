@@ -12,6 +12,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta, timezone
 from enum import Enum, auto
 
+from voice_agent.config import fill
 from voice_agent.emergency import DENIES, FIGURE, NOBODY, SELF, Emergency, danger
 from voice_agent.knowledge import FOUND, NEXT, Approved, Guide, GuideRun, Heard, Weights, covers, done_with, echoed, invented, reads, terms
 from voice_agent.numbers import SAY, Kind, answer, counted
@@ -123,6 +124,12 @@ STATUS = re.compile(
     r"|(?:check|find) (?:on )?(?:my|the) (?:order|parcel|package|delivery|shipment))\b", re.I)
 MINE = re.compile(r"\b(?:my|the|our|this) (?:\w+ )?(?:order|parcel|package|delivery|shipment)\b|\border (?:number|id|no)\b|\btrack\w*\b", re.I)
 BYE = re.compile(r"^\W*(?:(?:ok|okay|no|alright|all right|thanks?|thank you|thank you so much|great|good|fine|sir|madam|that's all|that is all|that's it|nothing else|very much)\W+)*(?:good ?bye|bye(?: bye)?|that's all|that is all|nothing else|have a (?:good|nice) day)(?:\W+(?:thanks?|thank you|bye|sir|madam|for now))*\W*$", re.I)
+# Right after a ticket or callback is saved, these end the call. Anywhere else "no" or "that's it" could answer something else
+SAVED = ("ticket_done", "ticket_done_no_phone", "callback_done")
+WRAPS = re.compile(
+    r"^\W*(?:(?:no|nope|okay|ok|alright|all right|fine|great|good|thanks?|thank you|sir|madam|so|oh|and)\W+)*"
+    r"(?:that's it|that is it|that's all|that is all|that's enough|nothing else|nothing more|nothing|no|nope|no thanks?|no thank you|all done|done)"
+    r"(?:\W+(?:thanks?|thank you|sir|madam|then|for now|only|right))*\W*$", re.I)
 CHAT = re.compile(r"^\W*(?:hello|hi|hey|namaste|good (?:morning|afternoon|evening)|thanks?|thank you|okay|ok|who (?:are|is) (?:you|this)|how are you|can you hear me|what can you do|help me|i need help)\b", re.I)
 # "What do you do?", "what do you sell", "what can you do", "what's up": answered with the business's own description.
 ABOUT = re.compile(
@@ -146,8 +153,13 @@ ASKS = re.compile(
     r"\?|^\W*(?:(?:and|so|but|ok|okay|sir|madam|please|hello|hi|leave (?:that|it)|tell me|can you tell me)\W+)*(?:what|when|where|which|who|whose|how|why|is|are|do|does|did|can|could|will|would|should|have|has|may)\b"
     r"|\b(?:till (?:what|when|how)|how (?:much|many|long)|what time)\b", re.I)
 TALK = re.compile(r"\b(?:not (?:getting|understanding|following) you|(?:didn't|did not|don't|do not|can't) (?:understand|get|follow) (?:you|that|what|it)?|tell (?:me )?properly|explain|what do you mean|how are you|are you there|so hot|weather)\b", re.I)
+# Appliances a caller names, so the team and the caller hear "your mixer" rather than "your problem"
+SMALL = r"fridge|mixer|mixie|grinder|juicer|microwave|oven|geyser|water heater|chimney|(?:water )?purifier|dishwasher|induction|cooler|television|tv"
+APPLIANCE = re.compile(rf"\b(?:washing machine|refrigerator|air conditioner|{SMALL}|ac)\b", re.I)
+SAID_AS = {"tv": "TV", "ac": "AC", "mixie": "mixer"}
+AREA_LEAD = re.compile(r"^\W*(?:(?:it's|it is|i'm|i am|we are|we're|my (?:area|address|place) is|the (?:area|address) is|this is|in|at|near|okay|ok|yes|so|uh|um)\W+)+", re.I)
 TOPICS = (("payment", r"pay|paid|bill|money|refund|charge|debit|deduct"), ("return", r"return|exchange|replace"), ("connection", r"internet|connection|router|wifi|wi-fi|network|broadband|net (?:is|not)|my net|plan"),
-          ("repair", r"not (?:cooling|starting|draining)|leak|fridge|refrigerator|washing machine|ac|air conditioner|cooling|servic(?:e|ing)|machine"), ("order", r"order|parcel|package|delivery|shipment|sofa|table|chair|mattress"),
+          ("repair", rf"not (?:cooling|starting|draining)|leak|{SMALL}|refrigerator|washing machine|ac|air conditioner|cooling|servic(?:e|ing)|machine"), ("order", r"order|parcel|package|delivery|shipment|sofa|table|chair|mattress"),
           ("visit", r"(?:my|the|your|a|move|cancel|change|shift|postpone)(?: \w+){0,2} (?:visit|appointment|slot)|technician (?:has |did )?(?:not|n't)|nobody came|no one came"))
 WEAK_TOPICS = (TOPICS[0], ("repair", r"repair|technician|engineer|mechanic|visit|not working"))  # these come up with every problem
 _DONE = r"(?:transferred|connected|booked|scheduled|arranged|escalated|created|raised|registered|forwarded|checked|looked|noted|logged|cancelled|refunded|processed|submitted|informed|saved|updated|filed|placed|sent|put|made|opened|confirmed|approved)"
@@ -353,6 +365,7 @@ class Desk:
         self._told, self._area = [], ""  # _told: approved answers spoken in this call
         self._emergency, self._cancelling = Emergency(lines), False
         self._private = own_words(rules, facts, *(t for t in lines.values() if isinstance(t, str)))
+        self._last = ""  # the line said last turn
         self._agreed = self._phoneless = self._told_of_ticket = False  # _agreed: a clear yes to the write that is waiting
         self._no_number = 0  # replies to "which number" that held none
         self._declined = False  # they said no to a ticket or a call, so none is offered again unasked
@@ -436,6 +449,7 @@ class Desk:
         hinted, self._hinted = self._hinted, ""
         act = await self._turn(said, damaged, hinted)
         self._told_of_ticket = act.name.startswith("ticket_")
+        self._last = act.name
         if act.do is Do.TEXT:
             self._told.append(act.text)  # approved words, so the LLM may repeat their figures
         return act
@@ -473,6 +487,26 @@ class Desk:
         told += f" / area: {self._area}" if self._area not in ("", "named above") else ""
         return told if not self._wish or self._wish in told else f"{told} / asked for: {self._wish[:200]}"
 
+    def _thing(self) -> str:
+        """The appliance they named, in their own words: "mixer". Empty if none."""
+        m = next((m for t in (*self._story, self._words) if (m := APPLIANCE.search(t or ""))), None)
+        return SAID_AS.get(m[0].lower(), m[0].lower()) if m else ""
+
+    def _named(self) -> str:
+        """What the offer is about. A repair or an unnamed problem is called by the appliance, if they named one."""
+        thing = self._thing() if self._topic in ("repair", "other") else ""
+        return f"your {thing}" if thing else self._topics[self._topic]
+
+    def _saved_for(self) -> str:
+        """"It's for your mixer, in Kondapur": what was saved, said back once. Only a short area is read out, as a long one is mostly noise."""
+        if "ticket_done_about" not in self._lines:
+            return ""
+        where = AREA_LEAD.sub("", self._area).strip(" ,.") if self._area != "named above" else ""
+        where = where if where and len(where) <= 40 and len(where.split()) <= 5 else ""
+        thing = self._thing() if self._saved in ("repair", "other") else ""
+        what = ", in ".join(filter(None, (f"your {thing}" if thing else "", where)))
+        return fill(self._lines["ticket_done_about"], about=what) if what else ""
+
     def _topic_of(self, said, *story) -> str:
         """What they are talking about now; else what they told of before. Money and "repair" come up with every problem, so they count last."""
         def first(texts, topics):
@@ -503,6 +537,8 @@ class Desk:
     async def _fresh(self, said) -> Act:
         if BYE.match(said) and not self.guide or GOODBYE.search(said) and "?" not in said and len(said.split()) <= 10:
             return line("goodbye", hang_up=True)
+        if self._last in SAVED and WRAPS.match(said):  # "that's it?" right after the ticket: it is, and the call ends there
+            return line("ticket_wrap" if "?" in said and "ticket_wrap" in self._lines else "goodbye", hang_up=True)
         if OLD_TICKET.search(said) and not NAMES_ORDER.search(said) and not self._saved and "ticket_lookup" in self._lines and not DO_IT.search(said):
             self._offer_person(said)
             return line("ticket_lookup")
@@ -879,7 +915,7 @@ class Desk:
         return {
             Need.ORDER: lambda: line("verify_order", wants=Kind.ORDER), Need.PHONE: lambda: line("verify_phone", wants=Kind.PHONE),
             Need.CALLBACK_PHONE: lambda: line("callback_phone", wants=Kind.PHONE), Need.PERSON: lambda: line("person_offer"),
-            Need.TICKET: lambda: line("ticket_confirm", topic=self._topics[self._topic]), Need.TWO_FAILED: lambda: line("guide_two_failed"),
+            Need.TICKET: lambda: line("ticket_confirm", topic=self._named()), Need.TWO_FAILED: lambda: line("guide_two_failed"),
             Need.WINDOW: lambda: line("callback_choice", first=self._windows[0][2], second=self._windows[1][2]),
             Need.CALLBACK: lambda: line("callback_confirm", window=self._window[2]), Need.AGAIN: lambda: line("write_unknown"),
         }[need]()
@@ -900,6 +936,11 @@ class Desk:
 
     async def numbers(self, said: str, got: list[tuple[Kind, str | None]]) -> Act:
         """The caller's sentence, and the numbers in it as the caller confirmed them. None: could not be captured."""
+        act = await self._numbers(said, got)
+        self._last = act.name
+        return act
+
+    async def _numbers(self, said, got) -> Act:
         self._sources.append(said)
         if self.hears_danger(said):
             return self._danger(said)
@@ -1040,8 +1081,8 @@ class Desk:
         if timed and (SEND.search(said) or COMING.search(said)):  # "it broke on Monday" asks for no time
             self._wish = said
         if "ticket_confirm_time" in self._lines and self._wish == said:
-            return line("ticket_confirm_time", topic=self._topics[self._topic])  # they may think that the time is booked
-        return line("ticket_confirm", topic=self._topics[self._topic])
+            return line("ticket_confirm_time", topic=self._named())  # they may think that the time is booked
+        return line("ticket_confirm", topic=self._named())
 
     def _other_type(self, said, found=None) -> bool:
         """They named a window AC a moment ago, and the answer that fits this sentence is about split ones."""
@@ -1129,7 +1170,8 @@ class Desk:
         self._drop()
         name = "ticket_done" if reachable or "ticket_done_no_phone" not in self._lines else "ticket_done_no_phone"
         ready = next((a.say for a in self._approved.answers if a.id == "before_visit"), "") if self._saved == "repair" else ""
-        return replace(line(name, digits=" ".join(SAY[int(d)] for d in number)), text=ready)
+        about = self._saved_for() if name == "ticket_done" else ""
+        return replace(line(name, digits=" ".join(SAY[int(d)] for d in number)), text=" ".join(filter(None, (about, ready))))
 
     def _ask_callback(self, said, keep=False) -> Act:
         self.guide, self._unclear = None, False

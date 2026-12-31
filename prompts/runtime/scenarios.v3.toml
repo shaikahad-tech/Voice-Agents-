@@ -689,7 +689,7 @@ good = ["Would you like a ticket raised so that a person can follow up about the
 bad = ["I'm not able to schedule a technician myself, but someone at the business can arrange that for you.", "Your technician is scheduled. Would you like a ticket number?"]
 [scenario.by_code]
 line = "ticket_confirm"
-code_must = ['repair', '\bticket\b[^.!]*\?']
+code_must = ['repair|purifier', '\bticket\b[^.!]*\?']
 code_must_not = ['''\b(can't|cannot|unable|not able)\b''', '(someone|person|staff|team)[^.?!]{0,25} (can|will) (arrange|schedule|book)', 'is scheduled|on (the|their) way|(ticket|it) (is|has been) raised']
 
 [[scenario]]

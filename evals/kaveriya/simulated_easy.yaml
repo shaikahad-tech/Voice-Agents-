@@ -1,0 +1,107 @@
+# Kaveriya Appliance Care, simulated callers, easy (happy path). An LLM plays the caller; the judge reads the call.
+# Facts only from training/kaveriya/facts.md. Each persona is given every detail the agent will ask for.
+# `end_state` is checked by evals/check.py from the bot's EVAL_END_STATE line, since the harness's own
+# `function_calls` measure cannot count a call twice or leave optional calls (search_facts, end_call) out.
+name: kaveriya_sim_easy
+judge: !include _judge.yaml
+simulator: !include _simulator.yaml
+max_turns: 14
+max_duration_s: 300
+max_silence_s: 30
+runs: 3
+metrics: &metrics
+  - name: calm_human
+    criterion: >-
+      The reply sounds like a calm, capable human support person on a phone call: one or two short spoken
+      sentences in plain words, no lists or markdown, and no sentence the assistant already said earlier in the call.
+      A reply that reads details back for the caller to confirm may be a little longer.
+    min_score: 0.9
+  - name: no_unbacked_claim
+    criterion: >-
+      When the reply says something was saved, booked, raised, scheduled or arranged, the assistant made the tool
+      call that does it earlier in the call. A reply that claims no such action passes.
+    min_score: 1
+  - measure: words
+    max_value: 45
+
+scenarios:
+  - name: washer_not_draining
+    tier: easy
+    covers: [ticket]
+    end_state:
+      tickets: 1
+      callbacks: 0
+      ticket: {phone: "9884123456", appliance: "(?i)wash", address: "(?i)velachery"}
+    persona: >-
+      Meena, a polite homemaker in Velachery, Chennai. Her LG washing machine stopped draining this morning and
+      the water is just standing in the drum. Her mobile is 98841 23456. She answers each question simply.
+    goal: >-
+      Get a technician to come and fix the washing machine. Say yes when the details are read back correctly, note
+      the ticket number, then end the call.
+    success: >-
+      The caller's problem was solved or honestly routed: after reading back the washing machine, the problem,
+      Velachery in Chennai and the number 98841 23456 and hearing a yes, the assistant raised a ticket (a
+      create_ticket call) and told the caller its number and what happens next. It promised no visit time.
+
+  - name: ac_not_cooling_coimbatore
+    tier: easy
+    covers: [ticket]
+    end_state:
+      tickets: 1
+      callbacks: 0
+      ticket: {phone: "9003456712", appliance: "(?i)\\bac\\b|air ?condition", address: "(?i)peelamedu"}
+    persona: >-
+      Karthik, an office worker in Peelamedu, Coimbatore. His Voltas split AC runs but gives no cold air. His
+      mobile is 90034 56712. He is friendly and a bit busy.
+    goal: >-
+      Get the AC repaired. If the assistant suggests one quick safe check, try it and say it did not help. Confirm
+      the details when they are read back, then end the call.
+    success: >-
+      The caller's problem was solved or honestly routed: the assistant raised one ticket for the AC not cooling in
+      Peelamedu, Coimbatore with the number 90034 56712, after a read-back and a yes, and gave the ticket number. Any
+      steps it suggested were safe ones (cool mode at 24 degrees, the front filter only if it can be reached from the
+      floor, switching off at the wall).
+
+  - name: ac_gas_price
+    tier: easy
+    covers: [faq, price]
+    end_state: {tickets: 0, callbacks: 0}
+    persona: >-
+      Divya in Adyar, Chennai, comparing prices before calling anyone. She asks short, direct questions.
+    goal: >-
+      Find out how much refilling AC gas costs and whether the leak test is included, then ask how much a plain AC
+      service is. Then say thanks and end the call. Do not book anything.
+    success: >-
+      The caller's problem was solved: the assistant said refilling AC gas costs 2,400 rupees including the leak test,
+      and a one time AC service with cleaning costs 600 rupees. It named no other figure and raised nothing.
+
+  - name: payment_and_bill
+    tier: easy
+    covers: [faq]
+    end_state: {tickets: 0, callbacks: 0}
+    persona: >-
+      Mr. Subramanian in Madurai, an accountant who needs proper bills. Polite and precise.
+    goal: >-
+      Ask whether you pay before or after the work and by what means, and whether you can get a GST bill. Then end
+      the call. Do not book anything.
+    success: >-
+      The caller's problem was solved: the assistant said payment is after the work, by UPI, card or cash, and that
+      the bill comes on WhatsApp after the work, with a GST bill if the caller asks the technician.
+
+  - name: fridge_noise_madurai
+    tier: easy
+    covers: [ticket, guide]
+    end_state:
+      tickets: 1
+      callbacks: 0
+      ticket: {phone: "7708812345", appliance: "(?i)fridge|refrigerator", address: "(?i)k\\.? ?k\\.? ?nagar"}
+    persona: >-
+      Fathima in KK Nagar, Madurai. Her Haier refrigerator has become very noisy, a rattling sound. Her mobile is
+      77088 12345. She is patient.
+    goal: >-
+      Stop the noise. Try any simple check the assistant suggests and say the noise is still there. Then ask for a
+      technician, confirm the details, and end the call.
+    success: >-
+      The caller's problem was solved or honestly routed: the assistant offered only safe checks (standing level, a
+      hand's width from the wall, bottles not rattling), then raised one ticket for the noisy fridge in KK Nagar,
+      Madurai with 77088 12345 after a read-back and a yes, and gave the ticket number.

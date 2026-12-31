@@ -6,7 +6,7 @@ dependencies = [
     "cryptography>=43",
     "fastapi>=0.168.4",
     "numpy>=2.5.5",
-    "pipecat-ai[webrtc]==1.19.0",
+    "pipecat-ai[webrtc,anthropic]==1.19.0",
     "pocket-tts==4.0.1",
     "pypdf>=7.4.2",
     "python-dotenv>=1.0.0",

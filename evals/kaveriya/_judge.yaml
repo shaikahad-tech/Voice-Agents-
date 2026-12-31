@@ -1,0 +1,8 @@
+# The judge for every Kaveriya scenario: text modality (the bot's LLM text is judged), on the Pipecat Evals default,
+# a local Ollama gemma4:12b. It must be a different model from the agent's (REBUILD_PROMPT.md 7). Ollama is not on
+# the Mac (and gemma4:12b is about 7.6 GB), so live runs go to Kaggle: see evals/run.sh --help.
+modality: text
+eval:
+  service: ollama
+  model: gemma4:12b
+  extra: {reasoning_effort: none}

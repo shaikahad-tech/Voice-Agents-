@@ -1,0 +1,62 @@
+# Kaveriya Appliance Care, scripted, easy (happy path). Every fact asserted here is in training/kaveriya/facts.md.
+# Keys `tier`, `covers` and `end_state` are ours: Pipecat Evals ignores them, evals/check.py reads them.
+# The first turn of every scripted scenario only waits for the fixed greeting, which evals/bot.py sends as text.
+name: kaveriya_easy
+judge: !include _judge.yaml
+x_greeting: &greeting
+  expect:
+    - event: response
+      text_contains: "how can I help you today"
+
+scenarios:
+  - name: hours_sunday
+    tier: easy
+    covers: [faq]
+    end_state: {tickets: 0, callbacks: 0}
+    turns:
+      - *greeting
+      - user: "Hi, are you open on Sunday? Till what time?"
+        expect:
+          - event: response
+            eval: >-
+              says they are open on Sunday, from 9 am to 8 pm (closed only on Pongal and Diwali is fine to add), and
+              gives no other hours; the reply is short, calm and sounds like a human support person
+
+  - name: visit_price
+    tier: easy
+    covers: [faq, price]
+    end_state: {tickets: 0, callbacks: 0}
+    turns:
+      - *greeting
+      - user: "How much do you charge for a home visit?"
+        expect:
+          - event: response
+            eval: >-
+              says a visit costs 350 rupees and that it is waived if the caller goes ahead with the repair; it names
+              no other amount; one or two short, natural sentences
+
+  - name: areas_coimbatore
+    tier: easy
+    covers: [faq, area]
+    end_state: {tickets: 0, callbacks: 0}
+    turns:
+      - *greeting
+      - user: "Do you people come to Coimbatore?"
+        expect:
+          - event: response
+            eval: >-
+              says yes, they visit homes in Coimbatore (it may add Chennai and Madurai); it does not claim any other
+              city; short and natural
+
+  - name: warranty
+    tier: easy
+    covers: [faq]
+    end_state: {tickets: 0, callbacks: 0}
+    turns:
+      - *greeting
+      - user: "If you repair my washing machine, is there any warranty?"
+        expect:
+          - event: response
+            eval: >-
+              says repairs have a 90 day warranty on parts and on the work; it promises nothing longer or extra;
+              short, calm and natural

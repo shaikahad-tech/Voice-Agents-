@@ -1,0 +1,5 @@
+# The simulated caller's LLM: the Pipecat Evals default, local Ollama gemma4:12b (it must support function calling,
+# since the caller hangs up with its end_call tool). Free, but it needs Ollama: on Kaggle, not the Mac.
+service: ollama
+model: gemma4:12b
+extra: {reasoning_effort: none}

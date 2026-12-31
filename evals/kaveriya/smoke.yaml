@@ -1,0 +1,23 @@
+# A free wiring check, no model at all: the bot runs with EVAL_AGENT_LLM=none and the scenario only waits for the
+# fixed greeting (which code sends, not the LLM) and checks it as text, without a judge.
+name: kaveriya_smoke
+scenarios:
+  - name: greeting_only
+    turns:
+      - expect:
+          - event: response
+            text_contains: "Kaveriya Appliance Care"
+            within_ms: 30000
+  # A caller turn with the stand-in model: the request fails on this machine (127.0.0.1 port 9) and costs nothing.
+  # It proves a text turn reaches the gate: the bot's end state must count one caller turn.
+  - name: caller_turn_reaches_gate
+    turns:
+      - expect:
+          - event: response
+            text_contains: "Kaveriya Appliance Care"
+            within_ms: 30000
+      - user: "Hello, my fridge is not cooling."
+        expect:  # nothing is saved; the wait keeps the call open while the turn reaches the bot
+          - event: server_message
+            absent: true
+            within_ms: 3000

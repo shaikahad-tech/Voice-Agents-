@@ -22,6 +22,17 @@ url = "https://console.groq.com/docs/model/openai/gpt-oss-20b"
 read = 2026-12-23
 note = "Reasoning tokens bill as output. Free tier: 10 requests/min, 100 requests/day, 8K tokens/min, 200K tokens/day (console.groq.com/docs/rate-limits). Cache hits are best effort, prompt minimum 128-1024 tokens."
 
+[llm.claude_haiku_5_5]
+input = 0.10
+cached_input = 0.01
+output = 0.50
+currency = "USD"
+unit = "per 1M tokens"
+tax = "excluded"
+url = "https://platform.claude.com/docs/en/about-claude/pricing"
+read = 2026-12-31
+note = "For prompts up to 100K tokens ($0.50 / $2.50 beyond). Cache writes cost more than plain input and are not counted here. Prices from the Claude API reference cached 2026-12-10."
+
 [llm.sarvam_105b_conversations]
 input = 10
 cached_input = 0.25

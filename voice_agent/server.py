@@ -34,6 +34,8 @@ from voice_agent.call import Call
 from voice_agent.channel import Host
 from voice_agent.config import ROOT, ConfigError, Settings, load_businesses, load_script
 from voice_agent.desk import Desk
+from voice_agent.flows.gate import Gate as FlowGate
+from voice_agent.flows.pipeline import AgentCall
 from voice_agent.limits import Admission, LlmGate, safe_calls
 from voice_agent.llm import FakeLlm
 from voice_agent.metrics import Metrics
@@ -227,6 +229,14 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
         if why:
             metrics.alerts.once("capacity unknown", f"{why}; only {admission.limit} call at a time is admitted")
         watching = asyncio.create_task(watch(app), name="metrics-watch")
+        if fake:  # said at warning level, as that is all the log shows: a stand-in answers with echoes, and nobody should take it for Groq
+            logger.warning("LLM: STAND-IN, replies are echoes of the caller. Set VOICE_LLM=groq in .env for the real one")
+        else:
+            logger.warning("LLM: %s (%s)", settings.llm, settings.llm_model)
+        if settings.flow == "agent":  # calls go to Claude; busy calls still play the desk path's recorded lines
+            logger.warning("FLOW: agent (Pipecat Flows), model %s", settings.agent_model)
+        else:
+            logger.warning("FLOW: desk")
         logger.warning("ready on http://%s:%d", settings.host, settings.port)
         try:
             yield
@@ -364,11 +374,17 @@ def create_app(settings: Settings, speech: SpeechConfig | None = None) -> FastAP
     def launch(business_id, call_id, channel, transport, place, show=None, keys=False, after=None) -> Call:
         """Start a call that has a place, on any channel. after() runs once it is over. The place is given back however it ends."""
         b, script = businesses[business_id], scripts[business_id]
+        if settings.flow == "agent" and not place.busy:  # a busy call only plays lines and takes keys, so it keeps the desk path's Call
+            call = AgentCall(call_id, channel, b, script, app.state.audio[business_id], app.state.cfg, app.state.pool, app.state.recorder,
+                             FlowGate(call_id, stores[b.id]))
+            return start(call, call_id, transport, place, after)
         desk = script.has_desk and Desk(call_id, stores[b.id], approved[b.id], b.facts, script.lines, script.topics, script.statuses,
                                         b.hours, b.closed, b.about, b.asks_area, b.checks_orders, rules=script.system)
         call = Call(call_id, channel, b, script, app.state.audio[business_id], app.state.cfg, app.state.pool,
                     app.state.recorder, costs, show=show, desk=desk or None, gate=gate, busy=place.busy, keys=keys)
+        return start(call, call_id, transport, place, after)
 
+    def start(call, call_id, transport, place, after):
         async def run():
             try:
                 await call.run(transport)

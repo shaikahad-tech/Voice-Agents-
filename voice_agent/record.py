@@ -11,7 +11,7 @@ from pathlib import Path
 from cost.model import inr, load_prices
 
 logger = logging.getLogger(__name__)
-PRICE = {"openai/gpt-oss-20b": "groq_gpt_oss_20b"}
+PRICE = {"openai/gpt-oss-20b": "groq_gpt_oss_20b", "claude-haiku-5-5": "claude_haiku_5_5"}
 MAX_WAITING = 2000
 
 
